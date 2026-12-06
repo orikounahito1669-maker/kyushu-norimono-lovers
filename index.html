@@ -40,6 +40,47 @@ footer {
   color: white;
   padding: 20px;
 }
+
+.contest {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 240px);
+  align-items: center;
+  gap: clamp(18px, 4vw, 44px);
+  max-width: 980px;
+  margin: 24px auto;
+  width: calc(100% - 40px);
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid #315976;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top right, #27557b, transparent 65%), #102d47;
+  color: #fff;
+  text-align: left;
+}
+.contest h2 {
+  margin: 6px 0 14px;
+  color: inherit;
+  font-size: clamp(24px, 4.8vw, 48px);
+  line-height: 1.23;
+  overflow-wrap: anywhere;
+}
+.contest p { margin: 10px 0 0; line-height: 1.65; }
+.contest .contest-label { color: #d1e5f4; font-size: .86rem; font-weight: 700; }
+.contest .contest-tag {
+  display: inline-block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: #ffdc83;
+  color: #182e40;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.contest .contest-note { color: #d1e5f4; font-size: .9rem; }
+.contest-art { display: block; width: 100%; max-width: 240px; justify-self: center; }
+@media (max-width: 580px) {
+  .contest { grid-template-columns: minmax(0, 1fr); }
+  .contest-art { max-width: 180px; }
+}
 </style>
 </head>
 <body>
@@ -48,6 +89,26 @@ footer {
 <h1>九州の乗り物LOVERS</h1>
 <p>九州のバスの魅力を発信！</p>
 </header>
+
+<section class="contest" aria-labelledby="contest-title">
+  <div>
+    <p class="contest-label">九州の乗り物LOVERSからのお知らせ</p>
+    <h2 id="contest-title">バスフォトコンテスト</h2>
+    <span class="contest-tag">近日実施</span>
+    <p>街角や旅先で出会ったバス。あなたのお気に入りの一枚を。</p>
+    <p class="contest-note">開催日や応募方法は、決まり次第お知らせします。</p>
+  </div>
+  <svg class="contest-art" viewBox="0 0 240 162" aria-hidden="true" focusable="false">
+    <rect x="8" y="8" width="224" height="146" rx="16" fill="#173c5d" stroke="#a6c8e3" stroke-width="2"/>
+    <path d="M26 42V26h16m156 0h16v16M26 120v16h16m156 0h16v-16" fill="none" stroke="#ffdc83" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 118h143" stroke="#8fb8d7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M57 105V66a12 12 0 0 1 12-12h92l24 24v27a6 6 0 0 1-6 6H63a6 6 0 0 1-6-6Z" fill="#ffdc83"/>
+    <path d="M67 69a5 5 0 0 1 5-5h84l21 21H67Z" fill="#102d47"/>
+    <path d="M97 63v23m28-23v23m27-23v23" stroke="#ffdc83" stroke-width="3"/>
+    <circle cx="85" cy="110" r="11" fill="#102d47" stroke="#ffdc83" stroke-width="3"/>
+    <circle cx="159" cy="110" r="11" fill="#102d47" stroke="#ffdc83" stroke-width="3"/>
+  </svg>
+</section>
 
 <section>
 <h2>ごあいさつ</h2>
