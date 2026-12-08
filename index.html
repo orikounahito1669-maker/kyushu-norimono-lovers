@@ -81,6 +81,7 @@ footer {
   .contest { grid-template-columns: minmax(0, 1fr); }
   .contest-art { max-width: 180px; }
 }
+.button { box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -100,13 +101,13 @@ footer {
   <div>
     <p class="contest-label">九州の乗り物LOVERSからのお知らせ</p>
     <h2 id="contest-title">バスフォトコンテスト</h2>
-    <span class="contest-tag">事前参加予約</span>
+    <span class="contest-tag" id="contest-status">開催のお知らせ</span>
     <p>あなたが見つけた、バスのある風景。街角や旅先で出会ったお気に入りの一枚を。</p>
-    <p class="contest-note"><strong>募集予定期間：2026年12月10日（木）〜2027年2月28日（日）</strong><br>事前参加予約は12月7日から。作品応募は12月10日から開始します。</p>
+    <p class="contest-note"><strong>募集予定期間：2026年12月10日（木）〜2027年2月28日（日）</strong><br><span id="contest-note">事前参加予約は12月7日から。作品応募は12月10日から開始します。</span></p>
     <p><a class="button" href="contest.html">コンテスト特設ページ・参加方法</a></p>
     <p><a class="button" href="https://www.instagram.com/kyushudaisuk9450/" target="_blank" rel="noopener noreferrer">コンテスト専用Instagram（応募先）</a></p>
     <p class="contest-note">@kyushudaisuk9450</p>
-    <p><a class="button" href="entry.html">作品応募フォーム（12月10日開始）</a></p><h3>参加の流れ</h3>
+    <p><a class="button" id="entry-link" href="entry.html">作品応募フォーム（12月10日開始）</a></p><h3>参加の流れ</h3>
     <ol style="margin:10px 0;padding-inline-start:1.6em;line-height:1.65">
       <li>コンテスト専用のInstagramアカウントをフォロー。</li>
       <li>事前予約の告知投稿に「参加希望」とコメント。</li>
@@ -142,7 +143,7 @@ footer {
 <p>動画はこちらからご覧いただけます。</p>
 <a class="button"
 href="https://www.youtube.com/@kyushubuslovers"
-target="_blank">
+target="_blank" rel="noopener noreferrer">
 YouTubeを見る
 </a>
 </section>
@@ -160,5 +161,14 @@ YouTubeを見る
 <p>九州の乗り物LOVERS 公式サイト</p>
 </footer>
 
+<script>
+const now = Date.now();
+const start = Date.parse('2026-12-10T00:00:00+09:00');
+const end = Date.parse('2027-03-01T00:00:00+09:00');
+const pre = Date.parse('2026-12-07T00:00:00+09:00');
+document.getElementById('contest-status').textContent = now < pre ? '開催予告' : now < start ? '事前参加予約' : now < end ? '作品募集中' : '作品募集終了';
+document.getElementById('contest-note').textContent = now < start ? '事前参加予約は12月7日から。作品応募は12月10日から開始します。' : now < end ? '参加承認済みの方は応募フォームから応募文を作成し、写真とともにInstagramのDMへ送信してください。' : '作品募集は終了しました。結果発表は今後のお知らせをご確認ください。';
+document.getElementById('entry-link').textContent = now < start ? '作品応募フォーム（12月10日開始）' : now < end ? '作品応募フォーム' : '作品応募フォーム（募集終了）';
+</script>
 </body>
 </html>
