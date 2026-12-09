@@ -47,11 +47,11 @@
  <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
  <figcaption><span id=coachState>前扉：閉</span> <a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
-<div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>確認・始発放送</button><button id=stopVoice type=button>放送停止</button></div>
+<div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>始発放送</button><button id=stopVoice type=button>放送停止</button></div>
 <div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
 <div class=row><label><input id=chime type=checkbox checked> 放送チャイム</label></div>
 <p id=script class=talk></p><p id=status class=muted role=status></p>
-<p class=muted>扉を開けると行先案内、閉めると発車の注意放送。始発放送の前は、系統番号が資料にないため路線名を読み上げます。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
+<p class=muted>扉を開けると行先案内、閉めると発車の注意放送。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
 </main><script>
@@ -118,7 +118,7 @@ function script(scene){
   if(bus.noIC)s+='この路線では、アイシーカードはご利用いただけません。';
   return s;
  }
- if(scene==='start')return confirmation()+'\n\n'+fullGuide();
+ if(scene==='start')return fullGuide();
  if(scene==='light')return 'お休みのお客様のため、車内の照明を落とします。携帯電話などの画面は、明るさをお下げください。お足元に気をつけて、どうぞ、ごゆっくりお休みください。';
  if(scene==='rest')return 'ただいま、休憩停車中です。出発時刻は、乗務員の案内をご確認ください。車外へ出られる方は、貴重品をお持ちになり、出発時刻までに車内へお戻りください。';
  if(scene==='morning'){const first=stops.slice(i).find(y=>y.access!==A)||end;return 'おはようございます。まもなく、'+say(first.name)+'です。お降りの方は、お荷物をお確かめください。バスが止まってから、シートベルトをお外しください。';}
@@ -182,10 +182,15 @@ $('trip').value='1';
 $('trip').onchange=()=>{
  const value=$('trip').value;
  if(value==='deadhead'){isDeadhead=true;cancel();showDoorWarning(false);render();return;}
- const same=trips[Number(value)]===bus;
+ const selected=trips[Number(value)];
+ if(!selected)return;
+ const same=selected===bus, wasDeadhead=isDeadhead;
  isDeadhead=false;
- if(same){cancel();showDoorWarning(false);render();return;}
- bus=trips[Number(value)];populate();
+ if(same){
+  if(wasDeadhead){cancel();showDoorWarning(false);render();voice(confirmation());}
+  return;
+ }
+ bus=selected;populate();voice(confirmation());
 };
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
