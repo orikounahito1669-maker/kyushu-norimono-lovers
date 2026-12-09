@@ -74,6 +74,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <section class=controls aria-label="運転席の操作">
 <div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button onclick="document.getElementById('frontDoor').focus()">ドア操作</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
 <div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
+<p class=hint id=routeConfirmation role=status aria-live=polite hidden></p>
 <p class=hint id=counter></p>
 <p class=hint id=timed></p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声は端末の日本語読み上げです。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul></details><p class=hint>架空の路線・非公式の再現です。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
 </section>
@@ -216,14 +217,19 @@ function doorDestination(){
 }
 function confirmation(){
  const rt=routes[route];
- if(!rt||current!==0||deadhead)return '';
+ if(!rt||deadhead)return '';
  const id=rt[0].match(/^([番木花諫])([0-9０-９]+)$/u);
  const type={'スーパーNS':'スーパーノンストップ','日見BP':'日見バイパス経由'}[rt[0]]||rt[0];
  const routeName=id?('系統番号、'+({'木':'き','番':'ばん','花':'はな','諫':'いさ'}[id[1]])+id[2].normalize('NFKC')+'。'):(type+'。');
  const dest=rt[0]==='普通乗換'&&rows.includes(hub)?hub:rows.at(-1);
  return '系統確認。'+routeName+spokenStop(dest)+'行きです。';
 }
-function serviceMessage(){return deadhead?'':[confirmation(),summary()].filter(Boolean).join(' ');}
+function serviceMessage(){return deadhead?'':summary();}
+function announceRouteSelection(){
+ const msg=confirmation(), status=$('routeConfirmation');
+ status.textContent=msg;status.hidden=!msg;
+ if(msg)speakText(msg);
+}
 function speak(){if(deadhead)return;const msg=serviceMessage();$('speechText').textContent=msg;speakText(msg);}
 const voiceControl=$('voiceRate');
 const validVoiceRates=['.68','.8','.95'],voicePrefKey='pentetsu.voiceRate';
@@ -282,13 +288,14 @@ function trips(){const list=routes[route]?.[4]||[];$('trip').replaceChildren();$
 $('returnService').onclick=()=>{$('route').value=route<0?'all':String(route);deadhead=false;$('doorSpeechText').textContent='営業運行に戻りました。';render();$('route').focus();};
 $('route').onchange=e=>{
  const selected=e.target.value;
+ $('routeConfirmation').textContent='';$('routeConfirmation').hidden=true;
  if(selected==='deadhead'){
   $('silence').click();deadhead=true;$('editor').hidden=true;$('toggleEdit').textContent='運賃設定を開く';$('doorSpeechText').textContent='回送中は旅客向けの放送を行いません。';render();return;
  }
  const nextRoute=selected==='all'?-1:Number(selected);
- if(deadhead&&nextRoute===route){$('returnService').click();return;}
+ if(deadhead&&nextRoute===route){$('returnService').click();announceRouteSelection();return;}
  deadhead=false;
- route=nextRoute;rows=routes[route]?.[2]||master.map(s=>s[0]);trips();move(0);
+ route=nextRoute;rows=routes[route]?.[2]||master.map(s=>s[0]);trips();move(0);announceRouteSelection();
 };
 $('trip').onchange=e=>{trip=e.target.value;render();};
 $('speak').onclick=speak;$('silence').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();$('speechStatus').textContent='';};
