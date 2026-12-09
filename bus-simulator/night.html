@@ -3,10 +3,33 @@
 <style>
 :root{color-scheme:dark;--ink:#edf2fc;--muted:#adbbd4;--bg:#101726;--panel:#182338;--line:#40516d;--amber:#ffda95;--blue:#94d4e5;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263b59 0%,var(--bg) 56%) fixed;color:var(--ink);line-height:1.55}main{max-width:850px;padding:1.35rem 1rem 2.5rem;margin:auto}header{margin-bottom:1rem}.kicker{font-size:.82rem;color:var(--blue);letter-spacing:.13em;font-weight:750}h1{font-size:clamp(1.75rem,6vw,2.7rem);margin:.15rem 0;color:#f2f5ff}h2{font-size:1.1rem;margin:0 0 .6rem}.muted{color:var(--muted);font-size:.9rem}.board,.card,details{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:1rem;margin:.75rem 0}.board{background:linear-gradient(125deg,#080e18,#111d31);border-top:3px solid #f0bd69}.board p{margin:.1rem 0}.board h2{font-size:clamp(1.55rem,5vw,2.35rem);color:var(--amber);margin:.18rem 0}.reading{color:var(--blue)}.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.fields label{display:grid;gap:.25rem}.fields label,summary{font-weight:650}select,button{font:inherit;color:var(--ink);background:#22314b;border:1px solid #60738e;border-radius:7px;min-height:44px;padding:.4rem .65rem}select{width:100%;min-width:0}.primary{color:#182235;background:var(--amber);border-color:var(--amber);font-weight:750}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{border-color:#fac77c;color:#ffe1aa}.talk{white-space:pre-line;margin:.65rem 0;border-left:3px solid #749ecb;padding:.3rem .7rem;color:#f1f4ff}.controls{display:grid;grid-template-columns:1fr;gap:.4rem}.speed{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.speed select{width:auto}a{color:var(--blue)}summary{cursor:pointer}table{width:100%;border-collapse:collapse;text-align:left;margin-top:.65rem}th,td{border-bottom:1px solid #394c69;padding:.4rem .3rem}td:last-child{color:var(--muted)}.day{font-size:.85em;color:var(--amber)}.photos img{max-width:100%;max-height:640px;display:block;margin:.65rem 0}.photos figure{margin:1rem 0}.photos figcaption{color:var(--muted)}@media(max-width:530px){.fields{grid-template-columns:1fr}.row button{flex:1 1 auto}main{padding-inline:.75rem}}
 .coachScene{position:relative;margin:.4rem 0 .75rem;border:1px solid #415773;border-radius:8px;background:radial-gradient(ellipse at 60% 35%,#324d65,#141e30 80%);overflow:hidden}.coachArt{display:block;width:100%;height:auto}.coachDoor{position:absolute;left:79%;top:24%;width:8.7%;height:44%;perspective:450px;border:2px solid #132538;border-radius:4px;background:#081521;transform:skewX(-3deg);box-sizing:border-box}.coachSteps{position:absolute;inset:62% 2% 0;background:repeating-linear-gradient(0deg,#e2ac66 0 7%,#35475a 8% 33%)}.coachPanel{position:absolute;inset:-1px;background:#e8ebdf;border:2px solid #1a2936;border-radius:3px 7px 2px 3px;transform-origin:center;transition:transform .68s cubic-bezier(.42,0,.23,1);box-shadow:1px 2px 4px #0d1926}.coachPanel b{display:block;height:31%;margin:6% 9%;border:2px solid #314353;border-radius:3px 5px 3px 3px;background:linear-gradient(158deg,#9cb8bb,#335367 72%)}.coachPanel i{position:absolute;right:10%;bottom:9%;width:20%;height:2px;background:#293a49}.coachScene.open .coachPanel{transform:translateX(-104%) translateZ(20px) rotateY(-14deg)}.coachScene figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .7rem;padding:.35rem .65rem;color:#c8dcef;font-size:.83rem;background:#132033}@media(prefers-reduced-motion:reduce){.coachPanel{transition:none}}
+
+/* Shared fare display pattern: two dark LCDs, cyan headings, yellow amounts. */
+.nightLCD.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.55rem;padding:.6rem;border:1px solid #466c8e;background:#07101b;align-items:stretch}
+.nightLCD .LCDPane{min-width:0;min-height:8rem;padding:.65rem .75rem;border:1px solid #356286;border-radius:6px;background:linear-gradient(#111f32,#080f19);line-height:1.3}
+.nightLCD .LCDKicker{color:#99dfff;font-size:.79rem;letter-spacing:.045em;font-weight:750}
+.nightLCD .LCDHeading{font-size:clamp(1.28rem,4.4vw,2.3rem);overflow-wrap:anywhere;color:#fff;margin:.2rem 0}
+.nightLCD .LCDService{color:#9cdef7;font-size:.78rem;overflow-wrap:anywhere}
+.nightLCD .LCDReading{color:#bfdeeb;font-size:.8rem}.nightLCD .LCDReading:empty{display:none}
+.nightLCD .LCDFare{margin-top:.6rem;border:1px solid #204d76;text-align:center;background:#030810}
+.nightLCD .LCDFare b{display:block;padding:.15rem .25rem;font-size:.76rem;background:#123b65;color:#fff}
+.nightLCD .LCDFare strong{display:block;color:#ffd65b;font-variant-numeric:tabular-nums;font-size:1.2rem;padding:.12rem}
+.nightLCD .LCDStops{margin:.3rem 0 0;padding:0;list-style:none}
+.nightLCD .LCDStops li{padding:.22rem .31rem;color:#dfebf8;border-bottom:1px solid #29435a;font-size:.84rem;overflow-wrap:anywhere}
+.nightLCD .LCDStops li:first-child{color:#fff;background:#103b61;border-left:3px solid #71d7ff;font-weight:750}
+.nightLCD .LCDWarning{display:flex;gap:.5rem;align-items:center;color:#ffdb63;font-weight:800;line-height:1.3;font-size:clamp(.97rem,3.3vw,1.27rem)}
+.nightLCD .LCDWarning svg{flex:0 0 28px;transform-origin:50% 7px;animation:LCDsway .67s ease-in-out 4 alternate}
+.nightLCD [hidden]{display:none!important}
+@keyframes LCDsway{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@media(max-width:355px){.nightLCD.board{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.nightLCD .LCDWarning svg{animation:none}}
 </style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
-<section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button></div></section>
-<section class=board aria-live=polite><p class=kicker id=service></p><h2 id=stopTitle></h2><p class=reading id=timing></p></section>
+<section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
+<section class="board nightLCD" aria-label="2画面運賃表示器">
+ <div class=LCDPane aria-live=polite><p id=stopType class=LCDKicker>現在の停留所</p><h2 id=stopTitle class=LCDHeading></h2><p id=stopReading class=LCDReading></p><p id=service class=LCDService></p><p id=timing class=LCDReading></p><div class=LCDFare><b>運賃（資料に記載なし）</b><strong id=nightFare>—</strong></div></div>
+ <div class=LCDPane aria-live=polite><div id=upcoming><p class=LCDKicker id=upcomingTitle>この先の停留所</p><ol class=LCDStops id=upcomingStops></ol></div><p class=LCDWarning id=LCDWarning hidden><svg viewBox="0 0 24 34" width="28" height="39" aria-hidden="true"><path d="M5 2h14M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13h6l6 13a3 3 0 0 1-2.6 4H5.6A3 3 0 0 1 3 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>動きますので、<br>ご注意下さい</span></p></div>
+</section>
 <section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
 <figure class=coachScene id=coachScene aria-label="夜行バスの前扉">
  <svg class=coachArt viewBox="0 0 640 190" aria-hidden=true>
@@ -24,12 +47,12 @@
  <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
  <figcaption><span id=coachState>前扉：閉</span> <a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
-<div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>発車後の詳しい放送</button><button id=stopVoice type=button>放送停止</button></div>
+<div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>確認・始発放送</button><button id=stopVoice type=button>放送停止</button></div>
 <div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
 <div class=row><label><input id=chime type=checkbox checked> 放送チャイム</label></div>
 <p id=script class=talk></p><p id=status class=muted role=status></p>
-<p class=muted>扉を開けると行先案内、閉めると発車案内。休憩・消灯・朝の放送は、場面を選んで再生できます。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
-<details><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
+<p class=muted>扉を開けると行先案内、閉めると発車の注意放送。始発放送の前は、系統番号が資料にないため路線名を読み上げます。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
+<details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
 </main><script>
 'use strict';
@@ -63,8 +86,14 @@ const groups=[
 ];
 const read={ [jp]:'ピータウンにじゅういち','草津':'くさつ','渋川駅':'しぶかわえき','大沢交通本社':'おおさわこうつうほんしゃ','新菅谷':'しんすがや','高崎BT':'たかさきバスターミナル','高崎IC':'たかさきインター','川越的場':'かわごえまとば','大村IC':'おおむらインター','諫早IC':'いさはやインター','諫早インター':'いさはやインター','岐阜中央BT':'ぎふちゅうおうバスターミナル','栄':'さかえ','呉駅前':'くれえきまえ','大塚駅':'おおづかえき','嬉野インター':'うれしのインター','高速木場':'こうそくこば','長崎新地':'ながさきしんち','長崎新地ターミナル':'ながさきしんちターミナル','新地ターミナル':'しんちターミナル'};
 const say=n=>read[n]||n;
-const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false;
+const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0;
 const dep='発車します。おつかまりください。';
+const doorWarning='動きますので、ご注意下さい。';
+const confirmation=()=> '運行確認。'+bus.line+'、'+say(bus.stops.at(-1).name)+'ゆきです。';
+function showDoorWarning(show){
+ clearTimeout(warningTimer); $('LCDWarning').hidden=!show; $('upcoming').hidden=show;
+ if(show)warningTimer=setTimeout(()=>showDoorWarning(false),4000);
+}
 function timeVoice(x){const [h,m]=x.time.split(':').map(Number);return (x.day?'翌日、':'')+(h===0?'午前0時':h+'時')+(m?m+'分':'ちょうど');}
 function fullGuide(){
  const end=bus.stops.at(-1),stops=bus.stops.slice(i===0?0:i+1).filter(x=>x.access!==A);
@@ -89,7 +118,7 @@ function script(scene){
   if(bus.noIC)s+='この路線では、アイシーカードはご利用いただけません。';
   return s;
  }
- if(scene==='start')return fullGuide();
+ if(scene==='start')return confirmation()+'\n\n'+fullGuide();
  if(scene==='light')return 'お休みのお客様のため、車内の照明を落とします。携帯電話などの画面は、明るさをお下げください。お足元に気をつけて、どうぞ、ごゆっくりお休みください。';
  if(scene==='rest')return 'ただいま、休憩停車中です。出発時刻は、乗務員の案内をご確認ください。車外へ出られる方は、貴重品をお持ちになり、出発時刻までに車内へお戻りください。';
  if(scene==='morning'){const first=stops.slice(i).find(y=>y.access!==A)||end;return 'おはようございます。まもなく、'+say(first.name)+'です。お降りの方は、お荷物をお確かめください。バスが止まってから、シートベルトをお外しください。';}
@@ -112,8 +141,10 @@ function splitForVoice(msg){
  return groups;
 }
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function voice(){
- cancel();const msg=script($('scene').value);$('script').textContent=msg;
+function voice(override){
+ cancel();
+ if(isDeadhead&&typeof override!=='string')return;
+ const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('status').textContent='この端末では読み上げが使えません。放送文を確認できます。';return;}
  ring();const v=speechSynthesis.getVoices().find(q=>q.lang.toLowerCase().startsWith('ja'));
  const chunks=splitForVoice(msg);$('status').textContent='放送中…';
@@ -123,14 +154,47 @@ function voice(){
  });
 }
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
-function render(){const x=bus.stops[i];$('stop').value=String(i);$('service').textContent=bus.line+'｜'+bus.stops.at(-1).name+'ゆき';$('stopTitle').textContent=x.name;$('timing').textContent=stamp(x)+' ・ '+x.access;$('prev').disabled=i===0;$('next').disabled=i===bus.stops.length-1;$('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';$('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';$('script').textContent=script($('scene').value);}
-function move(j){if(j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();i=j;$('scene').value='next';render();}
-function populate(){i=0;isOpen=false;cancel();$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+function render(){
+ const x=bus.stops[i], last=i===bus.stops.length-1;
+ $('stop').value=String(i);$('stop').disabled=isDeadhead;$('leaveDeadhead').hidden=!isDeadhead;$('tripDetails').hidden=isDeadhead;
+ $('stopType').textContent=isDeadhead?'運行モード':i===0?'始発':last?'終点':'現在の停留所';
+ $('service').textContent=isDeadhead?'回送系統｜お客様はご乗車いただけません':bus.line+'｜'+bus.stops.at(-1).name+'ゆき';
+ $('stopTitle').textContent=isDeadhead?'回送':x.name;
+ $('stopReading').textContent=isDeadhead?'':read[x.name]||'';
+ $('timing').textContent=isDeadhead?'':stamp(x)+' ・ '+x.access;
+ $('nightFare').parentElement.hidden=isDeadhead;
+ $('upcomingTitle').textContent=isDeadhead?'旅客案内停止':'この先の停留所';
+ $('upcomingStops').replaceChildren();
+ if(!isDeadhead)for(const t of (last?[x]:bus.stops.slice(i+1,i+4))){const li=document.createElement('li');li.textContent=t.name;$('upcomingStops').append(li);}
+ $('prev').disabled=isDeadhead||i===0;$('next').disabled=isDeadhead||last;
+ ['play','fullGuide','scene'].forEach(id=>{$(id).disabled=isDeadhead;});
+ $('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';
+ $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
+ $('script').textContent=isDeadhead?'':script($('scene').value);
+}
+function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
+function populate(){i=0;isOpen=false;cancel();showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
 groups.forEach(([label,items])=>{const g=document.createElement('optgroup');g.label=label;items.forEach(x=>g.append(new Option(x.label,String(trips.indexOf(x)))));$('trip').append(g);});
-$('trip').value='1';$('trip').onchange=()=>{bus=trips[Number($('trip').value)];populate();};
+$('trip').append(new Option('回送','deadhead'));
+$('trip').value='1';
+$('trip').onchange=()=>{
+ const value=$('trip').value;
+ if(value==='deadhead'){isDeadhead=true;cancel();showDoorWarning(false);render();return;}
+ const same=trips[Number(value)]===bus;
+ isDeadhead=false;
+ if(same){cancel();showDoorWarning(false);render();return;}
+ bus=trips[Number(value)];populate();
+};
+$('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
-$('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1);$('scene').onchange=()=>{cancel();render();};$('play').onclick=voice;$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
-$('door').onclick=()=>{isOpen=!isOpen;$('scene').value=isOpen?'boarding':'departure';render();voice();};populate();
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1);$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('door').onclick=()=>{
+ isOpen=!isOpen;cancel();showDoorWarning(!isOpen);
+ if(!isDeadhead)$('scene').value=isOpen?'boarding':'departure';
+ render();
+ if(!isOpen){voice(doorWarning);return;}
+ if(!isDeadhead)voice();
+};populate();
 </script></body></html>
