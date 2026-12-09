@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b2d"><title>ペン鉄｜夜行高速バス放送</title>
+<style>
+:root{color-scheme:dark;--ink:#edf2fc;--muted:#adbbd4;--bg:#101726;--panel:#182338;--line:#40516d;--amber:#ffda95;--blue:#94d4e5;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263b59 0%,var(--bg) 56%) fixed;color:var(--ink);line-height:1.55}main{max-width:850px;padding:1.35rem 1rem 2.5rem;margin:auto}header{margin-bottom:1rem}.kicker{font-size:.82rem;color:var(--blue);letter-spacing:.13em;font-weight:750}h1{font-size:clamp(1.75rem,6vw,2.7rem);margin:.15rem 0;color:#f2f5ff}h2{font-size:1.1rem;margin:0 0 .6rem}.muted{color:var(--muted);font-size:.9rem}.board,.card,details{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:1rem;margin:.75rem 0}.board{background:linear-gradient(125deg,#080e18,#111d31);border-top:3px solid #f0bd69}.board p{margin:.1rem 0}.board h2{font-size:clamp(1.55rem,5vw,2.35rem);color:var(--amber);margin:.18rem 0}.reading{color:var(--blue)}.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.fields label{display:grid;gap:.25rem}.fields label,summary{font-weight:650}select,button{font:inherit;color:var(--ink);background:#22314b;border:1px solid #60738e;border-radius:7px;min-height:44px;padding:.4rem .65rem}select{width:100%;min-width:0}.primary{color:#182235;background:var(--amber);border-color:var(--amber);font-weight:750}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{border-color:#fac77c;color:#ffe1aa}.talk{white-space:pre-line;margin:.65rem 0;border-left:3px solid #749ecb;padding:.3rem .7rem;color:#f1f4ff}.controls{display:grid;grid-template-columns:1fr;gap:.4rem}.speed{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.speed select{width:auto}a{color:var(--blue)}summary{cursor:pointer}table{width:100%;border-collapse:collapse;text-align:left;margin-top:.65rem}th,td{border-bottom:1px solid #394c69;padding:.4rem .3rem}td:last-child{color:var(--muted)}.day{font-size:.85em;color:var(--amber)}.photos img{max-width:100%;max-height:640px;display:block;margin:.65rem 0}.photos figure{margin:1rem 0}.photos figcaption{color:var(--muted)}@media(max-width:530px){.fields{grid-template-columns:1fr}.row button{flex:1 1 auto}main{padding-inline:.75rem}}
+.coachScene{position:relative;margin:.4rem 0 .75rem;border:1px solid #415773;border-radius:8px;background:radial-gradient(ellipse at 60% 35%,#324d65,#141e30 80%);overflow:hidden}.coachArt{display:block;width:100%;height:auto}.coachDoor{position:absolute;left:79%;top:24%;width:8.7%;height:44%;perspective:450px;border:2px solid #132538;border-radius:4px;background:#081521;transform:skewX(-3deg);box-sizing:border-box}.coachSteps{position:absolute;inset:62% 2% 0;background:repeating-linear-gradient(0deg,#e2ac66 0 7%,#35475a 8% 33%)}.coachPanel{position:absolute;inset:-1px;background:#e8ebdf;border:2px solid #1a2936;border-radius:3px 7px 2px 3px;transform-origin:center;transition:transform .68s cubic-bezier(.42,0,.23,1);box-shadow:1px 2px 4px #0d1926}.coachPanel b{display:block;height:31%;margin:6% 9%;border:2px solid #314353;border-radius:3px 5px 3px 3px;background:linear-gradient(158deg,#9cb8bb,#335367 72%)}.coachPanel i{position:absolute;right:10%;bottom:9%;width:20%;height:2px;background:#293a49}.coachScene.open .coachPanel{transform:translateX(-104%) translateZ(20px) rotateY(-14deg)}.coachScene figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .7rem;padding:.35rem .65rem;color:#c8dcef;font-size:.83rem;background:#132033}@media(prefers-reduced-motion:reduce){.coachPanel{transition:none}}
+</style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
+<header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
+<section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button></div></section>
+<section class=board aria-live=polite><p class=kicker id=service></p><h2 id=stopTitle></h2><p class=reading id=timing></p></section>
+<section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
+<figure class=coachScene id=coachScene aria-label="夜行バスの前扉">
+ <svg class=coachArt viewBox="0 0 640 190" aria-hidden=true>
+  <ellipse cx="319" cy="173" rx="286" ry="7" fill="#0d1625"/>
+  <path d="M31 141V49Q31 24 59 23H508Q554 23 576 41Q604 66 612 118V139Q611 153 591 155H44Q30 155 31 141Z" fill="#e8ebdf" stroke="#081220" stroke-width="3"/>
+  <path d="M33 107H540Q572 107 611 119V141Q608 154 590 154H33Z" fill="#304e78"/>
+  <path d="M36 108H535Q576 108 607 120" fill="none" stroke="#f6c276" stroke-width="3"/>
+  <path d="M43 39H513L548 49V91H43Z" fill="#142d42"/>
+  <path d="M53 48H124V82H53ZM132 48H215V82H132ZM223 48H309V82H223ZM317 48H398V82H317ZM406 48H493V82H406ZM552 47Q576 53 589 76L600 97H572Z" fill="#54798a"/>
+  <path d="M54 52H118M135 52H207M226 52H301M320 52H389M409 52H483" fill="none" stroke="#a4bfc4" opacity=".65" stroke-width="2"/>
+  <g fill="#0d1420" stroke="#07121c" stroke-width="3"><circle cx="139" cy="149" r="24"/><circle cx="465" cy="149" r="24"/></g>
+  <g fill="#a7b7c6" stroke="#435463" stroke-width="3"><circle cx="139" cy="149" r="13"/><circle cx="465" cy="149" r="13"/></g>
+  <path d="M592 117h16l3 10h-17Z" fill="#ffdea3"/><text x="320" y="133" text-anchor="middle" fill="#f9dfab" font-size="13" font-family="sans-serif">ペン鉄 夜行高速バス</text>
+ </svg>
+ <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
+ <figcaption><span id=coachState>前扉：閉</span> <a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
+</figure>
+<div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>発車後の詳しい放送</button><button id=stopVoice type=button>放送停止</button></div>
+<div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
+<div class=row><label><input id=chime type=checkbox checked> 放送チャイム</label></div>
+<p id=script class=talk></p><p id=status class=muted role=status></p>
+<p class=muted>扉を開けると行先案内、閉めると発車案内。休憩・消灯・朝の放送は、場面を選んで再生できます。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
+<details><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
+<p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
+</main><script>
+'use strict';
+const A='乗車専用',B='乗降可',D='降車専用';
+const $=s=>document.getElementById(s), jp='Ｐタウン21';
+const south=[jp,'長崎新地','長崎駅前','昭和町','諫早IC','大村IC'];
+const north=['草津','渋川駅','大沢交通本社','新菅谷','高崎駅','高崎BT','高崎IC','川越的場','東京駅'];
+const rev=ns=>ns.slice().reverse(),nagasaki=[...north,...rev(south)],gunma=[...south,...rev(north)];
+const mk=(line,label,stops,times,boarding,endBoarding=boarding,noIC=false,note=false)=>{
+ let day=0,prior=0;
+ const vals=times.split(' '); if(vals.length!==stops.length)throw Error(label+'：時刻データの件数が一致しません');
+ return {line,label,noIC,note,stops:stops.map((name,i)=>{const [h,m]=vals[i].split(':').map(Number),minutes=h*60+m;if(i&&prior-minutes>360)day++;prior=minutes;return {name,time:vals[i],day,access:i<boarding?A:i<endBoarding?B:D};})};
+};
+const tsubaki=['呉駅前','広島バスセンター','大塚駅','徳山駅前','嬉野インター','大村インター','高速木場','諫早インター','昭和町','大橋','長崎駅前','長崎新地ターミナル'];
+const gs=[jp,'新地ターミナル','長崎駅前','昭和町','諫早IC','大村IC'];
+const groups=[
+ ['群馬・東京 ⇄ 長崎',[
+  mk('群馬・東京〜長崎線','長崎行1便｜草津 10:00発',nagasaki,'10:00 11:50 13:05 13:15 13:46 13:52 14:09 15:03 15:43 5:49 5:59 6:19 6:31 6:39 7:34',7,9),
+  mk('群馬・東京〜長崎線','長崎行2便｜草津 17:05発',nagasaki,'17:05 18:55 19:15 19:25 19:57 20:03 20:14 21:08 22:03 8:04 8:14 8:34 8:46 8:54 9:49',7,9),
+  mk('群馬・東京〜長崎線','群馬行1便｜Ｐタウン21 11:00発',gunma,'11:00 11:56 12:04 12:16 12:36 12:46 22:02 23:05 23:26 23:37 23:43 0:16 0:26 0:46 2:21',6,8),
+  mk('群馬・東京〜長崎線','群馬行2便｜Ｐタウン21 17:35発',gunma,'17:35 18:31 18:39 18:51 19:11 19:21 3:41 4:54 5:22 5:34 5:45 6:18 6:28 6:48 8:38',6,8)]],
+ ['あじさい号｜名古屋',[
+  mk('あじさい号','長崎行｜名鉄バスターミナル 20:00発',['名鉄バスターミナル','栄',...rev(south)],'20:00 20:12 6:50 6:58 7:18 7:30 7:39 8:35',2,2,true),
+  mk('あじさい号','名古屋行｜Ｐタウン21 19:30発',[...south,'栄','名鉄バスターミナル'],'19:30 20:25 20:34 20:46 21:06 21:14 7:52 8:04',6,6,true)]],
+ ['グリーンライナー｜岐阜・高山',[
+  mk('グリーンライナー','長崎行｜高山 19:15発',['高山','岐阜',...rev(gs)],'19:15 21:20 7:04 7:12 7:32 7:44 7:53 8:48',2,2,true),
+  mk('グリーンライナー','岐阜・高山行｜Ｐタウン21 19:50発',[...gs,'岐阜中央BT','高山'],'19:50 20:45 20:54 21:06 21:26 21:34 7:18 9:20',6,6,true)]],
+ ['つばき号｜呉・広島',[
+  mk('つばき号','長崎行｜呉駅前 21:30発',tsubaki,'21:30 22:05 22:15 23:30 7:23 7:43 7:46 7:53 8:13 8:18 8:26 8:32',4),
+  mk('つばき号','呉行｜長崎新地ターミナル 22:10発',rev(tsubaki),'22:10 22:16 22:24 22:19 22:49 22:56 22:59 23:19 7:08 8:23 8:33 9:08',8,8,false,true)]]
+];
+const read={ [jp]:'ピータウンにじゅういち','草津':'くさつ','渋川駅':'しぶかわえき','大沢交通本社':'おおさわこうつうほんしゃ','新菅谷':'しんすがや','高崎BT':'たかさきバスターミナル','高崎IC':'たかさきインター','川越的場':'かわごえまとば','大村IC':'おおむらインター','諫早IC':'いさはやインター','諫早インター':'いさはやインター','岐阜中央BT':'ぎふちゅうおうバスターミナル','栄':'さかえ','呉駅前':'くれえきまえ','大塚駅':'おおづかえき','嬉野インター':'うれしのインター','高速木場':'こうそくこば','長崎新地':'ながさきしんち','長崎新地ターミナル':'ながさきしんちターミナル','新地ターミナル':'しんちターミナル'};
+const say=n=>read[n]||n;
+const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false;
+const dep='発車します。おつかまりください。';
+function timeVoice(x){const [h,m]=x.time.split(':').map(Number);return (x.day?'翌日、':'')+(h===0?'午前0時':h+'時')+(m?m+'分':'ちょうど');}
+function fullGuide(){
+ const end=bus.stops.at(-1),stops=bus.stops.slice(i===0?0:i+1).filter(x=>x.access!==A);
+ const after=stops.filter(x=>x!==end);
+ const via=after.length?'途中のお降りいただける停留所を、順にご案内します。'+after.map(x=>say(x.name)+'、'+timeVoice(x)+'。').join(''):'';
+ return [
+  'ご乗車ありがとうございます。'+bus.line+'、'+say(end.name)+'ゆきです。これから、到着予定と車内でのお願いをお伝えします。',
+  via+'終点の'+say(end.name)+'には、'+timeVoice(end)+'に到着予定です。道路の混み具合などにより、到着時刻が前後する場合があります。',
+  '途中で休憩停車をする際は、出発時刻を車内表示または乗務員の案内でご確認ください。車外に出る方は貴重品をお持ちになり、お戻りのときは行先表示で、乗ってきたバスかどうかお確かめください。',
+  '車内のお手洗いなどの位置は、車内の表示をご覧ください。車両が変更になった場合は、乗務員がご案内します。',
+  '走行中はシートベルトを着用し、お席を立たずにお過ごしください。大きなお荷物は通路に置かず、貴重品はお手元で管理してください。',
+  '携帯電話はマナーモードにし、通話や大きな声での会話はお控えください。座席を倒すときは後ろの方へのご配慮をお願いします。消灯後は、画面や読書灯の明るさにもご配慮ください。',
+  '体調がすぐれないときや、お困りのことがありましたら、乗務員にお知らせください。それでは、到着までどうぞごゆっくりお過ごしください。'
+ ].join('\n\n');
+}
+function script(scene){
+ const stops=bus.stops,x=stops[i],end=stops.at(-1),endRead=say(end.name),n=say(x.name);
+ if(scene==='boarding'){
+  if(x.access===D)return 'こちらは、'+n+'です。この停留所では、お降りのお客様のみご利用いただけます。';
+  let s='ご乗車ありがとうございます。このバスは、'+bus.line+'、'+endRead+'ゆきです。指定のお席をご確認のうえ、ご乗車ください。';
+  if(x.access===B)s+='途中乗降ができる東京から草津の区間は、現金、ピーカード、トゥーカでお支払いいただけます。イルカはご利用いただけません。';
+  if(bus.noIC)s+='この路線では、アイシーカードはご利用いただけません。';
+  return s;
+ }
+ if(scene==='start')return fullGuide();
+ if(scene==='light')return 'お休みのお客様のため、車内の照明を落とします。携帯電話などの画面は、明るさをお下げください。お足元に気をつけて、どうぞ、ごゆっくりお休みください。';
+ if(scene==='rest')return 'ただいま、休憩停車中です。出発時刻は、乗務員の案内をご確認ください。車外へ出られる方は、貴重品をお持ちになり、出発時刻までに車内へお戻りください。';
+ if(scene==='morning'){const first=stops.slice(i).find(y=>y.access!==A)||end;return 'おはようございます。まもなく、'+say(first.name)+'です。お降りの方は、お荷物をお確かめください。バスが止まってから、シートベルトをお外しください。';}
+ if(scene==='last')return 'まもなく終点、'+endRead+'です。お忘れ物のないよう、お荷物をお確かめください。ご利用いただき、ありがとうございました。';
+ if(scene==='departure')return dep;
+ if(i===stops.length-1)return script('last');
+ return '次は、'+n+'です。'+(x.access===A?'こちらはご乗車専用の停留所です。':'お降りの方は、バスが止まってからお席をお立ちください。');
+}
+function cancel(){window.speechSynthesis?.cancel();$('status').textContent='';}
+let ctx;
+function ring(){if(!$('chime').checked)return;try{const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;ctx??=new AudioCtor();if(ctx.state==='suspended')ctx.resume().catch(()=>{});[523.25,659.25].forEach((hz,j)=>{const t=ctx.currentTime+.02+j*.105,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.04,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.18);});}catch{}}
+function splitForVoice(msg){
+ const groups=[];
+ for(const block of msg.split(/\n+/).filter(Boolean)){let chunk='';
+  for(const sentence of block.match(/[^。]+。?|。/g)||[]){
+   if(chunk&&chunk.length+sentence.length>92){groups.push(chunk);chunk='';}chunk+=sentence;
+  }
+  if(chunk)groups.push(chunk);
+ }
+ return groups;
+}
+const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
+function voice(){
+ cancel();const msg=script($('scene').value);$('script').textContent=msg;
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('status').textContent='この端末では読み上げが使えません。放送文を確認できます。';return;}
+ ring();const v=speechSynthesis.getVoices().find(q=>q.lang.toLowerCase().startsWith('ja'));
+ const chunks=splitForVoice(msg);$('status').textContent='放送中…';
+ chunks.forEach((text,i)=>{const u=new SpeechSynthesisUtterance(fixVoiceReading(text));u.lang='ja-JP';u.rate=Number($('speed').value);if(v)u.voice=v;
+  if(i===chunks.length-1)u.onend=()=>{$('status').textContent='';};
+  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('status').textContent='音声を再生できませんでした。';};speechSynthesis.speak(u);
+ });
+}
+const stamp=x=>(x.day?'翌日 ':'')+x.time;
+function render(){const x=bus.stops[i];$('stop').value=String(i);$('service').textContent=bus.line+'｜'+bus.stops.at(-1).name+'ゆき';$('stopTitle').textContent=x.name;$('timing').textContent=stamp(x)+' ・ '+x.access;$('prev').disabled=i===0;$('next').disabled=i===bus.stops.length-1;$('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';$('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';$('script').textContent=script($('scene').value);}
+function move(j){if(j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();i=j;$('scene').value='next';render();}
+function populate(){i=0;isOpen=false;cancel();$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+ bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
+}
+groups.forEach(([label,items])=>{const g=document.createElement('optgroup');g.label=label;items.forEach(x=>g.append(new Option(x.label,String(trips.indexOf(x)))));$('trip').append(g);});
+$('trip').value='1';$('trip').onchange=()=>{bus=trips[Number($('trip').value)];populate();};
+$('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1);$('scene').onchange=()=>{cancel();render();};$('play').onclick=voice;$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('door').onclick=()=>{isOpen=!isOpen;$('scene').value=isOpen?'boarding':'departure';render();voice();};populate();
+</script></body></html>
