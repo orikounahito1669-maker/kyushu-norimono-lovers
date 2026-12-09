@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>ペン鉄｜車内運賃表示器</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#081012;color:#eaf0ee;--gold:#ffba56;--mint:#79eac3}
+body{margin:0}main{width:min(1100px,100%);margin:auto;padding:clamp(12px,3vw,34px)}button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px} button,select,input{min-height:44px;border-radius:8px;border:1px solid #3d5150;background:#192626;color:inherit;padding:.45rem .7rem}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled){background:#233735}
+header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:14px}h1{margin:0;font-size:clamp(1rem,2.8vw,1.35rem);letter-spacing:.08em}.tag{font-size:.8rem;color:var(--mint);border:1px solid #438774;padding:5px 9px;border-radius:5px;white-space:nowrap}
+.board{background:#070a09;border:1px solid #60736a;border-radius:14px;overflow:hidden;box-shadow:0 12px 36px #0007}.head{padding:16px 20px;border-bottom:1px solid #445249;background:linear-gradient(125deg,#182d24,#0f1b18);min-height:130px}.eyebrow{margin:0;color:var(--mint);font-size:.9rem;letter-spacing:.12em}.stop{margin:.14rem 0;font-size:clamp(1.55rem,5vw,3.15rem);line-height:1.15;overflow-wrap:anywhere}.roman{margin:0;color:#bdd3ca;font-size:.87rem;letter-spacing:.09em;overflow-wrap:anywhere}.kana{color:#bdd3ca;font-size:.8rem;margin:.3rem 0 0}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;background:#141f1a;padding:9px 14px;color:#d0dfd7;font-size:.82rem}.notice{color:var(--gold);font-weight:bold}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#37453d;padding:1px 0}.cell{min-width:0;background:#0c120f;min-height:70px;display:flex;flex-direction:column;justify-content:space-between;padding:7px 8px}.number{font-size:.78rem;color:#bad4c6}.value{font:700 clamp(1.15rem,4vw,2.35rem) ui-monospace,monospace;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;line-height:1.16;letter-spacing:-.06em}.value[data-empty]{color:#8a9a90}.controls,.editor{margin-top:14px;padding:14px;border:1px solid #374a44;border-radius:12px;background:#111b1a}.bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.primary{background:#144235;border-color:#4bb399;font-weight:bold}.reset{margin-left:auto}.selector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}label{display:grid;gap:.3rem;color:#cfddda}select,input{min-width:0;width:100%}.hint{color:#b9c9c2;margin:.65rem 0 0;font-size:.87rem}.editgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.editor h2{font-size:1rem;margin:0 0 .6rem}.editor .bar{margin-top:12px}
+body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1400px,100%)} .exit{margin-top:10px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.editgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.selector{grid-template-columns:1fr}.reset{margin-left:0}.cell{min-height:60px}.head{padding:13px 12px}.value{font-size:clamp(1.2rem,5.1vw,1.8rem)}}
+
+.board{border:3px solid #182945;border-radius:10px;background:#ecf3ff;box-shadow:0 14px 40px #0008}.head{background:linear-gradient(110deg,#04356d,#07568f);border-bottom:3px solid #f7b75e;color:#fff;min-height:132px}.eyebrow,.kana,.roman{color:#d4eeff}.strip{background:#092a55;color:#fff}.grid{background:#a6b6ce;gap:2px}.cell{background:#f3f7ff;color:#0c2446;border-top:1px solid #b6c8df}.number{color:#fff;background:#1a4373;border-radius:3px;align-self:start;padding:1px 5px}.value{color:#102345}.value[data-empty]{color:#587188}.notice{color:#ffdb94}.routechip{display:inline-block;background:#ffcf77;color:#222;font-weight:800;border-radius:4px;padding:2px 8px;margin-right:8px}.service{margin:0 0 6px;font-weight:700}.controls a{color:#9de9ff}.details{margin-top:12px;line-height:1.65}.details summary{cursor:pointer}.details ul{padding-left:1.5em}.routepanel{margin-bottom:12px}.stop,.value{font-variant-numeric:tabular-nums}
+
+.board{background:#080c0f;border:clamp(5px,1.2vw,12px) solid #aab0be;border-radius:6px;box-shadow:0 4px 8px #0009,inset 0 0 0 4px #171c24;padding:clamp(5px,1.2vw,14px);color:#fff}
+.head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"label stop service" "label sub service";align-items:center;column-gap:12px;min-height:0;background:#101416;border:0;border-bottom:2px solid #4599d0;padding:6px}
+.eyebrow{grid-area:label;align-self:stretch;display:grid;place-content:center;text-align:center;font-weight:850;font-size:clamp(.75rem,2vw,1.05rem);color:white;background:#236d9d;padding:0 .55rem;letter-spacing:.03em;white-space:nowrap}
+.stop{grid-area:stop;text-align:center;font-size:clamp(1.08rem,3.8vw,2.75rem);text-shadow:0 1px 1px #000;margin:0;letter-spacing:.07em}
+.roman{grid-area:sub;text-align:center;color:#d2dcec;font-size:clamp(.58rem,1.4vw,.82rem);letter-spacing:.06em}.kana{display:none}.service{grid-area:service;text-align:right;margin:0;color:#e2eaf2;font-size:clamp(.6rem,1.2vw,.9rem);max-width:16ch}
+.routechip{background:#244e72;color:#fff;margin:0 0 4px;font-size:inherit;border-radius:2px;padding:2px 5px}.service #destination{display:block}
+.strip{justify-content:space-between;background:#132231;border-bottom:1px solid #2476a7;padding:4px 7px;font-size:clamp(.6rem,1.5vw,.78rem)}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(4px,1.1%) repeat(4,minmax(0,1fr));gap:0;padding:0;background:#070a0c;border:1px solid #429aca;border-top:0;position:relative}
+.grid::before{content:"";position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;width:1.1%;background:#050607;border-inline:1px solid #2f6890;pointer-events:none}
+.cell{padding:0;display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);justify-content:stretch;min-height:clamp(43px,8vw,78px);background:#101518;border:0;border-right:1px solid #4097cc;border-bottom:1px solid #4097cc}
+.cell:nth-child(8n+4){border-right:0}.cell:nth-child(8n+5){grid-column:6;border-left:1px solid #4097cc}.cell:nth-child(8n){border-right:0}
+.number{border-radius:0;width:100%;text-align:center;color:#fff;background:linear-gradient(#245f8a,#204b71);padding:2px 0;font-size:clamp(.67rem,1.7vw,1.1rem);font-weight:800;line-height:1.1}
+.value{display:grid;place-items:center;color:#ffdf62;text-align:center;font-family:system-ui,sans-serif;font-size:clamp(.9rem,3.4vw,2.55rem);line-height:1.1;letter-spacing:-.055em;text-shadow:0 0 8px #f4c75033}.value[data-empty]{color:#a1a6ad;text-shadow:none;font-size:.8em}
+.grid[data-dense] .cell{min-height:clamp(38px,5vw,53px)}.grid[data-dense] .value{font-size:clamp(.86rem,2.7vw,1.8rem)}
+@media(max-width:560px){.head{column-gap:5px;padding:5px}.eyebrow{padding:0 3px}.service{max-width:10ch}.stop{letter-spacing:0}.cell{min-height:45px}}
+
+.doorheading,.doorLabel{display:flex;align-items:center;justify-content:space-between;gap:10px}.doorheading h2{font-size:1.15rem;margin:3px 0 0}.doorCaption{color:#8ddbc8;letter-spacing:.14em;font-size:.71rem;margin:0}.doorIndicator{border:1px solid #53726b;border-radius:5px;padding:5px 8px;white-space:nowrap;font-size:.78rem;color:#cff8e6}.doorIndicator[data-open]{color:#ffda83;border-color:#daac58}.doorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.doorUnit{padding:9px;border:1px solid #485b54;background:#0c1414;border-radius:8px}.doorPreview{position:relative;display:flex;overflow:hidden;max-width:160px;height:64px;margin:0 auto 9px;background:#304b57;border:3px solid #839594;border-bottom-color:#ac824c;border-radius:6px 6px 2px 2px;perspective:120px}.doorPreview b{width:50%;background:linear-gradient(#658a9d 0 60%,#283f49 60%);border:2px solid #3c565e;transition:transform .38s ease}.doorPreview b:first-child{transform-origin:left}.doorPreview b:last-child{transform-origin:right}.doorPreview.front.open b:first-child{transform:rotateY(82deg)}.doorPreview.front.open b:last-child{transform:rotateY(-82deg)}.doorPreview.rear.open b:first-child{transform:translateX(-95%)}.doorPreview.rear.open b:last-child{transform:translateX(95%)}.doorLabel{margin-bottom:6px}.doorLabel span{font-size:.82rem;color:#b9d9d4}.doorUnit button{width:100%}.doorUnit button[aria-pressed=true]{border-color:#d4ab65;color:#ffe1a4}.doorBar{margin-top:11px}.soundToggle{display:flex;align-items:center;gap:5px;font-size:.88rem}.soundToggle input{width:20px;min-height:20px;accent-color:#55bcaa}.doorstatus:empty{display:none}@media(prefers-reduced-motion:reduce){.doorPreview b{transition:none}}
+.busNav{display:flex;flex-wrap:wrap;gap:.5rem;margin:.25rem 0 1rem}.busNav a{display:inline-block;color:#9de9ff;border:1px solid #546d83;padding:.45rem .7rem;border-radius:5px;text-decoration:none}.busNav a[aria-current=page]{color:#fff;background:#224d75}.routeGuide{margin-top:1rem;border:2px solid #4462a6;background:#e9f5ff;color:#14284d;border-radius:7px;overflow:hidden}.routeGuide h2{margin:0;padding:.65rem .85rem;color:#ffeb76;background:#142c80;font-size:1.15rem}.routeGuide p{margin:.7rem .85rem;line-height:1.45}.routeGuide a{color:#123d9d}.routeGuide table{border-collapse:collapse;width:100%;font-size:.94rem;text-align:left}.routeGuide th,.routeGuide td{border:1px solid #9bb8d0;padding:.45rem .52rem}.routeGuide th{background:#fff095}.routeGuide tbody tr:nth-child(even){background:#f9fcff}.tableScroll{overflow:auto}.routeGuide td:first-child{white-space:nowrap;font-weight:bold}
+.aceCoach{margin:12px auto 0;position:relative;max-width:700px;background:radial-gradient(ellipse at 50% 55%,#344d5b,#12232f 76%);border:1px solid #536e7a;border-radius:8px;overflow:hidden}.aceCoach svg{display:block;width:100%;height:auto}.aceDoor{position:absolute;top:30%;left:79.2%;width:8.1%;height:53%;border:2px solid #132b37;border-radius:3px 4px 2px 2px;background:#08141b;perspective:550px;box-sizing:border-box}.aceStep{position:absolute;left:4%;right:5%;bottom:0;height:29%;background:repeating-linear-gradient(0deg,#e7ba65 0 8%,#3f4e57 10% 28%)}.aceDoor .hinge{position:absolute;inset:0 auto 0 0;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform .46s cubic-bezier(.4,0,.2,1)}.aceDoor .leaf{position:absolute;inset:0;width:100%;background:linear-gradient(#5d8a98 0 51%,#253b49 52% 65%,#3d5864 66% 85%,#123243 86%);border:1px solid #182c36;box-sizing:border-box}.aceDoor .outer{left:100%;transform-origin:left center;transition:transform .46s cubic-bezier(.4,0,.2,1)}.aceDoor.open .hinge{transform:rotateY(76deg)}.aceDoor.open .outer{transform:rotateY(-157deg)}.aceGrid{grid-template-columns:1fr}@media(prefers-reduced-motion:reduce){.aceDoor .hinge,.aceDoor .outer{transition:none}}
+.voiceRate{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.6rem 0;font-size:.95rem}.voiceRate select{width:auto;max-width:100%}
+</style>
+<main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
+<header><h1>ペン鉄｜車内運賃表示器</h1><span class=tag>シミュレーター</span></header><nav class=busNav aria-label="バスの種類"><a href="intercity.html" aria-current=page>都市間バス</a><a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/">一般路線バス</a><a href="https://himishuku-gurubus.tidymap64.chatgpt.site/">コミュニティーバス</a></nav>
+<section class=board aria-label="車内運賃表示">
+<div class=head aria-live=polite><p class=service><span id=service class=routechip></span><span id=destination></span></p><p class=eyebrow id=stopType>次の停留所 / NEXT STOP</p><h2 class=stop id=stopName></h2><p class=roman id=roman></p><p class=kana id=kana></p></div>
+<div class=strip><span>整理券番号別・お支払い運賃（円）</span><span class=notice id=badge></span></div><div class=grid id=grid></div>
+</section>
+<button id=exit class=exit type=button hidden>操作パネルを表示</button>
+<section class=controls aria-label="運転席の操作">
+<div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button onclick="document.getElementById('frontDoor').focus()">ドア操作</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
+<div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
+<p class=hint id=counter></p>
+<p class=hint id=timed></p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声は端末の日本語読み上げです。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul></details><p class=hint>架空の路線・非公式の再現です。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
+</section>
+<section class="controls busdoors" aria-labelledby="doorTitle"><div class="doorheading"><div><p class="doorCaption">DRIVER CONSOLE</p><h2 id="doorTitle">トップドア・放送チャイム</h2></div><span id="doorIndicator" class="doorIndicator">トップドア 閉</span></div><div class=aceCoach>
+<svg viewBox="0 0 700 214" aria-hidden=true xmlns="http://www.w3.org/2000/svg"><ellipse cx="350" cy="194" rx="316" ry="12" fill="#06141e" opacity=".65"/><path d="M30 167V55Q30 34 61 31L553 29Q609 28 639 58Q662 82 671 137L672 163Q672 181 650 181H41Q30 181 30 167Z" fill="#dce8e9" stroke="#121f29" stroke-width="4"/><path d="M32 121L590 116Q627 118 668 135L672 163Q672 178 651 179H41Q32 179 32 167Z" fill="#225a78"/><path d="M34 130Q305 152 582 120Q621 118 666 135" fill=none stroke="#eeb971" stroke-width="4"/><path d="M44 49H555Q609 48 635 66L658 117L626 111H44Z" fill="#122b3c"/><path d="M50 56H131V100H50ZM140 56H226V100H140ZM235 56H325V100H235ZM334 56H425V100H334ZM434 56H522V100H434Z" fill="#507a8c"/><path d="M609 61Q629 65 644 85L655 111H624Z" fill="#507a8c"/><path d="M51 62H125M142 62H220M236 62H321M336 62H420M437 62H518" stroke="#9fd7df" opacity=".65" stroke-width="2"/><g fill="#14232b" stroke="#08151d" stroke-width="4"><circle cx="139" cy="173" r="29"/><circle cx="521" cy="173" r="29"/></g><g fill="#9eb7c3" stroke="#4a6674" stroke-width="3"><circle cx="139" cy="173" r="16"/><circle cx="521" cy="173" r="16"/></g><path d="M639 143h25l4 10h-25Z" fill="#fff2c4"/><text x="368" y="154" fill="#e8f8fd" text-anchor="middle" font-size="13" font-family="sans-serif">ペン鉄 都市間バス</text></svg>
+<div id=topDoorPreview class=aceDoor aria-hidden=true><div class=aceStep></div><div class=hinge><div class="leaf inner"></div><div class="leaf outer"></div></div></div>
+</div><div class="doorGrid aceGrid"><div class="doorUnit"><div class="doorLabel"><strong>トップドア（前・折戸）</strong><span id="frontState">閉</span></div><button id="frontDoor" type="button" aria-pressed="false">トップドアを開く</button></div></div><div class="bar doorBar"><button id="testChime" type="button">チャイムだけ鳴らす</button><label class="soundToggle"><input id="useChime" type="checkbox" checked> 車内放送の前にチャイム</label></div><p id="doorStatus" class="hint" role="status"></p><p id=doorSpeechText class=hint>ドアを開けると行先、最後のドアを閉めると発車放送が流れます。</p><p class=hint>都市間バスは前の折戸1か所だけ。 <a href="https://www.youtube.com/watch?v=0OIW4kH4Amk" target="_blank" rel="noopener noreferrer">ドアの参考：チャチャ</a></p></section>
+<form class=editor id=editor hidden>
+<h2 id=editTitle>運賃設定</h2><p class=hint>この停留所で表示する金額を入力。空欄は「—」になります。</p><div class=editgrid id=editgrid></div>
+<div class=bar><button class=primary type=submit>この停留所の運賃を保存</button><button id=clear type=button>金額欄を空にする</button><button id=sample type=button>資料・初期表示に戻す</button></div>
+<p class=hint id=saveState role=status></p></form>
+</main>
+<script>
+const stops=[["Ｐタウン２１","ぴーたうんにじゅういち","P-TOWN21"],["清水丘一丁目","しみずおかいっちょうめ","SHIMIZUOKA1CHOME"],["松本入口","まつもといりぐち","MATSUMOTOIRIGUCHI"],["松尾本町","まつおほんまち","MATSUOHONMACHI"],["山口","やまぐち","YAMAGUCHI"],["日見分道","ひみわかれみち","HIMIWAKAREMICHI"],["ペンギンプール前","ぺんぎんぷーるまえ","PENGINPOOLMAE"],["ペンギン水族館前","ぺんぎんすいぞくかんまえ","PENGINSUIZOKUKANMAE"],["野沢口","のざわぐち","NOZAWAGUCHI"],["小川","おがわ","OGAWA"],["長田坂","おさだざか","OSADAZAKA"],["本馬","ほんま","HONMA"],["本馬二丁目","ほんまにちょうめ","HONMA2CHOME"],["長田","おさだ","OSADA"],["グランド前","ぐらんどまえ","GURANDMAE"],["板屋","いたや","ITAYA"],["桜田","さくらだ","SAKURADA"],["びわ木場入口","びわこばいりぐち","BIWAKOBAIRIGUCHI"],["高木上部","たかぎじょうぶ","TAKAGIJYOBU"],["びわ木場温泉前","びわこばおんせんまえ","BIWAKOBA SPA"],["びわ木場北","びわこばきた","BIWAKOBAKITA"],["びわヶ丘","びわがおか","BIWAGAOKA"],["タンク下","たんくした","TANKUSHITA"],["福島三叉路","ふくしまさんさろ","FUKUSHIMASANSARO"],["福島入口","ふくしまいりぐち","FUKUSHIMAIRIGUCHI"],["下口橋","しもぐちばし","SHIMOGUCHIBASHI"],["下口二丁目","しもぐちにちょうめ","SHIMOGUCHI2CHOME"],["下口一丁目","しもぐちいっちょうめ","SHIMOGUCHI1CHOME"],["となり町","となりまち","TONARIMACHI"],["中央営業所","ちゅうおうえいぎょうしょ","CHUOUEIGYOUSYO"],["山本","やまもと","YAMAMOTO"],["木原入口","きはらいりぐち","KIHARAIRIGUCHI"],["木下入口","きのしたいりぐち","KINOSHITAIRIGUCHI"],["日見小学校前","ひみひょうがっこうまえ","HIMI ELEM.SCH."],["天神公園前","てんじんこうえんまえ","TENJINKOUENMAE"],["日見支所前","ひみししょまえ","HIMISHISYOMAE"],["日見公園前","ひみこうえんまえ","HIMIKOUENMAE"],["公園南一丁目","こうえんみなみいっちょうめ","KOUENMINAMI1CHOME"],["河原南","かわはらみなみ","KAWAHARAMINAMI"],["河原三丁目","かわはらさんちょうめ","KAWAHARA3CHOME"],["河原","かわはら","KAWAHARA"],["新地団地入口","しんちだんちいりぐち","SHINCHIDANCHIIRIGUCHI"],["新地団地","しんちだんち","SHINCHIDANCHI"],["東望団地中央","とうぼうだんちちゅうおう","TOUBOUDANCHICYUOU"],["東望団地東","とうぼうだんちひがし","TOUBOUDANCHIHIGASHI"],["東望大久保病院","とうぼうおおくぼびょういん","TOUBOUOKUBOBYOUIN"],["東望工業団地","とうぼうこうぎょうだんち","TOUBOUKOUGYOUDANCHI"],["花市場裏","はないちばうら","HANAICHIBAURA"],["東部処理場前","とうぶしょりじょうまえ","TOUBUSYORIJYOUMAE"],["矢上大橋下","やがみおおはしした","YAGAMIOHASHISHITA"],["青果市場裏","せいかいちばうら","SEIKAICHIBAURA"],["イオン東長崎店","いおんひがしながさきてん","AEON HIGASHINAGASAKI"],["かき道橋","かきどうばし","KAKIDOUBASHI"],["下かき道一丁目","しもかきどういっちょうめ","SHIMOKAKIDOU1CHOME"],["下かき道二丁目","しもかきどうにちょうめ","SHIMOKAKIDOU2CHOME"],["普賢神社口","ふげんじんじゃぐち","FUGENJINJYAGUCHI"],["東町新地","ひがしまちしんち","HIGASHIMACHISHINCHI"],["東町バイパス","ひがしまちばいぱす","HIGASHIMACHIBAIPASU"],["八郎橋","はちろうばし","HACHIROUBASHI"],["東町団地入口","ひがしまちだんちいりぐち","HIGASHIMACHIDANCHIIRIGUCHI"],["彩が丘入口","さいがおかいりぐち","SAIGAOKAIRIGUCHI"],["東町中央","ひがしまちちゅうおう","HIGASIMACHICYUOU"],["平間入口","ひらまいりぐち","HIRAMAIRIGUCHI"],["清藤","きよふじ","KIYOFUJI"],["清藤公民館前","きよふじこうみんかんまえ","KIYOFUJIKOUMINKANMAE"],["水神前","すいじんまえ","SUIJINMAE"],["松原南","まつばらみなみ","MATSUBARAMINAMI"],["松原","まつばら","MATSUBARA"],["松原北","まつばらきた","MATSUBARAKITA"],["植松(古賀)","うえまつ","UEMATSU"],["和人会病院入口","わじんかいびょういんいりぐち","WAJINKAIBYOUINIRIGUCHI"],["寺の下(古賀)","てらのした","TERANOSHITA"],["下古賀","しもこが","SHIMOKOGA"],["中里本町","なかざとほんまち","NAKAZATOHONMACHI"],["鎧橋","よろいばし","YOROIBASHI"],["中里口(古賀)","なかざとぐち","NAKAZATOGUCHI"],["中里神社下","なかざとじんじゃした","NAKAZATOJINJYASHITA"],["下赤瀬","しもあかせ","SHIMOAKASE"],["赤瀬","あかせ","AKASE"],["藤棚","ふじたな","FUJITANA"],["藤棚ターミナル","ふじたなたーみなる","HUJITANATAMINARU"],["筒井","つつい","TSUTSUI"],["グリーンヒル入口","ぐりーんひるいりぐち","GREENHILL ENT."],["グリーンヒル中央","ぐりーんひるちゅうおう","GREENHILL CHUO"],["グリーンヒル清水丘","ぐりーんひるしみずおか","GREENHILL SHIMIZUOKA"],["清水丘営業所","しみずおかえいぎょうしょ","SHIMIZUOKAEIGYOSYO"],["清水丘二丁目","しみずおかにちょうめ","SHIMIZUOKA2CHOME"],["大学入口","だいがくいりぐち","DAIGAKU IRIGUCHI"],["住吉二丁目","すみよしにちょうめ","SUMIYOSHI2CHOME"],["住吉","すみよし","SUMIYOSHI"],["山田下","やまだした","YAMADASHITA"],["住宅広場前","じゅうたくひろばまえ","JYUTAKUHIROBAMAE"],["有田","ありた","ARITA"],["赤座","あかざ","AKAZA"],["住吉南","すみよしみなみ","SUMIYOSHIMINAMI"],["林田入口","はやしだいりぐち","HAYASHIDAIRIGUCHI"],["林田中央","はやしだちゅうおう","HAYASHIDACHUO"],["林田車庫前","はやしだしゃこまえ","HAYASHIDASYAKOMAE"],["住吉川","すみよしがわ","SUMIYOSHIGAWA"],["はんらんの池","はんらんのいけ","HANRANNOIKE"],["瀬戸駅前","せとえきまえ","SETO STATION"],["不動院","ふどういん","FUDOIN"],["上田上駅","かみたがみえき","KAMITAGAMIEKI"],["上田上","かみたがみ","KAMITAGAMI"],["不動院上","ふどういんうえ","FUDOINUE"],["竹林","ちくりん","CHIKURIN"],["出水","いでみず","IDEMIZU"],["砂防ダム入口","さぼうだむいりぐち","SABODAMUIRIGUCHI"],["自然の森登口","しぜんのもりいりぐち","SIZENNOMORIIRIGUCHI"],["森の坂","もりのさか","MORINOSAKA"],["住吉自然の森","すみよししぜんのもり","SUMIYOSHISHIZENOMORI"],["切通新道","きりとおししんみち","KIRITOSHISINMICHI"],["切通","きりとおし","KIRITOSHI"],["上切通","かみきりとおし","KAMIKIRITOSHI"],["東切通","ひがしきりとおし","HIGASHIKIRITOSHI"],["東望道","とうぼうみち","TOUBOMICHI"],["東望街道口","とうぼうかいどうぐち","TOUBOKAIDOUGUCHI"],["東長崎交番前","ひがしながさきこうばんまえ","HIGASINAGASAKIKOUBANMAE"],["番所橋(ゾーンバス乗継)","ばんしょばし","BANSHOBASHI"],["番所橋","ばんしょばし","BANSHOBASHI"],["東吉田","ひがしよしだ","HIGASHIYOSHIDA"],["吉田","よしだ","YOSHIDA"],["赤松団地入口","あかまつだんちいりぐち","AKAMATSUDANCHIIRIGUCHI"],["赤松団地東","あかまつだんちひがし","AKAMATSUDANCHIHIGASHI"],["袖崎","そでさき","SODESAKI"],["赤松黒木","あかまつくろき","AKAMATSUKUROKI"],["赤松神社前","あかまつじんじゃまえ","AKAMATSU SHRINE"],["上田之浦","かみたのうら","KAMITANOURA"],["赤松営業所","あかまつえいぎょうしょ","AKAMATSUEIGYOSHO"],["石田橋","いしだばし","ISHIDABASHI"],["下泉田","しもいずみだ","SHIMOIZUMIDA"],["泉田","いずみだ","IZUMIDA"],["築地住宅","つきぢじゅうたく","TSUKIJIJYUTAKU"],["築地橋","つきぢばし","TSUKIJIBASHI"],["永田橋","ながたばし","NAGATABASHI"],["中尾ダム下","なかおだむした","NAKAODAMUSHITA"],["卸団地北口","おろしだんちきたぐち","OROSHIDANCHIKITA"],["多良見インター","たらみいんたー","TARAMI I.C"],["市布","いちぬの","ICHINUNO"],["塚原","つかはら","TSUKAHARA"],["塚原北","つかはらきた","TSUKAHARAKITA"],["喜々津橋（山口園入口）","ききつばし","KIKITSUBASHI"],["喜々津橋（ＪＡ前）","ききつばし","KIKITSUBASHI"],["機動隊前","きどうたいまえ","KIDOUTAIMAE"],["日赤病院入口","にっせきびょういんいりぐち","NISSEKIBYOIN"],["阿蘇神社下","あそじんじゃした","ASO SHRINE"],["商店街南口","しょうてんがいみなみぐち","SHOTENGAIMINAMIGUCHI"],["喜々津駅通り","ききつえきどおり","KIKITSU STATION"],["喜々津ターミナル","ききつたーみなる","KIKITSU TERMINAL"],["シーサイド入口","しーさいどいりぐち","SEASIDE ENT."],["諫早境","いさはやざかい","ISAHAYAZAKAI"],["久山新地","くやましんち","KUYAMA SHINCHI"],["西陵高校入口","せいりょうこうこういりぐち","SEIRYO HIGH SCH. ENT."],["アクロスプラザ諫早","あくろすぷらざいさはや","ACROSSPLAZA ISAHAYA"],["久山営業所","くやまえいぎょうしょ","KUYAMAEIGYOSYO"],["久山本町","くやまほんまち","KUYANAHONNMACHI"],["久山橋","くやまばし","KUYAMABASHI"],["横島","よこしま","YOKOSHIMA"],["諫早インター","いさはやいんたー","ISAHAYA I.C"],["貝津バスセンター","かいづばすぜんたー","KAIZU BUSCENTER"],["真津山西","まつやまにし","MATSUYAMANISHI"],["農林試験場前","のうしんりけんじょうまえ","NOURINSIKENJYOMAE"],["西諫早駅南口","にしいさやはやえきみなみぐち","NISIISAHAYA STATION"],["小船越入口","おふなこしいりぐち","OFUNAKOSHIIRIGUCHI"],["高峰南","たかほうみなみ","TAKAHOUMINAMI"],["高峰","たかほう","TAKAHOU"],["ポリテクセンター","ぽりてくせんたー","POLITEC CENTER"],["競技場北口","きょうぎじょうきたぐち","KYOGIJYOKITAGUCHI"],["宇都南","うずみなみ","UZUMINAMI"],["御館山公園口","みたちやまこうえんぐち","MITACHIYAMA PARK"],["宇都本町","うずほんまち","UZUHONNMACHI"],["諫早商高下","いさはやしょうこうした","ISAHAYASHOKOSHITA"],["栄田口","えいだぐち","EIDAGUCHI"],["栄田","えいだ","EIDA"],["上栄田","かみえいだ","KAMIEIDA"],["永昌立体交差","えいしょうりったいこうさ","EISYORITTAIKOUSA"],["諫早総合病院","いさはやそうごうびょういん","ISAHAYA HOSPITAL"],["永昌本町","えいしょうほんまち","EISHOHONNMACHI"],["諫早駅前","いさはやえきまえ","ISAHAYA STATION"],["日大高校前","にちだいこうこうまえ","NICHIDAI HIGH SCH."],["津水大橋","つみずおおはし","TSUMIZUOHASHI"],["三城車庫","さんじょうしゃこ","SANJYOUSYAKO"],["西三城","にしさんじょう","NISHISANJYOU"],["三城河川公園","さんじょうかせんこうえん","SANJYOUKASENKOUEN"],["水田川端","みずたかわばた","MIZUTAKAWABATA"],["街道地蔵","かいどうじぞう","KAIDOUJIZOU"],["畑町","はたまち","HATAMACHI"],["城ノ木場","しろのこば","SHIRONOKOBA"],["藤平支所前","ふじひらししょまえ","FUJIHIRASHISYOMAE"],["本経寺通り","ほんきょうじどおり","HONKYOUJIDOURI"],["水田公民館前","みずたこうみんかんまえ","MIZUTAKOUMINKANMAE"],["水田中町","みずたなかまち","MIZUTANAKAMACHI"],["野中","のなか","NONAKA"],["水田上通り","みずたかみどおり","MIZUTAKAMIDORI"],["大倉四つ角","おおくらよつかど","OOKURAYOTSUKADO"],["一瀬入口","いちのせいりぐち","ICHINOSEIRIGUCHI"],["小学校南（藤平）","しょうがっこうみなみ","SYOUGAKKOUMINAMI"],["北通り","きたどおり","KITADORI"],["藤平四丁目","ふじひらよんちょうめ","FUJIHIRA4CHOME"],["古町ターミナル","ふるまちたーみなる","FURUMACHITAMINARU"],["溝陸","みぞろく","MIZOROKU"],["日泊","ひどまる","HIDOMARU"],["精神医療センター入口","せいしんいりょうせんたーいりぐち","SEISHINIRYOSENTAIRIGUCHI"],["釜川内","かまがわち","KAMAGAWACHI"],["与崎","よざき","YOZAKI"],["医療センター入口","いりょうせんたーいりぐち","IRYOSENTAIRIGUCHI"],["玖島営業所","くしまえいぎょうしょ","KUSHIMAEIGYOSYO"],["大村駅前南口","おおむらえきみなみぐち","OMURA STATION"],["諏訪駅西口","すわえきにしぐち","SUWA STA. WEST ENT."],["植松三丁目","うえまつさんちょうめ","UEMATSU 3-CHOME"],["植松","うえまつ","UEMATSU"],["新大村駅入口","しんおおむらえきいりぐち","SHINOMURA STA. ENT."],["竹松駅通","たけまつえきどおり","TAKEMATSUEKIDORI"],["竹松駅前","たけまつえきまえ","TAKEMATSU STA."],["立小路","たてしょうじ","TATESHOJI"],["竹松出張所","たけまつしゅっちょうしょ","TAKEMATSU OFFICE"],["竹松局前","たけまつきょくまえ","TAKEMATSU POST OFFICE"],["竹松小学校前","たけまつしょうがっこうまえ","TAKEMATU ELEM. SCH."],["宮小路","みやしょうじ","MIYASYOJI"],["宮小路２丁目","みやしょうじにちょうめ","MIYASYOJI 2-CHOME"],["立花","たちばな","TACHIBANA"],["郡橋","こおりばし","KORIBASHI"],["福重","ふくしげ","FUKUSHIGE"],["発電所前","はつでんしょまえ","HATSUDENSYOMAE"],["松原小学校入口","まつばらしょうがっこういりぐち","MATSUBARA ELEM. SCH."],["野岳入口","のだけいりぐち","NODAKE ENT."],["松原(大村)","まつばら","MATSUBARA"]];
+const $=id=>document.getElementById(id), key='pentetsu.fares.v1';
+const tidy=s=>s.normalize('NFKC').toLowerCase();
+let current=0, overrides={};
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved && typeof saved==='object' && !Array.isArray(saved))overrides=saved}catch{}
+const nums=Array.from({length:74},(_,i)=>i), cells=[],inputs=[];
+const validFare=v=>Number.isInteger(v)&&v>=0&&v<=9999;
+const demo=(stop,i)=>i>Math.min(23,3+stop)?null:150+Math.min(31,Math.max(0,Math.min(stop,32)-i))*10;
+const routeKey=()=>routes[route]?route+':'+current:current;
+const hasCustom=()=>Array.isArray(overrides[routeKey()]);
+function values(){return nums.map(i=>hasCustom()?(validFare(overrides[routeKey()][i])?overrides[routeKey()][i]:null):stopFare(i));}
+
+const P={"rapid":["Ｐタウン２１","長田","本馬","野沢口","松尾本町","大学生協","日見支所前","イオン東長崎店","普賢神社口","松原","下古賀","藤棚ターミナル","日赤病院入口","ＯＴＢ喜々津","アクロスプラザ諫早","貝津バスセンター","日大高校前","津水大橋","溝陸","日泊","精神医療センター入口","釜川内","与崎","医療センター入口","玖島営業所","大村駅南","古町ターミナル"],"exp":["Ｐタウン２１","長田","本馬","野沢口","松尾本町","大学生協","日見支所前","新地団地","花市場裏","イオン東長崎店","普賢神社口","東町団地入口","松原","和人会病院入口","下古賀","藤棚ターミナル","塚原","日赤病院入口","喜々津駅通り","ＯＴＢ喜々津","西陵高校入口","アクロスプラザ諫早","久山本町","諫早インター","貝津バスセンター","農林試験場前","競技場北口","諫早商高下","上栄田","諫早総合病院","諫早駅前"],"om":["Ｐタウン２１","イオン東長崎店","下古賀","藤棚ターミナル","ＯＴＢ喜々津","貝津バスセンター","日泊","与崎","医療センター入口","大村駅南","古町ターミナル"],"is":["Ｐタウン２１","松尾本町","新地団地","イオン東長崎店","東町団地入口","松原","下古賀","藤棚ターミナル","ＯＴＢ喜々津","貝津バスセンター","競技場北口","諫早駅前"],"or":[[],[340],[580,310],[660,390,180],[800,530,320,220],[960,690,480,380,270],[1100,830,640,640,420,280],[1450,1200,1000,1000,780,640,430],[1550,1300,1100,1100,870,730,500,170],[1700,1450,1250,1250,1000,900,680,330,280],[1750,1500,1300,1300,1050,960,750,400,350,170]],"ir":[[],[170],[250,190],[340,280,190],[440,380,280,180],[540,480,370,270,170],[580,520,410,310,210,140],[660,600,490,390,290,220,180],[800,740,630,530,430,360,320],[960,900,790,690,590,520,480,null,270],[1100,1000,940,840,740,670,630,null,420,220],[1250,1200,1050,1000,920,850,810,710,600,400,270]],"tom":["Ｐタウン２１","松尾本町","西部営業所","諏訪神社前","公会堂前","親和銀行前","中央橋","浜の町","新地ターミナル","富長大橋ＢＳ","富賀インター","小橋","小川町ターミナル","富賀駅前バスターミナル"],"common":["Ｐタウン２１","長田","本馬","野沢口","松尾本町","大学生協","宿町中央","川端通り","西部営業所"],"tail":["番所","蛍茶屋","中川町","新大工町","諏訪神社前","公会堂前","親和銀行前","中央橋","浜の町","新地ターミナル"],"byp":["朝日ヶ峰","日見山口","奥山"],"tun":["河内神社下","芒塚営業所","七曲第二","一心寺下","公民館上","芒塚本町","トンネル東口","西トンネル口","御手水","道光","妙相寺道"],"pass":["河内神社下","芒塚営業所","七曲第二","一心寺下","公民館上","芒塚本町","トンネル東口","去来碑下","日見峠","善覚寺下","御手水口","本河内三丁目","道光上部","本河内二丁目","聖母の騎士"],"tf":["Ｐタウン２１","松尾本町","西部営業所","朝日ヶ峰","奥山","西トンネル口","日見峠","諏訪神社前","中央橋","新地ターミナル","富賀駅前バスターミナル"],"tr":[[],[170],[210,170],[280,190,150],[720,660,600,530],[620,560,500],[620,560,500],[1000,940,880,810,410,490,490],[1000,1000,930,860,460,540,540,190],[1000,1000,960,890,490,570,570,220,160],[2200,2200,2200,null,null,null,null,1650,1300,1200]],"ki":["野沢口","小川","長田坂","本馬","本馬二丁目","長田","グランド前","Ｐタウン２１","板屋","びわ木場入口","高木上部","びわ木場","びわ木場北","びわヶ丘","タンク下","福島三叉路","福島入口","下口橋","下口二丁目","下口一丁目","となり町","中央営業所","山本","木原入口","木下入口","日見小学校前","天神公園前","日見支所前","日見公園前","公園南一丁目","河原南","河原三丁目","河原","新地団地入口","新地団地","東望団地中央","東望団地東","病院前","東望長浜","花市場裏","東部処理場前","矢上大橋下","青果市場裏","イオン東長崎店","かき道橋","下かき道一丁目","下かき道二丁目","普賢神社口","東町新地","東町バイパス","八郎橋","東町団地入口","彩が丘入口","東町中央","平間入口","清藤","清藤公民館前","水神前","松原南","松原","松原北","植松(古賀)","和人会病院入口","寺の下(古賀)","下古賀","中里本町","鎧橋","中里口(古賀)","中里神社下","下赤瀬","赤瀬","藤棚","藤棚ターミナル"],"kf":{"びわヶ丘":150,"中央営業所":220,"日見小学校前":240,"新地団地":310,"イオン東長崎店":410,"普賢神社口":470,"東町団地入口":500,"松原":590,"下古賀":630,"藤棚ターミナル":720}}, refs=[["references/1/pentetsu_teimei(2).pdf","停留所PDF 1"],["references/2/pentetsu_teimei(1)(1).pdf","停留所PDF 2"],["references/3/IMG_5998.jpeg","大村快速：路線・運賃"],["references/4/IMG_6010(2).jpeg","大村快速：大村発時刻表"],["references/5/IMG_6011(2).jpeg","諫早：路線・運賃"],["references/6/IMG_6013(2).jpeg","諫早：Ｐタウン発時刻表"],["references/7/IMG_6013(3).jpeg","諫早：Ｐタウン発時刻表（別添）"],["references/8/IMG_6014(2).jpeg","諫早：諫早発時刻表"],["references/9/IMG_6015(2).jpeg","長崎新地・富賀：路線・運賃"],["references/10/IMG_6016(2).jpeg","長崎新地・富賀：時刻表"],["references/11/IMG_6020(1).jpeg","木1：びわ木場・藤棚線路線図"],["references/12/IMG_6018(1).jpeg","ぺんぎんバスグループ：主要路線図"]];
+const master=stops.slice(), jp='Ｐタウン２１', isa='諫早駅前', omni='古町ターミナル', hub='藤棚ターミナル';
+const hrs=(a,b,m='00')=>Array.from({length:b-a+1},(_,i)=>(a+i)+':'+m);
+const rev=a=>a.slice().reverse();
+const routes=[
+['快速','大村古町行',P.rapid,'om',[],P.rapid.slice(0,4),P.rapid.slice(-3)],
+['快速','Ｐタウン21行（大村発）',rev(P.rapid),'om',[...hrs(5,16,'10'),'17:40','18:40'],P.rapid.slice(-3),P.rapid.slice(0,4)],
+['特急','諫早駅前行',P.exp,'is',hrs(6,21)],
+['特急','Ｐタウン21行（諫早発）',rev(P.exp),'is',[...hrs(5,16,'30'),...hrs(18,21)]],
+['普通直通','諫早駅前行',P.is,'is',['6:20','7:20','8:20','13:20','17:20','19:20','20:20']],
+['普通直通','Ｐタウン21行（諫早発）',rev(P.is),'is',['5:50','6:50','7:50','10:50','14:50','15:50','17:30','18:30']],
+['普通乗換','諫早方面・藤棚で乗換',P.is,'is',['9:15','10:15','11:15','12:15','14:15','15:15','16:15','18:15']],
+['普通乗換','Ｐタウン21方面・藤棚で乗換',rev(P.is),'is',['8:50','9:50','11:50','12:50','13:50','17:00']],
+['スーパーNS','富賀駅前行（長崎新地経由）',P.tom,'to',['6:30','9:30','12:30','15:30','18:45'],[],P.tom.slice(-4)],
+['日見BP','新地ターミナル行',[...P.common,...P.byp,...P.tail],'to','6:00 6:50 7:00 7:20 7:30 7:45 8:00 8:30 8:45 9:00 9:45 10:00 10:35 10:45 11:05 11:30 11:45 12:00 12:45 13:00 13:30 13:50 14:05 14:25 15:00 15:15 15:45 16:00 16:30 16:45 17:00 17:25 17:50 18:00 18:30 19:00 19:35 19:45 20:00 20:45 21:15 21:45 22:15 22:45'.split(' ')],
+['旧トンネル','新地ターミナル行',[...P.common,...P.tun,...P.tail],'to','5:45 6:40 7:10 8:15 9:15 10:15 11:15 12:15 13:40 14:45 16:15 17:15 18:15 19:10 20:15'.split(' ')],
+['日見峠','新地ターミナル行',[...P.common,...P.pass,...P.tail],'to',['6:15','13:15','17:40']],
+['木1','藤棚ターミナル行（びわ木場経由）',P.ki,'ki',[]],
+['木1','野沢口行（びわ木場経由）',rev(P.ki),'ki',[]]
+];
+const omOffsets=[0,7,24,33,56,74,85,92,96,109,126],isOut=[0,5,12,18,23,28,31,35,43,58,67,80],isIn=[0,13,22,37,45,49,52,57,62,68,75,80],localOut=[0,5,14,21,27,32,35,40,52,71,83,100],localIn=[0,17,29,48,60,65,68,73,79,87,95,100];
+const transferTimes=[['8:50','10:05'],['9:50','11:05'],['11:50','13:05'],['12:50','14:05'],['13:50','15:05'],['17:00','18:15']];
+function at(t,offset){if(offset==null||!t)return '';let [h,m]=t.split(':').map(Number), n=(h*60+m+offset)%1440;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
+let route=0, rows=routes[0][2], trip='';
+const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
+const readAs={'Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
+function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
+const boardInfo={
+om:{list:P.om,table:P.or},
+is:{list:P.is,table:P.ir},
+to:{list:P.tf,table:P.tr}
+};
+function amount(a,b,kind){if(a===b)return null;if(kind==='ki'){return a===jp?P.kf[b]??null:b===jp?P.kf[a]??null:null;}
+ if(route===1&&a===omni&&b===jp)return 1800;
+ if(kind==='to'&&a===jp&&b==='宿町中央')return 190;
+ if(kind==='to'&&a===jp&&b==='芒塚営業所')return 320;
+ if(kind==='to'&&a===jp&&b==='番所')return 900;
+ const m=boardInfo[kind], x=m?.list.indexOf(a),y=m?.list.indexOf(b);
+ if(x>=0&&y>=0)return m.table[Math.max(x,y)]?.[Math.min(x,y)]??null;
+ return null;
+}
+function boardsAt(n){return !routes[route]?.[6]?.includes(n);}
+function stopFare(i){const rt=routes[route];if(!rt)return demo(current,i);if(i>=current||!boardsAt(rows[i])||rt[5]?.includes(rows[current]))return null;return amount(rows[i],rows[current],rt[3]);}
+function timing(n){if(!trip)return '';const ix=P.is.indexOf(n);
+ if(route===1)return at(trip,omOffsets[rev(P.om).indexOf(n)]);
+ if(route===2)return at(trip,isOut[ix]);if(route===3)return at(trip,isIn[rev(P.is).indexOf(n)]);
+ if(route===4)return at(trip,localOut[ix]);if(route===5)return at(trip,localIn[rev(P.is).indexOf(n)]);
+ if(route===6&&ix>=0){let h=+trip.split(':')[0];if(ix===7)return h+':55着／'+(h+1)+':'+(h===18?'05':'10')+'発';return ix<7?at(trip,localOut[ix]):at((h+1)+':'+(h===18?'05':'10'),localOut[ix]-40);}
+ if(route===7&&ix>=0){let t=transferTimes.find(t=>t[0]===trip)?.[1];if(ix===7)return at(trip,60)+'着／'+t+'発';return ix>7?at(trip,localIn[11-ix]):at(t,localIn[11-ix]-60);}
+ if(route===8){const m={'Ｐタウン２１':0,'松尾本町':3,'西部営業所':8,'諏訪神社前':51,'中央橋':59,'新地ターミナル':66,'富賀駅前バスターミナル':187};return at(trip,m[n]);}
+ if(route>=9&&route<=11){const same={'Ｐタウン２１':0,'松尾本町':3,'宿町中央':7,'西部営業所':10};const x=route===9?{'奥山':46,'番所':53,'諏訪神社前':67,'中央橋':74,'新地ターミナル':82}:route===10?{'芒塚営業所':17,'西トンネル口':38,'番所':56,'諏訪神社前':70,'中央橋':77,'新地ターミナル':85}:{'芒塚営業所':17,'日見峠':40,'番所':64,'諏訪神社前':79,'中央橋':86,'新地ターミナル':94};return at(trip,({...same,...x})[n]);}
+ return '';
+}
+const isIntercity=rt=>['om','is','to'].includes(rt?.[3]);
+const spokenStop=n=>({'新地ターミナル':'しんちターミナル','諫早駅前':'いさはやえきまえ','藤棚ターミナル':'ふじだなターミナル','貝津バスセンター':'かいづバスセンター'}[n]||readName(n));
+const cityVia=[
+ ['藤棚ターミナル','貝津バスセンター','大村駅南'], ['大村駅南','貝津バスセンター','藤棚ターミナル'],
+ ['藤棚ターミナル','貝津バスセンター'], ['貝津バスセンター','藤棚ターミナル'],
+ ['藤棚ターミナル','貝津バスセンター'], ['貝津バスセンター','藤棚ターミナル'],
+ [], [], ['新地ターミナル'], ['日見バイパス'], ['旧トンネル'], ['日見峠']
+];
+function intercitySummary(rt,n){
+ const here=spokenStop(n), dest=spokenStop(rows.at(-1)), transfer=rt[0]==='普通乗換';
+ const boardingOnly=rt[5]?.includes(n), alightingOnly=rt[6]?.includes(n);
+ const kind={'スーパーNS':'スーパーノンストップ','日見BP':'日見バイパス経由','旧トンネル':'旧トンネル経由','日見峠':'日見峠経由','普通乗換':'普通','普通直通':'普通'}[rt[0]]||rt[0];
+ const body=[];
+ if(current===0){
+  body.push('ペン鉄バスをご利用いただき、ありがとうございます。');
+  const via=cityVia[route].map(spokenStop);
+  if(transfer)body.push(kind+'、'+spokenStop(hub)+'ゆきです。'+dest+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。');
+  else body.push(kind+'、'+(via.length&&rt[0]!=='日見BP'&&rt[0]!=='旧トンネル'&&rt[0]!=='日見峠'?via.join('、')+'経由、':'')+dest+'ゆきです。');
+ }else if(current===rows.length-1){
+  body.push('まもなく終点、'+here+'。'+here+'です。', 'お忘れ物にお気をつけてお降りください。ご乗車ありがとうございました。');
+ }else if(transfer&&n===hub){
+  body.push('まもなく乗り換えの停留所、'+here+'。'+here+'です。', dest+'方面へお越しの方は、こちらでお乗り換えください。');
+ }else{
+  body.push('次は、'+here+'。'+here+'です。');
+  if(boardingOnly)body.push('ここは乗車専用です。お降りになれません。');
+  else{
+   if(alightingOnly)body.push('ここは降車専用です。');
+   body.push('お降りの方は、ボタンでお知らせください。');
+  }
+ }
+ return body.join(' ');
+}
+function summary(){const rt=routes[route],n=rows[current],body=[];
+ if(!rt)return current===0?'停留所リストの先頭、'+readName(n)+'です。':(current===rows.length-1?'停留所リストの最後は、':'次は、')+readName(n)+'です。';
+ if(isIntercity(rt))return intercitySummary(rt,n);
+ const dest=readName(rows.at(-1)),kind=rt[0]==='スーパーNS'?'スーパーノンストップ':rt[0]==='木1'?'きいち':rt[0];
+ if(current===0)body.push('ご乗車ありがとうございます。',kind+'、'+dest+'ゆきです。');
+ else body.push((current===rows.length-1?'まもなく終点、':'次は、')+readName(n)+'、'+readName(n)+'です。');
+ if(rt[5]?.includes(n))body.push('この停留所は、ご乗車のみのお取り扱いです。');
+ if(rt[6]?.includes(n))body.push('この停留所は、お降りのみのお取り扱いです。');
+ if(n===hub&&rt[0]==='普通乗換')body.push('この便は藤棚ターミナルでお乗り換えです。');
+ if(n===hub&&rt[0]==='木1')body.push('木いち系統から諫早方面への相互連絡、お乗り継ぎはできません。');
+ const tm=timing(n);if(tm&&!tm.includes('／')){const [h,m]=tm.split(':');body.push('時刻表では、'+h+'時'+Number(m)+'分です。');}
+ if(current===rows.length-1)body.push('お忘れ物のないよう、お降りください。');
+ else if(!rt[5]?.includes(n)&&current>0)body.push('お降りの方は、お知らせボタンを押してください。');
+ return body.join(' ');
+}
+const departureText='発車します。おつかまりください。';
+function boardingInfo(){
+ const rt=routes[route];
+ if(!rt||!boardsAt(rows[current]))return '';
+ return '現金、回数券、乗車券でご利用の方は、整理券をお取りください。ICカードをご利用の方は、読み取り機にタッチしてください。';
+}
+function doorDestination(){
+ const rt=routes[route];if(!rt)return '';
+ const n=rows.at(-1);
+ if(rt[3]==='localvideo')return 'このバスは、あば、おおたお経由、たがみゆきです。';
+ if(rt[3]==='ki')return 'このバスは、びわこば経由、'+spokenStop(n)+'ゆきです。';
+ if(rt[0]==='普通乗換'&&current<rows.indexOf(hub))return 'このバスは、'+spokenStop(hub)+'ゆきです。'+spokenStop(n)+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。';
+ const kind={'スーパーNS':'スーパーノンストップ','日見BP':'日見バイパス経由','旧トンネル':'旧トンネル経由','日見峠':'日見峠経由','普通乗換':'普通','普通直通':'普通'}[rt[0]]||rt[0];
+ return 'このバスは、'+kind+'、'+(rt[0]==='スーパーNS'?'しんちターミナル経由、':'')+spokenStop(n)+'ゆきです。';
+}
+function speak(){const msg=summary();$('speechText').textContent=msg;speakText(msg);}
+const voiceControl=$('voiceRate');
+const validVoiceRates=['.68','.8','.95'],voicePrefKey='pentetsu.voiceRate';
+let preferredVoiceRate='.8';
+try{const saved=localStorage.getItem(voicePrefKey);if(validVoiceRates.includes(saved))preferredVoiceRate=saved;}catch{}
+voiceControl.value=preferredVoiceRate;
+voiceControl.onchange=()=>{if(!validVoiceRates.includes(voiceControl.value))return;preferredVoiceRate=voiceControl.value;try{localStorage.setItem(voicePrefKey,preferredVoiceRate);}catch{}};
+const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
+function speakText(msg){if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){$('speechStatus').textContent='このブラウザでは音声再生に対応していません。下の放送文をご覧ください。';return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fixVoiceReading(msg));u.lang='ja-JP';u.rate=Number(preferredVoiceRate);const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ja'));if(v)u.voice=v;u.onend=()=>$('speechStatus').textContent='';u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))$('speechStatus').textContent='音声を再生できませんでした。放送文は下で確認できます。';};$('speechStatus').textContent='放送中…';speechSynthesis.speak(u);}
+
+function populate(){const query=tidy($('find').value.trim());const list=rows.map((n,i)=>[[n,readName(n),lookup[n]?.[2]||''],i]).filter(([s])=>!query||tidy(s.join(' ')).includes(query));$('select').replaceChildren();for(const [s,i] of list){$('select').add(new Option(s[0],String(i)));}if(!list.length){$('select').add(new Option('一致する停留所なし',''));$('select').disabled=true}else{$('select').disabled=false;$('select').value=String(current);} $('counter').textContent=(current+1)+' / '+rows.length+' 停留所'+(query?' ・検索結果 '+list.length+' 件':'');}
+for(const i of nums){const tile=document.createElement('div');tile.className='cell';const no=document.createElement('span');no.className='number';no.textContent=String(i+1);const v=document.createElement('span');v.className='value';tile.append(no,v);$('grid').append(tile);cells.push(v);const label=document.createElement('label');const field=document.createElement('input');label.textContent='整理券 '+(i+1);field.type='number';field.inputMode='numeric';field.min='0';field.max='9999';field.step='1';label.append(field);$('editgrid').append(label);inputs.push(field);}
+function render(){const name=rows[current],rt=routes[route];$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?.[0]||'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=current===0?'始発':current===rows.length-1?'終点':'次は';const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
+fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;cells[i].textContent=v===null?'—':String(v);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?'資料の時刻：'+tt:'';const city=isIntercity(rt);$('speechText').textContent=summary();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
+function move(i,preserveSpeech=false){if(i<0||i>=rows.length)return;if(!preserveSpeech)$('silence').click();current=i;$('saveState').textContent='';$('find').value='';render();}
+function persist(){try{localStorage.setItem(key,JSON.stringify(overrides));return true}catch{return false}}
+$('prev').onclick=()=>move(current-1);$('next').onclick=()=>move(current+1);$('find').oninput=populate;$('select').onchange=e=>{if(e.target.value!=='')move(Number(e.target.value));};
+$('toggleEdit').onclick=()=>{const editing=$('editor').hidden;$('editor').hidden=!editing;$('toggleEdit').textContent=editing?'運賃設定を閉じる':'運賃設定を開く';$('saveState').textContent='';if(editing)render();};
+$('editor').onsubmit=e=>{e.preventDefault();overrides[routeKey()]=inputs.map(input=>input.value===''?null:input.valueAsNumber);const saved=persist();render();$('saveState').textContent=saved?'この端末に保存しました。':'この画面に反映しました。端末への保存は、ブラウザの設定により利用できません。';};
+$('clear').onclick=()=>{inputs.forEach(input=>input.value='');inputs[0].focus();};$('sample').onclick=()=>{delete overrides[routeKey()];persist();render();$('saveState').textContent='資料・初期表示に戻しました。';};
+$('focus').onclick=()=>{document.body.classList.add('focus');$('exit').hidden=false;$('exit').focus();};$('exit').onclick=()=>{document.body.classList.remove('focus');$('exit').hidden=true;$('focus').focus();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exit').hidden)$('exit').click();});
+const intercity=document.createElement('optgroup');
+intercity.label='都市間バス（諫早・長崎新地・大村方面）';
+$('route').append(intercity);
+routes.forEach((rt,i)=>{if(isIntercity(rt))intercity.append(new Option(rt[0]+'｜'+rt[1],String(i)));});
+$('route').value=String(route);
+$('route').add(new Option('全227停留所（図鑑・資料順）','all'));
+function trips(){const list=routes[route]?.[4]||[];$('trip').replaceChildren();$('trip').add(new Option(list.length?'時刻を選ぶ':'この方向の始発時刻資料なし',''));for(const t of list)$('trip').add(new Option(t+' 発',t));$('trip').disabled=!list.length;trip='';}
+$('route').onchange=e=>{route=e.target.value==='all'?-1:Number(e.target.value);rows=routes[route]?.[2]||master.map(s=>s[0]);trips();move(0);};
+$('trip').onchange=e=>{trip=e.target.value;render();};
+$('speak').onclick=speak;$('silence').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();$('speechStatus').textContent='';};
+for(const [path,title] of refs){if(!path.startsWith('https://'))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=path;a.target='_blank';a.rel='noopener';a.textContent=title;li.append(a);$('refs').append(li);}
+trips();render();
+
+(()=> {
+const by=id=>document.getElementById(id);let doorOpen=false;
+const AudioCtor=window.AudioContext||window.webkitAudioContext;
+let ac,queued=0,epoch=0,tones=[];
+function status(s){by('doorStatus').textContent=s;}
+function cancelTones(){epoch++;clearTimeout(queued);for(const x of tones){try{x.stop()}catch{}}tones=[];}
+function play(notes,volume=.11){
+ if(!AudioCtor)return false;
+ try{
+  const ctx=ac??=new AudioCtor();if(ctx.state==='suspended')ctx.resume().catch(()=>status('ブラウザの設定で音が鳴りませんでした。'));
+  const start=ctx.currentTime+.018;
+  for(const [hz,at,dur,wave] of notes){const o=ctx.createOscillator(),g=ctx.createGain(),t=start+at;o.type=wave||'sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.022);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.02);tones.push(o);o.onended=()=>{tones=tones.filter(x=>x!==o);};}
+  return true;
+ }catch{return false;}
+}
+const chime=[[659.25,0,.25],[783.99,.17,.26],[1046.50,.34,.34]];
+const closeAlert=[[1024,0,.115],[1024,.16,.115],[1024,.32,.15]];
+const openCue=[[392,0,.11],[523.25,.12,.16]];
+function draw(){
+ const b=by('frontDoor');
+ b.setAttribute('aria-pressed',String(doorOpen));b.textContent=doorOpen?'トップドアを閉める':'トップドアを開く';
+ by('frontState').textContent=doorOpen?'開':'閉';
+ by('topDoorPreview').classList.toggle('open',doorOpen);
+ by('doorIndicator').toggleAttribute('data-open',doorOpen);by('doorIndicator').textContent=doorOpen?'トップドア 開':'トップドア 閉';
+}
+by('frontDoor').onclick=()=>{
+ doorOpen=!doorOpen;draw();cancelTones();stopSpeech();
+ if(doorOpen){play(openCue,.055);status('トップドアが開きました。');doorAnnouncement([doorDestination(),boardingInfo()].filter(Boolean).join(' '));}
+ else{play(closeAlert,.055);status('トップドアが閉まりました。');doorAnnouncement(departureText,true);}
+};
+let enabled=true;try{enabled=localStorage.getItem('pentetsu.chime')!=='off'}catch{}
+by('useChime').checked=enabled;
+by('useChime').onchange=e=>{enabled=e.target.checked;try{localStorage.setItem('pentetsu.chime',enabled?'on':'off')}catch{};};
+by('testChime').onclick=()=>{cancelTones();status(play(chime)?'放送チャイムを再生しました。':'このブラウザではチャイムを鳴らせません。');};
+const playSpeech=by('speak').onclick,stopSpeech=by('silence').onclick;
+let departurePending=false;
+function doorAnnouncement(message,isDeparture=false){
+ departurePending=isDeparture;
+ by('doorSpeechText').textContent=message||'停留所図鑑には行先の設定がありません。';
+ if(message)speakText(message);
+}
+by('speak').onclick=()=>{departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
+by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
+by('next').onclick=()=>{if(doorOpen){status('発車する前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');const preserve=departurePending;departurePending=false;move(current+1,preserve);};
+draw();
+})();
+
+</script>
+</html>
