@@ -23,6 +23,19 @@
 @keyframes LCDsway{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 @media(max-width:355px){.nightLCD.board{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.nightLCD .LCDWarning svg{animation:none}}
+
+.ajisaiBadge{color:#d0eeff;background:#173354;border:1px solid #5276a4;border-radius:999px;padding:.13rem .55rem;display:inline-block;font-size:.75rem;font-weight:750}
+.coachScene.ajisaiScene{background:radial-gradient(ellipse at 52% 23%,#3d5e80,#18263c 78%);border-color:#567ba8}
+.ajisaiScene .coachPanel{background:#f2f5f7;border-color:#203447}.ajisaiScene figcaption{align-items:center}
+.seatReference{margin:.9rem 0 1rem;background:#101b2e;border:1px solid #466187;border-radius:10px;padding:.65rem}
+.seatReference h3{margin:0;font-size:.96rem}.seatMeta{color:#b8cae2;font-size:.79rem;margin:.16rem 0 .55rem}
+.seatDirection{display:flex;justify-content:space-between;align-items:center;color:#cce6fc;font-size:.72rem;font-weight:700;margin:.25rem .05rem;letter-spacing:.04em}
+.seatCabin{border:1px solid #87a8d2;background:#1d3552;border-radius:13px 8px 8px 13px;padding:.26rem;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(.1rem,.4vw,.32rem)}
+.seatCabin .seat{display:grid;place-items:center;min-height:clamp(1.3rem,4.8vw,2.25rem);font-size:clamp(.56rem,1.6vw,.82rem);font-weight:780;color:#eaf6ff;border:1px solid #7aa6d8;border-radius:5px 5px 3px 3px;background:linear-gradient(#365e8a,#243f63);font-variant-numeric:tabular-nums;line-height:1.05}
+.seatCabin .fixture{display:grid;place-items:center;text-align:center;color:#f3e9ff;border:1px solid #9a80b8;border-radius:4px;background:#503e6e;font-size:clamp(.49rem,1.45vw,.72rem);font-weight:730;line-height:1.05;min-width:0}
+.seatCabin .serviceSpot{overflow-wrap:anywhere}.seatCabin .deckGap{grid-column:span 2;min-height:1.2rem;border-radius:4px;background:#16273e}
+.seatCabin .seatAisle{grid-column:1/-1;height:.32rem;border-top:1px dashed #94acc9;align-self:center}
+@media(max-width:390px){.seatReference{padding:.48rem}.seatCabin{padding:.2rem}.seatCabin .fixture{letter-spacing:-.035em}}
 </style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
 <section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
@@ -31,25 +44,40 @@
  <div class=LCDPane aria-live=polite><div id=upcoming><p class=LCDKicker id=upcomingTitle>この先の停留所</p><ol class=LCDStops id=upcomingStops></ol></div><p class=LCDWarning id=LCDWarning hidden><svg viewBox="0 0 24 34" width="28" height="39" aria-hidden="true"><path d="M5 2h14M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13h6l6 13a3 3 0 0 1-2.6 4H5.6A3 3 0 0 1 3 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>動きますので、<br>ご注意下さい</span></p></div>
 </section>
 <section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
-<figure class=coachScene id=coachScene aria-label="夜行バスの前扉">
+<figure class="coachScene ajisaiScene" id=coachScene aria-label="あじさい号をモチーフにした夜行バスの前扉">
  <svg class=coachArt viewBox="0 0 640 190" aria-hidden=true>
   <ellipse cx="319" cy="173" rx="286" ry="7" fill="#0d1625"/>
-  <path d="M31 141V49Q31 24 59 23H508Q554 23 576 41Q604 66 612 118V139Q611 153 591 155H44Q30 155 31 141Z" fill="#e8ebdf" stroke="#081220" stroke-width="3"/>
-  <path d="M33 107H540Q572 107 611 119V141Q608 154 590 154H33Z" fill="#304e78"/>
-  <path d="M36 108H535Q576 108 607 120" fill="none" stroke="#f6c276" stroke-width="3"/>
+  <path d="M31 141V49Q31 24 59 23H508Q554 23 576 41Q604 66 612 118V139Q611 153 591 155H44Q30 155 31 141Z" fill="#f5f8fc" stroke="#081220" stroke-width="3"/>
+  <path d="M32 136Q151 142 244 128Q352 112 465 127Q541 139 611 120V141Q608 154 590 154H33Z" fill="#23487d"/>
+  <path d="M33 132Q146 139 244 123Q353 108 465 123Q541 135 609 116" fill="none" stroke="#76aeea" stroke-width="3"/>
+  <path d="M57 127c11-9 21-11 31-9-5 9-15 14-31 9zm28 1c9-8 21-8 29-2-10 6-22 7-29 2zM386 125c11-10 25-11 37-6-9 8-18 11-37 6zm32 0c11-7 22-5 29 0-10 5-20 6-29 0z" fill="#4e8f83"/>
+  <g fill="#78afee" aria-hidden="true"><circle cx="74" cy="112" r="7"/><circle cx="83" cy="108" r="8"/><circle cx="92" cy="113" r="8"/><circle cx="84" cy="118" r="8"/><circle cx="397" cy="110" r="8"/><circle cx="409" cy="105" r="8"/><circle cx="420" cy="111" r="8"/><circle cx="408" cy="116" r="9"/></g>
+  <g fill="#3c72c0" aria-hidden="true"><circle cx="74" cy="108" r="3"/><circle cx="85" cy="105" r="4"/><circle cx="93" cy="112" r="3"/><circle cx="83" cy="117" r="4"/><circle cx="399" cy="106" r="4"/><circle cx="410" cy="103" r="4"/><circle cx="419" cy="110" r="3"/><circle cx="408" cy="116" r="4"/></g>
   <path d="M43 39H513L548 49V91H43Z" fill="#142d42"/>
   <path d="M53 48H124V82H53ZM132 48H215V82H132ZM223 48H309V82H223ZM317 48H398V82H317ZM406 48H493V82H406ZM552 47Q576 53 589 76L600 97H572Z" fill="#54798a"/>
   <path d="M54 52H118M135 52H207M226 52H301M320 52H389M409 52H483" fill="none" stroke="#a4bfc4" opacity=".65" stroke-width="2"/>
   <g fill="#0d1420" stroke="#07121c" stroke-width="3"><circle cx="139" cy="149" r="24"/><circle cx="465" cy="149" r="24"/></g>
   <g fill="#a7b7c6" stroke="#435463" stroke-width="3"><circle cx="139" cy="149" r="13"/><circle cx="465" cy="149" r="13"/></g>
-  <path d="M592 117h16l3 10h-17Z" fill="#ffdea3"/><text x="320" y="133" text-anchor="middle" fill="#f9dfab" font-size="13" font-family="sans-serif">ペン鉄 夜行高速バス</text>
+  <path d="M592 117h16l3 10h-17Z" fill="#ffdea3"/><text x="307" y="119" text-anchor="middle" fill="#173c75" font-size="15" font-weight="700" letter-spacing="2" font-family="sans-serif">あじさい号</text>
  </svg>
  <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
- <figcaption><span id=coachState>前扉：閉</span> <a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
+ <figcaption><span id=coachState>前扉：閉</span><span class=ajisaiBadge>デザイン参考｜長崎 ⇔ 名古屋 あじさい号</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
 <div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>始発放送</button><button id=stopVoice type=button>放送停止</button></div>
 <div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
 <div class=row><label><input id=chime type=checkbox checked> 放送チャイム</label></div>
+<div class=seatReference aria-labelledby=nightSeatTitle>
+ <h3 id=nightSeatTitle>あじさい号の座席配置（参考）</h3>
+ <p class=seatMeta>独立3列・23席。トイレとサービスコーナー付き。選択中の便を変えるものではありません。</p>
+ <div class=seatDirection><span>← 車両前方</span><span>車両後方 →</span></div>
+ <div class=seatCabin aria-label="前方左・全23席">
+  <span class=seat>3A</span><span class=seat>3B</span><span class=seat>3C</span><span class=fixture aria-label="WC・トイレ">WC</span><span class="fixture serviceSpot" aria-label="サービスコーナー">サービス</span><span class=seat>3F</span><span class=seat>3G</span><span class=seat>3H</span><span class=seat>3J</span>
+  <span class=seatAisle aria-hidden=true></span>
+  <span class=seat>2A</span><span class=seat>2B</span><span class=seat>2C</span><span class=deckGap aria-hidden=true></span><span class=seat>2F</span><span class=seat>2G</span><span class=seat>2H</span><span class=seat>2J</span>
+  <span class=seatAisle aria-hidden=true></span>
+  <span class=seat>1A</span><span class=seat>1B</span><span class=seat>1C</span><span class=seat>1D</span><span class=seat>1E</span><span class=seat>1F</span><span class=seat>1G</span><span class=seat>1H</span><span class=seat>1J</span>
+ </div>
+</div>
 <p id=script class=talk></p><p id=status class=muted role=status></p>
 <p class=muted>扉を開けると行先案内、閉めると発車の注意放送。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
