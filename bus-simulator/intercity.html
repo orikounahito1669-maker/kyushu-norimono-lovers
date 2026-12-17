@@ -72,7 +72,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 </section>
 <button id=exit class=exit type=button hidden>操作パネルを表示</button>
 <section class=controls aria-label="運転席の操作">
-<div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button onclick="document.getElementById('frontDoor').focus()">ドア操作</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
+<div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button aria-pressed="false">ドア操作（開く）</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
 <div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
 <p class=hint id=routeConfirmation role=status aria-live=polite hidden></p>
 <p class=hint id=counter></p>
@@ -322,7 +322,7 @@ const closeAlert=[[1024,0,.115],[1024,.16,.115],[1024,.32,.15]];
 const openCue=[[392,0,.11],[523.25,.12,.16]];
 function draw(){
  const b=by('frontDoor');
- b.setAttribute('aria-pressed',String(doorOpen));b.textContent=doorOpen?'トップドアを閉める':'トップドアを開く';
+ by('jumpDoors').setAttribute('aria-pressed',String(doorOpen));by('jumpDoors').textContent=doorOpen?'ドア操作（閉める）':'ドア操作（開く）';b.setAttribute('aria-pressed',String(doorOpen));b.textContent=doorOpen?'トップドアを閉める':'トップドアを開く';
  by('frontState').textContent=doorOpen?'開':'閉';
  by('topDoorPreview').classList.toggle('open',doorOpen);
  by('doorIndicator').toggleAttribute('data-open',doorOpen);by('doorIndicator').textContent=doorOpen?'トップドア 開':'トップドア 閉';
@@ -332,6 +332,7 @@ by('frontDoor').onclick=()=>{
  if(doorOpen){play(openCue,.055);status('トップドアが開きました。');boardSignal('route');if(!deadhead)doorAnnouncement([doorDestination(),boardingInfo()].filter(Boolean).join(' '));}
  else{play(closeAlert,.055);status('トップドアが閉まりました。');if(!deadhead){boardSignal('depart');doorAnnouncement(departureText,true);}}
 };
+by('jumpDoors').onclick=()=>by('frontDoor').click();
 let enabled=true;try{enabled=localStorage.getItem('pentetsu.chime')!=='off'}catch{}
 by('useChime').checked=enabled;
 by('useChime').onchange=e=>{enabled=e.target.checked;try{localStorage.setItem('pentetsu.chime',enabled?'on':'off')}catch{};};
