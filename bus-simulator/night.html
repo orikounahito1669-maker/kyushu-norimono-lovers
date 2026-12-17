@@ -36,7 +36,7 @@
 .seatCabin .serviceSpot{overflow-wrap:anywhere}.seatCabin .deckGap{grid-column:span 2;min-height:1.2rem;border-radius:4px;background:#16273e}
 .seatCabin .seatAisle{grid-column:1/-1;height:.32rem;border-top:1px dashed #94acc9;align-self:center}
 @media(max-width:390px){.seatReference{padding:.48rem}.seatCabin{padding:.2rem}.seatCabin .fixture{letter-spacing:-.035em}}
-.coachPanel{background:linear-gradient(#182b35 0 54%,#f2f5f7 54%);transform-origin:center}.coachPanel b:first-child{height:45%;margin:5% 8%;border-radius:5px 5px 2px 2px}.coachPanel b:nth-child(2){height:24%;margin:13% 9% 0;clip-path:polygon(0 0,100% 0,76% 78%,0 100%)}.coachSteps{inset:45% 3% 0;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.coachScene.open .coachPanel{animation:selegaOpen .85s ease-in-out both}@keyframes selegaOpen{0%{transform:none}30%{transform:translateX(-8%) translateY(4%) scale(1.07) rotateY(15deg)}100%{transform:translateX(-105%) translateY(4%) scale(1.05) rotateY(8deg)}}@media(prefers-reduced-motion:reduce){.coachScene.open .coachPanel{animation:none}}</style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
+.coachPanel{background:linear-gradient(#182b35 0 54%,#f2f5f7 54%);transform-origin:center}.coachPanel b:first-child{height:45%;margin:5% 8%;border-radius:5px 5px 2px 2px}.coachPanel b:nth-child(2){height:24%;margin:13% 9% 0;clip-path:polygon(0 0,100% 0,76% 78%,0 100%)}.coachSteps{inset:45% 3% 0;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.coachScene.open .coachPanel{animation:selegaOpen .85s ease-in-out both}@keyframes selegaOpen{0%{transform:none}30%{transform:translateX(-8%) translateY(4%) scale(1.07) rotateY(15deg)}100%{transform:translateX(-105%) translateY(4%) scale(1.05) rotateY(8deg)}}@media(prefers-reduced-motion:reduce){.coachScene.open .coachPanel{animation:none}}.greenCoach #coachBody{fill:#a6e99b}.greenCoach #coachStripe{fill:#76c881}.greenCoach #coachName{fill:#235c38}.greenCoach .coachPanel{background:linear-gradient(#182b35 0 54%,#a6e99b 54%)}.greenCoach .coachArt g[fill='#78afee'],.greenCoach .coachArt g[fill='#3c72c0']{display:none}</style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
 <section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
 <section class="board nightLCD" aria-label="2画面運賃表示器">
@@ -47,21 +47,21 @@
 <figure class="coachScene ajisaiScene" id=coachScene aria-label="あじさい号をモチーフにした夜行バスの前扉">
  <svg class=coachArt viewBox="0 0 640 190" aria-hidden=true>
   <ellipse cx="319" cy="173" rx="286" ry="7" fill="#0d1625"/>
-  <path d="M31 141V49Q31 24 59 23H508Q554 23 576 41Q604 66 612 118V139Q611 153 591 155H44Q30 155 31 141Z" fill="#f5f8fc" stroke="#081220" stroke-width="3"/>
-  <path d="M32 136Q151 142 244 128Q352 112 465 127Q541 139 611 120V141Q608 154 590 154H33Z" fill="#23487d"/>
+  <path d="M31 141V49Q31 24 59 23H508Q554 23 576 41Q604 66 612 118V139Q611 153 591 155H44Q30 155 31 141Z" id="coachBody" fill="#f5f8fc" stroke="#081220" stroke-width="3"/>
+  <path d="M32 136Q151 142 244 128Q352 112 465 127Q541 139 611 120V141Q608 154 590 154H33Z" id="coachStripe" fill="#23487d"/>
   <path d="M33 132Q146 139 244 123Q353 108 465 123Q541 135 609 116" fill="none" stroke="#76aeea" stroke-width="3"/>
   <path d="M57 127c11-9 21-11 31-9-5 9-15 14-31 9zm28 1c9-8 21-8 29-2-10 6-22 7-29 2zM386 125c11-10 25-11 37-6-9 8-18 11-37 6zm32 0c11-7 22-5 29 0-10 5-20 6-29 0z" fill="#4e8f83"/>
   <g fill="#78afee" aria-hidden="true"><circle cx="74" cy="112" r="7"/><circle cx="83" cy="108" r="8"/><circle cx="92" cy="113" r="8"/><circle cx="84" cy="118" r="8"/><circle cx="397" cy="110" r="8"/><circle cx="409" cy="105" r="8"/><circle cx="420" cy="111" r="8"/><circle cx="408" cy="116" r="9"/></g>
   <g fill="#3c72c0" aria-hidden="true"><circle cx="74" cy="108" r="3"/><circle cx="85" cy="105" r="4"/><circle cx="93" cy="112" r="3"/><circle cx="83" cy="117" r="4"/><circle cx="399" cy="106" r="4"/><circle cx="410" cy="103" r="4"/><circle cx="419" cy="110" r="3"/><circle cx="408" cy="116" r="4"/></g>
   <path d="M43 39H513L548 49V91H43Z" fill="#142d42"/>
   <path d="M53 48H124V82H53ZM132 48H215V82H132ZM223 48H309V82H223ZM317 48H398V82H317ZM406 48H493V82H406ZM552 47Q576 53 589 76L600 97H572Z" fill="#54798a"/>
-  <path d="M54 52H118M135 52H207M226 52H301M320 52H389M409 52H483" fill="none" stroke="#a4bfc4" opacity=".65" stroke-width="2"/>
+  <path d="M548 37Q535 74 510 96Q495 109 474 115" fill="none" stroke="#e6ecee" stroke-width="7"/><path d="M54 52H118M135 52H207M226 52H301M320 52H389M409 52H483" fill="none" stroke="#a4bfc4" opacity=".65" stroke-width="2"/>
   <g fill="#0d1420" stroke="#07121c" stroke-width="3"><circle cx="139" cy="149" r="24"/><circle cx="465" cy="149" r="24"/></g>
   <g fill="#a7b7c6" stroke="#435463" stroke-width="3"><circle cx="139" cy="149" r="13"/><circle cx="465" cy="149" r="13"/></g>
-  <path d="M592 117h16l3 10h-17Z" fill="#ffdea3"/><text x="307" y="119" text-anchor="middle" fill="#173c75" font-size="15" font-weight="700" letter-spacing="2" font-family="sans-serif">あじさい号</text>
+  <path d="M592 117h16l3 10h-17Z" fill="#ffdea3"/><text id="coachName" x="307" y="119" text-anchor="middle" fill="#173c75" font-size="15" font-weight="700" letter-spacing="2" font-family="sans-serif">あじさい号</text>
  </svg>
  <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
- <figcaption><span id=coachState>前扉：閉</span><span class=ajisaiBadge>デザイン参考｜長崎 ⇔ 名古屋 あじさい号</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
+ <figcaption><span id=coachState>前扉：閉</span><span class=ajisaiBadge id=coachModel>日野セレガ｜LKG-RU1ESBA</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
 <div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>始発放送</button><button id=stopVoice type=button>放送停止</button></div>
 <div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
@@ -197,7 +197,7 @@ function render(){
  $('prev').disabled=isDeadhead||i===0;$('next').disabled=isDeadhead||last;
  ['play','fullGuide','scene'].forEach(id=>{$(id).disabled=isDeadhead;});
  $('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';
- $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
+ const green=bus.line==='グリーンライナー'; $('coachScene').classList.toggle('greenCoach',green); $('coachName').textContent=green?'GREEN LINER':bus.line; $('coachModel').textContent='日野セレガ｜LKG-RU1ESBA（12m HD）'; $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
