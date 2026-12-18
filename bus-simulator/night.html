@@ -78,11 +78,11 @@
   <span class=seat>1A</span><span class=seat>1B</span><span class=seat>1C</span><span class=seat>1D</span><span class=seat>1E</span><span class=seat>1F</span><span class=seat>1G</span><span class=seat>1H</span><span class=seat>1J</span>
  </div>
 </div>
-<p id=script class=talk></p><p id=status class=muted role=status></p>
+<p id=script class=talk></p><p id=status class=muted role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div>
 <p class=muted>扉を開けると行先案内、閉めると発車の注意放送。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
-</main><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。未収録の定型放送は無料の外部音声合成サービス（tts.quest）で生成し、混雑・通信エラー時は端末の仮音声に切り替わります。</p><script src="knl-voice.js"></script><script>
+</main><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js"></script><script>
 'use strict';
 const A='乗車専用',B='乗降可',D='降車専用';
 const $=s=>document.getElementById(s), jp='Ｐタウン21';
@@ -169,19 +169,7 @@ function splitForVoice(msg){
  return groups;
 }
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function voice(override,nativeOnly=false){
- cancel();
- if(isDeadhead&&typeof override!=='string')return;
- const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;
- if(!nativeOnly&&window.KNLVoice&&msg){ring();if(window.KNLVoice.play(msg,window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t,fallback:()=>voice(override,true)}))return;}
- if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('status').textContent='この端末では読み上げが使えません。放送文を確認できます。';return;}
- if(!nativeOnly)ring();const v=speechSynthesis.getVoices().find(q=>q.lang.toLowerCase().startsWith('ja'));
- const chunks=splitForVoice(msg);$('status').textContent='端末の仮音声で放送中…';
- chunks.forEach((text,i)=>{const u=new SpeechSynthesisUtterance(fixVoiceReading(text));u.lang='ja-JP';u.rate=Number($('speed').value);if(v)u.voice=v;
-  if(i===chunks.length-1)u.onend=()=>{$('status').textContent='';};
-  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('status').textContent='音声を再生できませんでした。';};speechSynthesis.speak(u);
- });
-}
+function voice(override){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring();window.KNLVoice.play(msg,window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
 function render(){
  const x=bus.stops[i], last=i===bus.stops.length-1;
