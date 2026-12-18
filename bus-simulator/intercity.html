@@ -200,7 +200,7 @@ function summary(){const rt=routes[route],n=rows[current],body=[];
  else if(!rt[5]?.includes(n)&&current>0)body.push('お降りの方は、お知らせボタンを押してください。');
  return body.join(' ');
 }
-const departureText='閉まったら、動きますので、ご注意下さい。発車します。ご注意ください。';
+const departureText='動きますのでご注意下さい';
 function boardingInfo(){
  const rt=routes[route];
  if(!rt||!boardsAt(rows[current]))return '';
