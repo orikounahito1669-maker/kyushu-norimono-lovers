@@ -115,8 +115,8 @@ const groups=[
 const read={ [jp]:'ピータウンにじゅういち','草津':'くさつ','渋川駅':'しぶかわえき','大沢交通本社':'おおさわこうつうほんしゃ','新菅谷':'しんすがや','高崎BT':'たかさきバスターミナル','高崎IC':'たかさきインター','川越的場':'かわごえまとば','大村IC':'おおむらインター','諫早IC':'いさはやインター','諫早インター':'いさはやインター','岐阜中央BT':'ぎふちゅうおうバスターミナル','栄':'さかえ','呉駅前':'くれえきまえ','大塚駅':'おおづかえき','嬉野インター':'うれしのインター','高速木場':'こうそくこば','長崎新地':'ながさきしんち','長崎新地ターミナル':'ながさきしんちターミナル','新地ターミナル':'しんちターミナル'};
 const say=n=>read[n]||n;
 const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0;
-const dep='発車します。おつかまりください。';
-const doorWarning='閉まったら、動きますので、ご注意下さい。発車します。ご注意ください。';
+const dep='動きますのでご注意下さい';
+const doorWarning='動きますのでご注意下さい';
 const confirmation=()=> '運行確認。'+bus.line+'、'+say(bus.stops.at(-1).name)+'ゆきです。';
 function showDoorWarning(show){
  clearTimeout(warningTimer); $('LCDWarning').hidden=!show; $('upcoming').hidden=show;
