@@ -82,7 +82,7 @@
 <p class=muted>扉を開けると行先案内、閉めると発車の注意放送。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
-</main><script>
+</main><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。未収録の定型放送は無料の外部音声合成サービス（tts.quest）で生成し、混雑・通信エラー時は端末の仮音声に切り替わります。</p><script src="knl-voice.js"></script><script>
 'use strict';
 const A='乗車専用',B='乗降可',D='降車専用';
 const $=s=>document.getElementById(s), jp='Ｐタウン21';
@@ -155,7 +155,7 @@ function script(scene){
  if(i===stops.length-1)return script('last');
  return '次は、'+n+'です。'+(x.access===A?'こちらはご乗車専用の停留所です。':'お降りの方は、バスが止まってからお席をお立ちください。');
 }
-function cancel(){window.speechSynthesis?.cancel();$('status').textContent='';}
+function cancel(){window.KNLVoice?.stop();window.speechSynthesis?.cancel();$('status').textContent='';}
 let ctx;
 function ring(){if(!$('chime').checked)return;try{const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;ctx??=new AudioCtor();if(ctx.state==='suspended')ctx.resume().catch(()=>{});[523.25,659.25].forEach((hz,j)=>{const t=ctx.currentTime+.02+j*.105,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.04,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.18);});}catch{}}
 function splitForVoice(msg){
@@ -169,13 +169,14 @@ function splitForVoice(msg){
  return groups;
 }
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function voice(override){
+function voice(override,nativeOnly=false){
  cancel();
  if(isDeadhead&&typeof override!=='string')return;
  const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;
+ if(!nativeOnly&&window.KNLVoice&&msg){ring();if(window.KNLVoice.play(msg,window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t,fallback:()=>voice(override,true)}))return;}
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('status').textContent='この端末では読み上げが使えません。放送文を確認できます。';return;}
- ring();const v=speechSynthesis.getVoices().find(q=>q.lang.toLowerCase().startsWith('ja'));
- const chunks=splitForVoice(msg);$('status').textContent='放送中…';
+ if(!nativeOnly)ring();const v=speechSynthesis.getVoices().find(q=>q.lang.toLowerCase().startsWith('ja'));
+ const chunks=splitForVoice(msg);$('status').textContent='端末の仮音声で放送中…';
  chunks.forEach((text,i)=>{const u=new SpeechSynthesisUtterance(fixVoiceReading(text));u.lang='ja-JP';u.rate=Number($('speed').value);if(v)u.voice=v;
   if(i===chunks.length-1)u.onend=()=>{$('status').textContent='';};
   u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))$('status').textContent='音声を再生できませんでした。';};speechSynthesis.speak(u);
