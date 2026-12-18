@@ -163,7 +163,7 @@ function timing(n){if(!trip)return '';const ix=P.is.indexOf(n);
  if(route>=9&&route<=11){const same={'Ｐタウン２１':0,'松尾本町':3,'宿町中央':7,'西部営業所':10};const x=route===9?{'奥山':46,'番所':53,'諏訪神社前':67,'中央橋':74,'新地ターミナル':82}:route===10?{'芒塚営業所':17,'西トンネル口':38,'番所':56,'諏訪神社前':70,'中央橋':77,'新地ターミナル':85}:{'芒塚営業所':17,'日見峠':40,'番所':64,'諏訪神社前':79,'中央橋':86,'新地ターミナル':94};return at(trip,({...same,...x})[n]);}
  return '';
 }
-const isIntercity=rt=>['om','is','to'].includes(rt?.[3]);
+const isIntercity=rt=>['om','is','to','kenei'].includes(rt?.[3]);
 const spokenStop=n=>({'新地ターミナル':'しんちターミナル','諫早駅前':'いさはやえきまえ','藤棚ターミナル':'ふじだなターミナル','貝津バスセンター':'かいづバスセンター'}[n]||readName(n));
 const cityVia=[
  ['藤棚ターミナル','貝津バスセンター','大村駅南'], ['大村駅南','貝津バスセンター','藤棚ターミナル'],
@@ -178,7 +178,7 @@ function intercitySummary(rt,n){
  const body=[];
  if(current===0){
   body.push('ペン鉄バスをご利用いただき、ありがとうございます。');
-  const via=cityVia[route].map(spokenStop);
+  const via=(cityVia[route]||rows.slice(1,-1)).map(spokenStop);
   if(transfer)body.push(kind+'、'+spokenStop(hub)+'ゆきです。'+dest+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。');
   else body.push(kind+'、'+(via.length&&rt[0]!=='日見BP'&&rt[0]!=='旧トンネル'&&rt[0]!=='日見峠'?via.join('、')+'経由、':'')+dest+'ゆきです。');
  }else if(current===rows.length-1){
