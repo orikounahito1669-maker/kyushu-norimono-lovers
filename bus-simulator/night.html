@@ -160,7 +160,8 @@ function script(scene){
  const stops=bus.stops,x=stops[i],end=stops.at(-1),endRead=say(end.name),n=say(x.name);
  if(scene==='boarding'){
   if(x.access===D)return 'こちらは、'+n+'です。'+(x===end?'このバスは終点です。':'このバスは、'+boardingDestination()+'です。')+'この停留所では、お降りのお客様のみご利用いただけます。';
-  return 'ご乗車ありがとうございます。このバスは、'+bus.line+'、'+boardingDestination()+'です。乗車券を乗務員へご提示ください。足元にご注意下さい。';
+  const boardingPass='このバスは、'+bus.line+'、'+boardingDestination()+'です。乗車券を乗務員へご提示ください。足元にご注意ください。';
+  return 'ご乗車ありがとうございます。'+boardingPass+' '+boardingPass;
  }
  if(scene==='start')return fullGuide();
  if(scene==='light')return 'お休みのお客様のため、車内の照明を落とします。携帯電話などの画面は、明るさをお下げください。お足元に気をつけて、どうぞ、ごゆっくりお休みください。';
