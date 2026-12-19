@@ -263,7 +263,7 @@ const isKeneiExpress=rt=>rt?.[3]==='keneiExpress';
 const isPublicCoach=rt=>isKeneiExpress(rt)||rt?.[3]==='officialHighway';
 const isJointAirport=rt=>isKeneiExpress(rt)&&rt[0]==='空港リムジン'&&rt[7]===14;
 const isIntercity=rt=>['om','is','to','kenei','keneiExpress'].includes(rt?.[3]);
-const spokenStop=n=>({'長崎駅前ターミナル':'ながさきえきまえターミナル','長崎駅前交通広場':'ながさきえきまえこうつうひろば','新地ターミナル':'しんちターミナル','諫早駅前':'いさはやえきまえ','藤棚ターミナル':'ふじだなターミナル','貝津バスセンター':'かいづバスセンター'}[n]||readName(n));
+const spokenStop=n=>({'長崎駅前東口':'ながさきえきまえひがしぐち','長崎県庁前':'ながさきけんちょうまえ','長崎駅前ターミナル':'ながさきえきまえターミナル','長崎駅前交通広場':'ながさきえきまえこうつうひろば','新地ターミナル':'しんちターミナル','諫早駅前':'いさはやえきまえ','藤棚ターミナル':'ふじだなターミナル','貝津バスセンター':'かいづバスセンター'}[n]||readName(n));
 const cityVia=[
  ['藤棚ターミナル','貝津バスセンター','大村駅南'], ['大村駅南','貝津バスセンター','藤棚ターミナル'],
  ['藤棚ターミナル','貝津バスセンター'], ['貝津バスセンター','藤棚ターミナル'],
@@ -418,7 +418,14 @@ $('clear').onclick=()=>{inputs.forEach(input=>input.value='');inputs[0].focus();
 $('focus').onclick=()=>{document.body.classList.add('focus');$('exit').hidden=false;$('exit').focus();};$('exit').onclick=()=>{document.body.classList.remove('focus');$('exit').hidden=true;$('focus').focus();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exit').hidden)$('exit').click();});
 for(const number of [...new Set(routes.map(rt=>rt[7]))].sort((a,b)=>a-b)){
  const group=document.createElement('optgroup');group.label=number+'番系統';
- routes.forEach((rt,i)=>{if(rt[7]===number)group.append(new Option(rt[0]+'｜'+rt[1],String(i)));});
+ const options=routes.map((rt,i)=>[rt,i]).filter(([rt])=>rt[7]===number);
+ const shuttleStart=rt=>isKeneiExpress(rt)&&[23,24].includes(rt[7])?({'長崎駅前東口':1,'長崎県庁前':2}[rt[2][0]]||3):0;
+ if([23,24].includes(number))options.sort(([a],[b])=>(shuttleStart(a)||4)-(shuttleStart(b)||4));
+ for(const [rt,i] of options){
+  const split=shuttleStart(rt);
+  const label=split===1||split===2?rt[2][0]+'発｜'+rt[0]+'｜'+rt[1].split(' → ')[1]:rt[0]+'｜'+rt[1];
+  group.append(new Option(label,String(i)));
+ }
  $('route').append(group);
 }
 $('route').value=String(route);
