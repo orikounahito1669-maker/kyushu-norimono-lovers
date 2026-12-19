@@ -65,7 +65,7 @@
  </div>
 </div>
 <p id=script class=talk></p><p id=status class=muted role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div>
-<p class=muted>扉を開けると行先案内、閉めると発車の注意放送。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
+<p class=muted>扉を開けると行先案内、閉めると発車の注意放送。行先案内では、この便の前方に残っている主な経由地だけを読み上げます。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
 </main><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js?v=20261219-v4-full"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js?v=20261219-v4-full"></script><script>
@@ -102,6 +102,17 @@ const read={ [jp]:'ピータウンにじゅういち','草津':'くさつ','渋�
 const say=n=>read[n]||n;
 const nightNumbers={'群馬・東京〜長崎線':28,'あじさい号':36,'グリーンライナー':79,'つばき号':96};
 const nightNumber=x=>nightNumbers[x.line];
+const nightVia={
+ '群馬・東京〜長崎線':['東京駅','高崎駅','長崎駅前','長崎新地'],
+ 'あじさい号':['栄','長崎駅前','長崎新地'],
+ 'グリーンライナー':['岐阜','岐阜中央BT','長崎駅前','新地ターミナル'],
+ 'つばき号':['広島バスセンター','徳山駅前','長崎駅前']
+};
+function boardingDestination(){
+ const stations=bus.stops, end=stations.at(-1);
+ const via=stations.slice(i+1,-1).filter(stop=>nightVia[bus.line]?.includes(stop.name));
+ return (via.length?via.map(stop=>say(stop.name)).join('、')+'経由、':'')+say(end.name)+'ゆき';
+}
 const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0;
 const dep='動きますのでご注意下さい';
 const doorWarning='動きますのでご注意下さい';
@@ -128,8 +139,8 @@ function fullGuide(){
 function script(scene){
  const stops=bus.stops,x=stops[i],end=stops.at(-1),endRead=say(end.name),n=say(x.name);
  if(scene==='boarding'){
-  if(x.access===D)return 'こちらは、'+n+'です。この停留所では、お降りのお客様のみご利用いただけます。';
-  let s='ご乗車ありがとうございます。このバスは、'+bus.line+'、'+endRead+'ゆきです。指定のお席をご確認のうえ、ご乗車ください。';
+  if(x.access===D)return 'こちらは、'+n+'です。'+(x===end?'このバスは終点です。':'このバスは、'+boardingDestination()+'です。')+'この停留所では、お降りのお客様のみご利用いただけます。';
+  let s='ご乗車ありがとうございます。このバスは、'+bus.line+'、'+boardingDestination()+'です。指定のお席をご確認のうえ、ご乗車ください。';
   if(x.access===B)s+='途中乗降ができる東京から草津の区間は、現金、ピーカード、トゥーカでお支払いいただけます。イルカはご利用いただけません。';
   if(bus.noIC)s+='この路線では、アイシーカードはご利用いただけません。';
   return s;
