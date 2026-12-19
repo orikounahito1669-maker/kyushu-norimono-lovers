@@ -254,6 +254,27 @@ const cityVia=[
  ['藤棚ターミナル','貝津バスセンター'], ['貝津バスセンター','藤棚ターミナル'],
  [], [], ['新地ターミナル'], ['日見バイパス'], ['旧トンネル'], ['日見峠']
 ];
+// Only route-specific landmarks already represented by this pattern may be spoken.
+const publicVia={14:['長崎駅前','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],29:['諫早インター','別府北浜']};
+function serviceDestination(rt){
+ const stop=rows.indexOf(hub);
+ return rt[0]==='普通乗換'&&stop>=0&&current<stop?hub:rows.at(-1);
+}
+function serviceKind(rt){
+ const name={'スーパーNS':'スーパーノンストップ','日見BP':'','旧トンネル':'','日見峠':'','びわ木場経由':'','普通乗換':'普通','普通直通':'普通'}[rt[0]]??rt[0];
+ return name?name+'、':'';
+}
+function remainingVia(rt,dest){
+ const viaRows=(rows.indexOf(dest,current+1)>=0?rows.slice(current+1,rows.indexOf(dest,current+1)):[]);
+ const markers=rt[3]==='ki'?[['びわ木場','びわこば']]:
+ rt[0]==='日見BP'?[['奥山','日見バイパス']]:
+ rt[0]==='旧トンネル'?[['西トンネル口','旧トンネル']]:
+ rt[0]==='日見峠'?[['日見峠','日見峠']]:
+ ((isPublicCoach(rt)?publicVia[rt[7]]:cityVia[route])||[]).map(n=>[n,spokenStop(n)]);
+ const ordered=viaRows.flatMap(n=>markers.filter(m=>m[0]===n).map(m=>m[1]));
+ const pending=[...new Set(ordered)];
+ return pending.length?pending.join('、')+'経由、':'';
+}
 function intercitySummary(rt,n){
  const here=spokenStop(n), dest=spokenStop(rows.at(-1)), transfer=rt[0]==='普通乗換';
  const boardingOnly=rt[5]?.includes(n), alightingOnly=rt[6]?.includes(n);
@@ -261,9 +282,9 @@ function intercitySummary(rt,n){
  const body=[];
  if(current===0){
   body.push('ペン鉄バスをご利用いただき、ありがとうございます。','系統番号、'+rt[7]+'。');
-  const via=(cityVia[route]||rows.slice(1,-1)).map(spokenStop);
-  if(transfer)body.push(kind+'、'+spokenStop(hub)+'ゆきです。'+dest+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。');
-  else body.push(kind+'、'+(via.length&&rt[0]!=='日見BP'&&rt[0]!=='旧トンネル'&&rt[0]!=='日見峠'?via.join('、')+'経由、':'')+dest+'ゆきです。');
+  const serviceEnd=serviceDestination(rt);
+  body.push(serviceKind(rt)+remainingVia(rt,serviceEnd)+spokenStop(serviceEnd)+'ゆきです。');
+  if(transfer&&serviceEnd===hub)body.push(dest+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。');
  }else if(current===rows.length-1){
   body.push('まもなく終点、'+here+'。'+here+'です。', 'お忘れ物にお気をつけてお降りください。ご乗車ありがとうございました。');
  }else if(transfer&&n===hub){
@@ -282,13 +303,13 @@ function summary(){const rt=routes[route],n=rows[current],body=[];
  if(!rt)return current===0?'停留所リストの先頭、'+readName(n)+'です。':(current===rows.length-1?'停留所リストの最後は、':'次は、')+readName(n)+'です。';
  if(isPublicCoach(rt)){
   const here=spokenStop(n), dest=spokenStop(rows.at(-1));
-  if(current===0)return 'ご乗車ありがとうございます。'+(rt[7]!=null?'系統番号、'+rt[7]+'。':'')+rt[0]+'、'+dest+'ゆきです。次は、'+spokenStop(rows[1])+'です。';
+  if(current===0)return 'ご乗車ありがとうございます。'+(rt[7]!=null?'系統番号、'+rt[7]+'。':'')+serviceKind(rt)+remainingVia(rt,rows.at(-1))+dest+'ゆきです。次は、'+spokenStop(rows[1])+'です。';
   if(current===rows.length-1)return 'まもなく終点、'+here+'です。お忘れ物のないようお降りください。ご乗車ありがとうございました。';
   return '次は、'+here+'、'+here+'です。'+(isKeneiExpress(rt)?'お降りのかたは、ボタンでお知らせください。':'');
  }
  if(isIntercity(rt))return intercitySummary(rt,n);
  const dest=readName(rows.at(-1)),kind=rt[0]==='スーパーNS'?'スーパーノンストップ':rt[0]==='木1'?'きいち':rt[0];
- if(current===0)body.push('ご乗車ありがとうございます。','系統番号、'+rt[7]+'。',kind+'、'+dest+'ゆきです。');
+ if(current===0)body.push('ご乗車ありがとうございます。','系統番号、'+rt[7]+'。',serviceKind(rt)+remainingVia(rt,rows.at(-1))+dest+'ゆきです。');
  else body.push((current===rows.length-1?'まもなく終点、':'次は、')+readName(n)+'、'+readName(n)+'です。');
  if(rt[5]?.includes(n))body.push('この停留所は、ご乗車のみのお取り扱いです。');
  if(rt[6]?.includes(n))body.push('この停留所は、お降りのみのお取り扱いです。');
@@ -307,22 +328,19 @@ function boardingInfo(){
 }
 function doorDestination(){
  const rt=routes[route];if(!rt)return '';
- const n=rows.at(-1);
- if(isPublicCoach(rt))return 'このバスは、'+rt[0]+'、'+spokenStop(n)+'ゆきです。';
- if(rt[3]==='localvideo')return 'このバスは、あば、おおたお経由、たがみゆきです。';
- if(rt[3]==='ki')return 'このバスは、びわこば経由、'+spokenStop(n)+'ゆきです。';
- if(rt[0]==='普通乗換'&&current<rows.indexOf(hub))return 'このバスは、'+spokenStop(hub)+'ゆきです。'+spokenStop(n)+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。';
- const kind={'スーパーNS':'スーパーノンストップ','日見BP':'日見バイパス経由','旧トンネル':'旧トンネル経由','日見峠':'日見峠経由','普通乗換':'普通','普通直通':'普通'}[rt[0]]||rt[0];
- return 'このバスは、'+kind+'、'+(rt[0]==='スーパーNS'?'しんちターミナル経由、':'')+spokenStop(n)+'ゆきです。';
+ const dest=serviceDestination(rt);
+ let result='このバスは、'+serviceKind(rt)+remainingVia(rt,dest)+spokenStop(dest)+'ゆきです。';
+ if(rt[0]==='普通乗換'&&dest===hub)result+=spokenStop(rows.at(-1))+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。';
+ return result;
 }
 function confirmation(){
  const rt=routes[route];
  if(!rt||deadhead)return '';
  
- const type={'スーパーNS':'スーパーノンストップ','日見BP':'日見バイパス経由'}[rt[0]]||rt[0];
- const routeName='系統番号、'+rt[7]+'。'+type+'。';
- const dest=rt[0]==='普通乗換'&&rows.includes(hub)?hub:rows.at(-1);
- return '系統確認。'+routeName+spokenStop(dest)+'行きです。';
+ const type=serviceKind(rt).replace(/、$/,'');
+ const routeName='系統番号、'+rt[7]+'。'+(type?type+'。':'');
+ const dest=serviceDestination(rt);
+ return '系統確認。'+routeName+remainingVia(rt,dest)+spokenStop(dest)+'行きです。';
 }
 function serviceMessage(){return deadhead?'':summary();}
 function announceRouteSelection(){
