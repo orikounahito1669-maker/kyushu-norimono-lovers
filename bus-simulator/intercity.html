@@ -77,7 +77,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
 <p class=hint id=routeConfirmation role=status aria-live=polite hidden></p>
 <p class=hint id=counter></p>
-<p class=hint id=timed></p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id="jointAirportSources" class="hint" hidden>設定14は出島道路経由の共同運行を参考にしています。このシミュレーターでは同じ停留所順の便を方向ごとに1つにまとめています。参考：<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バス</a>・<a href="https://www.nagasaki-bus.co.jp/airportliner/">長崎バス</a>。</p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声はVOICEVOXで再生します。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul><p class=hint>長崎県営バスの高速シャトル・空港リムジンは<a href="https://www.keneibus.jp/local/OpenData/" target="_blank" rel="noopener noreferrer">長崎県交通局の公開データ（GTFS準拠）</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）の停留所順を加工して使用。実際の運賃・時刻は案内していません。</p><p class=hint>停留所順の参照：長崎県営バスの<a href="https://www.keneibus.jp/highway/kitakyu/">出島号</a>・<a href="https://www.keneibus.jp/highway/kumamoto/">りんどう号</a>・<a href="https://www.keneibus.jp/highway/oita/">サンライト号</a>・<a href="https://www.keneibus.jp/highway/sasebo/">佐世保線</a>、長崎バスの<a href="https://www.nagasaki-bus.co.jp/airportliner/">エアポートライナー</a>。掲載は一部の運行パターンです。</p></details><p class=hint>非公式のシミュレーターです。架空の路線を含みます。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
+<p class=hint id=timed></p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id="jointAirportSources" class="hint" hidden>設定14は出島道路経由の共同運行を参考にしています。このシミュレーターでは同じ停留所順の便を方向ごとに1つにまとめています。参考：<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バス</a>・<a href="https://www.nagasaki-bus.co.jp/airportliner/">長崎バス</a>。</p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声はVOICEVOXで再生します。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul><p class=hint>長崎県営バスの高速シャトル・空港リムジンは<a href="https://www.keneibus.jp/local/OpenData/" target="_blank" rel="noopener noreferrer">長崎県交通局の公開データ（GTFS準拠）</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）の停留所順を加工して使用。運賃は公式資料で確認できた大人普通片道のみ表示します。IC割・WEB割・時刻は案内していません。</p><p class=hint>停留所順の参照：長崎県営バスの<a href="https://www.keneibus.jp/highway/kitakyu/">出島号</a>・<a href="https://www.keneibus.jp/highway/kumamoto/">りんどう号</a>・<a href="https://www.keneibus.jp/highway/oita/">サンライト号</a>・<a href="https://www.keneibus.jp/highway/sasebo/">佐世保線</a>、長崎バスの<a href="https://www.nagasaki-bus.co.jp/airportliner/">エアポートライナー</a>。掲載は一部の運行パターンです。</p></details><p class=hint>非公式のシミュレーターです。架空の路線を含みます。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
 </section>
 <section class="controls busdoors" aria-labelledby="doorTitle"><div class="doorheading"><div><p class="doorCaption">DRIVER CONSOLE</p><h2 id="doorTitle">ペン鉄カラー車｜前方2枚折戸・放送チャイム</h2></div><span id="doorIndicator" class="doorIndicator">トップドア 閉</span></div><div class=aceCoach>
 <svg id="pentetsuCoach20261219" viewBox="0 0 700 214" role="img" aria-labelledby="coachName" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +206,28 @@ function amount(a,b,kind){if(a===b)return null;if(kind==='ki'){return a===jp?P.k
  return null;
 }
 function boardsAt(n){return !routes[route]?.[6]?.includes(n);}
-function stopFare(i){const rt=routes[route];if(!rt)return demo(current,i);if(isPublicCoach(rt))return null;if(i>=current||!boardsAt(rows[i])||rt[5]?.includes(rows[current]))return null;return amount(rows[i],rows[current],rt[3]);}
+// Adult ordinary one-way fares; directions and intermediate unknowns stay distinct.
+const samePair=(a,b,left,right)=>(left.includes(a)&&right.includes(b))||(left.includes(b)&&right.includes(a));
+function publishedFare(rt,a,b){
+ const number=rt[7],station=['長崎駅前','長崎駅前（ターミナル）'];
+ const airport=['長崎空港'];
+ if(number===14&&rt[3]==='keneiExpress'&&((a==='長崎空港')!==(b==='長崎空港')))return 1400;
+ if(number===22&&rt[3]==='keneiExpress'&&samePair(a,b,station,airport))return 1400;
+ if(rt[3]!=='officialHighway')return null;
+ const prices={
+  18:[['砂津','小倉駅前'],4100],
+  19:[['熊本桜町バスターミナル'],4200],
+  21:[['佐世保バスセンター','佐世保駅前'],1800],
+  29:[['別府北浜','要町','中央通り（大分）','大分新川'],5430]
+ };
+ if(number===18&&samePair(a,b,[...station,'原爆資料館','昭和町'],['若宮インター','直方PA']))return 3520;
+ if(number===18&&samePair(a,b,[...station,'原爆資料館','昭和町'],['千代ニュータウン','黒崎IC引野口']))return 3850;
+ if(number===18&&samePair(a,b,[...station,'原爆資料館','昭和町'],['三萩野','平和通り','小倉駅前','砂津']))return 4100;
+ if(number===29&&samePair(a,b,[...station,'昭和町'],prices[29][0]))return 5430;
+ const entry=prices[number];
+ return entry&&samePair(a,b,station,entry[0])?entry[1]:null;
+}
+function stopFare(i){const rt=routes[route];if(!rt)return demo(current,i);if(i>=current||!boardsAt(rows[i])||rt[5]?.includes(rows[current]))return null;if(isPublicCoach(rt))return publishedFare(rt,rows[i],rows[current]);return amount(rows[i],rows[current],rt[3]);}
 function timing(n){if(!trip)return '';const ix=P.is.indexOf(n);
  if(route===1)return at(trip,omOffsets[rev(P.om).indexOf(n)]);
  if(route===2)return at(trip,isOut[ix]);if(route===3)return at(trip,isIn[rev(P.is).indexOf(n)]);
@@ -346,7 +367,7 @@ function render(){
  }
  $('trip').disabled=!(routes[route]?.[4]?.length);
  if($('urbanRight').dataset.mode==='deadhead')boardSignal('route');
- const name=rows[current],rt=routes[route];$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=current===0?'始発':current===rows.length-1?'終点':'次は';const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isPublicCoach(rt)?'運賃未設定':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
+ const name=rows[current],rt=routes[route];$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=current===0?'始発':current===rows.length-1?'終点':'次は';const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isPublicCoach(rt)?'大人・普通片道／未確認の区間は「—」':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
 fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;cells[i].textContent=v===null?'—':String(v);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?'資料の時刻：'+tt:'';const city=isIntercity(rt);$('speechText').textContent=serviceMessage();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
 function move(i,preserveSpeech=false){if(deadhead||i<0||i>=rows.length)return;if(!preserveSpeech)$('silence').click();current=i;$('saveState').textContent='';$('find').value='';render();}
 function persist(){try{localStorage.setItem(key,JSON.stringify(overrides));return true}catch{return false}}
