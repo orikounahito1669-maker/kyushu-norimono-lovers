@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="ペン鉄高速カラーのハイデッカー">
+ <defs>
+  <path id="nightShell" d="M28 162L37 72Q41 48 63 34Q97 17 168 18L586 36Q614 37 620 58L624 164Q624 186 600 188L60 196Q25 195 28 162Z"/>
+  <clipPath id="nightClip"><use href="#nightShell"/></clipPath>
+  <linearGradient id="nightPaint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d8f9fb"/><stop offset=".43" stop-color="#76d3d7"/><stop offset="1" stop-color="#e6ef88"/></linearGradient>
+  <linearGradient id="nightGlass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#73919f"/><stop offset=".55" stop-color="#405b67"/><stop offset="1" stop-color="#172832"/></linearGradient>
+  <linearGradient id="nightSideGlass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#3c535e"/><stop offset="1" stop-color="#15232c"/></linearGradient>
+ </defs>
+ <ellipse cx="327" cy="197" rx="303" ry="10" fill="#080e17" opacity=".72"/>
+ <use id="coachBody" href="#nightShell" fill="url(#nightPaint)" stroke="#0c1a24" stroke-width="3"/>
+ <g clip-path="url(#nightClip)">
+  <path class="nightRoofBand" d="M34 47Q79 21 166 19L621 37V45L170 29Q76 28 34 57Z" fill="#12b2d1"/>
+  <path d="M37 70Q50 49 104 42L163 39L160 126Q150 145 130 146L29 148Z" fill="#121f28"/>
+  <path d="M42 71Q57 54 106 48L152 46L149 117Q143 129 125 130L34 132Z" fill="url(#nightGlass)"/>
+  <path d="M51 80Q70 66 143 57" fill="none" stroke="#b3d7de" stroke-width="2" opacity=".40"/>
+  <path d="M50 127L104 116M82 129L130 114" fill="none" stroke="#101e25" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M166 39L609 53 616 114 173 105Q156 89 166 39Z" fill="#17272f"/>
+  <path d="M220 51L600 62 606 107 219 98Z" fill="url(#nightSideGlass)"/>
+  <path d="M254 51V104M308 53V105M361 55V107M414 57V109M466 58V110M519 60V111M570 61V112" stroke="#14242b" stroke-width="4"/>
+  <path d="M222 58L596 69" stroke="#79929b" stroke-width="3" opacity=".4"/>
+  <path d="M175 45L212 46 208 159 168 159Z" fill="#12222d"/>
+  <path d="M150 115Q156 152 207 153L616 149V165L200 166Q140 165 126 138Z" fill="#dfeab0" opacity=".55"/>
+  <path d="M154 149Q225 177 343 163T618 128L623 143Q504 163 376 173T147 164Z" fill="#24bbd5" opacity=".88"/>
+  <path d="M154 155Q225 175 352 164T616 135" fill="none" stroke="#fbfbdd" stroke-width="3"/>
+  <path d="M32 154Q86 162 153 144L159 152Q108 173 30 163Z" fill="#22434e"/>
+  <path d="M33 168L68 172 72 179 33 178ZM107 173L143 164 143 173 112 181Z" fill="#f3f6dd"/>
+  <path d="M33 183Q86 192 147 178" stroke="#a5c55c" stroke-width="4" fill="none"/>
+  <path d="M587 157h25m-25 6h25m-23 6h22" fill="none" stroke="#436a57" stroke-width="2"/>
+  <text id="coachName" x="369" y="139" text-anchor="middle" fill="#224752" font-size="16" font-weight="700" letter-spacing="2" font-family="sans-serif">PENGIN HIGHWAY</text>
+  <rect x="62" y="142" width="55" height="13" rx="3" fill="#12242a"/>
+  <text x="89" y="151.5" text-anchor="middle" fill="#ffd56e" font-size="8" font-family="sans-serif" font-weight="700">高速</text>
+ </g>
+ <g fill="#0e1a23" stroke="#09131b" stroke-width="3"><circle cx="238" cy="176" r="25"/><circle cx="552" cy="174" r="25"/></g>
+ <g fill="#a2b3ba" stroke="#566a74" stroke-width="3"><circle cx="238" cy="176" r="12"/><circle cx="552" cy="174" r="12"/></g>
+ <path d="M43 60L28 64V78M150 43L164 35 171 45" fill="none" stroke="#12222c" stroke-width="4" stroke-linecap="round"/>
+</svg>
