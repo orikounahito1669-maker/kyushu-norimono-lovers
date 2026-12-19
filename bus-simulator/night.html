@@ -36,7 +36,16 @@
 .seatCabin .serviceSpot{overflow-wrap:anywhere}.seatCabin .deckGap{grid-column:span 2;min-height:1.2rem;border-radius:4px;background:#16273e}
 .seatCabin .seatAisle{grid-column:1/-1;height:.32rem;border-top:1px dashed #94acc9;align-self:center}
 @media(max-width:390px){.seatReference{padding:.48rem}.seatCabin{padding:.2rem}.seatCabin .fixture{letter-spacing:-.035em}}
-.coachPanel{background:linear-gradient(#182b35 0 54%,#f2f5f7 54%);transform-origin:center}.coachPanel b:first-child{height:45%;margin:5% 8%;border-radius:5px 5px 2px 2px}.coachPanel b:nth-child(2){height:24%;margin:13% 9% 0;clip-path:polygon(0 0,100% 0,76% 78%,0 100%)}.coachSteps{inset:45% 3% 0;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.coachScene.open .coachPanel{animation:selegaOpen .85s ease-in-out both}@keyframes selegaOpen{0%{transform:none}30%{transform:translateX(-8%) translateY(4%) scale(1.07) rotateY(15deg)}100%{transform:translateX(-105%) translateY(4%) scale(1.05) rotateY(8deg)}}@media(prefers-reduced-motion:reduce){.coachScene.open .coachPanel{animation:none}}.greenCoach #coachBody{fill:#9fde8c}.greenCoach .nightRoofBand{fill:#57bc63}.greenCoach #coachName{fill:#235c38}.greenCoach .nightAjisaiDetail{display:none}.nightLCD.board{gap:0}.nightLCD .LCDPane{border:0;border-radius:0;background:transparent}.nightLCD .LCDPane+ .LCDPane{border-left:1px solid #356286}.coachScene.ajisaiScene .coachPanel{background:linear-gradient(#1c303b 0 55%,#77cbd2 55% 77%,#dfea8a 77%)}.coachScene.ajisaiScene.greenCoach .coachPanel{background:linear-gradient(#1c303b 0 55%,#9fde8c 55%)}.coachScene .coachPanel b:nth-child(2){display:none}</style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
+.coachPanel{background:linear-gradient(#182b35 0 54%,#f2f5f7 54%);transform-origin:center}.coachPanel b:first-child{height:45%;margin:5% 8%;border-radius:5px 5px 2px 2px}.coachPanel b:nth-child(2){height:24%;margin:13% 9% 0;clip-path:polygon(0 0,100% 0,76% 78%,0 100%)}.coachSteps{inset:45% 3% 0;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.coachScene.open .coachPanel{animation:selegaOpen .85s ease-in-out both}@keyframes selegaOpen{0%{transform:none}30%{transform:translateX(-8%) translateY(4%) scale(1.07) rotateY(15deg)}100%{transform:translateX(-105%) translateY(4%) scale(1.05) rotateY(8deg)}}@media(prefers-reduced-motion:reduce){.coachScene.open .coachPanel{animation:none}}.greenCoach #coachBody{fill:#9fde8c}.greenCoach .nightRoofBand{fill:#57bc63}.greenCoach #coachName{fill:#235c38}.greenCoach .nightAjisaiDetail{display:none}.nightLCD.board{gap:0}.nightLCD .LCDPane{border:0;border-radius:0;background:transparent}.nightLCD .LCDPane+ .LCDPane{border-left:1px solid #356286}.coachScene.ajisaiScene .coachPanel{background:linear-gradient(#1c303b 0 55%,#77cbd2 55% 77%,#dfea8a 77%)}.coachScene.ajisaiScene.greenCoach .coachPanel{background:linear-gradient(#1c303b 0 55%,#9fde8c 55%)}.coachScene .coachPanel b:nth-child(2){display:none}
+.coachVisual{position:relative}
+.coachScene .coachDoor{left:26.15%;top:20.5%;width:7.05%;height:52.8%;border:1px solid #0c161f;border-radius:7% 10% 4% 4%;background:linear-gradient(120deg,#405763,#06131c 75%);perspective:270px}
+.coachScene .coachSteps{inset:53% 7% 3%;border-radius:4px;background:repeating-linear-gradient(164deg,#111b24 0 14%,#395765 15% 24%,#e0c978 25% 29%,#587381 30% 35%);box-shadow:inset 0 4px 8px #101e24}
+.coachScene .coachPanel{transform-origin:95% center;inset:0;border:0;border-radius:0;background:none!important;box-shadow:none;transition:transform .85s cubic-bezier(.42,0,.23,1),filter .85s ease}
+.coachPanel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #041019aa)}
+.coachScene.open .coachPanel{animation:none;transform:perspective(260px) rotateY(-76deg);filter:brightness(1.15);box-shadow:none}
+.coachPanel .swingPaint{fill:#77cbd2}.coachPanel .swingStripe{fill:#dfea8a}.greenCoach .swingPaint{fill:#9fde8c}.greenCoach .swingStripe{fill:#57bc63}
+@media(prefers-reduced-motion:reduce){.coachScene .coachPanel{transition:none}}
+</style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
 <section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
 <section class="board nightLCD" aria-label="1面運賃表示器">
@@ -45,8 +54,19 @@
 </section>
 <section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
 <figure class="coachScene ajisaiScene" id=coachScene aria-label="ペン鉄高速カラーの夜行車と前扉">
- <img class="coachArt" id="sharedHighwayCoach" src="./assets/pentetsu-highway-coach.svg" width="640" height="220" alt="ペン鉄高速カラーの共通車両">
- <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel><b></b><b></b><i></i></div></div>
+ <div class=coachVisual><img class="coachArt" id="sharedHighwayCoach" src="./assets/pentetsu-highway-coach.svg" width="640" height="220" alt="ペン鉄高速カラーの共通車両">
+ <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel>
+  <svg viewBox="0 0 60 150" preserveAspectRatio="none" focusable="false">
+   <defs><linearGradient id="nightDoorGlass" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#527281"/><stop offset="1" stop-color="#152a35"/></linearGradient></defs>
+   <path class="swingPaint" d="M4 9Q4 3 10 3H49Q56 3 56 11V143Q56 148 50 148H8Q4 148 4 142Z" stroke="#152631" stroke-width="3"/>
+   <path class="swingStripe" d="M6 125H54V142Q54 146 49 146H10Q6 146 6 141Z"/>
+   <path d="M6 10Q6 5 12 5H49Q54 5 54 11V83H6Z" fill="#263b45"/>
+   <rect x="10" y="10" width="40" height="68" rx="7" fill="url(#nightDoorGlass)" stroke="#111e27" stroke-width="2.4"/>
+   <path d="M12 94Q12 89 18 89H43Q49 89 48 95L39 116Q37 120 32 121L17 125Q12 126 12 121Z" fill="url(#nightDoorGlass)" stroke="#1a303c" stroke-width="2.4"/>
+   <path d="M16 23Q21 16 42 17M17 98H39" fill="none" stroke="#acd2dc" stroke-width="1.8" opacity=".64" stroke-linecap="round"/>
+   <path d="M46 85h5" stroke="#192b36" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+ </div></div></div>
  <figcaption><span id=coachState>前扉：閉</span><span id=coachName></span><span class=ajisaiBadge id=coachModel>日野セレガ｜LKG-RU1ESBA</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
 <div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>始発放送</button><button id=stopVoice type=button>放送停止</button></div>
