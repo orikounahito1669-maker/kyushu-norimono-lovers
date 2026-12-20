@@ -314,9 +314,8 @@ for(const plan of [{"rows":["諫早駅前","大村ターミナル","長崎空港
  const rt=['空港特急','長崎空港線｜'+plan.rows[0]+' → '+plan.rows.at(-1),plan.rows,'airportLimited',[],[],[plan.rows.at(-1)],10];
  airportCoachPlans.set(rt,plan);routes.push(rt);
 }
-// Reuse the existing Omura local corridor from Furumachi through the fire academy.
-const omuraLocalPath=[...airportCoachPlans.values()].find(plan=>plan.path.indexOf('古町')<plan.path.indexOf('消防学校前')&&plan.path.includes('古町')).path;
-const furumachiAirportStops=['古町ターミナル',...omuraLocalPath.slice(omuraLocalPath.indexOf('古町')+1,omuraLocalPath.indexOf('消防学校前')+1),'サンスパ大村','長崎空港'];
+// The six stops of the approved Furumachi airport route, in airport-bound order.
+const furumachiAirportStops=['古町ターミナル','大村駅前','大村ターミナル','消防学校前','サンスパ大村','長崎空港'];
 for(const path of [furumachiAirportStops,rev(furumachiAirportStops)]){
  routes.push(['都市間','長崎空港線｜'+path[0]+' → '+path.at(-1),path,'furumachiAirport',[],[],[path.at(-1)],4]);
 }
@@ -426,7 +425,7 @@ const cityVia=[
  [], [], ['新地ターミナル'], ['日見バイパス'], ['旧トンネル'], ['日見峠']
 ];
 // Only route-specific landmarks already represented by this pattern may be spoken.
-const publicVia={4:['消防学校前','サンスパ大村'],10:['大村ターミナル'],14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
+const publicVia={4:['大村ターミナル','消防学校前','サンスパ大村'],10:['大村ターミナル'],14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
 function serviceDestination(rt){
  const stop=rows.indexOf(hub);
  return rt[0]==='普通乗換'&&stop>=0&&current<stop?hub:rows.at(-1);
@@ -917,7 +916,7 @@ function renderNewAirport(rt){
  $('airportCoachDetails').hidden=!plan;
  $('furumachiLocalLink').hidden=!furumachi;
  $('fictionalAirportNote').hidden=!plan&&!furumachi;
- $('fictionalAirportNote').textContent=furumachi?'ペン鉄の架空の都市間空港線です。大村古町方面の停留所・消防学校前・サンスパ大村に停車します。運賃・時刻は未設定です。':plan?'ペン鉄の架空の特急便です。表示運賃は10番各停の同一区間を使用しています。':'';
+ $('fictionalAirportNote').textContent=furumachi?'ペン鉄の架空の都市間空港線です。大村駅前・大村ターミナル・消防学校前・サンスパ大村に停車します。運賃・時刻は未設定です。':plan?'ペン鉄の架空の特急便です。表示運賃は10番各停の同一区間を使用しています。':'';
  if(!plan)return;
  if(renderedAirportCoach!==rt){
   $('airportCoachStops').replaceChildren(...plan.path.map(name=>{
