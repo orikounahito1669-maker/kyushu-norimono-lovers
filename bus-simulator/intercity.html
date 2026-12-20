@@ -111,6 +111,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 .coachRoutePad{width:min(100%,347px);box-sizing:border-box;margin:0 auto 12px;padding:10px;background:#202728;border:2px solid #111717;border-radius:10px;box-shadow:inset 0 1px 0 #515859;color:#ecf1eb}.coachPadLCD{min-height:75px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;align-items:center;box-sizing:border-box;padding:8px;margin-bottom:9px;border:3px inset #344332;border-radius:4px;background:#a9c58a;color:#1d3116;font-family:ui-monospace,Menlo,monospace;line-height:1.25}.coachPadLCD strong{font-size:1.2rem;white-space:nowrap}.coachPadLCD span{font-size:.88rem;overflow-wrap:anywhere}.coachPadLCD small{grid-column:1/-1;font-size:.72rem;line-height:1.25}.coachPadDigits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.coachPadActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}.coachRoutePad button{min-height:44px;min-width:0;margin:0;padding:4px 2px;font:700 1rem/1.1 system-ui,sans-serif;background:#454d4e;color:#fff;border:1px solid #111b1c;border-bottom-width:3px;border-radius:4px;touch-action:manipulation}.coachRoutePad .coachPadCorrect{background:#8a2829}.coachRoutePad .coachPadConfirm{background:#286344}.coachRoutePad button:focus-visible,.coachRoutePad:focus-visible{outline:2px solid #b4dea2;outline-offset:2px}
 .board .urbanLeft,.board .urbanRight,.board .urbanRight[data-mode=depart],.board .urbanRight[data-mode=deadhead]{background:#050505;color:#fff}.board .urbanLeft{border-left:6px solid #a6d7fa;text-align:center;position:relative}.board .stop{color:#fff;text-align:center;font-size:clamp(1.45rem,5.3vw,4.8rem);line-height:1.17}.board .strip{background:#a6d7fa;color:#09203c}.board .strip .notice{color:#30394c}.board .number{background:#112846;color:#fff}.board .cell{background:#050505}.board .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.board .grid::before,.board .grid::after{display:none}.board .cell:nth-child(n){grid-column:auto;border-left:0;border-right:1px solid #477cb0}.board .cell:nth-child(4n){border-right:0}.board .urbanWarning span{color:#fff}.board .urbanWarning svg{color:#ffe066}.coachTripClock{margin:.26rem 0 0;color:#a6d7fa;font-size:clamp(.66rem,1.7vw,.92rem);font-weight:750}.coachLCDGuide{text-align:center;padding:.15rem;color:#fff}.coachLCDGuide strong{display:block;font-size:clamp(.75rem,2.2vw,1.35rem);line-height:1.17}.coachLCDGuide svg{width:clamp(25px,9vw,77px);height:auto;display:block;margin:0 auto 2px}.coachLCDGuide ul{list-style:none;margin:.15rem 0 0;padding:0;text-align:left;font-size:clamp(.6rem,1.7vw,.91rem);line-height:1.2}.coachLCDGuide li+li{margin-top:4px}.coachLCDGuide li span{color:#ffe066;font-weight:800}.coachLCDGuide p{color:#ffe066;font-weight:800;font-size:clamp(.85rem,2.5vw,1.45rem);margin:.18rem 0}.coachBeltPath{stroke-dasharray:57;animation:coachFastenBelt 1.75s ease-in-out both}.coachBeltBuckle{transform-box:fill-box;transform-origin:center;animation:coachBuckleSnap 1.75s ease-out both}@keyframes coachFastenBelt{0%,12%{stroke-dashoffset:57}65%,100%{stroke-dashoffset:0}}@keyframes coachBuckleSnap{0%,63%{opacity:0;transform:scale(.7)}75%{opacity:1;transform:scale(1.16)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.coachBeltPath,.coachBeltBuckle,.board .urbanRight[data-mode=depart] .urbanWarning svg{animation:none}}
 .board .grid[data-start]{grid-template-columns:1fr}.board .grid[data-start] .cell:not(:first-child){display:none}.board .grid[data-start] .cell:first-child{min-height:clamp(88px,16vw,174px);border:0}.board .grid[data-start] .number{font-size:clamp(2rem,6vw,5rem);font-weight:850}.board .grid[data-start] .value{visibility:hidden}.board .urbanUpcoming li{position:relative;padding:.15rem 1.2rem .15rem 1rem;background:#050505;border:1px solid #303238;color:#fff}.board .urbanUpcoming li.coachStopCurrent{color:#ffe066;font-weight:850}.board .urbanUpcoming li.coachStopCurrent::before,.board .urbanUpcoming li.coachStopPending::before{content:"";position:absolute;left:.35rem;top:50%;width:.34rem;height:.34rem;background:#a6d7fa;transform:translateY(-50%)}.board .urbanUpcoming li.coachStopPending::after{content:"↓";position:absolute;right:.35rem;top:50%;transform:translateY(-50%);color:#ffe066}#coachLCDBoardingThanks{overflow:hidden;white-space:nowrap;border-block:1px solid #ffe066;color:#8beafa;font-size:clamp(.58rem,1.65vw,.93rem);font-weight:800;margin-top:.17rem}#coachLCDBoardingThanks span{display:inline-block;animation:coachFareWelcome 8s linear infinite}@keyframes coachFareWelcome{0%{transform:translateX(70%)}35%,60%{transform:translateX(0)}100%{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){#coachLCDBoardingThanks span{animation:none;white-space:normal}}
+.board .urbanRight[data-next-call] .coachStopCurrent{animation:coachNextCue .45s ease-out both}@keyframes coachNextCue{from{opacity:.6}to{opacity:1}}@media(prefers-reduced-motion:reduce){.board .urbanRight[data-next-call] .coachStopCurrent{animation:none}}
 </style>
 <main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><h1 id=coachModeTitle>ペン鉄｜都市間・特急バス</h1><span class=tag>シミュレーター</span></header><nav class=busNav aria-label="バスの種類"><a id=coachLocalMode href="intercity.html" aria-current=page>都市間・特急</a><a id=coachHighwayMode href="intercity.html?mode=highway">県外高速バス</a><a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/">一般路線バス</a><a href="https://himishuku-gurubus.tidymap64.chatgpt.site/">コミュニティーバス</a></nav>
@@ -670,7 +671,7 @@ function coachDepartureSpeech(plan){
   jp.push(plan.next==='五島町'?'goto':'次の停車地は、'+n+'、次は、'+n+'です。');
   en.push('next',plan.next);
  }
- return {jp,en,text:jp.map(p=>extendedDepartureJP[p]||p).join(' ')};
+ return {jp,en,nextDisplayIndex:plan.full?current+1:null,text:jp.map(p=>extendedDepartureJP[p]||p).join(' ')};
 }
 function boardingDestinationMessage(){
  const rt=routes[route];
@@ -735,7 +736,7 @@ function unlockCoachEnglish(){
 document.addEventListener('pointerdown',unlockCoachEnglish,{capture:true,passive:true});
 document.addEventListener('click',unlockCoachEnglish,{capture:true,passive:true});
 function cancelCoachEnglish(){
- coachLCDGuide();
+ setCoachLCDStop();coachLCDGuide();
  englishRun++;
  const node=englishActive,done=englishEnd;englishActive=englishEnd=null;
  if(node){node.onended=null;try{node.stop();}catch{}}
@@ -793,10 +794,11 @@ async function playExtendedDeparture(sequence,run,voice='A'){
   const sentence=extendedDepartureJP[key]||key;
   const isLocal=!!extendedDepartureJP[key]&&!!window.PentetsuDepartureAudio?.jp?.[key]&&englishCtx?.state==='running';
   const scene=key==='belt'?'belt':key==='dontSmoke'||/^(また、)?車内は、全席禁煙/.test(sentence)?'manners':/^終点、.+所要時間は、/.test(sentence)?'time':'';
-  const startsSection=!!scene||/^(このバスは、|まもなく|次の停車地は、|この先、高速道路)/.test(sentence);
-  if(isLocal)parts.push({key,text:sentence,scene});
+  const nextVisual=/^(次の停車地は、|次は、|まもなく終点、)/.test(sentence)||(!departure&&!approach&&sequence.nextDisplayIndex!=null&&sentence.includes('次は、'));
+  const startsSection=!!scene||nextVisual||/^(このバスは、|まもなく|この先、高速道路)/.test(sentence);
+  if(isLocal)parts.push({key,text:sentence,scene,nextVisual});
   else if(!startsSection&&parts.at(-1)&&!parts.at(-1).key)parts.at(-1).text+=' '+sentence;
-  else parts.push({text:sentence,scene});
+  else parts.push({text:sentence,scene,nextVisual});
  }
  const ready=new Map(parts.filter(p=>p.key).map(p=>[p.key,englishClip('jp:'+p.key).catch(()=>null)]));
  if(departure){
@@ -808,6 +810,8 @@ async function playExtendedDeparture(sequence,run,voice='A'){
   if(run!==englishRun)return;
   const clip=part.key?await ready.get(part.key):null;
   if(run!==englishRun)return;
+  if(part.nextVisual)setCoachLCDStop(sequence.nextDisplayIndex);
+  else if(part.scene)setCoachLCDStop();
   coachLCDGuide(part.scene||'');
   const hold=part.scene?coachAnnouncementPause(1250):Promise.resolve();
   let localPlayed=false;
@@ -823,6 +827,7 @@ async function playExtendedDeparture(sequence,run,voice='A'){
   if(departure||approach)await coachAnnouncementPause(480);
   if(run===englishRun)await playCoachEnglish(sequence.en,run);
  }
+ if(run===englishRun)setCoachLCDStop();
 }
 function nextCoachStopPlan(){return deadhead?null:coachArrivalPlan(routes[route],rows,current);}
 const highwayDayServices={18:'出島号',19:'りんどう号',29:'サンライト号'};
@@ -874,16 +879,17 @@ function playCurrentCoachStop(voice,firstAdvance=false,withBelt=false){
  const first=firstAdvance&&!coachFirstAdvancePlayed?firstCoachAdvanceMessage(routes[route]):'';
  if(first)coachFirstAdvancePlayed=true;
  const plan=nextCoachStopPlan(),msg=first?(daytimeRegionalHighway(routes[route])?first:first+coachTransfer()+busLocalAd(rows[current])):serviceMessage(),en=plan?['next',plan.here,...(plan.alightOnly?['alight']:[])]:englishFor('next');
+ const displayIndex=current>0?current:rows[1]&&msg.includes('次は、'+spokenStop(rows[1])+'です')?1:null;
  if(withBelt){
   coachAutoBelt=true;coachBeltInFlight=true;
-  const sequence={jp:[msg,'belt'],en:englishScope(routes[route])?[...en,'belt']:en,beltAutomatic:true};
+  const sequence={jp:[msg,'belt'],en:englishScope(routes[route])?[...en,'belt']:en,beltAutomatic:true,nextDisplayIndex:displayIndex};
   const full=msg+' '+extendedDepartureJP.belt;
   $('speechText').textContent=displayCoachSpeech(full,sequence.en);
   speakText(full,voice,sequence.en,sequence);
   return;
  }
  $('speechText').textContent=displayCoachSpeech(msg,en);
- speakText(msg,voice,en);
+ speakText(msg,voice,en,null,displayIndex);
 }
 function playCoachApproach(){
  const arrival=currentCoachArrival();if(!arrival)return;
@@ -903,33 +909,49 @@ try{const saved=localStorage.getItem(voicePrefKey);if(validVoiceRates.includes(s
 voiceControl.value=preferredVoiceRate;
 voiceControl.onchange=()=>{if(!validVoiceRates.includes(voiceControl.value))return;preferredVoiceRate=voiceControl.value;try{localStorage.setItem(voicePrefKey,preferredVoiceRate);}catch{}};
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function speakText(msg,voice,en=[],extended=null){
+function speakText(msg,voice,en=[],extended=null,nextDisplayIndex=null){
  if(coachBeltInFlight&&!extended?.beltAutomatic)return;
  cancelCoachEnglish();window.KNLVoice?.stop();
  if(!String(msg).trim())return;
  const run=englishRun;
- if(!extended&&msg.startsWith('本日は、ペンギン鉄道バスをご利用')&&msg.includes('全席禁煙'))extended={jp:[msg],en};
+ if(!extended&&msg.startsWith('本日は、ペンギン鉄道バスをご利用')&&msg.includes('全席禁煙'))extended={jp:[msg],en,nextDisplayIndex};
  if(!extended&&msg===extendedDepartureJP.belt)extended={jp:['belt'],en};
  if(extended){
   const task=playExtendedDeparture(extended,run,'A');
-  task.catch(()=>{}).finally(()=>{if(run===englishRun){coachLCDGuide();if(extended.beltAutomatic)coachBeltInFlight=false;}});
+  task.catch(()=>{}).finally(()=>{if(run===englishRun){setCoachLCDStop();coachLCDGuide();if(extended.beltAutomatic)coachBeltInFlight=false;}});
   return;
  }
  const gotoPrefix=extendedDepartureJP.gotoBasic;
- if(msg.startsWith(gotoPrefix)&&window.PentetsuDepartureAudio?.jp?.gotoBasic){const tail=msg.slice(gotoPrefix.length).trim();playExtendedDeparture({jp:tail?['gotoBasic',tail]:['gotoBasic'],en},run,'A');return;}
+ if(msg.startsWith(gotoPrefix)&&window.PentetsuDepartureAudio?.jp?.gotoBasic){const tail=msg.slice(gotoPrefix.length).trim();playExtendedDeparture({jp:tail?['gotoBasic',tail]:['gotoBasic'],en,nextDisplayIndex},run,'A');return;}
  if(!window.KNLVoice){$('speechStatus').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';if(en.length)playCoachEnglish(en,run);return;}
- playBusJapanese(msg,voice||'A',{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>playCoachEnglish(en,run)});
+ setCoachLCDStop(nextDisplayIndex);
+ playBusJapanese(msg,voice||'A',{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>{if(run!==englishRun)return;playCoachEnglish(en,run).finally(()=>{if(run===englishRun)setCoachLCDStop();});}});
 }
 
 function populate(){const query=tidy($('find').value.trim());const list=rows.map((n,i)=>[[n,readName(n),lookup[n]?.[2]||''],i]).filter(([s])=>!query||tidy(s.join(' ')).includes(query));$('select').replaceChildren();for(const [s,i] of list){const rule=shuttleRule(routes[route],s[0]);$('select').add(new Option(s[0]+(rule?'（'+rule+'）':''),String(i)));}if(!list.length){$('select').add(new Option('一致する停留所なし',''));$('select').disabled=true}else{$('select').disabled=false;$('select').value=String(current);} $('counter').textContent=(current+1)+' / '+rows.length+' 停留所'+(query?' ・検索結果 '+list.length+' 件':'');}
 for(const i of nums){const tile=document.createElement('div');tile.className='cell';const no=document.createElement('span');no.className='number';no.textContent=String(i+1);const v=document.createElement('span');v.className='value';tile.append(no,v);$('grid').append(tile);cells.push(v);const label=document.createElement('label');const field=document.createElement('input');label.textContent='整理券 '+(i+1);field.type='number';field.inputMode='numeric';field.min='0';field.max='9999';field.step='1';label.append(field);$('editgrid').append(label);inputs.push(field);}
+let coachLCDStopIndex=null;
+function setCoachLCDStop(index=null){
+ if(deadhead||!Number.isInteger(index)||!rows[index])index=null;
+ if(index===coachLCDStopIndex)return;
+ coachLCDStopIndex=index;
+ if(deadhead){$('urbanRight').removeAttribute('data-next-call');return;}
+ const n=rows[index??current],rt=routes[route];
+ if(!n)return;
+ $('stopName').textContent=n;$('kana').textContent=readName(n)===n?'':readName(n);$('roman').textContent=lookup[n]?.[2]||'';
+ const rule=shuttleRule(rt,n);
+ $('stopType').textContent=((index??current)===rows.length-1?'終点':index!=null?'次は':current===0?'始発':'次は')+(rule?'｜'+rule:'');
+ $('urbanRight').toggleAttribute('data-next-call',index!=null);
+ updateUpcoming();
+}
 function updateUpcoming(){
  const time=deadhead?'':coachHighwayTime(routes[route],rows);
  $('coachTripClock').hidden=!time;$('coachTripClock').textContent=time?'終点まで　約'+time:'';
  $('coachLCDTimeValue').textContent=time?'約'+time:'';
  $('urbanRightLabel').textContent=deadhead?'営業運行なし':'停車順';
  $('coachLCDBoardingThanks').hidden=deadhead||!routes[route]||current!==0;
- const candidates=deadhead?['ご乗車できません']:rows.slice(current,current+4);
+ const shown=coachLCDStopIndex??current;
+ const candidates=deadhead?['ご乗車できません']:rows.slice(shown,shown+4);
  if(!candidates.length)candidates.push('終点');
  $('urbanUpcoming').replaceChildren(...candidates.map((name,i)=>{const li=document.createElement('li');const rule=deadhead?'':shuttleRule(routes[route],name);li.textContent=name+(rule?'（'+rule+'）':'');if(!deadhead)li.className=i===0?'coachStopCurrent':'coachStopPending';return li;}));
 }
@@ -1006,7 +1028,8 @@ function render(){
  if($('urbanRight').dataset.mode==='deadhead')boardSignal('route');
  const name=rows[current],rt=routes[route];
  const fareBegins=!!rt&&current===0&&boardsAt(name)&&rows.slice(1).some(stop=>!rt[5]?.includes(stop)&&(isPublicCoach(rt)?publishedFare(rt,name,stop):amount(name,stop,rt[3]))!=null);
- $('grid').toggleAttribute('data-start',fareBegins);$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+(isLimousineFare(rt)?'✈︎ ':'')+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=(current===0?'始発':current===rows.length-1?'終点':'次は')+(shuttleRule(rt,name)?'｜'+shuttleRule(rt,name):'');const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isLimousineFare(rt)?'空港リムジン｜大人片道・空港発着のみ':isPublicCoach(rt)?'大人・普通片道／未確認の区間は「—」':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
+ $('grid').toggleAttribute('data-start',fareBegins);const visibleIndex=coachLCDStopIndex??current,visibleName=rows[visibleIndex];
+$('stopName').textContent=visibleName;$('kana').textContent=readName(visibleName)===visibleName?'':readName(visibleName);$('roman').textContent=lookup[visibleName]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+(isLimousineFare(rt)?'✈︎ ':'')+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=(visibleIndex===0?'始発':visibleIndex===rows.length-1?'終点':'次は')+(shuttleRule(rt,visibleName)?'｜'+shuttleRule(rt,visibleName):'');const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isLimousineFare(rt)?'空港リムジン｜大人片道・空港発着のみ':isPublicCoach(rt)?'大人・普通片道／未確認の区間は「—」':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
 fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;cells[i].textContent=v===null?'—':String(v);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?'資料の時刻：'+tt:'';const city=isIntercity(rt);$('speechText').textContent=serviceMessage();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
 function move(i,preserveSpeech=false){if(deadhead||coachBeltInFlight||i<0||i>=rows.length)return;if(!preserveSpeech)$('silence').click();current=i;$('saveState').textContent='';$('find').value='';render();}
 function persist(){try{localStorage.setItem(key,JSON.stringify(overrides));return true}catch{return false}}
