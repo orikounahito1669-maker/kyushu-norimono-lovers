@@ -159,7 +159,7 @@ function fullGuide(){
 function script(scene){
  const stops=bus.stops,x=stops[i],end=stops.at(-1),endRead=say(end.name),n=say(x.name);
  if(scene==='boarding'){
-  if(x.access===D)return 'こちらは、'+n+'です。'+(x===end?'このバスは終点です。':'このバスは、'+boardingDestination()+'です。')+'この停留所では、お降りのお客様のみご利用いただけます。';
+  if(x.access===D||x===end)return '';
   const boardingPass='このバスは、'+bus.line+'、'+boardingDestination()+'です。乗車券を乗務員へご提示ください。足元にご注意ください。';
   return 'ご乗車ありがとうございます。'+boardingPass+' '+boardingPass;
  }
