@@ -775,14 +775,27 @@ async function playExtendedDeparture(sequence,run,voice='A'){
  }
 }
 function nextCoachStopPlan(){return deadhead?null:coachArrivalPlan(routes[route],rows,current);}
+const highwayDayServices={18:'出島号',19:'りんどう号',29:'サンライト号'};
+function daytimeRegionalHighway(rt){return rt?.[3]==='officialHighway'&&highwayDayServices[rt[7]]===rt[0];}
+function regionalHighwayNext(name){const here=spokenStop(name);return '次の停車地は、'+here+'、次は、'+here+'です。';}
+function regionalHighwayFirst(rt){
+ const from=rows[0],end=rows.at(-1),outbound=nagasakiCoachOrigin.has(from),example=rt[7]===18&&outbound&&end==='砂津';
+ const major=outbound?({18:'こくら駅前',19:'熊本',29:'別府、大分'}[rt[7]]):'長崎';
+ const roads=example?'長崎自動車道、九州自動車道経由、':'';
+ const duration=example?'終点、'+spokenStop(end)+'までの所要時間は、およそ、3時間25分の予定ですが、':'終点、'+spokenStop(end)+'まで、';
+ return '本日は、ペンギン鉄道バスをご利用くださいまして、誠にありがとうございます。このバスは、'+roads+major+'いき、高速バス'+rt[0]+'です。'+duration+'道路状況により、多少遅れる場合がありますので、予めご了承ください。また、車内は、全席禁煙となっております。走行中のおタバコは、ご遠慮下さい。また、車内での携帯電話の通話や、車内混雑時にお手荷物を座席に置かれますと、ほかのお客様へのご迷惑になりますので、ご遠慮下さい。'+regionalHighwayNext(rows[1]);
+}
 function serviceMessage(){
  if(deadhead)return '';
+ const rt=routes[route];
+ if(daytimeRegionalHighway(rt)&&current>0)return regionalHighwayNext(rows[current]);
  const plan=nextCoachStopPlan();
  if(plan)return '次の停車地は、'+spokenStop(plan.here)+'です。'+(plan.alightOnly?'降車専用の停留所です。':'');
  return summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):'');
 }
 function firstCoachAdvanceMessage(rt){
  if(!rt||isLimousineFare(rt)||current!==1)return '';
+ if(daytimeRegionalHighway(rt))return regionalHighwayFirst(rt);
  const dest=serviceDestination(rt);
  const via=ledViaStops(rt,dest).map(spokenStop);
  const number=rt[7]!=null?rt[7]+'番系統、':'';
@@ -795,7 +808,7 @@ function playCurrentCoachStop(voice,firstAdvance=false){
  if(deadhead)return;
  const first=firstAdvance&&!coachFirstAdvancePlayed?firstCoachAdvanceMessage(routes[route]):'';
  if(first)coachFirstAdvancePlayed=true;
- const plan=nextCoachStopPlan(),msg=first?first+coachTransfer()+busLocalAd(rows[current]):serviceMessage(),en=plan?['next',plan.here,...(plan.alightOnly?['alight']:[])]:englishFor('next');
+ const plan=nextCoachStopPlan(),msg=first?(daytimeRegionalHighway(routes[route])?first:first+coachTransfer()+busLocalAd(rows[current])):serviceMessage(),en=plan?['next',plan.here,...(plan.alightOnly?['alight']:[])]:englishFor('next');
  $('speechText').textContent=displayCoachSpeech(msg,en);
  speakText(msg,voice,en);
 }
