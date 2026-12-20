@@ -112,7 +112,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
 <p class=hint id=routeConfirmation role=status aria-live=polite hidden></p>
 <p class=hint id=counter></p>
-<p class=hint id=timed></p><p class=hint id=shuttleFareGuide hidden></p><p class=hint id=limousineChildFare hidden>空港リムジンの小人運賃：700円（片道・シミュレーター設定）</p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id="jointAirportSources" class="hint" hidden>設定14は出島道路経由の共同運行を参考にしています。このシミュレーターでは同じ停留所順の便を方向ごとに1つにまとめています。参考：<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バス</a>・<a href="https://www.nagasaki-bus.co.jp/airportliner/">長崎バス</a>。</p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声はVOICEVOXで再生します。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul><p class=hint>空港リムジンは、空港行を「長崎駅前ターミナル」（県営バスターミナル内）、空港発を「長崎駅前交通広場」とするシミュレーター設定です。実際の平和公園経由・長崎行の降車は長崎駅前ターミナルです。<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バスの運行ルート</a>。</p><p class=hint>長崎県営バスの高速シャトル・空港リムジンは<a href="https://www.keneibus.jp/local/OpenData/" target="_blank" rel="noopener noreferrer">長崎県交通局の公開データ（GTFS準拠）</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）の停留所順を加工して使用。運賃は公式資料で確認できた大人普通片道のみ表示します。IC割・WEB割・時刻は案内していません。空港リムジンはシミュレーター設定として空港発着の対象区間を一律（大人1,400円・小人700円）にしています。実際の運賃は区間で異なることがあります。</p><p class=hint>停留所順の参照：長崎県営バスの<a href="https://www.keneibus.jp/highway/kitakyu/">出島号</a>・<a href="https://www.keneibus.jp/highway/kumamoto/">りんどう号</a>・<a href="https://www.keneibus.jp/highway/oita/">サンライト号</a>・<a href="https://www.keneibus.jp/highway/sasebo/">佐世保線</a>、長崎バスの<a href="https://www.nagasaki-bus.co.jp/airportliner/">エアポートライナー</a>。高速シャトル運賃は<a href="https://www.keneibus.jp/fs/2/0/1/2/6/_/501_HP_____0814_____.pdf#page=8">県営バス運賃改定資料・8ページ（2025年9月1日適用）</a>の区分によります。高速シャトルはシミュレーター設定として、出発市内は乗車専用、到着市内は降車専用です。長崎発の水辺の森公園は公式と同じく乗車専用です。雲仙・小浜特急は<a href="https://www.keneibus.jp/fs/2/4/9/3/1/_/_____________R080611__.pdf">長崎県営バスの公式時刻表</a>を参照。掲載は一部の運行パターンです。</p></details><p class=hint>非公式のシミュレーターです。架空の路線を含みます。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
+<p class=hint id=timed></p><p class=hint id=shuttleFareGuide hidden></p><p class=hint id=limousineChildFare hidden>空港リムジンの小人運賃：700円（片道・シミュレーター設定）</p><label class=voiceRate>放送の速さ <select id=voiceRate><option value=".8" selected>ゆっくり</option><option value=".68">さらにゆっくり</option><option value=".95">標準</option></select></label><p class=hint id=speechStatus role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button></div><p style="font-size:.9em">音声：VOICEVOX:四国めたん（案内）／VOICEVOX:No.7（広告のみ）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><details class=details><summary>放送文を表示</summary><p id=speechText></p><p id="jointAirportSources" class="hint" hidden>設定14は出島道路経由の共同運行を参考にしています。このシミュレーターでは同じ停留所順の便を方向ごとに1つにまとめています。参考：<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バス</a>・<a href="https://www.nagasaki-bus.co.jp/airportliner/">長崎バス</a>。</p><p id=citySpeechInfo class=hint hidden>都市間バス専用の車内放送。音声はVOICEVOXで再生します。 <a href="https://www.youtube.com/watch?v=NtbsmptfvPk" target="_blank" rel="noopener noreferrer">参考動画：かいそー</a></p></details><details class=details><summary>元資料：時刻表・運賃表・路線図・停留所PDF</summary><ul id=refs></ul><p class=hint>空港リムジンは、空港行を「長崎駅前ターミナル」（県営バスターミナル内）、空港発を「長崎駅前交通広場」とするシミュレーター設定です。実際の平和公園経由・長崎行の降車は長崎駅前ターミナルです。<a href="https://www.keneibus.jp/limousine/nagasaki/">長崎県営バスの運行ルート</a>。</p><p class=hint>長崎県営バスの高速シャトル・空港リムジンは<a href="https://www.keneibus.jp/local/OpenData/" target="_blank" rel="noopener noreferrer">長崎県交通局の公開データ（GTFS準拠）</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>）の停留所順を加工して使用。運賃は公式資料で確認できた大人普通片道のみ表示します。IC割・WEB割・時刻は案内していません。空港リムジンはシミュレーター設定として空港発着の対象区間を一律（大人1,400円・小人700円）にしています。実際の運賃は区間で異なることがあります。</p><p class=hint>停留所順の参照：長崎県営バスの<a href="https://www.keneibus.jp/highway/kitakyu/">出島号</a>・<a href="https://www.keneibus.jp/highway/kumamoto/">りんどう号</a>・<a href="https://www.keneibus.jp/highway/oita/">サンライト号</a>・<a href="https://www.keneibus.jp/highway/sasebo/">佐世保線</a>、長崎バスの<a href="https://www.nagasaki-bus.co.jp/airportliner/">エアポートライナー</a>。高速シャトル運賃は<a href="https://www.keneibus.jp/fs/2/0/1/2/6/_/501_HP_____0814_____.pdf#page=8">県営バス運賃改定資料・8ページ（2025年9月1日適用）</a>の区分によります。高速シャトルはシミュレーター設定として、出発市内は乗車専用、到着市内は降車専用です。長崎発の水辺の森公園は公式と同じく乗車専用です。雲仙・小浜特急は<a href="https://www.keneibus.jp/fs/2/4/9/3/1/_/_____________R080611__.pdf">長崎県営バスの公式時刻表</a>を参照。掲載は一部の運行パターンです。</p></details><p class=hint>非公式のシミュレーターです。架空の路線を含みます。運賃表にない金額は「—」。整理券1番は始発から。番号は停留所順のシミュレーター用です。</p>
 </section>
 <section class="controls busdoors" aria-labelledby="doorTitle"><div class="doorheading"><div><p class="doorCaption">DRIVER CONSOLE</p><h2 id="doorTitle">三菱ふそう エアロバス｜前2枚折戸</h2></div><span id="doorIndicator" class="doorIndicator">トップドア 閉</span></div><div class=aceCoach>
 <svg id="pentetsuCoach20261219" viewBox="0 0 700 214" role="img" aria-labelledby="coachName" xmlns="http://www.w3.org/2000/svg">
@@ -604,7 +604,7 @@ function playCoachJapaneseLine(text,voice,run){
  if(!window.KNLVoice||run!==englishRun)return Promise.resolve();
  return new Promise(resolve=>{
   englishEnd=resolve;
-  if(!window.KNLVoice.play(text,voice,{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>{if(englishEnd===resolve)englishEnd=null;resolve();}})){if(englishEnd===resolve)englishEnd=null;resolve();}
+  if(!playBusJapanese(text,'A',{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>{if(englishEnd===resolve)englishEnd=null;resolve();}})){if(englishEnd===resolve)englishEnd=null;resolve();}
  });
 }
 const coachAnnouncementPause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -678,11 +678,11 @@ function speakText(msg,voice,en=[],extended=null){
  cancelCoachEnglish();window.KNLVoice?.stop();
  if(!String(msg).trim())return;
  const run=englishRun;
- if(extended){playExtendedDeparture(extended,run,voice||(extended.jp[0]==='arrivalIntro'?'B':'A'));return;}
+ if(extended){playExtendedDeparture(extended,run,'A');return;}
  const gotoPrefix=extendedDepartureJP.gotoBasic;
- if(msg.startsWith(gotoPrefix)&&window.PentetsuDepartureAudio?.jp?.gotoBasic){const tail=msg.slice(gotoPrefix.length).trim();playExtendedDeparture({jp:tail?['gotoBasic',tail]:['gotoBasic'],en},run,voice||'B');return;}
+ if(msg.startsWith(gotoPrefix)&&window.PentetsuDepartureAudio?.jp?.gotoBasic){const tail=msg.slice(gotoPrefix.length).trim();playExtendedDeparture({jp:tail?['gotoBasic',tail]:['gotoBasic'],en},run,'A');return;}
  if(!window.KNLVoice){$('speechStatus').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';if(en.length)playCoachEnglish(en,run);return;}
- window.KNLVoice.play(msg,voice||window.KNLVoice.voiceFor(msg),{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>playCoachEnglish(en,run)});
+ playBusJapanese(msg,voice||'A',{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>playCoachEnglish(en,run)});
 }
 
 function populate(){const query=tidy($('find').value.trim());const list=rows.map((n,i)=>[[n,readName(n),lookup[n]?.[2]||''],i]).filter(([s])=>!query||tidy(s.join(' ')).includes(query));$('select').replaceChildren();for(const [s,i] of list){const rule=shuttleRule(routes[route],s[0]);$('select').add(new Option(s[0]+(rule?'（'+rule+'）':''),String(i)));}if(!list.length){$('select').add(new Option('一致する停留所なし',''));$('select').disabled=true}else{$('select').disabled=false;$('select').value=String(current);} $('counter').textContent=(current+1)+' / '+rows.length+' 停留所'+(query?' ・検索結果 '+list.length+' 件':'');}
@@ -892,7 +892,7 @@ function doorAnnouncement(message,isDeparture=false){
 by('speak').onclick=()=>{if(deadhead)return;departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
 by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
 by('approachStop').onclick=()=>{if(deadhead||doorOpen||foldBusy)return;departurePending=false;cancelTones();stopSpeech();playCoachApproach();};
-by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);playCurrentCoachStop('B');};
+by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);playCurrentCoachStop('A');};
 draw();
 })();
 
@@ -904,8 +904,8 @@ function installBusExtras(config){
  const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b);return b;};
  if(config.highway)add('高速道路通行前',()=>{if(config.highway())config.say('この先、高速道路を通行いたしますので、ご面倒様ですが、座席のシートベルトの着用いただきますよう、お願いいたします。','A','belt');else state.textContent='高速道路を通る便で使用してください。';});
  add('広告放送',()=>config.say(config.ad(),'B'));
- add('両替案内',()=>config.say('両替は停車中にお済ませください。運賃箱からお釣りは出ません。','B'));
- add('チャージ案内',()=>config.say(config.ic()?'ICカードのチャージは、停車中に乗務員へお知らせください。':'このバスではICカードのチャージはできません。','B'));
+ add('両替案内',()=>config.say('両替は停車中にお済ませください。運賃箱からお釣りは出ません。','A'));
+ add('チャージ案内',()=>config.say(config.ic()?'ICカードのチャージは、停車中に乗務員へお知らせください。':'このバスではICカードのチャージはできません。','A'));
  if(config.stop)add('止まります',()=>config.stop());
  const state=document.createElement('p');state.setAttribute('role','status');section.append(state);
  let direction='',timer=0,ctx,active=[],blocked=false,generation=0,warningBuffer;
@@ -951,6 +951,18 @@ function installBusExtras(config){
  const left=add('左折',()=>select('left')),right=add('右折',()=>select('right'));add('解除',cancel);left.setAttribute('aria-pressed','false');right.setAttribute('aria-pressed','false');window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
  (document.querySelector('main')||document.body).append(section);
 }
+// Announcements use Metan; only dedicated or trailing advertising uses No.7.
+function playBusJapanese(message,voice,opts={}){
+ const api=window.KNLVoice;
+ if(voice==='B')return api.play(message,'B',opts);
+ const text=String(message).trim();
+ const ad=text.match(/(?:毎日のお出かけに、ペン鉄バスをどうぞご利用ください。|[^。！？\n]+へお越しのかたは、こちらが最寄りの停留所です。)$/u);
+ if(!ad)return api.play(text,'A',opts);
+ const spoken=text.slice(0,ad.index).trim();
+ const playAd=()=>api.play(ad[0],'B',opts);
+ return spoken?api.play(spoken,'A',{...opts,done:playAd}):playAd();
+}
+
 function busLocalAd(name){
  const facilities={'イオン東長崎店':'イオン東長崎店','ペンギン水族館前':'ペンギン水族館','現川駅前':'現川駅','長崎駅前':'長崎駅','長崎駅前交通広場':'長崎駅','浦上駅前':'浦上駅','諫早駅前':'諫早駅','大村駅前':'大村駅','長崎空港':'長崎空港','茂木港':'茂木港'};
  return facilities[name]?facilities[name]+'へお越しのかたは、こちらが最寄りの停留所です。':'毎日のお出かけに、ペン鉄バスをどうぞご利用ください。';
