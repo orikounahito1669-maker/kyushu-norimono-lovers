@@ -171,6 +171,14 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <path d="M37 65Q42 34 75 33L224 29Q248 30 246 47L225 124Q211 132 195 132H38Q29 129 31 113Z" fill="#162833" stroke="#26323a" stroke-width="4"/>
  <path d="M43 66Q48 41 76 39L220 35Q241 36 239 51L221 117Q216 124 199 125H41Q35 124 37 113Z" fill="url(#aeroGlass)"/>
  <path d="M45 47L92 41Q127 59 148 109L127 119Q97 79 45 62ZM187 37l25-1 15 68-15 14Z" fill="#b8dfeb" opacity=".13"/>
+ <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="700" fill="#fff">
+  <rect x="54" y="87" width="164" height="36" rx="2" fill="#050506" stroke="#525c64" stroke-width="1.4"/>
+  <rect id="frontLedServiceColor" x="58" y="90" width="106" height="10" rx="1" fill="#050506"/>
+  <text id="frontLedService" x="111" text-anchor="middle" y="98" font-size="8"></text>
+  <text id="frontLedRoute" x="211" text-anchor="end" y="98" font-size="8"></text>
+  <text id="frontLedDestination" x="136" text-anchor="middle" y="112" font-size="13"></text>
+  <text id="frontLedVia" x="136" text-anchor="middle" y="120" font-size="6.5"></text>
+ </g>
  <path d="M243 30Q253 25 276 29L652 50Q666 51 670 64L670 114L254 105Z" fill="#142630" stroke="#526975" stroke-width="2"/>
  <g fill="url(#aeroGlass)" stroke="#192b37" stroke-width="2.2">
   <path d="M310 37l42 2 3 69-45-2zM357 40l44 2 2 67-45-1zM405 42l43 3 2 66-44-2zM452 45l43 2 2 65-44-1zM498 48l43 2 2 63-44-1zM544 51l41 2 2 62-42-2zM589 53l38 2 2 61-39-1zM632 56l18 1q11 1 12 11v48h-28Z"/>
@@ -384,16 +392,46 @@ function serviceKind(rt){
  const name={'スーパーNS':'スーパーノンストップ','日見BP':'','旧トンネル':'','日見峠':'','びわ木場経由':'','普通乗換':'普通','普通直通':'普通'}[rt[0]]??rt[0];
  return name?name+'、':'';
 }
+function remainingViaMarkers(rt,dest){
+ const end=rows.indexOf(dest,current+1);
+ const viaRows=end>=0?rows.slice(current+1,end):[];
+ const markers=rt[3]==='ki'?[['びわ木場','びわ木場','びわこば']]:
+ rt[0]==='日見BP'?[['奥山','日見バイパス','日見バイパス']]:
+ rt[0]==='旧トンネル'?[['西トンネル口','旧トンネル','旧トンネル']]:
+ rt[0]==='日見峠'?[['日見峠','日見峠','日見峠']]:
+ ((isPublicCoach(rt)?publicVia[rt[7]]:cityVia[route])||[]).map(n=>[n,n,spokenStop(n)]);
+ return viaRows.flatMap(n=>markers.filter(m=>m[0]===n));
+}
 function remainingVia(rt,dest){
- const viaRows=(rows.indexOf(dest,current+1)>=0?rows.slice(current+1,rows.indexOf(dest,current+1)):[]);
- const markers=rt[3]==='ki'?[['びわ木場','びわこば']]:
- rt[0]==='日見BP'?[['奥山','日見バイパス']]:
- rt[0]==='旧トンネル'?[['西トンネル口','旧トンネル']]:
- rt[0]==='日見峠'?[['日見峠','日見峠']]:
- ((isPublicCoach(rt)?publicVia[rt[7]]:cityVia[route])||[]).map(n=>[n,spokenStop(n)]);
- const ordered=viaRows.flatMap(n=>markers.filter(m=>m[0]===n).map(m=>m[1]));
- const pending=[...new Set(ordered)];
+ const pending=[...new Set(remainingViaMarkers(rt,dest).map(m=>m[2]))];
  return pending.length?pending.join('、')+'経由、':'';
+}
+function frontLedType(rt){
+ const name=rt?.[0]||'';
+ if(name==='スーパーNS'||name==='スーパーノンストップ')return ['スーパーノンストップ','#67318d'];
+ if(name.includes('特急'))return ['特急','#9a2732'];
+ if(name==='快速')return ['快速','#175f48'];
+ if(name.includes('高速シャトル'))return ['高速シャトル','#14557c'];
+ if(name==='空港リムジン')return [isLimousineFare(rt)?'✈︎ 空港リムジン':'空港リムジン','#285875'];
+ if(name.startsWith('普通'))return ['普通','#050506'];
+ return ['','#050506'];
+}
+function updateFrontDestinationLed(rt){
+ const active=!!rt&&!deadhead;
+ const dest=active?serviceDestination(rt):'';
+ const [kind,color]=active?frontLedType(rt):['','#050506'];
+ $('frontLedServiceColor').setAttribute('fill',color);
+ $('frontLedService').textContent=kind;
+ $('frontLedRoute').textContent=active&&rt[7]!=null?String(rt[7]):'';
+ const destination=deadhead?'回送':dest||'';
+ const via=active?[...new Set(remainingViaMarkers(rt,dest).map(m=>m[1]))].join('・'):'';
+ const place=$('frontLedDestination'),viaLine=$('frontLedVia');
+ place.textContent=destination;
+ viaLine.textContent=via?via+' 経由':'';
+ for(const [el,limit] of [[place,11],[viaLine,23]]){
+  if(Array.from(el.textContent).length>limit){el.setAttribute('textLength','153');el.setAttribute('lengthAdjust','spacingAndGlyphs');}
+  else{el.removeAttribute('textLength');el.removeAttribute('lengthAdjust');}
+ }
 }
 function nextStopAnnouncement(here,rule=''){
  const intro='次は、'+here+'です。';
@@ -725,6 +763,7 @@ function renderNewAirport(rt){
  $('airportCoachLeg').textContent=next?'次は '+next+'。'+(passed.length?'途中通過：'+passed.join('・'):''):'終点です。';
 }
 function render(){
+ updateFrontDestinationLed(routes[route]);
  renderNewAirport(routes[route]);
  $('approachStop').hidden=!nextCoachStopPlan();
  const shared=false,retro=usesRetroDayCoach(routes[route]);
@@ -750,7 +789,7 @@ function render(){
  }
  $('trip').disabled=!(routes[route]?.[4]?.length);
  if($('urbanRight').dataset.mode==='deadhead')boardSignal('route');
- const name=rows[current],rt=routes[route];$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=(current===0?'始発':current===rows.length-1?'終点':'次は')+(shuttleRule(rt,name)?'｜'+shuttleRule(rt,name):'');const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isLimousineFare(rt)?'空港リムジン｜大人片道・空港発着のみ':isPublicCoach(rt)?'大人・普通片道／未確認の区間は「—」':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
+ const name=rows[current],rt=routes[route];$('stopName').textContent=name;$('kana').textContent=readName(name)===name?'':readName(name);$('roman').textContent=lookup[name]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+(isLimousineFare(rt)?'✈︎ ':'')+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=(current===0?'始発':current===rows.length-1?'終点':'次は')+(shuttleRule(rt,name)?'｜'+shuttleRule(rt,name):'');const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isLimousineFare(rt)?'空港リムジン｜大人片道・空港発着のみ':isPublicCoach(rt)?'大人・普通片道／未確認の区間は「—」':rt?'架空の資料運賃':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
 fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;cells[i].textContent=v===null?'—':String(v);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?'資料の時刻：'+tt:'';const city=isIntercity(rt);$('speechText').textContent=serviceMessage();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
 function move(i,preserveSpeech=false){if(deadhead||i<0||i>=rows.length)return;if(!preserveSpeech)$('silence').click();current=i;$('saveState').textContent='';$('find').value='';render();}
 function persist(){try{localStorage.setItem(key,JSON.stringify(overrides));return true}catch{return false}}
