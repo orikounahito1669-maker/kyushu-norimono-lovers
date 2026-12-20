@@ -212,7 +212,7 @@ function splitForVoice(msg){
  return groups;
 }
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function voice(override){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring();window.KNLVoice.play(msg,window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
+function voice(override,selectedVoice){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring();window.KNLVoice.play(msg,selectedVoice||window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
 function render(){
  const x=bus.stops[i], last=i===bus.stops.length-1;
@@ -259,7 +259,7 @@ $('trip').onchange=()=>{
 };
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
-$('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1);$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}move(i+1);voice(script('next'),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
 $('door').onclick=()=>{
  isOpen=!isOpen;cancel();showDoorWarning(!isOpen);
  if(!isDeadhead)$('scene').value=isOpen?'boarding':'departure';
