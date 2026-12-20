@@ -565,8 +565,8 @@ function currentCoachArrival(){
 }
 const nagasakiCoachOrigin=new Set(['長崎駅前','長崎駅前ターミナル','長崎駅前（ターミナル）','長崎駅前交通広場']);
 const shinchiCoachStop=new Set(['新地中華街','新地ターミナル']);
-let coachDepartureRuns=new Set(),coachAutoBelt=false;
-function clearCoachDepartureState(){coachDepartureRuns.clear();coachAutoBelt=false;}
+let coachDepartureRuns=new Set(),coachAutoBelt=false,coachFirstAdvancePlayed=false;
+function clearCoachDepartureState(){coachDepartureRuns.clear();coachAutoBelt=false;coachFirstAdvancePlayed=false;}
 function coachDeparturePlan(rt,stopList,index,alreadyBelt=false){
  if(!englishScope(rt)||index<0||index>=stopList.length-1)return null;
  const here=stopList[index],next=stopList[index+1],end=stopList.at(-1),from=stopList[0],airport=isLimousineFare(rt);
@@ -757,9 +757,21 @@ function serviceMessage(){
  if(plan)return '次の停車地は、'+spokenStop(plan.here)+'です。'+(plan.alightOnly?'降車専用の停留所です。':'');
  return summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):'');
 }
-function playCurrentCoachStop(voice){
+function firstCoachAdvanceMessage(rt){
+ if(!rt||isLimousineFare(rt)||current!==1)return '';
+ const dest=serviceDestination(rt);
+ const via=ledViaStops(rt,dest).map(spokenStop);
+ const number=rt[7]!=null?rt[7]+'番系統、':'';
+ const next=spokenStop(rows[current]);
+ const rule=shuttleRule(rt,rows[current])||(rt[5]?.includes(rows[current])?'乗車専用':rt[6]?.includes(rows[current])?'降車専用':'');
+ const stop=rule?nextStopAnnouncement(next,rule):'次は、'+next+'です。おおりのかたは、お知らせ下さい。';
+ return 'ご乗車ありがとうございます。このバスは、'+number+serviceKind(rt)+(via.length?via.join('、')+'経由、':'')+spokenStop(dest)+'行きです。進行中の急停車にご注意下さい。'+stop;
+}
+function playCurrentCoachStop(voice,firstAdvance=false){
  if(deadhead)return;
- const plan=nextCoachStopPlan(),msg=serviceMessage(),en=plan?['next',plan.here,...(plan.alightOnly?['alight']:[])]:englishFor('next');
+ const first=firstAdvance&&!coachFirstAdvancePlayed?firstCoachAdvanceMessage(routes[route]):'';
+ if(first)coachFirstAdvancePlayed=true;
+ const plan=nextCoachStopPlan(),msg=first?first+coachTransfer()+busLocalAd(rows[current]):serviceMessage(),en=plan?['next',plan.here,...(plan.alightOnly?['alight']:[])]:englishFor('next');
  $('speechText').textContent=displayCoachSpeech(msg,en);
  speakText(msg,voice,en);
 }
@@ -1000,7 +1012,7 @@ function doorAnnouncement(message,isDeparture=false){
 by('speak').onclick=()=>{if(deadhead)return;departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
 by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
 by('approachStop').onclick=()=>{if(deadhead||doorOpen||foldBusy)return;departurePending=false;cancelTones();stopSpeech();playCoachApproach();};
-by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);playCurrentCoachStop('A');};
+by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;const firstAdvance=current===0;move(current+1);playCurrentCoachStop('A',firstAdvance);};
 draw();
 })();
 
