@@ -161,15 +161,27 @@ function installBusExtras(config){
  (document.querySelector('main')||document.body).append(section);
 }
 // Announcements use Metan; only dedicated or trailing advertising uses No.7.
+// Keep the printed station names unchanged; only the text sent to VOICEVOX uses kana.
+function hiaceSpokenMae(message){
+ let text=String(message);
+ if(!text.includes('前'))return text;
+ const posted=[...$('route').options].flatMap(option=>option.value.split(/[,、]/));
+ const names=[...new Set([...route,...posted].map(name=>name.trim()).filter(name=>name.length>1&&name.includes('前')))].sort((a,b)=>b.length-a.length);
+ for(const name of names)text=text.replaceAll(name,name.replaceAll('前','まえ'));
+ // Cover facilities in transfer/advertising announcements outside the selected route, too.
+ return text.replace(/(駅|館|場|園|港|所|局|学校|学園|病院|センター|ターミナル|本店|支店|医院|神社|寺|通行)前/gu,'$1まえ')
+  .replace(/(^|[、。！？\s])前(?=$|[、。！？\s])/gu,'$1まえ');
+}
 function playBusJapanese(message,voice,opts={}){
  const api=window.KNLVoice;
- if(voice==='B')return api.play(message,'B',opts);
+ const play=(line,speaker,settings=opts)=>api.play(hiaceSpokenMae(line),speaker,settings);
+ if(voice==='B')return play(message,'B');
  const text=String(message).trim();
  const ad=text.match(/(?:毎日のお出かけに、ペン鉄バスをどうぞご利用ください。|[^。！？\n]+へお越しのかたは、こちらが最寄りの停留所です。)$/u);
- if(!ad)return api.play(text,'A',opts);
+ if(!ad)return play(text,'A');
  const spoken=text.slice(0,ad.index).trim();
- const playAd=()=>api.play(ad[0],'B',opts);
- return spoken?api.play(spoken,'A',{...opts,done:playAd}):playAd();
+ const playAd=()=>play(ad[0],'B');
+ return spoken?play(spoken,'A',{...opts,done:playAd}):playAd();
 }
 
 function busLocalAd(name){
