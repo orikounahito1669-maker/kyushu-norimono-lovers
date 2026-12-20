@@ -384,7 +384,15 @@ function confirmation(){
  const dest=serviceDestination(rt);
  return '系統確認。'+routeName+remainingVia(rt,dest)+spokenStop(dest)+'行きです。';
 }
-function serviceMessage(){return deadhead?'':summary();}
+function coachTransfer(){
+ const rt=routes[route],raw=rows[current];if(!rt||rt[5]?.includes(raw)||current===0)return '';
+ if(rt[0]==='普通乗換'&&raw===hub)return '';
+ if(rt[0]==='木1'&&raw===hub)return '';
+ const future=new Set(rows.slice(current+1)),past=new Set(rows.slice(0,current));
+ const names=[...new Set(routes.filter(r=>r!==rt&&r[2]?.includes(raw)&&r[2].indexOf(raw)<r[2].length-1&&!r[6]?.includes(raw)).map(r=>r[2].at(-1)).filter(t=>t&&t!==raw&&!future.has(t)&&!past.has(t)))].slice(0,4);
+ return names.length?names.map(spokenStop).join('、')+'方面へお越しのかたは、こちらでお乗り換えください。':'';
+}
+function serviceMessage(){return deadhead?'':summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):'');}
 function announceRouteSelection(){
  const msg=confirmation(), status=$('routeConfirmation');
  status.textContent=msg;status.hidden=!msg;
@@ -529,7 +537,7 @@ by('frontDoor').onclick=()=>{
  const opened=doorOpen,rt=routes[route],active=epoch;
  function finish(){
   foldBusy=false;
-  if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead)doorAnnouncement(boardingDestinationMessage());}
+  if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead)doorAnnouncement('ご乗車ありがとうございました。'+(current<rows.length-1&&boardsAt(rows[current])?boardingDestinationMessage():''));}
   else{status('トップドアが閉まりました。');if(!deadhead){boardSignal('depart');doorAnnouncement(departureText,true);}}
  }
  if(rt){
@@ -547,7 +555,7 @@ let departurePending=false;
 function doorAnnouncement(message,isDeparture=false){
  departurePending=isDeparture;
  by('doorSpeechText').textContent=message||'停留所図鑑には行先の設定がありません。';
- if(message)speakText(message);
+ if(message)speakText(message,'A');
 }
 by('speak').onclick=()=>{if(deadhead)return;departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
 by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
@@ -555,6 +563,30 @@ by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(
 draw();
 })();
 
+
+function installBusExtras(config){
+ const section=document.createElement('section');section.className='controls card';section.setAttribute('aria-label','追加の車内放送と方向指示器');
+ const h=document.createElement('h2');h.textContent='車内放送・方向指示器';section.append(h);
+ const row=document.createElement('div');row.className='bar';section.append(row);
+ const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b);return b;};
+ if(config.highway)add('高速道路通行前',()=>{if(config.highway())config.say('この先、高速道路を通行いたしますので、ご面倒様ですが、座席のシートベルトの着用いただきますよう、お願いいたします。','A');else state.textContent='高速道路を通る便で使用してください。';});
+ add('広告放送',()=>config.say(config.ad(),'B'));
+ add('両替案内',()=>config.say('両替は停車中にお済ませください。運賃箱からお釣りは出ません。','B'));
+ add('チャージ案内',()=>config.say(config.ic()?'ICカードのチャージは、停車中に乗務員へお知らせください。':'このバスではICカードのチャージはできません。','B'));
+ if(config.stop)add('止まります',()=>config.stop());
+ const state=document.createElement('p');state.setAttribute('role','status');section.append(state);
+ let direction='',timer=0,ctx,active=[];
+ const cancel=()=>{clearInterval(timer);timer=0;direction='';for(const x of active){try{x.stop();}catch{}}active=[];left.setAttribute('aria-pressed','false');right.setAttribute('aria-pressed','false');state.textContent='方向指示器：解除';};
+ function pulse(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx??=new C();ctx.resume().catch(()=>{});const t=ctx.currentTime;const tone=(hz,at,dur,volume,type)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(volume,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);o.connect(g).connect(ctx.destination);o.start(t+at);o.stop(t+at+dur);active.push(o);o.onended=()=>{active=active.filter(x=>x!==o);};};tone(160,0,.07,.045,'triangle');if(direction==='left')tone(880,.12,.21,.065,'sine');}catch{}}
+ function select(d){const same=direction===d;cancel();if(same)return;direction=d;(d==='left'?left:right).setAttribute('aria-pressed','true');state.textContent=d==='left'?'左折アラーム作動中':'右ウィンカー作動中';pulse();timer=setInterval(pulse,680);}
+ const left=add('左折',()=>select('left')),right=add('右折',()=>select('right'));add('解除',cancel);left.setAttribute('aria-pressed','false');right.setAttribute('aria-pressed','false');window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
+ (document.querySelector('main')||document.body).append(section);
+}
+function busLocalAd(name){
+ const facilities={'イオン東長崎店':'イオン東長崎店','ペンギン水族館前':'ペンギン水族館','現川駅前':'現川駅','長崎駅前':'長崎駅','長崎駅前交通広場':'長崎駅','浦上駅前':'浦上駅','諫早駅前':'諫早駅','大村駅前':'大村駅','長崎空港':'長崎空港','茂木港':'茂木港'};
+ return facilities[name]?facilities[name]+'へお越しのかたは、こちらが最寄りの停留所です。':'毎日のお出かけに、ペン鉄バスをどうぞご利用ください。';
+}
+installBusExtras({say:(t,v)=>{if(!deadhead)speakText(t,v);},ad:()=>busLocalAd(rows[current]),ic:()=>true,highway:()=>{const rt=routes[route];return !!rt&&(rt[3]==='officialHighway'||isShuttle(rt)||isLimousineFare(rt));},stop:()=>{if(!deadhead)speakText('止まります。危険ですので、ドアが開いてから、席をお立ちください。','A');}});
 </script>
 </html>
 
