@@ -163,7 +163,7 @@ function boardingDestination(){
  const via=stations.slice(i+1,-1).filter(stop=>nightVia[bus.line]?.includes(stop.name));
  return (via.length?via.map(stop=>say(stop.name)).join('、')+'経由、':'')+say(end.name)+'ゆき';
 }
-const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false,originGuidePlayed=false;
+const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false,originGuidePlayed=false,highwayBeltPlayed=false;
 function showStopRequest(){const b=$('passengerStop');b.setAttribute('aria-pressed',String(stopRequested));b.textContent=stopRequested?'降車ボタン（受付済み）':'降車ボタン';}
 const dep='動きますのでご注意下さい';
 const doorWarning='動きますのでご注意下さい';
@@ -181,6 +181,20 @@ function firstNightGreeting(trip){
  const h=Math.floor(duration/60),m=duration%60;
  const durationNote=Number.isFinite(duration)&&duration>0?'終点、'+dest+'までの所要時間は、およそ、'+(h?h+'時間':'')+(m?m+'分':'')+'の予定ですが、':'';
  return '本日は、ペンギン鉄道バスをご利用くださいまして、誠にありがとうございます。このバスは、'+dest+'行き、'+service+'です。'+durationNote+'道路状況により、多少遅れる場合がありますので、予めご了承ください。また、車内は、全席禁煙となっております。走行中のおタバコは、ご遠慮下さい。また、車内での携帯電話の通話や、車内混雑時にお手荷物を座席に置かれますと、ほかのお客様へのご迷惑になりますので、ご遠慮下さい。';
+}
+const nightHighwayBelt='この先、高速道路に入ります。安全のため、座席のシートベルトをお締めください。';
+function highwayApproachIndex(trip){
+ const stops=trip.stops;
+ // These Nagasaki-bound services start with a local boarding leg before crossing regions.
+ if((trip.line==='あじさい号'&&stops[0].name==='名鉄バスターミナル')||(trip.line==='グリーンライナー'&&stops[0].name==='高山'))return 1;
+ // Trigger on the leg toward the first documented IC/expressway stop, not a guessed interchange.
+ const at=stops.findIndex((s,j)=>j>0&&/(IC|インター)$|^高速/.test(s.name));
+ return at<0?0:at-1;
+}
+function takeNightHighwayBelt(from,to){
+ if(highwayBeltPlayed||to!==from+1||from<highwayApproachIndex(bus))return '';
+ highwayBeltPlayed=true;
+ return nightHighwayBelt;
 }
 function takeFirstNightGuide(from,to){
  if(from!==0||to!==1||originGuidePlayed)return '';
@@ -281,7 +295,7 @@ function render(){
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
-function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;highwayBeltPlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
 groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(x.line+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
@@ -305,7 +319,7 @@ $('trip').onchange=()=>{
 };
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
-$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}const from=i;move(i+1);voice(takeFirstNightGuide(from,i)+script('next'),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}const from=i;move(i+1);voice(takeFirstNightGuide(from,i)+takeNightHighwayBelt(from,i)+script('next'),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
 $('door').onclick=()=>{
  window.pentetsuTurnAlarm?.pause();
  isOpen=!isOpen;$('coachScene').classList.toggle('doorClosing',!isOpen);if(isOpen){stopRequested=false;showStopRequest();}cancel();showDoorWarning(!isOpen);
