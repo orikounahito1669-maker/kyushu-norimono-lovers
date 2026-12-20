@@ -98,6 +98,10 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <button id=exit class=exit type=button hidden>操作パネルを表示</button>
 <section class=controls aria-label="運転席の操作">
 <div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=approachStop type=button hidden title="停留所に着く手前で再生">まもなく（到着前）</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button aria-pressed="false">ドア操作（開く）</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
+<nav aria-label="シミュレーターの空港系統"><a href="?route=airport-isahaya-express&amp;v=20261220-airport">10番 空港特急</a> ／ <a href="?route=furumachi-airport&amp;v=20261220-airport">4番 古町ターミナル → 長崎空港</a></nav>
+<p class=hint id=fictionalAirportNote hidden></p>
+<details id=airportCoachDetails hidden><summary>空港特急の停車・通過停留所</summary><p id=airportCoachLeg class=hint></p><ol id=airportCoachStops></ol></details>
+<p class=hint id=furumachiLocalLink hidden>古町ターミナルで <a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/?route=furumachi&amp;direction=return&amp;v=72">路線バス・古町線</a> に乗り換え。</p>
 <div class=selector><label>停留所を検索（名前・かな・英字）<input id=find type=search placeholder="例：ペンギン水族館前" autocomplete=off></label><label>表示する停留所<select id=select></select></label></div>
 <p class=hint id=routeConfirmation role=status aria-live=polite hidden></p>
 <p class=hint id=counter></p>
@@ -237,6 +241,15 @@ const keneiExpressRoutes=[["長崎空港リムジンバス","ココウォーク�
 routes.push(...keneiExpressRoutes);
 const officialHighway=[["出島号","長崎 → 北九州",["長崎駅前（ターミナル）","原爆資料館","昭和町","バイパス多良見","諫早インター","大村木場","大村インター","高速松原","高速神埼","基山","若宮インター","直方PA","千代ニュータウン","黒崎IC引野口","三萩野","平和通り","小倉駅前","砂津"],"officialHighway"],["出島号","北九州 → 長崎",["砂津","小倉駅前","平和通り","三萩野","黒崎IC引野口","千代ニュータウン","直方PA","若宮インター","基山","高速神埼","高速松原","大村インター","大村木場","諫早インター","バイパス多良見","昭和町","原爆資料館","長崎駅前"],"officialHighway"],["りんどう号","長崎 → 熊本",["長崎駅前（ターミナル）","大橋","昭和町","諫早インター","大村木場","大村インター","高速松原","菊水インター","植木インター","西合志","武蔵ケ丘","益城インター口","東町中央","自衛隊前","熊本県庁前","水前寺公園前","味噌天神","通町筋","熊本桜町バスターミナル","熊本駅前","西部車庫"],"officialHighway"],["りんどう号","熊本 → 長崎",["西部車庫","熊本駅前（７番のりば）","熊本桜町バスターミナル","通町筋","味噌天神","水前寺公園前","熊本県庁前","自衛隊前","東町中央","益城インター口","武蔵ケ丘","西合志","植木インター","菊水インター","高速松原","大村インター","大村木場","諫早インター","昭和町","大橋","長崎駅前"],"officialHighway"],["サンライト号","長崎 → 別府・大分",["長崎駅前（ターミナル）","昭和町","諫早インター","大村木場","大村インター","高速松原","高速甘木","高速日田","玖珠インター","湯布院インター","鉄輪口","別府北浜","要町","中央通り（大分）","大分新川"],"officialHighway"],["サンライト号","大分・別府 → 長崎",["大分新川","中央通り（大分）","要町","別府北浜","鉄輪口","湯布院インター","玖珠インター","高速日田","高速甘木","高速松原","大村インター","大村木場","諫早インター","昭和町","長崎駅前"],"officialHighway"],["長崎～佐世保線","佐世保バスセンター → 長崎駅前（経路1）",["佐世保バスセンター","日宇駅前","卸本町入口","昭和町","長大東門前","大橋(長崎)","平和公園","浦上駅前","長崎駅前"],"officialHighway",[],[],["長崎駅前"],21],["長崎～佐世保線","佐世保バスセンター → 長崎駅前（経路2）",["佐世保バスセンター","日宇駅前","卸本町入口","諫早インター","昭和町","長大東門前","大橋(長崎)","平和公園","浦上駅前","長崎駅前"],"officialHighway",[],[],["長崎駅前"],21],["長崎～佐世保線","佐世保バスセンター → 長崎駅前（経路3）",["佐世保バスセンター","日宇駅前","卸本町入口","波佐見有田インター","諫早インター","昭和町","長大東門前","大橋(長崎)","平和公園","浦上駅前","長崎駅前"],"officialHighway",[],[],["長崎駅前"],21],["長崎～佐世保線","長崎駅前 → 佐世保バスセンター（経路1）",["長崎駅前","大波止","卸本町入口","日宇駅前","佐世保バスセンター"],"officialHighway",[],[],["佐世保バスセンター"],21],["長崎～佐世保線","長崎駅前 → 佐世保バスセンター（経路2）",["長崎駅前","浦上駅前","平和公園","大橋(長崎)","長大東門前","昭和町","卸本町入口","日宇駅前","佐世保バスセンター"],"officialHighway",[],[],["佐世保バスセンター"],21],["長崎～佐世保線","長崎駅前 → 佐世保バスセンター（経路3）",["長崎駅前","浦上駅前","平和公園","大橋(長崎)","長大東門前","昭和町","諫早インター","卸本町入口","日宇駅前","佐世保バスセンター"],"officialHighway",[],[],["佐世保バスセンター"],21],["雲仙・小浜特急","長崎駅前ターミナル → 雲仙",["長崎駅前ターミナル","中央橋(まるみつ前)","諏訪神社前","蛍茶屋","網場道","毛屋","尾崎","下川内","田結東","飯盛団地入口","馬場","うき福祉村前","有喜","唐比","唐比車庫入口","愛野展望所","千々石小学校前","小浜","山の上","一本柱鳥居前","小地獄入口","雲仙お山の情報館","雲仙"],"officialHighway",[],[],[],25],["雲仙・小浜特急","雲仙 → 長崎駅前交通広場",["雲仙","雲仙お山の情報館","小地獄入口","一本柱鳥居前","山の上","小浜","千々石小学校前","愛野展望所","唐比車庫入口","唐比","有喜","うき福祉村前","馬場","飯盛団地入口","田結東","下川内","尾崎","毛屋","網場道","蛍茶屋","諏訪神社前","中央橋","長崎駅前交通広場"],"officialHighway",[],[],[],25]];
 routes.push(...officialHighway);
+// Fictional airport services. Express fares borrow the equivalent route 10 local sections.
+const airportCoachPlans=new Map();
+for(const plan of [{"rows":["諫早駅前","大村ターミナル","長崎空港"],"path":["諫早駅前","永昌町","栄田","下栄田","上栄田","一軒茶屋","明峰中学校入口","大橋(諫早)","本野","トンネル上","日焼(大村)","二本松","岩松駅前","与崎","久原","大村公園","大村市役所","寿町","西本町","裁判所前","ミライｏｎ","大村駅前","大村ターミナル","大村駅前","向陽高校前","本堂川橋","乾馬場","古町","中央町","松並公園前","市民病院前","試験場前","消防学校前","サンスパおおむら","長崎空港"],"fare":{"1":{"0":520},"2":{"0":670,"1":280}}},{"rows":["長崎空港","大村ターミナル","諫早駅前"],"path":["長崎空港","サンスパおおむら","消防学校前","試験場前","市民病院前","松並公園前","中央町","古町","乾馬場","本堂川橋","向陽高校前","大村駅前","大村ターミナル","大村駅前","ミライｏｎ","裁判所前","西本町","寿町","大村市役所","大村公園","久原","与崎","岩松駅前","二本松","日焼(大村)","トンネル上","本野","大橋(諫早)","明峰中学校入口","一軒茶屋","上栄田","栄田","永昌町","諫早駅前"],"fare":{"1":{"0":280},"2":{"0":670,"1":520}}}]){
+ const rt=['空港特急','長崎空港線｜'+plan.rows[0]+' → '+plan.rows.at(-1),plan.rows,'airportLimited',[],[],[plan.rows.at(-1)],10];
+ airportCoachPlans.set(rt,plan);routes.push(rt);
+}
+for(const path of [['古町ターミナル','長崎空港'],['長崎空港','古町ターミナル']]){
+ routes.push(['都市間','長崎空港線｜'+path.join(' → '),path,'furumachiAirport',[],[],[path.at(-1)],4]);
+}
 const omOffsets=[0,7,24,33,56,74,85,92,96,109,126],isOut=[0,5,12,18,23,28,31,35,43,58,67,80],isIn=[0,13,22,37,45,49,52,57,62,68,75,80],localOut=[0,5,14,21,27,32,35,40,52,71,83,100],localIn=[0,17,29,48,60,65,68,73,79,87,95,100];
 const transferTimes=[['8:50','10:05'],['9:50','11:05'],['11:50','13:05'],['12:50','14:05'],['13:50','15:05'],['17:00','18:15']];
 function at(t,offset){if(offset==null||!t)return '';let [h,m]=t.split(':').map(Number), n=(h*60+m+offset)%1440;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}
@@ -246,10 +259,14 @@ for(const rt of routes){
  if(rt[0]==='長崎空港リムジンバス')rt[0]='空港リムジン';
  rt[7]??=({出島号:18,りんどう号:19,サンライト号:29}[rt[0]]||({om:24,is:23,to:16,ki:16}[rt[3]]));
 }
-const initialRouteNumber=new URLSearchParams(location.search).get('routeNumber');
+const coachParams=new URLSearchParams(location.search);
+const initialRouteNumber=coachParams.get('routeNumber');
+const initialAirportKind=({'airport-isahaya-express':'airportLimited','furumachi-airport':'furumachiAirport'})[coachParams.get('route')];
+const initialAirportOrigin=coachParams.get('direction')==='return'?(initialAirportKind==='airportLimited'?'諫早駅前':'長崎空港'):(initialAirportKind==='airportLimited'?'長崎空港':'古町ターミナル');
 const initialCandidates=routes.map((rt,i)=>[rt,i]).filter(([rt])=>String(rt[7])===initialRouteNumber);
 const initialRouteIndex=(initialCandidates.find(([rt])=>['keneiExpress','officialHighway'].includes(rt[3]))||initialCandidates[0])?.[1]??-1;
-let route=Math.max(0,initialRouteIndex), rows=routes[route][2], trip='', deadhead=false;
+const initialAirportIndex=initialAirportKind?routes.findIndex(rt=>rt[3]===initialAirportKind&&rt[2][0]===initialAirportOrigin):-1;
+let route=Math.max(0,initialAirportIndex>=0?initialAirportIndex:initialRouteIndex), rows=routes[route][2], trip='', deadhead=false;
 const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
 const readAs={'五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
 function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
@@ -279,6 +296,8 @@ const shuttleCity='水辺の森公園 出島 中央橋 万才町 興善町 市�
 const shuttleZones={"23":[["貝津団地入口 日大高校前 西諫早駅通 農林試験場前",740],["地区センター前 清水谷 堀の内西 堀の内中央 堀の内東 山川町 中尾町 女乙石 御館山 諫早商高前 永昌町 栄田 諫早病院前 諫早駅前 北諫早中学校前 高峰 ポリテクセンター長崎前 競技場北口 御館山公園口",760],["金谷町 福田神社前 泉町 諫早局前 昭和通 厚生町 東厚生町",780]],"24":[["久原 長崎医療センター前 北門前 後木場 大村公園 大村市役所 寿町 西本町 裁判所前 ミライｏｎ 大村ターミナル 大村駅前 野田神社前 須田ノ木南 須田ノ木北 赤佐古入口 武部町 三城町南 高速木場",1000],["向陽高校前 本堂川橋 乾馬場 古町 中央町 松並公園前 市民病院前 試験場前 消防学校前 中古賀島 桜馬場 植松 植松東 西古賀島 今津町北 福里 三城町北 上諏訪町 池田新町 池田一丁目南 池田一丁目北 小路口アパート前 小路口東 小路口本町",1050],["富の原一丁目 富の原二丁目 黒丸入口 竹松局前 竹松小学校前 宮小路 宮小路二丁目 立花 郡橋 福重 発電所前",1100]]};
 const isLimousineFare=rt=>rt?.[3]==='keneiExpress'&&[14,22].includes(rt[7]);
 function publishedFare(rt,a,b){
+ if(rt[3]==='airportLimited')return airportCoachPlans.get(rt)?.fare[rt[2].indexOf(b)]?.[rt[2].indexOf(a)]??null;
+ if(rt[3]==='furumachiAirport')return null;
  const number=rt[7],station=['長崎駅前','長崎駅前（ターミナル）'];
  const airport=['長崎空港'];
  if(isLimousineFare(rt))return ((a===airport[0])!==(b===airport[0]))?1400:null;
@@ -312,7 +331,7 @@ function timing(n){if(!trip)return '';const ix=P.is.indexOf(n);
  return '';
 }
 const isKeneiExpress=rt=>rt?.[3]==='keneiExpress';
-const isPublicCoach=rt=>isKeneiExpress(rt)||rt?.[3]==='officialHighway';
+const isPublicCoach=rt=>isKeneiExpress(rt)||['officialHighway','airportLimited','furumachiAirport'].includes(rt?.[3]);
 for(const rt of keneiExpressRoutes){
  if(!isShuttle(rt))continue;
  const startsInCity=shuttleCity.includes(rt[2][0]);
@@ -320,7 +339,7 @@ for(const rt of keneiExpressRoutes){
  rt[6]=rt[2].filter(n=>shuttleCity.includes(n)!==startsInCity);
 }
 const isJointAirport=rt=>isKeneiExpress(rt)&&rt[0]==='空港リムジン'&&rt[7]===14;
-const isIntercity=rt=>['om','is','to','kenei','keneiExpress'].includes(rt?.[3]);
+const isIntercity=rt=>['om','is','to','kenei','keneiExpress','airportLimited','furumachiAirport'].includes(rt?.[3]);
 const spokenStop=n=>({'長崎駅前東口':'ながさきえきまえひがしぐち','長崎県庁前':'ながさきけんちょうまえ','長崎駅前ターミナル':'ながさきえきまえターミナル','長崎駅前交通広場':'ながさきえきまえこうつうひろば','新地ターミナル':'しんちターミナル','諫早駅前':'いさはやえきまえ','藤棚ターミナル':'ふじだなターミナル','貝津バスセンター':'かいづバスセンター'}[n]||readName(n));
 const cityVia=[
  ['藤棚ターミナル','貝津バスセンター','大村駅南'], ['大村駅南','貝津バスセンター','藤棚ターミナル'],
@@ -329,7 +348,7 @@ const cityVia=[
  [], [], ['新地ターミナル'], ['日見バイパス'], ['旧トンネル'], ['日見峠']
 ];
 // Only route-specific landmarks already represented by this pattern may be spoken.
-const publicVia={14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
+const publicVia={10:['大村ターミナル'],14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
 function serviceDestination(rt){
  const stop=rows.indexOf(hub);
  return rt[0]==='普通乗換'&&stop>=0&&current<stop?hub:rows.at(-1);
@@ -660,7 +679,26 @@ function boardSignal(mode){
 }
 function usesRetroDayCoach(rt){return !!rt&&!usesSwingCoach(rt);}
 function usesSwingCoach(rt){return rt?.[3]==='officialHighway'&&[18,19,29].includes(rt[7]);}
+let renderedAirportCoach=null;
+function renderNewAirport(rt){
+ const plan=!deadhead&&airportCoachPlans.get(rt);
+ const furumachi=!deadhead&&rt?.[3]==='furumachiAirport';
+ $('airportCoachDetails').hidden=!plan;
+ $('furumachiLocalLink').hidden=!furumachi;
+ $('fictionalAirportNote').hidden=!plan&&!furumachi;
+ $('fictionalAirportNote').textContent=furumachi?'ペン鉄の架空の都市間空港線です。運賃・時刻は未設定です。':plan?'ペン鉄の架空の特急便です。表示運賃は10番各停の同一区間を使用しています。':'';
+ if(!plan)return;
+ if(renderedAirportCoach!==rt){
+  $('airportCoachStops').replaceChildren(...plan.path.map(name=>{
+   const li=document.createElement('li');li.textContent=(plan.rows.includes(name)?'停車：':'通過：')+name;return li;
+  }));
+  renderedAirportCoach=rt;
+ }
+ const next=plan.rows[current+1], passed=next?plan.path.slice(plan.path.indexOf(plan.rows[current])+1,plan.path.indexOf(next)):[];
+ $('airportCoachLeg').textContent=next?'次は '+next+'。'+(passed.length?'途中通過：'+passed.join('・'):''):'終点です。';
+}
 function render(){
+ renderNewAirport(routes[route]);
  $('approachStop').hidden=!nextCoachStopPlan();
  const shared=usesSwingCoach(routes[route]),retro=usesRetroDayCoach(routes[route]);
  $('retroDayCoach').toggleAttribute('hidden',!retro);$('topDoorPreview').classList.toggle('retro',retro);$('topDoorDetail').classList.toggle('retro',retro);
