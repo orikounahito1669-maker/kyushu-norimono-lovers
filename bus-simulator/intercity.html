@@ -171,9 +171,8 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <path d="M37 65Q42 34 75 33L224 29Q248 30 246 47L225 124Q211 132 195 132H38Q29 129 31 113Z" fill="#162833" stroke="#26323a" stroke-width="4"/>
  <path d="M43 66Q48 41 76 39L220 35Q241 36 239 51L221 117Q216 124 199 125H41Q35 124 37 113Z" fill="url(#aeroGlass)"/>
  <path d="M45 47L92 41Q127 59 148 109L127 119Q97 79 45 62ZM187 37l25-1 15 68-15 14Z" fill="#b8dfeb" opacity=".13"/>
- <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="700" fill="#fff">
+ <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="700" fill="#ffae39">
   <rect x="54" y="87" width="164" height="36" rx="2" fill="#050506" stroke="#525c64" stroke-width="1.4"/>
-  <rect id="frontLedServiceColor" x="58" y="90" width="106" height="10" rx="1" fill="#050506"/>
   <text id="frontLedService" x="111" text-anchor="middle" y="98" font-size="8"></text>
   <text id="frontLedRoute" x="211" text-anchor="end" y="98" font-size="8"></text>
   <text id="frontLedDestination" x="136" text-anchor="middle" y="112" font-size="13"></text>
@@ -200,12 +199,11 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <rect x="92" y="143" width="77" height="14" rx="4" fill="#142938" stroke="#708487"/>
  <text id="frontCoachBrand" x="130.5" y="152.5" fill="#b5e6fa" text-anchor="middle" font-size="8.5" font-family="sans-serif" font-weight="700">ペン鉄バス</text>
  <g id="frontLimousineRollsign" display="none" font-family="system-ui,sans-serif" font-weight="800">
-  <title id="frontRollsignTitle">空港リムジン方向幕</title>
-  <rect x="93" y="144" width="75" height="12" rx="1.8" fill="#152233"/>
-  <rect x="95" y="145.4" width="71" height="9.2" rx=".5" fill="#f9f4df"/>
-  <rect x="95" y="145.4" width="10.5" height="9.2" fill="#24496c"/>
-  <path id="frontRollsignPlane" d="M103.3 147.5l.6.7-1.9 1.2.6 2.1-.6.4-1.2-1.7-1 .6-.1.7-.5.3-.4-1.1-.9-.7.5-.3.8.2.9-.7-1.5-1.1.6-.4 2 1 1.6-.9z" fill="#fffaf0"/>
-  <text id="frontRollsignDestination" x="135.5" y="152.6" text-anchor="middle" fill="#152233" font-size="6.9"></text>
+  <title id="frontRollsignTitle">空港リムジン前面LED</title>
+  <rect x="93" y="144" width="75" height="12" rx="1.8" fill="#050506" stroke="#525c64" stroke-width=".6"/>
+  <rect x="95" y="145.4" width="71" height="9.2" rx=".5" fill="#050506"/>
+  <path id="frontRollsignPlane" d="M103.3 147.5l.6.7-1.9 1.2.6 2.1-.6.4-1.2-1.7-1 .6-.1.7-.5.3-.4-1.1-.9-.7.5-.3.8.2.9-.7-1.5-1.1.6-.4 2 1 1.6-.9z" fill="#ffae39"/>
+  <text id="frontRollsignDestination" x="135.5" y="152.6" text-anchor="middle" fill="#ffae39" font-size="6.9"></text>
  </g>
  <rect x="112" y="169" width="31" height="11" rx="1.5" fill="#335c47"/>
  <path d="M248 33l58 4v140l-63-1Z" fill="#14252e" stroke="#455a61" stroke-width="2"/>
@@ -416,13 +414,13 @@ function remainingVia(rt,dest){
 }
 function frontLedType(rt){
  const name=rt?.[0]||'';
- if(name==='スーパーNS'||name==='スーパーノンストップ')return ['スーパーノンストップ','#67318d'];
- if(name.includes('特急'))return ['特急','#9a2732'];
- if(name==='快速')return ['快速','#175f48'];
- if(name.includes('高速シャトル'))return ['高速シャトル','#14557c'];
- if(name==='空港リムジン')return [isLimousineFare(rt)?'✈︎ 空港リムジン':'空港リムジン','#285875'];
- if(name.startsWith('普通'))return ['普通','#050506'];
- return ['','#050506'];
+ if(name==='スーパーNS'||name==='スーパーノンストップ')return 'スーパーノンストップ';
+ if(name.includes('特急'))return '特急';
+ if(name==='快速')return '快速';
+ if(name.includes('高速シャトル'))return '高速シャトル';
+ if(name==='空港リムジン')return isLimousineFare(rt)?'✈︎ 空港リムジン':'空港リムジン';
+ if(name.startsWith('普通'))return '普通';
+ return '';
 }
 function updateFrontDestinationLed(rt){
  const active=!!rt&&!deadhead;
@@ -442,11 +440,10 @@ function updateFrontDestinationLed(rt){
   rollsignText.removeAttribute('lengthAdjust');
  }
  $('frontRollsignPlane').setAttribute('display',deadhead?'none':'inline');
- $('frontRollsignTitle').textContent=rollsign?'方向幕：'+(deadhead?'':'空港リムジン ')+rollsignDest:'空港リムジン方向幕';
+ $('frontRollsignTitle').textContent=rollsign?'前面LED：'+(deadhead?'':'空港リムジン ')+rollsignDest:'空港リムジン前面LED';
  if(rollsign)$('retroDayCoach').setAttribute('aria-describedby','frontRollsignTitle');
  else $('retroDayCoach').removeAttribute('aria-describedby');
- const [kind,color]=active?frontLedType(rt):['','#050506'];
- $('frontLedServiceColor').setAttribute('fill',color);
+ const kind=active?frontLedType(rt):'';
  $('frontLedService').textContent=kind;
  $('frontLedRoute').textContent=active&&rt[7]!=null?String(rt[7]):'';
  const destination=deadhead?'回送':dest||'';
