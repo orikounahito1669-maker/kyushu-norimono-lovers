@@ -313,6 +313,10 @@ function remainingVia(rt,dest){
  const pending=[...new Set(ordered)];
  return pending.length?pending.join('、')+'経由、':'';
 }
+function nextStopAnnouncement(here,rule=''){
+ const intro='次は、'+here+'です。';
+ return intro+(rule==='乗車専用'?'乗車専用のため、降車できませんので、ご注意下さい。':rule==='降車専用'?'降車専用のため、お知らせがなければ、通過いたしますので、ご注意下さい。':'おおりのかたは、おしらせください。');
+}
 function intercitySummary(rt,n){
  const here=spokenStop(n), dest=spokenStop(rows.at(-1)), transfer=rt[0]==='普通乗換';
  const boardingOnly=rt[5]?.includes(n), alightingOnly=rt[6]?.includes(n);
@@ -326,14 +330,9 @@ function intercitySummary(rt,n){
  }else if(current===rows.length-1){
   body.push('まもなく終点、'+here+'。'+here+'です。', 'お忘れ物にお気をつけてお降りください。ご乗車ありがとうございました。');
  }else if(transfer&&n===hub){
-  body.push('まもなく乗り換えの停留所、'+here+'。'+here+'です。', dest+'方面へお越しの方は、こちらでお乗り換えください。');
+  body.push(nextStopAnnouncement(here,boardingOnly?'乗車専用':alightingOnly?'降車専用':''),dest+'方面へお越しの方は、こちらでお乗り換えください。');
  }else{
-  body.push('次は、'+here+'。'+here+'です。');
-  if(boardingOnly)body.push('ここは乗車専用です。お降りになれません。');
-  else{
-   if(alightingOnly)body.push('ここは降車専用です。');
-   body.push('お降りの方は、ボタンでお知らせください。');
-  }
+  body.push(nextStopAnnouncement(here,boardingOnly?'乗車専用':alightingOnly?'降車専用':''));
  }
  return body.join(' ');
 }
@@ -344,20 +343,18 @@ function summary(){const rt=routes[route],n=rows[current],body=[];
   if(current===0)return 'ご乗車ありがとうございます。'+(rt[7]!=null?'系統番号、'+rt[7]+'。':'')+serviceKind(rt)+remainingVia(rt,rows.at(-1))+dest+'ゆきです。次は、'+spokenStop(rows[1])+'です。';
   if(current===rows.length-1)return 'まもなく終点、'+here+'です。お忘れ物のないようお降りください。ご乗車ありがとうございました。';
   const rule=shuttleRule(rt,n);
-  if(rule==='乗車専用')return '次は、'+here+'、'+here+'です。ここは乗車専用です。お降りになれません。';
-  return '次は、'+here+'、'+here+'です。'+(rule==='降車専用'?'ここは降車専用です。':'')+(isKeneiExpress(rt)?'お降りのかたは、ボタンでお知らせください。':'');
+  return nextStopAnnouncement(here,rule);
  }
  if(isIntercity(rt))return intercitySummary(rt,n);
  const dest=readName(rows.at(-1)),kind=rt[0]==='スーパーNS'?'スーパーノンストップ':rt[0]==='木1'?'きいち':rt[0];
  if(current===0)body.push('ご乗車ありがとうございます。','系統番号、'+rt[7]+'。',serviceKind(rt)+remainingVia(rt,rows.at(-1))+dest+'ゆきです。');
- else body.push((current===rows.length-1?'まもなく終点、':'次は、')+readName(n)+'、'+readName(n)+'です。');
- if(rt[5]?.includes(n))body.push('この停留所は、ご乗車のみのお取り扱いです。');
- if(rt[6]?.includes(n))body.push('この停留所は、お降りのみのお取り扱いです。');
+ else if(current===rows.length-1)body.push('まもなく終点、'+readName(n)+'、'+readName(n)+'です。');
+ else body.push(nextStopAnnouncement(readName(n),rt[5]?.includes(n)?'乗車専用':rt[6]?.includes(n)?'降車専用':''));
  if(n===hub&&rt[0]==='普通乗換')body.push('この便は藤棚ターミナルでお乗り換えです。');
  if(n===hub&&rt[0]==='木1')body.push('木いち系統から諫早方面への相互連絡、お乗り継ぎはできません。');
  const tm=timing(n);if(tm&&!tm.includes('／')){const [h,m]=tm.split(':');body.push('時刻表では、'+h+'時'+Number(m)+'分です。');}
  if(current===rows.length-1)body.push('お忘れ物のないよう、お降りください。');
- else if(!rt[5]?.includes(n)&&current>0)body.push('お降りの方は、お知らせボタンを押してください。');
+
  return body.join(' ');
 }
 const departureText='動きますのでご注意下さい';
