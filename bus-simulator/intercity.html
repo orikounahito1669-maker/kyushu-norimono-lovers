@@ -537,7 +537,7 @@ by('frontDoor').onclick=()=>{
  const opened=doorOpen,rt=routes[route],active=epoch;
  function finish(){
   foldBusy=false;
-  if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead)doorAnnouncement('ご乗車ありがとうございました。'+(current<rows.length-1&&boardsAt(rows[current])?boardingDestinationMessage():''));}
+  if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead&&current<rows.length-1&&boardsAt(rows[current]))doorAnnouncement(boardingDestinationMessage());else by('doorSpeechText').textContent='';}
   else{status('トップドアが閉まりました。');if(!deadhead){boardSignal('depart');doorAnnouncement(departureText,true);}}
  }
  if(rt){
