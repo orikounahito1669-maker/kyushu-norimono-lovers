@@ -189,7 +189,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <div class=bar><button class=primary type=submit>この停留所の運賃を保存</button><button id=clear type=button>金額欄を空にする</button><button id=sample type=button>資料・初期表示に戻す</button></div>
 <p class=hint id=saveState role=status></p></form>
 </main>
-<script src="./coach-en.js?v=20261220"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js?v=20261220-stop-request"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js?v=20261220-stop-request"></script><script>
+<script src="./coach-en.js?v=20261220"></script><script src="./coach-departure-audio.js?v=20261220-1"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js?v=20261220-stop-request"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js?v=20261220-stop-request"></script><script>
 const stops=[["Ｐタウン２１","ぴーたうんにじゅういち","P-TOWN21"],["清水丘一丁目","しみずおかいっちょうめ","SHIMIZUOKA1CHOME"],["松本入口","まつもといりぐち","MATSUMOTOIRIGUCHI"],["松尾本町","まつおほんまち","MATSUOHONMACHI"],["山口","やまぐち","YAMAGUCHI"],["日見分道","ひみわかれみち","HIMIWAKAREMICHI"],["ペンギンプール前","ぺんぎんぷーるまえ","PENGINPOOLMAE"],["ペンギン水族館前","ぺんぎんすいぞくかんまえ","PENGINSUIZOKUKANMAE"],["野沢口","のざわぐち","NOZAWAGUCHI"],["小川","おがわ","OGAWA"],["長田坂","おさだざか","OSADAZAKA"],["本馬","ほんま","HONMA"],["本馬二丁目","ほんまにちょうめ","HONMA2CHOME"],["長田","おさだ","OSADA"],["グランド前","ぐらんどまえ","GURANDMAE"],["板屋","いたや","ITAYA"],["桜田","さくらだ","SAKURADA"],["びわ木場入口","びわこばいりぐち","BIWAKOBAIRIGUCHI"],["高木上部","たかぎじょうぶ","TAKAGIJYOBU"],["びわ木場温泉前","びわこばおんせんまえ","BIWAKOBA SPA"],["びわ木場北","びわこばきた","BIWAKOBAKITA"],["びわヶ丘","びわがおか","BIWAGAOKA"],["タンク下","たんくした","TANKUSHITA"],["福島三叉路","ふくしまさんさろ","FUKUSHIMASANSARO"],["福島入口","ふくしまいりぐち","FUKUSHIMAIRIGUCHI"],["下口橋","しもぐちばし","SHIMOGUCHIBASHI"],["下口二丁目","しもぐちにちょうめ","SHIMOGUCHI2CHOME"],["下口一丁目","しもぐちいっちょうめ","SHIMOGUCHI1CHOME"],["となり町","となりまち","TONARIMACHI"],["中央営業所","ちゅうおうえいぎょうしょ","CHUOUEIGYOUSYO"],["山本","やまもと","YAMAMOTO"],["木原入口","きはらいりぐち","KIHARAIRIGUCHI"],["木下入口","きのしたいりぐち","KINOSHITAIRIGUCHI"],["日見小学校前","ひみひょうがっこうまえ","HIMI ELEM.SCH."],["天神公園前","てんじんこうえんまえ","TENJINKOUENMAE"],["日見支所前","ひみししょまえ","HIMISHISYOMAE"],["日見公園前","ひみこうえんまえ","HIMIKOUENMAE"],["公園南一丁目","こうえんみなみいっちょうめ","KOUENMINAMI1CHOME"],["河原南","かわはらみなみ","KAWAHARAMINAMI"],["河原三丁目","かわはらさんちょうめ","KAWAHARA3CHOME"],["河原","かわはら","KAWAHARA"],["新地団地入口","しんちだんちいりぐち","SHINCHIDANCHIIRIGUCHI"],["新地団地","しんちだんち","SHINCHIDANCHI"],["東望団地中央","とうぼうだんちちゅうおう","TOUBOUDANCHICYUOU"],["東望団地東","とうぼうだんちひがし","TOUBOUDANCHIHIGASHI"],["東望大久保病院","とうぼうおおくぼびょういん","TOUBOUOKUBOBYOUIN"],["東望工業団地","とうぼうこうぎょうだんち","TOUBOUKOUGYOUDANCHI"],["花市場裏","はないちばうら","HANAICHIBAURA"],["東部処理場前","とうぶしょりじょうまえ","TOUBUSYORIJYOUMAE"],["矢上大橋下","やがみおおはしした","YAGAMIOHASHISHITA"],["青果市場裏","せいかいちばうら","SEIKAICHIBAURA"],["イオン東長崎店","いおんひがしながさきてん","AEON HIGASHINAGASAKI"],["かき道橋","かきどうばし","KAKIDOUBASHI"],["下かき道一丁目","しもかきどういっちょうめ","SHIMOKAKIDOU1CHOME"],["下かき道二丁目","しもかきどうにちょうめ","SHIMOKAKIDOU2CHOME"],["普賢神社口","ふげんじんじゃぐち","FUGENJINJYAGUCHI"],["東町新地","ひがしまちしんち","HIGASHIMACHISHINCHI"],["東町バイパス","ひがしまちばいぱす","HIGASHIMACHIBAIPASU"],["八郎橋","はちろうばし","HACHIROUBASHI"],["東町団地入口","ひがしまちだんちいりぐち","HIGASHIMACHIDANCHIIRIGUCHI"],["彩が丘入口","さいがおかいりぐち","SAIGAOKAIRIGUCHI"],["東町中央","ひがしまちちゅうおう","HIGASIMACHICYUOU"],["平間入口","ひらまいりぐち","HIRAMAIRIGUCHI"],["清藤","きよふじ","KIYOFUJI"],["清藤公民館前","きよふじこうみんかんまえ","KIYOFUJIKOUMINKANMAE"],["水神前","すいじんまえ","SUIJINMAE"],["松原南","まつばらみなみ","MATSUBARAMINAMI"],["松原","まつばら","MATSUBARA"],["松原北","まつばらきた","MATSUBARAKITA"],["植松(古賀)","うえまつ","UEMATSU"],["和人会病院入口","わじんかいびょういんいりぐち","WAJINKAIBYOUINIRIGUCHI"],["寺の下(古賀)","てらのした","TERANOSHITA"],["下古賀","しもこが","SHIMOKOGA"],["中里本町","なかざとほんまち","NAKAZATOHONMACHI"],["鎧橋","よろいばし","YOROIBASHI"],["中里口(古賀)","なかざとぐち","NAKAZATOGUCHI"],["中里神社下","なかざとじんじゃした","NAKAZATOJINJYASHITA"],["下赤瀬","しもあかせ","SHIMOAKASE"],["赤瀬","あかせ","AKASE"],["藤棚","ふじたな","FUJITANA"],["藤棚ターミナル","ふじたなたーみなる","HUJITANATAMINARU"],["筒井","つつい","TSUTSUI"],["グリーンヒル入口","ぐりーんひるいりぐち","GREENHILL ENT."],["グリーンヒル中央","ぐりーんひるちゅうおう","GREENHILL CHUO"],["グリーンヒル清水丘","ぐりーんひるしみずおか","GREENHILL SHIMIZUOKA"],["清水丘営業所","しみずおかえいぎょうしょ","SHIMIZUOKAEIGYOSYO"],["清水丘二丁目","しみずおかにちょうめ","SHIMIZUOKA2CHOME"],["大学入口","だいがくいりぐち","DAIGAKU IRIGUCHI"],["住吉二丁目","すみよしにちょうめ","SUMIYOSHI2CHOME"],["住吉","すみよし","SUMIYOSHI"],["山田下","やまだした","YAMADASHITA"],["住宅広場前","じゅうたくひろばまえ","JYUTAKUHIROBAMAE"],["有田","ありた","ARITA"],["赤座","あかざ","AKAZA"],["住吉南","すみよしみなみ","SUMIYOSHIMINAMI"],["林田入口","はやしだいりぐち","HAYASHIDAIRIGUCHI"],["林田中央","はやしだちゅうおう","HAYASHIDACHUO"],["林田車庫前","はやしだしゃこまえ","HAYASHIDASYAKOMAE"],["住吉川","すみよしがわ","SUMIYOSHIGAWA"],["はんらんの池","はんらんのいけ","HANRANNOIKE"],["瀬戸駅前","せとえきまえ","SETO STATION"],["不動院","ふどういん","FUDOIN"],["上田上駅","かみたがみえき","KAMITAGAMIEKI"],["上田上","かみたがみ","KAMITAGAMI"],["不動院上","ふどういんうえ","FUDOINUE"],["竹林","ちくりん","CHIKURIN"],["出水","いでみず","IDEMIZU"],["砂防ダム入口","さぼうだむいりぐち","SABODAMUIRIGUCHI"],["自然の森登口","しぜんのもりいりぐち","SIZENNOMORIIRIGUCHI"],["森の坂","もりのさか","MORINOSAKA"],["住吉自然の森","すみよししぜんのもり","SUMIYOSHISHIZENOMORI"],["切通新道","きりとおししんみち","KIRITOSHISINMICHI"],["切通","きりとおし","KIRITOSHI"],["上切通","かみきりとおし","KAMIKIRITOSHI"],["東切通","ひがしきりとおし","HIGASHIKIRITOSHI"],["東望道","とうぼうみち","TOUBOMICHI"],["東望街道口","とうぼうかいどうぐち","TOUBOKAIDOUGUCHI"],["東長崎交番前","ひがしながさきこうばんまえ","HIGASINAGASAKIKOUBANMAE"],["番所橋(ゾーンバス乗継)","ばんしょばし","BANSHOBASHI"],["番所橋","ばんしょばし","BANSHOBASHI"],["東吉田","ひがしよしだ","HIGASHIYOSHIDA"],["吉田","よしだ","YOSHIDA"],["赤松団地入口","あかまつだんちいりぐち","AKAMATSUDANCHIIRIGUCHI"],["赤松団地東","あかまつだんちひがし","AKAMATSUDANCHIHIGASHI"],["袖崎","そでさき","SODESAKI"],["赤松黒木","あかまつくろき","AKAMATSUKUROKI"],["赤松神社前","あかまつじんじゃまえ","AKAMATSU SHRINE"],["上田之浦","かみたのうら","KAMITANOURA"],["赤松営業所","あかまつえいぎょうしょ","AKAMATSUEIGYOSHO"],["石田橋","いしだばし","ISHIDABASHI"],["下泉田","しもいずみだ","SHIMOIZUMIDA"],["泉田","いずみだ","IZUMIDA"],["築地住宅","つきぢじゅうたく","TSUKIJIJYUTAKU"],["築地橋","つきぢばし","TSUKIJIBASHI"],["永田橋","ながたばし","NAGATABASHI"],["中尾ダム下","なかおだむした","NAKAODAMUSHITA"],["卸団地北口","おろしだんちきたぐち","OROSHIDANCHIKITA"],["多良見インター","たらみいんたー","TARAMI I.C"],["市布","いちぬの","ICHINUNO"],["塚原","つかはら","TSUKAHARA"],["塚原北","つかはらきた","TSUKAHARAKITA"],["喜々津橋（山口園入口）","ききつばし","KIKITSUBASHI"],["喜々津橋（ＪＡ前）","ききつばし","KIKITSUBASHI"],["機動隊前","きどうたいまえ","KIDOUTAIMAE"],["日赤病院入口","にっせきびょういんいりぐち","NISSEKIBYOIN"],["阿蘇神社下","あそじんじゃした","ASO SHRINE"],["商店街南口","しょうてんがいみなみぐち","SHOTENGAIMINAMIGUCHI"],["喜々津駅通り","ききつえきどおり","KIKITSU STATION"],["喜々津ターミナル","ききつたーみなる","KIKITSU TERMINAL"],["シーサイド入口","しーさいどいりぐち","SEASIDE ENT."],["諫早境","いさはやざかい","ISAHAYAZAKAI"],["久山新地","くやましんち","KUYAMA SHINCHI"],["西陵高校入口","せいりょうこうこういりぐち","SEIRYO HIGH SCH. ENT."],["アクロスプラザ諫早","あくろすぷらざいさはや","ACROSSPLAZA ISAHAYA"],["久山営業所","くやまえいぎょうしょ","KUYAMAEIGYOSYO"],["久山本町","くやまほんまち","KUYANAHONNMACHI"],["久山橋","くやまばし","KUYAMABASHI"],["横島","よこしま","YOKOSHIMA"],["諫早インター","いさはやいんたー","ISAHAYA I.C"],["貝津バスセンター","かいづばすぜんたー","KAIZU BUSCENTER"],["真津山西","まつやまにし","MATSUYAMANISHI"],["農林試験場前","のうしんりけんじょうまえ","NOURINSIKENJYOMAE"],["西諫早駅南口","にしいさやはやえきみなみぐち","NISIISAHAYA STATION"],["小船越入口","おふなこしいりぐち","OFUNAKOSHIIRIGUCHI"],["高峰南","たかほうみなみ","TAKAHOUMINAMI"],["高峰","たかほう","TAKAHOU"],["ポリテクセンター","ぽりてくせんたー","POLITEC CENTER"],["競技場北口","きょうぎじょうきたぐち","KYOGIJYOKITAGUCHI"],["宇都南","うずみなみ","UZUMINAMI"],["御館山公園口","みたちやまこうえんぐち","MITACHIYAMA PARK"],["宇都本町","うずほんまち","UZUHONNMACHI"],["諫早商高下","いさはやしょうこうした","ISAHAYASHOKOSHITA"],["栄田口","えいだぐち","EIDAGUCHI"],["栄田","えいだ","EIDA"],["上栄田","かみえいだ","KAMIEIDA"],["永昌立体交差","えいしょうりったいこうさ","EISYORITTAIKOUSA"],["諫早総合病院","いさはやそうごうびょういん","ISAHAYA HOSPITAL"],["永昌本町","えいしょうほんまち","EISHOHONNMACHI"],["諫早駅前","いさはやえきまえ","ISAHAYA STATION"],["日大高校前","にちだいこうこうまえ","NICHIDAI HIGH SCH."],["津水大橋","つみずおおはし","TSUMIZUOHASHI"],["三城車庫","さんじょうしゃこ","SANJYOUSYAKO"],["西三城","にしさんじょう","NISHISANJYOU"],["三城河川公園","さんじょうかせんこうえん","SANJYOUKASENKOUEN"],["水田川端","みずたかわばた","MIZUTAKAWABATA"],["街道地蔵","かいどうじぞう","KAIDOUJIZOU"],["畑町","はたまち","HATAMACHI"],["城ノ木場","しろのこば","SHIRONOKOBA"],["藤平支所前","ふじひらししょまえ","FUJIHIRASHISYOMAE"],["本経寺通り","ほんきょうじどおり","HONKYOUJIDOURI"],["水田公民館前","みずたこうみんかんまえ","MIZUTAKOUMINKANMAE"],["水田中町","みずたなかまち","MIZUTANAKAMACHI"],["野中","のなか","NONAKA"],["水田上通り","みずたかみどおり","MIZUTAKAMIDORI"],["大倉四つ角","おおくらよつかど","OOKURAYOTSUKADO"],["一瀬入口","いちのせいりぐち","ICHINOSEIRIGUCHI"],["小学校南（藤平）","しょうがっこうみなみ","SYOUGAKKOUMINAMI"],["北通り","きたどおり","KITADORI"],["藤平四丁目","ふじひらよんちょうめ","FUJIHIRA4CHOME"],["古町ターミナル","ふるまちたーみなる","FURUMACHITAMINARU"],["溝陸","みぞろく","MIZOROKU"],["日泊","ひどまる","HIDOMARU"],["精神医療センター入口","せいしんいりょうせんたーいりぐち","SEISHINIRYOSENTAIRIGUCHI"],["釜川内","かまがわち","KAMAGAWACHI"],["与崎","よざき","YOZAKI"],["医療センター入口","いりょうせんたーいりぐち","IRYOSENTAIRIGUCHI"],["玖島営業所","くしまえいぎょうしょ","KUSHIMAEIGYOSYO"],["大村駅前南口","おおむらえきみなみぐち","OMURA STATION"],["諏訪駅西口","すわえきにしぐち","SUWA STA. WEST ENT."],["植松三丁目","うえまつさんちょうめ","UEMATSU 3-CHOME"],["植松","うえまつ","UEMATSU"],["新大村駅入口","しんおおむらえきいりぐち","SHINOMURA STA. ENT."],["竹松駅通","たけまつえきどおり","TAKEMATSUEKIDORI"],["竹松駅前","たけまつえきまえ","TAKEMATSU STA."],["立小路","たてしょうじ","TATESHOJI"],["竹松出張所","たけまつしゅっちょうしょ","TAKEMATSU OFFICE"],["竹松局前","たけまつきょくまえ","TAKEMATSU POST OFFICE"],["竹松小学校前","たけまつしょうがっこうまえ","TAKEMATU ELEM. SCH."],["宮小路","みやしょうじ","MIYASYOJI"],["宮小路２丁目","みやしょうじにちょうめ","MIYASYOJI 2-CHOME"],["立花","たちばな","TACHIBANA"],["郡橋","こおりばし","KORIBASHI"],["福重","ふくしげ","FUKUSHIGE"],["発電所前","はつでんしょまえ","HATSUDENSYOMAE"],["松原小学校入口","まつばらしょうがっこういりぐち","MATSUBARA ELEM. SCH."],["野岳入口","のだけいりぐち","NODAKE ENT."],["松原(大村)","まつばら","MATSUBARA"]];
 const $=id=>document.getElementById(id), key='pentetsu.fares.v1';
 const tidy=s=>s.normalize('NFKC').toLowerCase();
@@ -251,7 +251,7 @@ const initialCandidates=routes.map((rt,i)=>[rt,i]).filter(([rt])=>String(rt[7])=
 const initialRouteIndex=(initialCandidates.find(([rt])=>['keneiExpress','officialHighway'].includes(rt[3]))||initialCandidates[0])?.[1]??-1;
 let route=Math.max(0,initialRouteIndex), rows=routes[route][2], trip='', deadhead=false;
 const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
-const readAs={'Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
+const readAs={'五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
 function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
 const boardInfo={
 om:{list:P.om,table:P.or},
@@ -394,6 +394,70 @@ function summary(){const rt=routes[route],n=rows[current],body=[];
  return body.join(' ');
 }
 const departureText='動きますのでご注意下さい';
+const extendedDepartureJP={"intro":"本日はペンギン鉄道バスをご利用くださいまして、誠にありがとうございます。","sudden":"走行中やむを得ず急停車する場合がありますので、荷物棚のお荷物・お手回り品など、充分ご注意下さい。","nonSmoking":"車内は、全席禁煙となっております。","dontSmoke":"走行中のおタバコは、ご遠慮下さい。","goto":"次の停車地は、ごとうまち、次は、ごとうまちです。","gotoBasic":"次は、ごとうまちです。","belt":"この先、高速道路を通行いたしますので、ご面倒様ですが、座席のシートベルトの着用いただきますよう、お願いいたします。"};
+Object.assign(extendedDepartureJP,{"arrivalIntro":"お疲れ様でした。","arrivalButton":"おおりのかたは、お知らせ下さい。","arrivalSit":"おおりのさいは、事故防止のため、バスが止まってから席をおたちください。","arrivalThings":"また、おおりのさいは、お忘れ物をなさいませんよう、ご注意下さい。","arrivalThanks":"ご乗車ありがとうございました。"});
+extendedDepartureJP.arrivalTail="おおりのかたは、お知らせ下さい。おおりのさいは、事故防止のため、バスが止まってから席をおたちください。また、おおりのさいは、お忘れ物をなさいませんよう、ご注意下さい。ご乗車ありがとうございました。";
+const nagasakiAlightStops=new Set(['新地中華街','新地ターミナル','中央橋','大波止','五島町','長崎駅前','長崎駅前ターミナル','長崎駅前（ターミナル）','長崎駅前交通広場','八千代町','宝町','銭座町長崎スタジアムシティ','ココウォーク茂里町','浦上駅前','原爆資料館','平和公園','大橋(長崎)','長大東門前','昭和町','バイパス川平','バイパス犬継','畦別当','八峰口','正念']);
+function coachArrivalPlan(rt,stopList,index){
+ if(!englishScope(rt)||index<=0)return null;
+ const here=stopList[index],from=stopList[0],final=index===stopList.length-1;
+ const inbound=isLimousineFare(rt)?from==='長崎空港':from==='佐世保バスセンター';
+ return inbound&&nagasakiAlightStops.has(here)&&!rt[5]?.includes(here)?{here,final}:null;
+}
+function currentCoachArrival(){
+ if(deadhead)return null;
+ const plan=coachArrivalPlan(routes[route],rows,current);
+ if(!plan)return null;
+ const jp=['arrivalIntro','まもなく'+(plan.final?'終点、':'、')+spokenStop(plan.here)+'です。',...(window.PentetsuDepartureAudio?.jp?.arrivalTail?['arrivalTail']:['arrivalButton','arrivalSit','arrivalThings','arrivalThanks'])];
+ return {jp,en:[plan.final?'approachFinal':'approach',plan.here,'approachExit'],text:jp.map(p=>extendedDepartureJP[p]||p).join(' ')};
+}
+const nagasakiCoachOrigin=new Set(['長崎駅前','長崎駅前ターミナル','長崎駅前（ターミナル）','長崎駅前交通広場']);
+const shinchiCoachStop=new Set(['新地中華街','新地ターミナル']);
+let coachDepartureRuns=new Set(),coachAutoBelt=false;
+function clearCoachDepartureState(){coachDepartureRuns.clear();coachAutoBelt=false;}
+function coachDeparturePlan(rt,stopList,index,alreadyBelt=false){
+ if(!englishScope(rt)||index<0||index>=stopList.length-1)return null;
+ const here=stopList[index],next=stopList[index+1],end=stopList.at(-1),from=stopList[0],airport=isLimousineFare(rt);
+ const cityOut=nagasakiCoachOrigin.has(here)&&(airport||index===0);
+ const airportOut=airport&&index===0&&here==='長崎空港';
+ const shinchi=airport&&shinchiCoachStop.has(here);
+ const full=cityOut||airportOut||shinchi;
+ const beforeExpressway=airportOut
+  ||(airport&&end==='長崎空港'&&(rt[7]===14?shinchiCoachStop.has(here)&&next==='長崎空港':here==='諫早インター'&&next==='高速木場'))
+  ||(!airport&&(nagasakiCoachOrigin.has(from)?(here==='大波止'&&next==='卸本町入口')||here==='昭和町':here==='卸本町入口'));
+ const belt=!alreadyBelt&&beforeExpressway;
+ if(!full&&!belt)return null;
+ return {full,belt,airport,next,end,via:cityOut?stopList.slice(index+1,-1):[]};
+}
+function claimCoachDeparture(){
+ if(deadhead)return null;
+ const plan=coachDeparturePlan(routes[route],rows,current,coachAutoBelt);
+ if(!plan||coachDepartureRuns.has(current))return null;
+ coachDepartureRuns.add(current);if(plan.belt)coachAutoBelt=true;
+ return plan;
+}
+function coachDepartureSpeech(plan){
+ const jp=[departureText+'。'],en=['departure'];
+ if(plan.full){
+  const type=plan.airport?'空港リムジンバス':'佐世保線の特急バス';
+  jp.push('intro','このバスは、'+type+'、'+spokenStop(plan.end)+'行きです。');
+  en.push('depIntro',plan.airport?'airport':'express',plan.end);
+  for(let i=0;i<plan.via.length;i+=5){
+   const list=plan.via.slice(i,i+5).map(spokenStop).join('、');
+   jp.push((i===0?'途中、':'続いて、')+list+'に停車いたします。');
+  }
+  if(plan.via.length)en.push('depVia',...plan.via);
+  jp.push('sudden','nonSmoking','dontSmoke');
+  en.push('depSudden','depNoSmoking');
+ }
+ if(plan.belt){jp.push('belt');en.push('belt');}
+ if(plan.full){
+  const n=spokenStop(plan.next);
+  jp.push(plan.next==='五島町'?'goto':'次の停車地は、'+n+'、次は、'+n+'です。');
+  en.push('next',plan.next);
+ }
+ return {jp,en,text:jp.map(p=>extendedDepartureJP[p]||p).join(' ')};
+}
 function boardingDestinationMessage(){
  const rt=routes[route];
  if(deadhead||!rt)return '';
@@ -427,6 +491,8 @@ function coachTransfer(){
  return names.length?names.map(spokenStop).join('、')+'方面へお越しのかたは、こちらでお乗り換えください。':'';
 }
 const englishLabels={"ココウォーク茂里町":"Cocowalk Morimachi","銭座町長崎スタジアムシティ":"Zenzamachi, Nagasaki Stadium City","宝町":"Takaramachi","八千代町":"Yachiyomachi","長崎駅前ターミナル":"Nagasaki Station Bus Terminal","五島町":"Gotomachi","大波止":"Ohato","中央橋":"Chuo Bridge","新地中華街":"Shinchi Chinatown","長崎空港":"Nagasaki Airport","長崎駅前交通広場":"Nagasaki Station Transit Plaza","試験場前":"Shikenjo-mae","桜馬場":"Sakurababa","植松東":"Uematsu Higashi","高速木場":"Kosoku Koba","諫早インター":"Isahaya Interchange","バイパス多良見":"Bypass Tarami","畦別当":"Azebetto","昭和町":"Showamachi","長大東門前":"Nagasaki University East Gate","大橋(長崎)":"Ohashi, Nagasaki","平和公園":"Peace Park","原爆資料館":"Atomic Bomb Museum","浦上駅前":"Urakami Station","正念":"Shonen","八峰口":"Happoguchi","バイパス犬継":"Bypass Inutsugi","バイパス川平":"Bypass Kawabira","佐世保バスセンター":"Sasebo Bus Center","日宇駅前":"Hiu Station","卸本町入口":"Oroshi Honmachi Iriguchi","長崎駅前":"Nagasaki Station","波佐見有田インター":"Hasami Arita Interchange","airport":"This airport limousine bus is bound for","express":"This express bus is bound for","board":"Please take a numbered ticket, or tap your I C card on the reader. Please watch your step.","thanks":"Thank you for riding with Pentetsu Bus.","next":"The next stop is","last":"Our final stop is","belongings":"Please make sure you have all your belongings before getting off.","departure":"The bus is about to move. Please hold on.","alight":"This stop is for passengers getting off only.","boardOnly":"Passengers may board, but cannot get off at this stop.","stop":"Stop requested. Please check that you have all your belongings.","belt":"We are about to enter the expressway. Please fasten your seat belt."};
+Object.assign(englishLabels,{"depIntro":"Thank you very much for riding with Penguin Railway Bus today.","depVia":"Along the way, we will stop at","depSudden":"The bus may need to stop suddenly. Please take care with your belongings, including items on the overhead racks.","depNoSmoking":"Smoking is not permitted anywhere on this bus. Please do not smoke while we are travelling."});
+Object.assign(englishLabels,{"approach":"Thank you for travelling with us. We will shortly arrive at","approachFinal":"Thank you for travelling with us. Our final stop is","approachExit":"If you wish to get off, please press the stop button. For your safety, please remain seated until the bus comes to a complete stop. Make sure you have all your belongings before you leave. Thank you for riding with us."});
 const englishScope=rt=>isLimousineFare(rt)||(rt?.[0]==='長崎～佐世保線'&&rt[7]===21);
 function englishFor(kind){
  const rt=routes[route];if(deadhead||!englishScope(rt))return [];
@@ -456,15 +522,27 @@ document.addEventListener('pointerdown',unlockCoachEnglish,{capture:true,passive
 document.addEventListener('click',unlockCoachEnglish,{capture:true,passive:true});
 function cancelCoachEnglish(){
  englishRun++;
- if(englishActive){const node=englishActive,done=englishEnd;englishActive=englishEnd=null;node.onended=null;try{node.stop();}catch{}done?.();}
+ const node=englishActive,done=englishEnd;englishActive=englishEnd=null;
+ if(node){node.onended=null;try{node.stop();}catch{}}
+ done?.();
 }
 function englishClip(key){
  if(!englishCache.has(key)){
-  const encoded=window.PentetsuCoachEnglish?.[key];if(!encoded)return Promise.reject(Error('No English recording'));
+  const encoded=key.startsWith('jp:')?window.PentetsuDepartureAudio?.jp?.[key.slice(3)]:window.PentetsuDepartureAudio?.en?.[key]||window.PentetsuCoachEnglish?.[key];
+  if(!encoded)return Promise.reject(Error('No announcement recording'));
   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
   englishCache.set(key,englishCtx.decodeAudioData(bytes.buffer));
  }
  return englishCache.get(key);
+}
+function playCoachAudioClip(clip,run){
+ if(run!==englishRun)return Promise.resolve();
+ return new Promise(resolve=>{
+  const node=englishCtx.createBufferSource();englishActive=node;englishEnd=resolve;
+  node.buffer=clip;node.playbackRate.value=Number(preferredVoiceRate)||.95;node.connect(englishCtx.destination);
+  node.onended=()=>{if(englishActive===node)englishActive=englishEnd=null;resolve();};
+  try{node.start(englishCtx.currentTime+.025);}catch(error){if(englishActive===node)englishActive=englishEnd=null;node.onended=null;throw error;}
+ });
 }
 async function playCoachEnglish(keys,run){
  if(!keys.length||run!==englishRun)return;
@@ -473,25 +551,50 @@ async function playCoachEnglish(keys,run){
   const clips=await Promise.all(keys.map(englishClip));
   if(run!==englishRun)return;
   $('speechStatus').textContent='英語放送中…';
-  for(const clip of clips){
-   if(run!==englishRun)return;
-   await new Promise(resolve=>{
-    const node=englishCtx.createBufferSource();englishActive=node;englishEnd=resolve;
-    node.buffer=clip;node.playbackRate.value=Number(preferredVoiceRate)||.95;node.connect(englishCtx.destination);
-    node.onended=()=>{if(englishActive===node)englishActive=englishEnd=null;resolve();};
-    node.start(englishCtx.currentTime+.025);
-   });
-  }
+  for(const clip of clips){if(run!==englishRun)return;await playCoachAudioClip(clip,run);}
   if(run===englishRun)$('speechStatus').textContent='日本語・英語放送の再生が完了しました。';
  }catch{if(run===englishRun)$('speechStatus').textContent='英語音声を読み込めませんでした。';}
 }
-function serviceMessage(){return deadhead?'':summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):'');}
+function playCoachJapaneseLine(text,voice,run){
+ if(!window.KNLVoice||run!==englishRun)return Promise.resolve();
+ return new Promise(resolve=>{
+  englishEnd=resolve;
+  if(!window.KNLVoice.play(text,voice,{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>{if(englishEnd===resolve)englishEnd=null;resolve();}})){if(englishEnd===resolve)englishEnd=null;resolve();}
+ });
+}
+async function playExtendedDeparture(sequence,run,voice='A'){
+ const parts=[];
+ for(const key of sequence.jp){
+  const isLocal=!!extendedDepartureJP[key]&&!!window.PentetsuDepartureAudio?.jp?.[key]&&englishCtx?.state==='running';
+  if(isLocal)parts.push({key,text:extendedDepartureJP[key]});
+  else if(parts.at(-1)&&!parts.at(-1).key)parts.at(-1).text+=' '+(extendedDepartureJP[key]||key);
+  else parts.push({text:extendedDepartureJP[key]||key});
+ }
+ const ready=new Map(parts.filter(p=>p.key).map(p=>[p.key,englishClip('jp:'+p.key).catch(()=>null)]));
+ for(const part of parts){
+  if(run!==englishRun)return;
+  const clip=part.key?await ready.get(part.key):null;
+  if(run!==englishRun)return;
+  if(clip){
+   try{$('speechStatus').textContent='日本語放送中…';await playCoachAudioClip(clip,run);continue;}catch{}
+  }
+  await playCoachJapaneseLine(part.text,voice,run);
+ }
+ if(run===englishRun)await playCoachEnglish(sequence.en,run);
+}
+function serviceMessage(){return deadhead?'':currentCoachArrival()?.text??(summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):''));}
+function playCurrentCoachStop(voice){
+ if(deadhead)return;
+ const arrival=currentCoachArrival(),msg=arrival?.text??serviceMessage(),en=arrival?.en??englishFor('next');
+ $('speechText').textContent=displayCoachSpeech(msg,en);
+ speakText(msg,arrival?'A':voice,en,arrival);
+}
 function announceRouteSelection(){
  const msg=confirmation(), status=$('routeConfirmation');
  status.textContent=msg;status.hidden=!msg;
  if(msg)speakText(msg);
 }
-function speak(){if(deadhead)return;const msg=serviceMessage(),en=englishFor('next');$('speechText').textContent=displayCoachSpeech(msg,en);speakText(msg,undefined,en);}
+function speak(){playCurrentCoachStop();}
 const voiceControl=$('voiceRate');
 const validVoiceRates=['.68','.8','.95'],voicePrefKey='pentetsu.voiceRate';
 let preferredVoiceRate='.95';
@@ -499,10 +602,13 @@ try{const saved=localStorage.getItem(voicePrefKey);if(validVoiceRates.includes(s
 voiceControl.value=preferredVoiceRate;
 voiceControl.onchange=()=>{if(!validVoiceRates.includes(voiceControl.value))return;preferredVoiceRate=voiceControl.value;try{localStorage.setItem(voicePrefKey,preferredVoiceRate);}catch{}};
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function speakText(msg,voice,en=[]){
+function speakText(msg,voice,en=[],extended=null){
  cancelCoachEnglish();window.KNLVoice?.stop();
  if(!String(msg).trim())return;
  const run=englishRun;
+ if(extended){playExtendedDeparture(extended,run,voice||(extended.jp[0]==='arrivalIntro'?'B':'A'));return;}
+ const gotoPrefix=extendedDepartureJP.gotoBasic;
+ if(msg.startsWith(gotoPrefix)&&window.PentetsuDepartureAudio?.jp?.gotoBasic){const tail=msg.slice(gotoPrefix.length).trim();playExtendedDeparture({jp:tail?['gotoBasic',tail]:['gotoBasic'],en},run,voice||'B');return;}
  if(!window.KNLVoice){$('speechStatus').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';if(en.length)playCoachEnglish(en,run);return;}
  window.KNLVoice.play(msg,voice||window.KNLVoice.voiceFor(msg),{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>playCoachEnglish(en,run)});
 }
@@ -576,6 +682,7 @@ $('route').add(new Option('回送（運賃・旅客案内なし）','deadhead'))
 function trips(){const list=routes[route]?.[4]||[];$('trip').replaceChildren();$('trip').add(new Option(list.length?'時刻を選ぶ':'この方向の始発時刻資料なし',''));for(const t of list)$('trip').add(new Option(t+' 発',t));$('trip').disabled=!list.length;trip='';}
 $('returnService').onclick=()=>{$('route').value=route<0?'all':String(route);deadhead=false;$('doorSpeechText').textContent='営業運行に戻りました。';render();$('route').focus();};
 $('route').onchange=e=>{
+ clearCoachDepartureState();
  const selected=e.target.value;
  $('routeConfirmation').textContent='';$('routeConfirmation').hidden=true;
  if(selected==='deadhead'){
@@ -586,7 +693,7 @@ $('route').onchange=e=>{
  deadhead=false;
  route=nextRoute;rows=routes[route]?.[2]||master.map(s=>s[0]);trips();move(0);announceRouteSelection();
 };
-$('trip').onchange=e=>{trip=e.target.value;render();};
+$('trip').onchange=e=>{clearCoachDepartureState();trip=e.target.value;render();};
 $('speak').onclick=speak;$('silence').onclick=()=>{cancelCoachEnglish();window.KNLVoice?.stop();if('speechSynthesis' in window)speechSynthesis.cancel();$('speechStatus').textContent='';};
 for(const [path,title] of refs){if(!path.startsWith('https://'))continue;const li=document.createElement('li'),a=document.createElement('a');a.href=path;a.target='_blank';a.rel='noopener';a.textContent=title;li.append(a);$('refs').append(li);}
 trips();render();
@@ -677,13 +784,15 @@ const playSpeech=by('speak').onclick,stopSpeech=by('silence').onclick;
 let departurePending=false;
 function doorAnnouncement(message,isDeparture=false){
  departurePending=isDeparture;
+ const plan=isDeparture&&message?claimCoachDeparture():null;
+ if(plan){const script=coachDepartureSpeech(plan);by('doorSpeechText').textContent=displayCoachSpeech(script.text,script.en);speakText(script.text,'A',script.en,script);return;}
  const en=message?englishFor(isDeparture?'departure':'boarding'):[];
  by('doorSpeechText').textContent=message?displayCoachSpeech(message,en):'停留所図鑑には行先の設定がありません。';
  if(message)speakText(message,'A',en);
 }
 by('speak').onclick=()=>{if(deadhead)return;departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
 by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
-by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);const msg=serviceMessage(),en=englishFor('next');by('speechText').textContent=displayCoachSpeech(msg,en);speakText(msg,'B',en);};
+by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);playCurrentCoachStop('B');};
 draw();
 })();
 
