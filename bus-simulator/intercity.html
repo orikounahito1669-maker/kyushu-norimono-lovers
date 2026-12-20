@@ -328,7 +328,7 @@ function intercitySummary(rt,n){
   body.push(serviceKind(rt)+remainingVia(rt,serviceEnd)+spokenStop(serviceEnd)+'ゆきです。');
   if(transfer&&serviceEnd===hub)body.push(dest+'方面へお越しの方は、'+spokenStop(hub)+'でお乗り換えください。');
  }else if(current===rows.length-1){
-  body.push('まもなく終点、'+here+'。'+here+'です。', 'お忘れ物にお気をつけてお降りください。ご乗車ありがとうございました。');
+  body.push('まもなく終点、'+here+'。'+here+'です。', 'お忘れ物にお気をつけてお降りください。');
  }else if(transfer&&n===hub){
   body.push(nextStopAnnouncement(here,boardingOnly?'乗車専用':alightingOnly?'降車専用':''),dest+'方面へお越しの方は、こちらでお乗り換えください。');
  }else{
@@ -341,7 +341,7 @@ function summary(){const rt=routes[route],n=rows[current],body=[];
  if(isPublicCoach(rt)){
   const here=spokenStop(n), dest=spokenStop(rows.at(-1));
   if(current===0)return 'ご乗車ありがとうございます。'+(rt[7]!=null?'系統番号、'+rt[7]+'。':'')+serviceKind(rt)+remainingVia(rt,rows.at(-1))+dest+'ゆきです。次は、'+spokenStop(rows[1])+'です。';
-  if(current===rows.length-1)return 'まもなく終点、'+here+'です。お忘れ物のないようお降りください。ご乗車ありがとうございました。';
+  if(current===rows.length-1)return 'まもなく終点、'+here+'です。お忘れ物のないようお降りください。';
   const rule=shuttleRule(rt,n);
   return nextStopAnnouncement(here,rule);
  }
