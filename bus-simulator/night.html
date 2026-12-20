@@ -259,11 +259,35 @@ $('trip').onchange=()=>{
 };
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
-$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}move(i+1);voice(script('next'),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}move(i+1);voice(script('next')+busLocalAd(bus.stops[i].name),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
 $('door').onclick=()=>{
  isOpen=!isOpen;cancel();showDoorWarning(!isOpen);
  if(!isDeadhead)$('scene').value=isOpen?'boarding':'departure';
  render();
- playSwingDoorSound(isOpen,isOpen?(isDeadhead?'':script('boarding')):doorWarning);
+ playSwingDoorSound(isOpen,isOpen?(isDeadhead?'':'ご乗車ありがとうございました。'+(bus.stops[i].access!==D?script('boarding'):'')):doorWarning);
 };populate();
+
+function installBusExtras(config){
+ const section=document.createElement('section');section.className='controls card';section.setAttribute('aria-label','追加の車内放送と方向指示器');
+ const h=document.createElement('h2');h.textContent='車内放送・方向指示器';section.append(h);
+ const row=document.createElement('div');row.className='bar';section.append(row);
+ const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;row.append(b);return b;};
+ if(config.highway)add('高速道路通行前',()=>{if(config.highway())config.say('この先、高速道路を通行いたしますので、ご面倒様ですが、座席のシートベルトの着用いただきますよう、お願いいたします。','A');else state.textContent='高速道路を通る便で使用してください。';});
+ add('広告放送',()=>config.say(config.ad(),'B'));
+ add('両替案内',()=>config.say('両替は停車中にお済ませください。運賃箱からお釣りは出ません。','B'));
+ add('チャージ案内',()=>config.say(config.ic()?'ICカードのチャージは、停車中に乗務員へお知らせください。':'このバスではICカードのチャージはできません。','B'));
+ if(config.stop)add('止まります',()=>config.stop());
+ const state=document.createElement('p');state.setAttribute('role','status');section.append(state);
+ let direction='',timer=0,ctx,active=[];
+ const cancel=()=>{clearInterval(timer);timer=0;direction='';for(const x of active){try{x.stop();}catch{}}active=[];left.setAttribute('aria-pressed','false');right.setAttribute('aria-pressed','false');state.textContent='方向指示器：解除';};
+ function pulse(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx??=new C();ctx.resume().catch(()=>{});const t=ctx.currentTime;const tone=(hz,at,dur,volume,type)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(volume,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);o.connect(g).connect(ctx.destination);o.start(t+at);o.stop(t+at+dur);active.push(o);o.onended=()=>{active=active.filter(x=>x!==o);};};tone(160,0,.07,.045,'triangle');if(direction==='left')tone(880,.12,.21,.065,'sine');}catch{}}
+ function select(d){const same=direction===d;cancel();if(same)return;direction=d;(d==='left'?left:right).setAttribute('aria-pressed','true');state.textContent=d==='left'?'左折アラーム作動中':'右ウィンカー作動中';pulse();timer=setInterval(pulse,680);}
+ const left=add('左折',()=>select('left')),right=add('右折',()=>select('right'));add('解除',cancel);left.setAttribute('aria-pressed','false');right.setAttribute('aria-pressed','false');window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
+ (document.querySelector('main')||document.body).append(section);
+}
+function busLocalAd(name){
+ const facilities={'イオン東長崎店':'イオン東長崎店','ペンギン水族館前':'ペンギン水族館','現川駅前':'現川駅','長崎駅前':'長崎駅','長崎駅前交通広場':'長崎駅','浦上駅前':'浦上駅','諫早駅前':'諫早駅','大村駅前':'大村駅','長崎空港':'長崎空港','茂木港':'茂木港'};
+ return facilities[name]?facilities[name]+'へお越しのかたは、こちらが最寄りの停留所です。':'毎日のお出かけに、ペン鉄バスをどうぞご利用ください。';
+}
+installBusExtras({say:(t,v)=>{if(!isDeadhead)voice(t,v);},ad:()=>busLocalAd(bus.stops[i].name),ic:()=>!bus.noIC,highway:()=>!isDeadhead,stop:()=>{if(!isDeadhead)voice('止まります。危険ですので、ドアが開いてから、席をお立ちください。','A');}});
 </script></body></html>
