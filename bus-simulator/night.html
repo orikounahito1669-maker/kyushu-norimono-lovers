@@ -84,11 +84,11 @@
   <span class=seat>1A</span><span class=seat>1B</span><span class=seat>1C</span><span class=seat>1D</span><span class=seat>1E</span><span class=seat>1F</span><span class=seat>1G</span><span class=seat>1H</span><span class=seat>1J</span>
  </div>
 </div>
-<p id=script class=talk></p><p id=status class=muted role=status></p><div class="bar"><button type="button" data-knl-voice="A">四国めたん（A）確認</button><button type="button" data-knl-voice="B">No.7（B）確認</button></div>
+<p id=script class=talk></p><p id=status class=muted role=status></p><div class="bar"><button type="button" data-knl-voice="B">No.7（B）確認</button></div>
 <p class=muted>扉の開閉音が終わってから、開扉時は行先案内、閉扉時は発車の注意放送が流れます。行先案内では、この便の前方に残っている主な経由地だけを読み上げます。路線・便をセットしたときだけ、系統番号が資料にないため路線名を確認放送します。通常の放送には入りません。回送中は旅客向け案内を停止します。<br><a href="https://www.youtube.com/watch?v=Fyls5FIXt6I" target="_blank" rel="noopener noreferrer">発車後放送の参考：KanaTube</a></p></section>
 <details id=tripDetails><summary>この便の停留所・時刻表</summary><p id=tableNote class=muted hidden>「つばき号」呉方面の大橋・昭和町は、提供資料の記載順と時刻のまま掲載しています。</p><table><thead><tr><th scope=col>停留所</th><th scope=col>資料時刻</th><th scope=col>乗降</th></tr></thead><tbody id=timetable></tbody></table></details>
 <p><a href="https://pentetsu.shakunage.net/kaku_highway_gunma.htm" target="_blank" rel="noopener noreferrer">元の公開時刻表を見る</a></p>
-</main><p style="font-size:.9em">音声：VOICEVOX:四国めたん（A）／VOICEVOX:No.7（B）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js?v=20261220-stop-request"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js?v=20261220-stop-request"></script><script>
+</main><p style="font-size:.9em">音声：VOICEVOX:No.7（夜行の日本語放送）。収録音源を優先し、未収録の定型文はVOICEVOXで生成します。端末の読み上げ音声には切り替わりません。</p><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/bank.js?v=20261220-stop-request"></script><script src="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/player.js?v=20261220-stop-request"></script><script>
 'use strict';
 const A='乗車専用',B='乗降可',D='降車専用';
 const $=s=>document.getElementById(s), jp='Ｐタウン21';
@@ -214,7 +214,7 @@ function splitForVoice(msg){
  return groups;
 }
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function voice(override,selectedVoice,forceChime=false){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring(forceChime);window.KNLVoice.play(msg,selectedVoice||window.KNLVoice.voiceFor(msg),{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
+function voice(override,selectedVoice,forceChime=false){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring(forceChime);window.KNLVoice.play(msg,'B',{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
 function render(){
  const x=bus.stops[i], last=i===bus.stops.length-1;
@@ -269,7 +269,7 @@ $('door').onclick=()=>{
  render();
  playSwingDoorSound(isOpen,isOpen?(!isDeadhead&&i<bus.stops.length-1&&bus.stops[i].access!==D?script('boarding'):''):doorWarning);
 };
-$('passengerStop').onclick=()=>{if(isDeadhead||isOpen||swingDoorSound||stopRequested)return;stopRequested=true;showStopRequest();voice('次、止まります。お手回り品をもう一度お確かめ下さい。','A',true);};
+$('passengerStop').onclick=()=>{if(isDeadhead||isOpen||swingDoorSound||stopRequested)return;stopRequested=true;showStopRequest();voice('次、止まります。お手回り品をもう一度お確かめ下さい。','B',true);};
 populate();
 
 function installBusExtras(config){
