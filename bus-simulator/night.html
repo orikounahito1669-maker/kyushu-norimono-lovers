@@ -45,6 +45,16 @@
 .coachScene.open .coachPanel{animation:none;transform:perspective(260px) rotateY(-76deg);filter:brightness(1.15);box-shadow:none}
 .coachPanel .swingPaint{fill:#77cbd2}.coachPanel .swingStripe{fill:#dfea8a}.greenCoach .swingPaint{fill:#9fde8c}.greenCoach .swingStripe{fill:#57bc63}
 @media(prefers-reduced-motion:reduce){.coachScene .coachPanel{transition:none}}
+
+.nightLED{position:relative;display:block;overflow:hidden;background:#070708;color:#fff;border:1px solid #59616a;border-radius:3px;font-family:monospace;font-weight:bold;letter-spacing:.08em;text-align:center;white-space:nowrap}
+.nightLED b,.nightLED .nightLEDVia strong{display:block;text-shadow:0 0 2px #fff}
+.nightLED.nightFrontLED{position:absolute;left:9.65%;top:64.5%;width:8.65%;height:6.1%;border:0;border-radius:1px;font-size:clamp(2px,1.05vw,7px);line-height:1.3}
+.nightSideLED{width:100%;padding:.28em .2em;font-size:clamp(.95rem,4vw,1.35rem)}
+.nightLED .nightLEDVia{display:block;overflow:hidden;min-width:0}
+.nightLED .nightLEDVia:not([hidden]) strong{display:inline-block;padding-inline-start:100%;animation:nightLEDScroll 10s linear infinite}
+.nightLED .nightLEDVia[hidden]{display:none}
+@keyframes nightLEDScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.nightLED .nightLEDVia:not([hidden]) strong{display:block;padding:0;animation:none;white-space:normal}}
 </style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
 <section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
@@ -55,6 +65,7 @@
 <section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
 <figure class="coachScene ajisaiScene" id=coachScene aria-label="ペン鉄高速カラーの夜行車と前扉">
  <div class=coachVisual><img class="coachArt" id="sharedHighwayCoach" src="./assets/pentetsu-highway-coach.svg" width="640" height="220" alt="ペン鉄高速カラーの共通車両">
+ <div class="nightLED nightFrontLED" aria-hidden="true"><b id=nightFrontLED></b></div>
  <div class=coachDoor aria-hidden=true><div class=coachSteps></div><div class=coachPanel>
   <svg viewBox="0 0 60 150" preserveAspectRatio="none" focusable="false">
    <defs><linearGradient id="nightDoorGlass" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#527281"/><stop offset="1" stop-color="#152a35"/></linearGradient></defs>
@@ -67,7 +78,7 @@
    <path d="M46 85h5" stroke="#192b36" stroke-width="2.4" stroke-linecap="round"/>
   </svg>
  </div></div></div>
- <figcaption><span id=coachState>前扉：閉</span><span id=coachName></span><span class=ajisaiBadge id=coachModel>日野セレガ｜LKG-RU1ESBA</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
+ <figcaption><div class="nightLED nightSideLED" aria-live="polite" aria-atomic="true" aria-label="車両の白色LED行先表示"><b id=nightSideLED></b><span class=nightLEDVia id=nightViaLED hidden><strong id=nightViaTrack></strong></span></div><span id=coachState>前扉：閉</span><span id=coachName></span><span class=ajisaiBadge id=coachModel>日野セレガ｜LKG-RU1ESBA</span><a href="https://www.youtube.com/watch?v=IpibYSl5VLk" target="_blank" rel="noopener noreferrer">ドアの参考：nao S</a></figcaption>
 </figure>
 <div class=row><button id=door type=button aria-pressed=false>乗降扉を開く</button><button id=play class=primary type=button>放送を再生</button><button id=fullGuide type=button>始発放送</button><button id=stopVoice type=button>放送停止</button></div>
 <div class=fields><label>放送の場面<select id=scene><option value=boarding>乗車・行先</option><option value=start>発車後・詳しい車内案内</option><option value=next>次の停留所</option><option value=light>消灯</option><option value=rest>途中休憩</option><option value=morning>朝のご案内</option><option value=last>終点到着</option><option value=departure>発車</option></select></label><label>放送の速さ<select id=speed><option value=.80>ゆっくり</option><option value=.68>さらにゆっくり</option><option value=.95>標準</option></select></label></div>
@@ -128,6 +139,18 @@ const nightVia={
  'グリーンライナー':['岐阜','岐阜中央BT','長崎駅前','新地ターミナル'],
  'つばき号':['広島バスセンター','徳山駅前','長崎駅前']
 };
+function nightSign(trip,stopIndex,deadhead){
+ if(deadhead)return {dest:'回送',via:''};
+ const stops=trip.stops,end=stops.at(-1);
+ const via=stops.slice(Math.max(1,stopIndex),-1).filter(stop=>nightVia[trip.line]?.includes(stop.name)).map(stop=>stop.name);
+ return {dest:end.name+'行',via:via.join('・')};
+}
+function renderNightSign(){
+ const {dest,via}=nightSign(bus,i,isDeadhead);
+ $('nightFrontLED').textContent=$('nightSideLED').textContent=dest;
+ $('nightViaLED').hidden=!via;
+ if($('nightViaTrack').textContent!==via)$('nightViaTrack').textContent=via;
+}
 function boardingDestination(){
  const stations=bus.stops, end=stations.at(-1);
  const via=stations.slice(i+1,-1).filter(stop=>nightVia[bus.line]?.includes(stop.name));
@@ -217,6 +240,7 @@ const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた'
 function voice(override,selectedVoice,forceChime=false){cancel();if(isDeadhead&&typeof override!=='string')return;const msg=typeof override==='string'?override:script($('scene').value);$('script').textContent=msg;if(!msg)return;if(!window.KNLVoice){$('status').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}ring(forceChime);window.KNLVoice.play(msg,'B',{online:true,rate:Number($('speed').value),status:t=>$('status').textContent=t});}
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
 function render(){
+ renderNightSign();
  const x=bus.stops[i], last=i===bus.stops.length-1;
  $('stop').value=String(i);$('stop').disabled=isDeadhead;$('leaveDeadhead').hidden=!isDeadhead;$('tripDetails').hidden=isDeadhead;
  $('stopType').textContent=isDeadhead?'運行モード':i===0?'始発':last?'終点':'現在の停留所';
