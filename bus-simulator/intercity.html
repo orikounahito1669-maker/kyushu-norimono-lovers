@@ -172,13 +172,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <path d="M37 65Q42 34 75 33L224 29Q248 30 246 47L225 124Q211 132 195 132H38Q29 129 31 113Z" fill="#162833" stroke="#26323a" stroke-width="4"/>
  <path d="M43 66Q48 41 76 39L220 35Q241 36 239 51L221 117Q216 124 199 125H41Q35 124 37 113Z" fill="url(#aeroGlass)"/>
  <path d="M45 47L92 41Q127 59 148 109L127 119Q97 79 45 62ZM187 37l25-1 15 68-15 14Z" fill="#b8dfeb" opacity=".13"/>
- <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="700" fill="#ffae39">
-  <rect x="54" y="87" width="164" height="36" rx="2" fill="#050506" stroke="#525c64" stroke-width="1.4"/>
-  <text id="frontLedService" x="111" text-anchor="middle" y="98" font-size="8"></text>
-  <text id="frontLedRoute" x="211" text-anchor="end" y="98" font-size="8"></text>
-  <text id="frontLedDestination" x="136" text-anchor="middle" y="112" font-size="13"></text>
-  <text id="frontLedVia" x="136" text-anchor="middle" y="120" font-size="6.5"></text>
- </g>
+
  <path d="M243 30Q253 25 276 29L652 50Q666 51 670 64L670 114L254 105Z" fill="#142630" stroke="#526975" stroke-width="2"/>
  <g fill="url(#aeroGlass)" stroke="#192b37" stroke-width="2.2">
   <path d="M310 37l42 2 3 69-45-2zM357 40l44 2 2 67-45-1zM405 42l43 3 2 66-44-2zM452 45l43 2 2 65-44-1zM498 48l43 2 2 63-44-1zM544 51l41 2 2 62-42-2zM589 53l38 2 2 61-39-1zM632 56l18 1q11 1 12 11v48h-28Z"/>
@@ -198,7 +192,15 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <g fill="#eef2d9" stroke="#556771"><rect x="43" y="148" width="19" height="6" rx="2"/><rect x="63" y="148" width="16" height="6" rx="2"/><rect x="183" y="148" width="15" height="6" rx="2"/><rect x="199" y="148" width="12" height="6" rx="2"/></g>
  <path d="M33 150h8v5h-9zm178-1h8v5h-8Z" fill="#ecad56"/>
  <rect x="92" y="143" width="77" height="14" rx="4" fill="#142938" stroke="#708487"/>
- <text id="frontCoachBrand" x="130.5" y="152.5" fill="#b5e6fa" text-anchor="middle" font-size="8.5" font-family="sans-serif" font-weight="700">ペン鉄バス</text>
+ <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="800" fill="#ffae39">
+  <title id="frontLedTitle">エアロバス前面LED</title>
+  <rect id="frontLedFace" x="93" y="144" width="75" height="12" rx="1.8" fill="#050506" stroke="#525c64" stroke-width=".6"/>
+  <path d="M151 145.4v5.5" stroke="#493319" stroke-width=".5"/>
+  <text id="frontLedDestination" x="123.5" y="150.8" text-anchor="middle" font-size="5.9"></text>
+  <text id="frontLedRoute" x="159.5" y="150.8" text-anchor="middle" font-size="5.4"></text>
+  <text id="frontLedService" x="95.5" y="154.6" font-size="3"></text>
+  <text id="frontLedVia" x="165.5" y="154.6" text-anchor="end" font-size="3"></text>
+ </g>
  <g id="frontLimousineRollsign" display="none" font-family="system-ui,sans-serif" font-weight="800">
   <title id="frontRollsignTitle">空港リムジン前面LED</title>
   <rect x="93" y="144" width="75" height="12" rx="1.8" fill="#050506" stroke="#525c64" stroke-width=".6"/>
@@ -459,7 +461,6 @@ function updateFrontDestinationLed(rt){
  const rollsign=!!rt&&isLimousineFare(rt);
  const rollsignDest=deadhead?'回送':dest;
  $('frontLimousineRollsign').setAttribute('display',rollsign?'inline':'none');
- $('frontCoachBrand').setAttribute('display',rollsign?'none':'inline');
  $('frontDestinationLed').setAttribute('display',rollsign?'none':'inline');
  const rollsignText=$('frontRollsignDestination');
  rollsignText.textContent=rollsign?rollsignDest:'';
@@ -473,7 +474,7 @@ function updateFrontDestinationLed(rt){
  $('frontRollsignPlane').setAttribute('display',deadhead?'none':'inline');
  $('frontRollsignTitle').textContent=rollsign?'前面LED：'+(deadhead?'':'空港リムジン ')+rollsignDest:'空港リムジン前面LED';
  if(rollsign)$('retroDayCoach').setAttribute('aria-describedby','frontRollsignTitle');
- else $('retroDayCoach').removeAttribute('aria-describedby');
+ else $('retroDayCoach').setAttribute('aria-describedby','frontLedTitle');
  const kind=active?frontLedType(rt):'';
  $('frontLedService').textContent=kind;
  $('frontLedRoute').textContent=active&&rt[7]!=null?String(rt[7]):'';
@@ -491,11 +492,14 @@ function updateFrontDestinationLed(rt){
   if(label.textContent!==nextVia)label.textContent=nextVia;
  }
  refreshLedScroll();
- const place=$('frontLedDestination'),viaLine=$('frontLedVia');
+ const place=$('frontLedDestination'),viaLine=$('frontLedVia'),typeLine=$('frontLedService');
  place.textContent=destination;
- viaLine.textContent=via?via+' 経由':'';
- for(const [el,limit] of [[place,11],[viaLine,23]]){
-  if(Array.from(el.textContent).length>limit){el.setAttribute('textLength','153');el.setAttribute('lengthAdjust','spacingAndGlyphs');}
+ viaLine.textContent=pending.length?pending[0]+' 経由':'';
+ $('frontLedTitle').textContent='前面LED：'+[kind,destination].filter(Boolean).join(' ');
+ for(const [el,width] of [[place,53],[viaLine,kind?43:68],[typeLine,24]]){
+  const size=Number(el.getAttribute('font-size'));
+  const estimated=Array.from(el.textContent).reduce((n,c)=>n+(/[\x00-\x7f]/.test(c) ? .6 : 1),0)*size;
+  if(estimated>width){el.setAttribute('textLength',String(width));el.setAttribute('lengthAdjust','spacingAndGlyphs');}
   else{el.removeAttribute('textLength');el.removeAttribute('lengthAdjust');}
  }
 }
