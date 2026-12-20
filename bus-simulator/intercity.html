@@ -361,10 +361,8 @@ const departureText='動きますのでご注意下さい';
 function boardingDestinationMessage(){
  const rt=routes[route];
  if(deadhead||!rt)return '';
+ if(current>=rows.length-1||!boardsAt(rows[current]))return '';
  const destination=doorDestination();
- if(current>=rows.length-1||!boardsAt(rows[current])){
-  return isShuttle(rt)?destination+' ここは降車専用です。ご乗車できません。':destination;
- }
  const pass='お待たせしました。'+destination+' 整理券をお取りください。ICカードご利用のかたは、カードをタッチしてください。足元にご注意下さい。';
  return pass+' '+pass;
 }
