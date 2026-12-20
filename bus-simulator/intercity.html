@@ -80,7 +80,12 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 .aceDoorDetail .aceStep{left:1%;right:1%}
 .aceDoorDetail .leaf::before,.aceDoorDetail .leaf::after{border-width:2px}
 @media(max-width:420px){.aceDoorDetail.aceDoor,.aceDoorDetail.aceDoor.swing{height:112px}}
-.daySwingPanel{display:none}.aceDoor.swing{perspective:450px;transform:skewX(-3deg);overflow:visible;border-color:#132538;border-radius:4px;background:#081521}.aceDoor.swing .hinge{display:none}.aceDoor.swing .aceStep{inset:45% 3% 0;height:auto;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.aceDoor.swing .daySwingPanel{display:block;position:absolute;inset:0;transform-origin:95% center;transition:transform .85s cubic-bezier(.42,0,.23,1),filter .85s ease}.aceDoor.swing.open .daySwingPanel{transform:perspective(260px) rotateY(-76deg);filter:brightness(1.15)}.daySwingPanel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #041019aa)}.daySwingPanel .swingPaint{fill:#77cbd2}.daySwingPanel .swingStripe{fill:#dfea8a}@media(prefers-reduced-motion:reduce){.aceDoor.swing .daySwingPanel{transition:none}}
+.daySwingPanel{display:none}.aceDoor.swing{perspective:450px;transform:skewX(-3deg);overflow:visible;border-color:#132538;border-radius:4px;background:#081521}.aceDoor.swing .hinge{display:none}.aceDoor.swing .aceStep{inset:45% 3% 0;height:auto;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.aceDoor.swing .daySwingPanel{display:block;position:absolute;inset:0;z-index:2;transform:translateX(0) translateZ(0) rotateY(0);transform-origin:95% center;transition:none}
+.aceDoor.swing.open .daySwingPanel{transform:translateX(92%) translateZ(9px) rotateY(-13deg);filter:brightness(1.10);animation:selegaDayOut var(--selega-motion,.85s) cubic-bezier(.4,0,.25,1) both}
+.aceDoor.swing.selega-closing .daySwingPanel{animation:selegaDayIn var(--selega-motion,.85s) cubic-bezier(.4,0,.25,1) both}
+@keyframes selegaDayOut{from{transform:translateX(0) translateZ(0) rotateY(0)}37%{transform:translateX(21%) translateZ(20px) rotateY(-34deg)}to{transform:translateX(92%) translateZ(9px) rotateY(-13deg)}}
+@keyframes selegaDayIn{from{transform:translateX(92%) translateZ(9px) rotateY(-13deg)}63%{transform:translateX(21%) translateZ(20px) rotateY(-34deg)}to{transform:translateX(0) translateZ(0) rotateY(0)}}
+@media(prefers-reduced-motion:reduce){.aceDoor.swing.open .daySwingPanel,.aceDoor.swing.selega-closing .daySwingPanel{animation:none}}.daySwingPanel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #041019aa)}.daySwingPanel .swingPaint{fill:#77cbd2}.daySwingPanel .swingStripe{fill:#dfea8a}@media(prefers-reduced-motion:reduce){.aceDoor.swing .daySwingPanel{transition:none}}
 .aceCoach #retroDayCoach[hidden]{display:none}.aceDoor.retro:not(.aceDoorDetail){left:34.9%;top:16.7%;width:8.6%;height:66.1%}.aceDoor.retro .leaf{border:1px solid #29363d;background:linear-gradient(#6d7b80 0 5%,#45565f 6% 72%,#becbcc 73% 77%,#e7ece8 78% 81%,#80cced 82% 93%,#273b46 94%);box-shadow:inset 1px 0 #b3bdbe,inset -2px 0 #202c32}
 .aceDoor.retro .leaf::before{inset:6% 11% 29%;border:2px solid #25323a;border-radius:4px 4px 3px 3px;background:linear-gradient(153deg,#d4e7ef 0 24%,#85a6b385 24% 58%,#c1d1d9a0 59% 67%,#65848f9e 68%);box-shadow:inset 0 0 0 1px #879aa5}
 .aceDoor.retro .leaf::after{left:9%;right:9%;top:42%;height:2.5%;background:linear-gradient(#e7eceb 0 30%,#7a898e 60%,#36464e)}
@@ -939,7 +944,10 @@ function showStopRequest(){const b=$('passengerStop');b.setAttribute('aria-press
 const AudioCtor=window.AudioContext||window.webkitAudioContext;
 let ac,queued=0,epoch=0,tones=[],stopFoldRec=null,foldBusy=false;
 function status(s){by('doorStatus').textContent=s;}
-function cancelTones(){epoch++;clearTimeout(queued);if(stopFoldRec)stopFoldRec();foldBusy=false;by('approachStop').disabled=doorOpen;for(const x of tones){try{x.stop()}catch{}}tones=[];}
+const dayDoorPreviews=['topDoorPreview','topDoorDetail'];
+const daySelegaTravel=850;
+function setDaySelegaClosing(active){for(const id of dayDoorPreviews)by(id).classList.toggle('selega-closing',active);}
+function cancelTones(){epoch++;clearTimeout(queued);if(stopFoldRec)stopFoldRec();setDaySelegaClosing(false);foldBusy=false;by('approachStop').disabled=doorOpen;for(const x of tones){try{x.stop()}catch{}}tones=[];}
 function play(notes,volume=.11){
  if(!AudioCtor)return false;
  try{
@@ -953,7 +961,8 @@ const chime=[[659.25,0,.25],[783.99,.17,.26],[1046.50,.34,.34]];
 const closeAlert=[[1024,0,.115],[1024,.16,.115],[1024,.32,.15]];
 const openCue=[[392,0,.11],[523.25,.12,.16]];
 const aeroFoldMotion={open:2950,close:1130};
-for(const id of ['topDoorPreview','topDoorDetail']){
+for(const id of dayDoorPreviews){
+ by(id).style.setProperty('--selega-motion',daySelegaTravel+'ms');
  by(id).style.setProperty('--aero-open',aeroFoldMotion.open+'ms');
  by(id).style.setProperty('--aero-close',aeroFoldMotion.close+'ms');
 }
@@ -993,6 +1002,7 @@ by('frontDoor').onclick=()=>{
  function moveLeaves(){doorOpen=opened;if(doorOpen){stopRequested=false;showStopRequest();}draw();}
  function finish(){
   if(active!==epoch)return;
+  setDaySelegaClosing(false);
   foldBusy=false;
   by('approachStop').disabled=doorOpen;
   if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead&&current<rows.length-1&&boardsAt(rows[current]))doorAnnouncement(boardingDestinationMessage());else by('doorSpeechText').textContent='';}
@@ -1002,8 +1012,8 @@ by('frontDoor').onclick=()=>{
  foldBusy=true;status(opened?'トップドアを開いています。':'トップドアを閉めています。');
  let motion;
  if(swing){
-  moveLeaves();
-  motion=new Promise(resolve=>setTimeout(resolve,500));
+  setDaySelegaClosing(!opened);moveLeaves();
+  motion=new Promise(resolve=>setTimeout(resolve,daySelegaTravel));
   Promise.all([playCoachRecording(opened,true),motion]).then(finish);
  }else{
   let motionDone;motion=new Promise(resolve=>{motionDone=resolve;});
