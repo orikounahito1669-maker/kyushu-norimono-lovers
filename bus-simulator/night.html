@@ -264,7 +264,7 @@ $('door').onclick=()=>{
  isOpen=!isOpen;cancel();showDoorWarning(!isOpen);
  if(!isDeadhead)$('scene').value=isOpen?'boarding':'departure';
  render();
- playSwingDoorSound(isOpen,isOpen?(isDeadhead?'':'ご乗車ありがとうございました。'+(bus.stops[i].access!==D?script('boarding'):'')):doorWarning);
+ playSwingDoorSound(isOpen,isOpen?(!isDeadhead&&i<bus.stops.length-1&&bus.stops[i].access!==D?script('boarding'):''):doorWarning);
 };populate();
 
 function installBusExtras(config){
