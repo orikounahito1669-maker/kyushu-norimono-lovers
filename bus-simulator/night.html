@@ -62,9 +62,21 @@
 .nightLED .nightLEDVia[hidden]{display:none}
 @keyframes nightLEDScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){.nightLED .nightLEDVia:not([hidden]) strong{display:block;padding:0;animation:none;white-space:normal}}
+
+.nightRoutePad{max-width:26rem;margin:.2rem auto .9rem;padding:.6rem;border:1px solid #4c5355;border-radius:.55rem;background:#202527;box-shadow:inset 0 0 0 2px #171a1c}
+.nightRoutePad h2{font-size:.88rem;color:#dce3de;margin:0 0 .35rem}
+.nightRouteLCD{font-family:monospace;margin:0 0 .55rem;padding:.45rem .55rem;background:#182b16;color:#a9ee8a;border:2px solid #0d150c;border-radius:.3rem;min-height:4.4rem;overflow-wrap:anywhere}
+.nightRouteLCD span{display:block;font-size:.77rem}
+.nightRouteDigits,.nightRouteActions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.24rem}
+.nightRouteActions{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.28rem}
+.nightRoutePad button{margin:0;padding:.32rem 0;min-height:44px;font-size:.86rem;color:#fff;background:#3a4244;border:1px solid #687373;border-radius:.28rem;box-shadow:0 2px 0 #0e1012}
+.nightRoutePad button[data-key=enter]{background:#267543}.nightRoutePad button[data-key=clear]{background:#972f35}
 </style></head><body><main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><div class=kicker>ペン鉄｜夜行高速バス専用</div><h1>夜行高速バス放送</h1><div class=muted>運転席シミュレーター・架空の時刻表をもとにした再現</div></header>
-<section class=card aria-label="便と停留所の選択"><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
+<section class=card aria-label="便と停留所の選択"><div class=nightRoutePad id=nightRoutePad>
+<h2>系統設定器</h2><div class=nightRouteLCD role=status aria-live=polite><b id=nightPadLine></b><span id=nightPadHint></span></div>
+<div class=nightRouteDigits><button type=button data-key="1">1</button><button type=button data-key="2">2</button><button type=button data-key="3">3</button><button type=button data-key="4">4</button><button type=button data-key="5">5</button><button type=button data-key="6">6</button><button type=button data-key="7">7</button><button type=button data-key="8">8</button><button type=button data-key="9">9</button><button type=button data-key="0">0</button></div>
+<div class=nightRouteActions><button type=button data-key=prev aria-label="前の便">▲</button><button type=button data-key=next aria-label="次の便">▼</button><button type=button data-key=enter>確定</button><button type=button data-key=clear>訂正</button></div></div><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
 <section class="board nightLCD" aria-label="1面運賃表示器">
  <div class=LCDPane aria-live=polite><p id=stopType class=LCDKicker>現在の停留所</p><h2 id=stopTitle class=LCDHeading></h2><p id=stopReading class=LCDReading></p><p id=service class=LCDService></p><p id=timing class=LCDReading></p><div class=LCDFare id=nightFarePanel><b>夜行高速の運賃</b><strong id=nightFare aria-label="運賃未確認">—</strong><p class=fareDetail id=nightFareDetail>この区間の設定運賃は未確認です。</p></div></div>
  <div class=LCDPane aria-live=polite><div id=upcoming><p class=LCDKicker id=upcomingTitle>この先の停留所</p><ol class=LCDStops id=upcomingStops></ol></div><p class=LCDWarning id=LCDWarning hidden><svg viewBox="0 0 24 34" width="28" height="39" aria-hidden="true"><path d="M5 2h14M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13h6l6 13a3 3 0 0 1-2.6 4H5.6A3 3 0 0 1 3 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>動きますので、<br>ご注意下さい</span></p></div>
@@ -317,6 +329,32 @@ $('trip').onchange=()=>{
  }
  bus=selected;populate();voice(confirmation());
 };
+let nightPadEntry='',nightPadIndex=0;
+function nightPadChoices(entry){return trips.filter(t=>String(nightNumber(t))===entry);}
+function showNightPad(error=''){
+ const matches=nightPadChoices(nightPadEntry),candidate=matches[nightPadIndex];
+ $('nightPadLine').textContent=!nightPadEntry?(isDeadhead?'回送':nightNumber(bus)+'番 '+bus.line):nightPadEntry==='0'?'回送':nightPadEntry+'番 '+(candidate?.line||'');
+ $('nightPadHint').textContent=error||(!nightPadEntry?(isDeadhead?'番号を入力して営業運行へ':'設定中：'+bus.label+' ／ 番号入力で変更'):candidate?(nightPadIndex+1)+'/'+matches.length+' '+candidate.label+' ／ ▲▼で選択・確定':nightPadEntry==='0'?'確定で回送に切替':'番号を入力し、確定（28・36・79・96）');
+}
+const selectNightTrip=$('trip').onchange;
+$('trip').onchange=()=>{selectNightTrip();nightPadEntry='';nightPadIndex=0;showNightPad();};
+$('nightRoutePad').onclick=e=>{
+ const key=e.target.closest('button')?.dataset.key;if(!key)return;
+ if(/^\d$/.test(key)){if(nightPadEntry.length>=3)return;nightPadEntry+=key;nightPadIndex=0;}
+ else if(key==='clear'){nightPadEntry=nightPadEntry.slice(0,-1);nightPadIndex=0;}
+ else {
+  const matches=nightPadChoices(nightPadEntry);
+  if(key==='enter'){
+   if(!nightPadEntry)return;
+   if(!matches.length&&nightPadEntry!=='0'){showNightPad('未登録の系統です。訂正して入力してください。');return;}
+   $('trip').value=nightPadEntry==='0'?'deadhead':String(trips.indexOf(matches[nightPadIndex]));
+   $('trip').onchange();return;
+  }
+  if(matches.length)nightPadIndex=(nightPadIndex+(key==='next'?1:-1)+matches.length)%matches.length;
+ }
+ showNightPad();
+};
+showNightPad();
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
 $('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}const from=i;move(i+1);voice(takeFirstNightGuide(from,i)+takeNightHighwayBelt(from,i)+script('next'),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
