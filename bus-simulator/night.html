@@ -42,9 +42,16 @@
 .coachScene .coachSteps{inset:53% 7% 3%;border-radius:4px;background:repeating-linear-gradient(164deg,#111b24 0 14%,#395765 15% 24%,#e0c978 25% 29%,#587381 30% 35%);box-shadow:inset 0 4px 8px #101e24}
 .coachScene .coachPanel{transform-origin:95% center;inset:0;border:0;border-radius:0;background:none!important;box-shadow:none;transition:transform .85s cubic-bezier(.42,0,.23,1),filter .85s ease}
 .coachPanel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #041019aa)}
-.coachScene.open .coachPanel{animation:none;transform:perspective(260px) rotateY(-76deg);filter:brightness(1.15);box-shadow:none}
+.coachScene .coachPanel{transform-origin:center;transition:none}
+.coachScene.open .coachPanel{animation:nightSelegaPlug .85s cubic-bezier(.44,0,.24,1) both;transform:translateX(92%) scale(1.035) rotateY(-10deg);filter:brightness(1.1);box-shadow:none;z-index:3}
+.coachScene.doorClosing:not(.open) .coachPanel{animation:nightSelegaPlug .85s cubic-bezier(.44,0,.24,1) reverse both;z-index:3}
+@keyframes nightSelegaPlug{
+ 0%{transform:translateX(0) scale(1) rotateY(0)}
+ 32%{transform:translateX(11%) scale(1.07) rotateY(-28deg)}
+ 100%{transform:translateX(92%) scale(1.035) rotateY(-10deg)}
+}
 .coachPanel .swingPaint{fill:#77cbd2}.coachPanel .swingStripe{fill:#dfea8a}.greenCoach .swingPaint{fill:#9fde8c}.greenCoach .swingStripe{fill:#57bc63}
-@media(prefers-reduced-motion:reduce){.coachScene .coachPanel{transition:none}}
+@media(prefers-reduced-motion:reduce){.coachScene .coachPanel,.coachScene.open .coachPanel,.coachScene.doorClosing:not(.open) .coachPanel{animation:none;transition:none}}
 
 .nightLED{position:relative;display:block;overflow:hidden;background:#070708;color:#fff;border:1px solid #59616a;border-radius:3px;font-family:monospace;font-weight:bold;letter-spacing:.08em;text-align:center;white-space:nowrap}
 .nightLED b,.nightLED .nightLEDVia strong{display:block;text-shadow:0 0 2px #fff}
@@ -229,7 +236,8 @@ function playSwingDoorSound(open,after){
  };
  sound.onended=finish;
  swingDoorFallback=setTimeout(finish,open?2200:5700);
- try{sound.play()?.catch(finish);}catch{finish();}
+ const afterMotion=()=>{if(swingDoorSound!==sound||sound.onended!==finish)return;clearTimeout(swingDoorFallback);swingDoorFallback=setTimeout(finish,850);};
+ try{sound.play()?.catch(afterMotion);}catch{afterMotion();}
 }
 function cancel(){stopSwingDoorSound();window.KNLVoice?.stop();window.speechSynthesis?.cancel();$('status').textContent='';}
 let ctx;
@@ -269,7 +277,7 @@ function render(){
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
-function populate(){i=0;isOpen=false;originGuidePlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
 groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(x.line+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
@@ -296,7 +304,7 @@ $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);
 $('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}const from=i;move(i+1);voice(takeFirstNightGuide(from,i)+script('next')+busLocalAd(bus.stops[i].name),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
 $('door').onclick=()=>{
  window.pentetsuTurnAlarm?.pause();
- isOpen=!isOpen;if(isOpen){stopRequested=false;showStopRequest();}cancel();showDoorWarning(!isOpen);
+ isOpen=!isOpen;$('coachScene').classList.toggle('doorClosing',!isOpen);if(isOpen){stopRequested=false;showStopRequest();}cancel();showDoorWarning(!isOpen);
  if(!isDeadhead)$('scene').value=isOpen?'boarding':'departure';
  render();
  playSwingDoorSound(isOpen,isOpen?(!isDeadhead&&i<bus.stops.length-1&&bus.stops[i].access!==D?script('boarding'):''):doorWarning);
