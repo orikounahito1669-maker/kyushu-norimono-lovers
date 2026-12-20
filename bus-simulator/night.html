@@ -156,7 +156,7 @@ function boardingDestination(){
  const via=stations.slice(i+1,-1).filter(stop=>nightVia[bus.line]?.includes(stop.name));
  return (via.length?via.map(stop=>say(stop.name)).join('、')+'経由、':'')+say(end.name)+'ゆき';
 }
-const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false;
+const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false,originGuidePlayed=false;
 function showStopRequest(){const b=$('passengerStop');b.setAttribute('aria-pressed',String(stopRequested));b.textContent=stopRequested?'降車ボタン（受付済み）':'降車ボタン';}
 const dep='動きますのでご注意下さい';
 const doorWarning='動きますのでご注意下さい';
@@ -166,12 +166,20 @@ function showDoorWarning(show){
  if(show)warningTimer=setTimeout(()=>showDoorWarning(false),4000);
 }
 function timeVoice(x){const [h,m]=x.time.split(':').map(Number);return (x.day?'翌日、':'')+(h===0?'午前0時':h+'時')+(m?m+'分':'ちょうど');}
-function fullGuide(){
+function firstNightGreeting(trip){
+ const service=trip.line==='群馬・東京〜長崎線'?'夜行高速バス、'+trip.line:'夜行高速'+trip.line;
+ return '本日は、ペン鉄バス、'+service+'をご利用くださいまして、誠にありがとうございます。このバスは、'+say(trip.stops.at(-1).name)+'行きです。';
+}
+function takeFirstNightGuide(from,to){
+ if(from!==0||to!==1||originGuidePlayed)return '';
+ originGuidePlayed=true;return fullGuide(true)+'\n\n';
+}
+function fullGuide(fromOrigin=false){
  const end=bus.stops.at(-1),stops=bus.stops.slice(i===0?0:i+1).filter(x=>x.access!==A);
  const after=stops.filter(x=>x!==end);
  const via=after.length?'途中のお降りいただける停留所を、順にご案内します。'+after.map(x=>say(x.name)+'、'+timeVoice(x)+'。').join(''):'';
  return [
-  'ご乗車ありがとうございます。このバスは、'+nightNumber(bus)+'番系統、'+bus.line+'、'+say(end.name)+'ゆきです。これから、到着予定と車内でのお願いをお伝えします。',
+  (fromOrigin?firstNightGreeting(bus)+'系統番号は、'+nightNumber(bus)+'番です。':'ご乗車ありがとうございます。このバスは、'+nightNumber(bus)+'番系統、'+bus.line+'、'+say(end.name)+'ゆきです。')+'これから、到着予定と車内でのお願いをお伝えします。',
   via+'終点の'+say(end.name)+'には、'+timeVoice(end)+'に到着予定です。道路の混み具合などにより、到着時刻が前後する場合があります。',
   '途中で休憩停車をする際は、出発時刻を車内表示または乗務員の案内でご確認ください。車外に出る方は貴重品をお持ちになり、お戻りのときは行先表示で、乗ってきたバスかどうかお確かめください。',
   '車内のお手洗いなどの位置は、車内の表示をご覧ください。車両が変更になった場合は、乗務員がご案内します。',
@@ -261,7 +269,7 @@ function render(){
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
-function populate(){i=0;isOpen=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+function populate(){i=0;isOpen=false;originGuidePlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
 groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(x.line+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
@@ -285,7 +293,7 @@ $('trip').onchange=()=>{
 };
 $('leaveDeadhead').onclick=()=>{$('trip').value=String(trips.indexOf(bus));$('trip').onchange();};
 $('stop').onchange=()=>{move(Number($('stop').value));$('stop').value=String(i);};
-$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}move(i+1);voice(script('next')+busLocalAd(bus.stops[i].name),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
+$('prev').onclick=()=>move(i-1);$('next').onclick=()=>{if(isDeadhead||isOpen||i+1>=bus.stops.length){if(isOpen)$('status').textContent='先に乗降扉を閉めてね。';return;}const from=i;move(i+1);voice(takeFirstNightGuide(from,i)+script('next')+busLocalAd(bus.stops[i].name),'B');};$('scene').onchange=()=>{cancel();render();};$('play').onclick=()=>voice();$('fullGuide').onclick=()=>{$('scene').value='start';voice();};$('stopVoice').onclick=cancel;
 $('door').onclick=()=>{
  window.pentetsuTurnAlarm?.pause();
  isOpen=!isOpen;if(isOpen){stopRequested=false;showStopRequest();}cancel();showDoorWarning(!isOpen);
