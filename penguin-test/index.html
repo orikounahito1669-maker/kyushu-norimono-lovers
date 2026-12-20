@@ -55,7 +55,7 @@ function moveHiaceDoor(opening){
  }).then(()=>motion).then(()=>{
   if(n!==seq)return;
   door=opening?'open':'closed';
-  if(opening){requested=false;announce('ドアが開きました','ご乗車ありがとうございました。'+(idx<route.length-1?doorDestination():''),'next','A');}
+  if(opening){const boarding=idx<route.length-1&&(idx===0||!requested);requested=false;if(boarding)announce('ドアが開きました',doorDestination(),'next','A');else show('ドアが開きました','','next');}
   else announce('発車します','動きますのでご注意下さい','belt','A');
  });
 }
