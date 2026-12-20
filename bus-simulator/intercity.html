@@ -110,7 +110,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 .busdoors[data-coach="selega"] .coachLedPanel,.busdoors[data-coach="selega"] .coachLedPanel .coachLedMeta{color:#f7fbff}
 </style>
 <main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
-<header><h1>ペン鉄｜車内運賃表示器</h1><span class=tag>シミュレーター</span></header><nav class=busNav aria-label="バスの種類"><a href="intercity.html" aria-current=page>都市間バス</a><a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/">一般路線バス</a><a href="https://himishuku-gurubus.tidymap64.chatgpt.site/">コミュニティーバス</a></nav>
+<header><h1 id=coachModeTitle>ペン鉄｜都市間・特急バス</h1><span class=tag>シミュレーター</span></header><nav class=busNav aria-label="バスの種類"><a id=coachLocalMode href="intercity.html" aria-current=page>都市間・特急</a><a id=coachHighwayMode href="intercity.html?mode=highway">県外高速バス</a><a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/">一般路線バス</a><a href="https://himishuku-gurubus.tidymap64.chatgpt.site/">コミュニティーバス</a></nav>
 <section class=board aria-label="車内運賃表示">
 <div class=head><div class=urbanLeft aria-live=polite><p class=eyebrow id=stopType>次の停留所</p><h2 class=stop id=stopName></h2><p class=kana id=kana></p><p class=roman id=roman></p><p class=service><span id=service class=routechip></span><span id=destination></span></p></div><div id=urbanRight class=urbanRight data-mode=route role=status><div id=urbanStops><p id=urbanRightLabel class=urbanRightLabel>この先の停留所</p><ol id=urbanUpcoming class=urbanUpcoming></ol></div><div id=urbanWarning class=urbanWarning hidden><svg width="38" height="50" viewBox="0 0 38 50" aria-hidden="true"><path d="M19 3v16m0 1c-4 0-6 4-8 7L5 38c-3 6 1 8 5 8h18c4 0 8-2 5-8l-6-11c-2-3-4-7-8-7Z" fill="none" stroke="#ffdd63" stroke-width="4" stroke-linecap="round"/></svg><span>動きますので、<br>ご注意下さい</span></div></div></div>
 <div class=strip><span id=boardFareLabel>整理券番号別・お支払い運賃（円）</span><span class=notice id=badge></span></div><div class=grid id=grid></div>
@@ -118,7 +118,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 <button id=exit class=exit type=button hidden>操作パネルを表示</button>
 <section class=controls aria-label="運転席の操作">
 <div class="selector routepanel"><label>系統・行先<select id=route></select></label><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=approachStop type=button hidden title="停留所に着く手前で再生">まもなく（到着前）</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button aria-pressed="false">ドア操作（開く）</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
-<nav aria-label="シミュレーターの空港系統"><a href="?route=airport-isahaya-express&amp;v=20261220-airport">10番 空港特急</a> ／ <a href="?route=furumachi-airport&amp;v=20261220-airport">4番 古町ターミナル → 長崎空港</a></nav>
+<nav id=localCoachAirportLinks aria-label="シミュレーターの空港系統"><a href="?route=airport-isahaya-express&amp;v=20261220-airport">10番 空港特急</a> ／ <a href="?route=furumachi-airport&amp;v=20261220-airport">4番 古町ターミナル → 長崎空港</a></nav>
 <p class=hint id=fictionalAirportNote hidden></p>
 <details id=airportCoachDetails hidden><summary>空港特急の停車・通過停留所</summary><p id=airportCoachLeg class=hint></p><ol id=airportCoachStops></ol></details>
 <p class=hint id=furumachiLocalLink hidden>古町ターミナルで <a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/?route=furumachi&amp;direction=return&amp;v=72">路線バス・古町線</a> に乗り換え。</p>
@@ -328,12 +328,20 @@ for(const rt of routes){
 }
 const coachParams=new URLSearchParams(location.search);
 const initialRouteNumber=coachParams.get('routeNumber');
+const isOutOfPrefectureCoach=rt=>rt?.[3]==='officialHighway'&&[18,19,29].includes(rt[7]);
+const coachHighwayMode=coachParams.get('mode')==='highway'||['18','19','29'].includes(initialRouteNumber);
+const coachModeRoutes=routes.map((rt,i)=>[rt,i]).filter(([rt])=>isOutOfPrefectureCoach(rt)===coachHighwayMode);
+$('localCoachAirportLinks').hidden=coachHighwayMode;
+$('coachModeTitle').textContent=coachHighwayMode?'ペン鉄｜県外高速バス':'ペン鉄｜都市間・特急バス';
+$('coachLocalMode').toggleAttribute('aria-current',!coachHighwayMode);
+$('coachHighwayMode').toggleAttribute('aria-current',coachHighwayMode);
+$(coachHighwayMode?'coachHighwayMode':'coachLocalMode').setAttribute('aria-current','page');
 const initialAirportKind=({'airport-isahaya-express':'airportLimited','furumachi-airport':'furumachiAirport'})[coachParams.get('route')];
 const initialAirportOrigin=coachParams.get('direction')==='return'?(initialAirportKind==='airportLimited'?'諫早駅前':'長崎空港'):(initialAirportKind==='airportLimited'?'長崎空港':'古町ターミナル');
-const initialCandidates=routes.map((rt,i)=>[rt,i]).filter(([rt])=>String(rt[7])===initialRouteNumber);
+const initialCandidates=coachModeRoutes.filter(([rt])=>String(rt[7])===initialRouteNumber);
 const initialRouteIndex=(initialCandidates.find(([rt])=>['keneiExpress','officialHighway'].includes(rt[3]))||initialCandidates[0])?.[1]??-1;
-const initialAirportIndex=initialAirportKind?routes.findIndex(rt=>rt[3]===initialAirportKind&&rt[2][0]===initialAirportOrigin):-1;
-let route=Math.max(0,initialAirportIndex>=0?initialAirportIndex:initialRouteIndex), rows=routes[route][2], trip='', deadhead=false;
+const initialAirportIndex=initialAirportKind&&!coachHighwayMode?routes.findIndex(rt=>rt[3]===initialAirportKind&&rt[2][0]===initialAirportOrigin):-1;
+let route=initialAirportIndex>=0?initialAirportIndex:initialRouteIndex>=0?initialRouteIndex:coachModeRoutes[0][1], rows=routes[route][2], trip='', deadhead=false;
 const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
 const readAs={'五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
 function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
@@ -793,23 +801,28 @@ async function playExtendedDeparture(sequence,run,voice='A'){
 }
 function nextCoachStopPlan(){return deadhead?null:coachArrivalPlan(routes[route],rows,current);}
 const highwayDayServices={18:'出島号',19:'りんどう号',29:'サンライト号'};
-function daytimeRegionalHighway(rt){return rt?.[3]==='officialHighway'&&highwayDayServices[rt[7]]===rt[0];}
-function regionalHighwayNext(name){const here=spokenStop(name);return '次の停車地は、'+here+'、次は、'+here+'です。';}
+function daytimeRegionalHighway(rt){
+ return !!rt&&!isLimousineFare(rt)&&(isOutOfPrefectureCoach(rt)||highwayBeltBefore(rt,rt[2])>=0);
+}
+function regionalHighwayNext(name,rule=''){
+ const here=spokenStop(name);
+ return '次の停車地は、'+here+'、次は、'+here+'です。'+(rule==='乗車専用'?'乗車専用のため、降車できませんので、ご注意下さい。':rule==='降車専用'?'降車専用のため、お知らせがなければ、通過いたしますので、ご注意下さい。':'');
+}
 function regionalHighwayFirst(rt){
  const from=rows[0],end=rows.at(-1),outbound=nagasakiCoachOrigin.has(from),example=rt[7]===18&&outbound&&end==='砂津';
- const major=outbound?({18:'こくら駅前',19:'熊本',29:'別府、大分'}[rt[7]]):'長崎';
+ const major=isOutOfPrefectureCoach(rt)?(outbound?({18:'こくら駅前',19:'熊本',29:'別府、大分'}[rt[7]]):'長崎'):spokenStop(end);
  const dejimaReverse=rt[7]===18&&from==='砂津'&&nagasakiCoachOrigin.has(end);
  const roads=example?'長崎自動車道、九州自動車道経由、':dejimaReverse?'九州自動車道、長崎自動車道経由、':'';
  // サンライト号の時刻差は県営バス公式 R081001 表の長崎駅前・大分新川間。
  const publishedTime=rt[7]===29?(outbound&&end==='大分新川'?'4時間22分':from==='大分新川'&&nagasakiCoachOrigin.has(end)?'4時間23分':''):rt[7]===19?(outbound&&end==='西部車庫'?'4時間':from==='西部車庫'&&nagasakiCoachOrigin.has(end)?'4時間10分':''):'';
  const time=example?'3時間25分':dejimaReverse?'3時間13分':publishedTime;
  const duration=time?'終点、'+spokenStop(end)+'までの所要時間は、およそ、'+time+'の予定ですが、':'終点、'+spokenStop(end)+'まで、';
- return '本日は、ペンギン鉄道バスをご利用くださいまして、誠にありがとうございます。このバスは、'+roads+major+'いき、高速バス'+rt[0]+'です。'+duration+'道路状況により、多少遅れる場合がありますので、予めご了承ください。また、車内は、全席禁煙となっております。走行中のおタバコは、ご遠慮下さい。また、車内での携帯電話の通話や、車内混雑時にお手荷物を座席に置かれますと、ほかのお客様へのご迷惑になりますので、ご遠慮下さい。'+regionalHighwayNext(rows[1]);
+ return '本日は、ペンギン鉄道バスをご利用くださいまして、誠にありがとうございます。このバスは、'+roads+major+'いき、'+(isOutOfPrefectureCoach(rt)?'高速バス':'')+rt[0]+'です。'+duration+'道路状況により、多少遅れる場合がありますので、予めご了承ください。また、車内は、全席禁煙となっております。走行中のおタバコは、ご遠慮下さい。また、車内での携帯電話の通話や、車内混雑時にお手荷物を座席に置かれますと、ほかのお客様へのご迷惑になりますので、ご遠慮下さい。'+regionalHighwayNext(rows[1],shuttleRule(rt,rows[1]));
 }
 function serviceMessage(){
  if(deadhead)return '';
  const rt=routes[route];
- if(daytimeRegionalHighway(rt)&&current>0)return regionalHighwayNext(rows[current]);
+ if(daytimeRegionalHighway(rt)&&current>0)return regionalHighwayNext(rows[current],shuttleRule(rt,rows[current]));
  const plan=nextCoachStopPlan();
  if(plan)return '次の停車地は、'+spokenStop(plan.here)+'です。'+(plan.alightOnly?'降車専用の停留所です。':'');
  return summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):'');
@@ -951,9 +964,9 @@ $('toggleEdit').onclick=()=>{const editing=$('editor').hidden;$('editor').hidden
 $('editor').onsubmit=e=>{e.preventDefault();overrides[routeKey()]=inputs.map(input=>input.value===''?null:input.valueAsNumber);const saved=persist();render();$('saveState').textContent=saved?'この端末に保存しました。':'この画面に反映しました。端末への保存は、ブラウザの設定により利用できません。';};
 $('clear').onclick=()=>{inputs.forEach(input=>input.value='');inputs[0].focus();};$('sample').onclick=()=>{delete overrides[routeKey()];persist();render();$('saveState').textContent='資料・初期表示に戻しました。';};
 $('focus').onclick=()=>{document.body.classList.add('focus');$('exit').hidden=false;$('exit').focus();};$('exit').onclick=()=>{document.body.classList.remove('focus');$('exit').hidden=true;$('focus').focus();};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('exit').hidden)$('exit').click();});
-for(const number of [...new Set(routes.map(rt=>rt[7]))].sort((a,b)=>a-b)){
+for(const number of [...new Set(coachModeRoutes.map(([rt])=>rt[7]))].sort((a,b)=>a-b)){
  const group=document.createElement('optgroup');group.label=number+'番系統';
- const options=routes.map((rt,i)=>[rt,i]).filter(([rt])=>rt[7]===number);
+ const options=coachModeRoutes.filter(([rt])=>rt[7]===number);
  const shuttleStart=rt=>isKeneiExpress(rt)&&[23,24].includes(rt[7])?({'長崎駅前東口':1,'長崎県庁前':2}[rt[2][0]]||3):0;
  if([23,24].includes(number))options.sort(([a],[b])=>(shuttleStart(a)||4)-(shuttleStart(b)||4));
  for(const [rt,i] of options){
@@ -964,7 +977,7 @@ for(const number of [...new Set(routes.map(rt=>rt[7]))].sort((a,b)=>a-b)){
  $('route').append(group);
 }
 $('route').value=String(route);
-$('route').add(new Option('全227停留所（図鑑・資料順）','all'));
+if(!coachHighwayMode)$('route').add(new Option('全227停留所（図鑑・資料順）','all'));
 $('route').add(new Option('回送（運賃・旅客案内なし）','deadhead'));
 function trips(){const list=routes[route]?.[4]||[];$('trip').replaceChildren();$('trip').add(new Option(list.length?'時刻を選ぶ':'この方向の始発時刻資料なし',''));for(const t of list)$('trip').add(new Option(t+' 発',t));$('trip').disabled=!list.length;trip='';}
 $('returnService').onclick=()=>{$('route').value=route<0?'all':String(route);deadhead=false;$('doorSpeechText').textContent='営業運行に戻りました。';render();$('route').focus();};
