@@ -398,7 +398,7 @@ try{const saved=localStorage.getItem(voicePrefKey);if(validVoiceRates.includes(s
 voiceControl.value=preferredVoiceRate;
 voiceControl.onchange=()=>{if(!validVoiceRates.includes(voiceControl.value))return;preferredVoiceRate=voiceControl.value;try{localStorage.setItem(voicePrefKey,preferredVoiceRate);}catch{}};
 const fixVoiceReading=text=>text.replace(/お降りの方/g,'おおりのかた').replace(/お降り/g,'おおり').replace(/車外/g,'しゃがい').replace(/(?:停まって|止まって|停車して)から/g,'とまってから');
-function speakText(msg){window.KNLVoice?.stop();if(!String(msg).trim())return;if(!window.KNLVoice){$('speechStatus').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}window.KNLVoice.play(msg,window.KNLVoice.voiceFor(msg),{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t});}
+function speakText(msg,voice){window.KNLVoice?.stop();if(!String(msg).trim())return;if(!window.KNLVoice){$('speechStatus').textContent='VOICEVOX読み込み失敗。再読み込みしてください。';return;}window.KNLVoice.play(msg,voice||window.KNLVoice.voiceFor(msg),{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t});}
 
 function populate(){const query=tidy($('find').value.trim());const list=rows.map((n,i)=>[[n,readName(n),lookup[n]?.[2]||''],i]).filter(([s])=>!query||tidy(s.join(' ')).includes(query));$('select').replaceChildren();for(const [s,i] of list){const rule=shuttleRule(routes[route],s[0]);$('select').add(new Option(s[0]+(rule?'（'+rule+'）':''),String(i)));}if(!list.length){$('select').add(new Option('一致する停留所なし',''));$('select').disabled=true}else{$('select').disabled=false;$('select').value=String(current);} $('counter').textContent=(current+1)+' / '+rows.length+' 停留所'+(query?' ・検索結果 '+list.length+' 件':'');}
 for(const i of nums){const tile=document.createElement('div');tile.className='cell';const no=document.createElement('span');no.className='number';no.textContent=String(i+1);const v=document.createElement('span');v.className='value';tile.append(no,v);$('grid').append(tile);cells.push(v);const label=document.createElement('label');const field=document.createElement('input');label.textContent='整理券 '+(i+1);field.type='number';field.inputMode='numeric';field.min='0';field.max='9999';field.step='1';label.append(field);$('editgrid').append(label);inputs.push(field);}
@@ -551,7 +551,7 @@ function doorAnnouncement(message,isDeparture=false){
 }
 by('speak').onclick=()=>{if(deadhead)return;departurePending=false;cancelTones();stopSpeech();if(!enabled||!play(chime)){playSpeech();return;}const ticket=epoch;by('speechStatus').textContent='チャイム再生中…';queued=setTimeout(()=>{if(ticket===epoch)playSpeech();},690);};
 by('silence').onclick=()=>{departurePending=false;cancelTones();stopSpeech();};
-by('next').onclick=()=>{if(deadhead||foldBusy)return;if(doorOpen){status('発車する前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');const preserve=departurePending;departurePending=false;move(current+1,preserve);};
+by('next').onclick=()=>{if(deadhead||foldBusy||current+1>=rows.length)return;if(doorOpen){status('次の停留所へ進む前に、トップドアを閉めてね。');by('frontDoor').focus();return;}status('');departurePending=false;move(current+1);const msg=serviceMessage();by('speechText').textContent=msg;speakText(msg,'B');};
 draw();
 })();
 
