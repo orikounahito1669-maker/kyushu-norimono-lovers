@@ -87,12 +87,15 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 .aceDoor.retro .aceStep{height:34%;background:repeating-linear-gradient(0deg,#e3bf66 0 5%,#28343a 6% 28%,#69777c 29% 32%);box-shadow:inset 0 2px 0 #bba775}
 .aceDoorDetail.retro{background:linear-gradient(155deg,#a4b5bd 0 25%,#6e838b 26% 53%,#273940 54%);border-color:#6b7479}
 .aceDoor.retro.open .hinge{transform:rotateY(-87deg)}.aceDoor.retro.open .outer{transform:rotateY(174deg)}.aceDoor.retro .hinge,.aceDoor.retro .outer{transition-duration:var(--aero-close,1130ms)}.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:var(--aero-open,2950ms)}@media(prefers-reduced-motion:reduce){.aceDoor.retro .hinge,.aceDoor.retro .outer,.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:0s}}
-/* Interior reference: bright metal folding leaves, long vertical glass and horizontal grab bars. */
-.aceDoorDetail.aceDoor.retro{width:min(100%,134px);height:157px;border:6px solid #a29b88;border-top:9px solid #5c5547;box-shadow:0 0 0 1px #767063;background:linear-gradient(150deg,#d6cbaa 0 27%,#f0e9d5 28% 62%,#aaa895 63%);}
-.aceDoorDetail.retro .leaf{background:linear-gradient(91deg,#7b7669,#d4cfc0 16%,#bab6aa 68%,#a3a096);border-color:#524e42}
-.aceDoorDetail.retro .leaf::before{inset:7% 10% 12%;border:3px solid #3e403a;background:linear-gradient(117deg,#f8edcf 0 20%,#aec0bf 23% 42%,#f1eddb 45% 64%,#a4b1ad 66%);box-shadow:inset 1px 0 #f5f1de}
-.aceDoorDetail.retro .inner::before{clip-path:polygon(5% 0,91% 0,100% 100%,1% 100%)}
-.aceDoorDetail.retro .leaf::after{top:35%;height:3px;background:linear-gradient(#fff8e9,#9a988d 70%,#58594f)}
+/* Aero Bus 1E51-style entrance as viewed from the cabin. */
+.aceDoorDetail.aceDoor.retro{width:min(100%,142px);height:166px;border:5px solid #494a4c;border-top:8px solid #272727;box-shadow:0 0 0 1px #65605a;background:linear-gradient(152deg,#3c3834 5%,#9a6a3e 56%,#382c24 57%,#262526)}
+.aceDoorDetail.retro .leaf{background:linear-gradient(94deg,#222428,#45464a 20%,#505156 59%,#292a2e);box-shadow:inset 1px 0 #606164,inset -1px 0 #28282c;border-color:#202024}
+.aceDoorDetail.retro .leaf::before{inset:8% 12% 9%;border:3px solid #17171a;border-radius:1px;background:linear-gradient(167deg,#f4ca938c 0%,#96785eb0 20%,#c2b39082 24%,#786746a3 45%,#c09a61bb 61%,#aa7a499e 84%,#d9ceaaa6 100%);box-shadow:inset 1px 0 #d4d8d24d}
+.aceDoorDetail.retro .inner::before{inset:9% 9% 9% 11%;clip-path:polygon(6% 0,59% 0,100% 96%,2% 100%)}
+.aceDoorDetail.retro .leaf::after{top:74%;left:12%;right:12%;height:5px;border:none;border-radius:0;background:#292b2f;box-shadow:0 1px 1px #1118}
+.aceDoorDetail.retro .inner::after{right:6%;transform:rotate(-7deg)}
+.aceDoorDetail.retro .outer::after{box-shadow:0 -65px 0 -1px #222326}
+.aceDoorDetail.retro .aceStep{box-shadow:inset 0 -3px #b7924b}
 @media(max-width:420px){.aceDoorDetail.aceDoor.retro{height:127px}}
 #speechText,#doorSpeechText{white-space:pre-line}
 </style>
