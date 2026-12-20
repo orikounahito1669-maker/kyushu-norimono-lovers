@@ -314,8 +314,11 @@ for(const plan of [{"rows":["諫早駅前","大村ターミナル","長崎空港
  const rt=['空港特急','長崎空港線｜'+plan.rows[0]+' → '+plan.rows.at(-1),plan.rows,'airportLimited',[],[],[plan.rows.at(-1)],10];
  airportCoachPlans.set(rt,plan);routes.push(rt);
 }
-for(const path of [['古町ターミナル','長崎空港'],['長崎空港','古町ターミナル']]){
- routes.push(['都市間','長崎空港線｜'+path.join(' → '),path,'furumachiAirport',[],[],[path.at(-1)],4]);
+// Reuse the existing Omura local corridor from Furumachi through the fire academy.
+const omuraLocalPath=[...airportCoachPlans.values()].find(plan=>plan.path.indexOf('古町')<plan.path.indexOf('消防学校前')&&plan.path.includes('古町')).path;
+const furumachiAirportStops=['古町ターミナル',...omuraLocalPath.slice(omuraLocalPath.indexOf('古町')+1,omuraLocalPath.indexOf('消防学校前')+1),'サンスパ大村','長崎空港'];
+for(const path of [furumachiAirportStops,rev(furumachiAirportStops)]){
+ routes.push(['都市間','長崎空港線｜'+path[0]+' → '+path.at(-1),path,'furumachiAirport',[],[],[path.at(-1)],4]);
 }
 const omOffsets=[0,7,24,33,56,74,85,92,96,109,126],isOut=[0,5,12,18,23,28,31,35,43,58,67,80],isIn=[0,13,22,37,45,49,52,57,62,68,75,80],localOut=[0,5,14,21,27,32,35,40,52,71,83,100],localIn=[0,17,29,48,60,65,68,73,79,87,95,100];
 const transferTimes=[['8:50','10:05'],['9:50','11:05'],['11:50','13:05'],['12:50','14:05'],['13:50','15:05'],['17:00','18:15']];
@@ -343,7 +346,7 @@ const initialRouteIndex=(initialCandidates.find(([rt])=>['keneiExpress','officia
 const initialAirportIndex=initialAirportKind&&!coachHighwayMode?routes.findIndex(rt=>rt[3]===initialAirportKind&&rt[2][0]===initialAirportOrigin):-1;
 let route=initialAirportIndex>=0?initialAirportIndex:initialRouteIndex>=0?initialRouteIndex:coachModeRoutes[0][1], rows=routes[route][2], trip='', deadhead=false;
 const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
-const readAs={'五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
+const readAs={'サンスパ大村':'サンスパおおむら','消防学校前':'しょうぼうがっこうまえ','五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
 function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
 const boardInfo={
 om:{list:P.om,table:P.or},
@@ -423,7 +426,7 @@ const cityVia=[
  [], [], ['新地ターミナル'], ['日見バイパス'], ['旧トンネル'], ['日見峠']
 ];
 // Only route-specific landmarks already represented by this pattern may be spoken.
-const publicVia={10:['大村ターミナル'],14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
+const publicVia={4:['消防学校前','サンスパ大村'],10:['大村ターミナル'],14:['長崎駅前ターミナル','長崎駅前交通広場','新地中華街'],18:['諫早インター','小倉駅前'],19:['諫早インター','熊本桜町バスターミナル'],21:['諫早インター'],22:['諫早インター','浦上駅前'],23:['諫早駅前'],24:['大村駅前'],25:['小浜','有喜'],29:['諫早インター','別府北浜']};
 function serviceDestination(rt){
  const stop=rows.indexOf(hub);
  return rt[0]==='普通乗換'&&stop>=0&&current<stop?hub:rows.at(-1);
@@ -914,7 +917,7 @@ function renderNewAirport(rt){
  $('airportCoachDetails').hidden=!plan;
  $('furumachiLocalLink').hidden=!furumachi;
  $('fictionalAirportNote').hidden=!plan&&!furumachi;
- $('fictionalAirportNote').textContent=furumachi?'ペン鉄の架空の都市間空港線です。運賃・時刻は未設定です。':plan?'ペン鉄の架空の特急便です。表示運賃は10番各停の同一区間を使用しています。':'';
+ $('fictionalAirportNote').textContent=furumachi?'ペン鉄の架空の都市間空港線です。大村古町方面の停留所・消防学校前・サンスパ大村に停車します。運賃・時刻は未設定です。':plan?'ペン鉄の架空の特急便です。表示運賃は10番各停の同一区間を使用しています。':'';
  if(!plan)return;
  if(renderedAirportCoach!==rt){
   $('airportCoachStops').replaceChildren(...plan.path.map(name=>{
