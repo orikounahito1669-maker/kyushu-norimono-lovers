@@ -81,7 +81,12 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
 .aceDoorDetail .leaf::before,.aceDoorDetail .leaf::after{border-width:2px}
 @media(max-width:420px){.aceDoorDetail.aceDoor,.aceDoorDetail.aceDoor.swing{height:112px}}
 .daySwingPanel{display:none}.aceDoor.swing{perspective:450px;transform:skewX(-3deg);overflow:visible;border-color:#132538;border-radius:4px;background:#081521}.aceDoor.swing .hinge{display:none}.aceDoor.swing .aceStep{inset:45% 3% 0;height:auto;background:repeating-linear-gradient(0deg,#a8c0c9 0 5%,#416478 6% 22%,#182e39 23% 33%)}.aceDoor.swing .daySwingPanel{display:block;position:absolute;inset:0;transform-origin:95% center;transition:transform .85s cubic-bezier(.42,0,.23,1),filter .85s ease}.aceDoor.swing.open .daySwingPanel{transform:perspective(260px) rotateY(-76deg);filter:brightness(1.15)}.daySwingPanel svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 1px #041019aa)}.daySwingPanel .swingPaint{fill:#77cbd2}.daySwingPanel .swingStripe{fill:#dfea8a}@media(prefers-reduced-motion:reduce){.aceDoor.swing .daySwingPanel{transition:none}}
-.aceCoach #retroDayCoach[hidden]{display:none}.aceDoor.retro:not(.aceDoorDetail){left:16.15%;top:22.6%;width:7.05%;height:57.4%}.aceDoor.retro .leaf{background:linear-gradient(#24323a 0 8%,#416475 8% 64%,#202b34 64% 74%,#d3e6eb 74% 78%,#80cced 78% 91%,#233b48 91%)}.aceDoor.retro .hinge,.aceDoor.retro .outer{transition-duration:1.32s}.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:1.24s}@media(prefers-reduced-motion:reduce){.aceDoor.retro .hinge,.aceDoor.retro .outer,.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:0s}}
+.aceCoach #retroDayCoach[hidden]{display:none}.aceDoor.retro:not(.aceDoorDetail){left:16.15%;top:22.6%;width:7.05%;height:57.4%}.aceDoor.retro .leaf{border:1px solid #29363d;background:linear-gradient(#6d7b80 0 5%,#45565f 6% 72%,#becbcc 73% 77%,#e7ece8 78% 81%,#80cced 82% 93%,#273b46 94%);box-shadow:inset 1px 0 #b3bdbe,inset -2px 0 #202c32}
+.aceDoor.retro .leaf::before{inset:6% 11% 29%;border:2px solid #25323a;border-radius:4px 4px 3px 3px;background:linear-gradient(153deg,#d4e7ef 0 24%,#85a6b385 24% 58%,#c1d1d9a0 59% 67%,#65848f9e 68%);box-shadow:inset 0 0 0 1px #879aa5}
+.aceDoor.retro .leaf::after{left:9%;right:9%;top:42%;height:2.5%;background:linear-gradient(#e7eceb 0 30%,#7a898e 60%,#36464e)}
+.aceDoor.retro .aceStep{height:34%;background:repeating-linear-gradient(0deg,#e3bf66 0 5%,#28343a 6% 28%,#69777c 29% 32%);box-shadow:inset 0 2px 0 #bba775}
+.aceDoorDetail.retro{background:linear-gradient(155deg,#a4b5bd 0 25%,#6e838b 26% 53%,#273940 54%);border-color:#6b7479}
+.aceDoor.retro.open .hinge{transform:rotateY(-87deg)}.aceDoor.retro.open .outer{transform:rotateY(174deg)}.aceDoor.retro .hinge,.aceDoor.retro .outer{transition-duration:1.32s}.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:1.24s}@media(prefers-reduced-motion:reduce){.aceDoor.retro .hinge,.aceDoor.retro .outer,.aceDoor.retro.open .hinge,.aceDoor.retro.open .outer{transition-duration:0s}}
 </style>
 <main><p><a style="color:#a9dbff" href="./">配布一覧へ戻る</a></p>
 <header><h1>ペン鉄｜車内運賃表示器</h1><span class=tag>シミュレーター</span></header><nav class=busNav aria-label="バスの種類"><a href="intercity.html" aria-current=page>都市間バス</a><a href="https://pentetsu-erga-rosen.tidymap64.chatgpt.site/">一般路線バス</a><a href="https://himishuku-gurubus.tidymap64.chatgpt.site/">コミュニティーバス</a></nav>
@@ -539,21 +544,24 @@ function play(notes,volume=.11){
 const chime=[[659.25,0,.25],[783.99,.17,.26],[1046.50,.34,.34]];
 const closeAlert=[[1024,0,.115],[1024,.16,.115],[1024,.32,.15]];
 const openCue=[[392,0,.11],[523.25,.12,.16]];
-function playCoachRecording(opening,swing){
+function playCoachRecording(opening,swing,onStart=()=>{}){
  const audio=by(swing?(opening?'swingCoachOpenRec':'swingCoachCloseRec'):(opening?'foldCoachOpenRec':'foldCoachCloseRec'));
  const backup=()=>play(opening?openCue:closeAlert,.055);
- if(!audio){backup();return Promise.resolve();}
+ if(!audio){backup();onStart();return Promise.resolve();}
  return new Promise(resolve=>{
-  let guard;
-  const finish=(failed=false)=>{
-   if(stopFoldRec!==finish)return;
-   stopFoldRec=null;clearTimeout(guard);audio.onended=audio.onerror=null;audio.pause();
-   if(failed)backup();
+  let guard,startGuard,started=false;
+  function begin(){if(started||stopFoldRec!==cancel)return;started=true;clearTimeout(startGuard);onStart();}
+  function finish(failed=false,aborted=false){
+   if(stopFoldRec!==cancel)return;
+   if(!aborted&&!started){if(failed)backup();begin();}
+   stopFoldRec=null;clearTimeout(guard);clearTimeout(startGuard);audio.onended=audio.onerror=audio.onplaying=null;audio.pause();
    resolve();
-  };
-  stopFoldRec=finish;audio.onended=()=>finish();audio.onerror=()=>finish(true);
-  guard=setTimeout(()=>finish(),swing?(opening?2200:5650):1600);
-  try{audio.currentTime=0;audio.play().catch(()=>finish(true));}catch{finish(true);}
+  }
+  const cancel=()=>finish(false,true);
+  stopFoldRec=cancel;audio.onended=()=>finish();audio.onerror=()=>finish(true);audio.onplaying=begin;
+  if(!swing)startGuard=setTimeout(()=>finish(true),680);
+  guard=setTimeout(()=>finish(!swing&&!started),swing?(opening?2200:5650):2200);
+  try{audio.currentTime=0;Promise.resolve(audio.play()).then(begin,()=>finish(true));}catch{finish(true);}
  });
 }
 function draw(){
@@ -564,18 +572,33 @@ function draw(){
  by('doorIndicator').toggleAttribute('data-open',doorOpen);by('doorIndicator').textContent=doorOpen?'トップドア 開':'トップドア 閉';
 }
 by('frontDoor').onclick=()=>{
- window.pentetsuTurnAlarm?.pause();
- doorOpen=!doorOpen;if(doorOpen){stopRequested=false;showStopRequest();}draw();cancelTones();stopSpeech();
- const opened=doorOpen,rt=routes[route],active=epoch;
+ if(foldBusy)return;
+ const rt=routes[route],swing=usesSwingCoach(rt),opened=!doorOpen;
+ window.pentetsuTurnAlarm?.pause();cancelTones();stopSpeech();
+ const active=epoch;
+ function moveLeaves(){doorOpen=opened;if(doorOpen){stopRequested=false;showStopRequest();}draw();}
  function finish(){
+  if(active!==epoch)return;
   foldBusy=false;
   if(opened){status('トップドアが開きました。');boardSignal('route');if(!deadhead&&current<rows.length-1&&boardsAt(rows[current]))doorAnnouncement(boardingDestinationMessage());else by('doorSpeechText').textContent='';}
   else{status('トップドアが閉まりました。');if(!deadhead){boardSignal('depart');doorAnnouncement(departureText,true);}window.pentetsuTurnAlarm?.resume(deadhead?0:2.3);}
  }
- if(rt){
-  foldBusy=true;status(opened?'トップドアを開いています。':'トップドアを閉めています。');
-  Promise.all([playCoachRecording(opened,usesSwingCoach(rt)),new Promise(resolve=>setTimeout(resolve,500))]).then(()=>{if(active===epoch)finish();});
- }else{play(opened?openCue:closeAlert,.055);finish();}
+ if(!rt){moveLeaves();play(opened?openCue:closeAlert,.055);finish();return;}
+ foldBusy=true;status(opened?'トップドアを開いています。':'トップドアを閉めています。');
+ let motion;
+ if(swing){
+  moveLeaves();
+  motion=new Promise(resolve=>setTimeout(resolve,500));
+  Promise.all([playCoachRecording(opened,true),motion]).then(finish);
+ }else{
+  let motionDone;motion=new Promise(resolve=>{motionDone=resolve;});
+  const audio=playCoachRecording(opened,false,()=>{
+   if(active!==epoch){motionDone();return;}
+   moveLeaves();
+   setTimeout(motionDone,opened?1240:1320);
+  });
+  Promise.all([audio.then(()=>{if(active!==epoch)motionDone();}),motion]).then(finish);
+ }
 };
 by('jumpDoors').onclick=()=>by('frontDoor').click();
 by('passengerStop').onclick=()=>{const rt=routes[route];if(deadhead||doorOpen||foldBusy||stopRequested||!rt)return;stopRequested=true;showStopRequest();cancelTones();stopSpeech();play([[987,0,.18],[784,.16,.29]],.12);speakText('次、止まります。お手回り品をもう一度お確かめ下さい。','A');};
