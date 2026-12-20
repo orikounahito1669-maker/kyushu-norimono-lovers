@@ -562,25 +562,41 @@ function playCoachJapaneseLine(text,voice,run){
   if(!window.KNLVoice.play(text,voice,{online:true,rate:Number(preferredVoiceRate),status:t=>$('speechStatus').textContent=t,done:()=>{if(englishEnd===resolve)englishEnd=null;resolve();}})){if(englishEnd===resolve)englishEnd=null;resolve();}
  });
 }
+const coachAnnouncementPause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function playExtendedDeparture(sequence,run,voice='A'){
+ const departure=sequence.jp[0]===departureText+'。';
+ const approach=sequence.jp[0]==='arrivalIntro';
+ const queue=departure?sequence.jp.slice(1):sequence.jp;
  const parts=[];
- for(const key of sequence.jp){
+ for(const key of queue){
+  const sentence=extendedDepartureJP[key]||key;
   const isLocal=!!extendedDepartureJP[key]&&!!window.PentetsuDepartureAudio?.jp?.[key]&&englishCtx?.state==='running';
-  if(isLocal)parts.push({key,text:extendedDepartureJP[key]});
-  else if(parts.at(-1)&&!parts.at(-1).key)parts.at(-1).text+=' '+(extendedDepartureJP[key]||key);
-  else parts.push({text:extendedDepartureJP[key]||key});
+  const startsSection=/^(このバスは、|まもなく|次の停車地は、|この先、高速道路)/.test(sentence);
+  if(isLocal)parts.push({key,text:sentence});
+  else if(!startsSection&&parts.at(-1)&&!parts.at(-1).key)parts.at(-1).text+=' '+sentence;
+  else parts.push({text:sentence});
  }
  const ready=new Map(parts.filter(p=>p.key).map(p=>[p.key,englishClip('jp:'+p.key).catch(()=>null)]));
- for(const part of parts){
+ if(departure){
+  await playCoachJapaneseLine(departureText+'。',voice,run);
+  if(run!==englishRun)return;
+  await coachAnnouncementPause(650);
+ }
+ for(const [i,part] of parts.entries()){
   if(run!==englishRun)return;
   const clip=part.key?await ready.get(part.key):null;
   if(run!==englishRun)return;
+  let localPlayed=false;
   if(clip){
-   try{$('speechStatus').textContent='日本語放送中…';await playCoachAudioClip(clip,run);continue;}catch{}
+   try{$('speechStatus').textContent='日本語放送中…';await playCoachAudioClip(clip,run);localPlayed=true;}catch{}
   }
-  await playCoachJapaneseLine(part.text,voice,run);
+  if(!localPlayed)await playCoachJapaneseLine(part.text,voice,run);
+  if(run===englishRun&&i<parts.length-1&&(departure||approach))await coachAnnouncementPause(i===0&&approach?320:170);
  }
- if(run===englishRun)await playCoachEnglish(sequence.en,run);
+ if(run===englishRun&&sequence.en.length){
+  if(departure||approach)await coachAnnouncementPause(480);
+  if(run===englishRun)await playCoachEnglish(sequence.en,run);
+ }
 }
 function serviceMessage(){return deadhead?'':currentCoachArrival()?.text??(summary()+(current>0?coachTransfer()+busLocalAd(rows[current]):''));}
 function playCurrentCoachStop(voice){
