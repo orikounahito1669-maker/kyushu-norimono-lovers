@@ -87,7 +87,7 @@
 <div class=nightRouteDigits><button type=button data-key="1">1</button><button type=button data-key="2">2</button><button type=button data-key="3">3</button><button type=button data-key="4">4</button><button type=button data-key="5">5</button><button type=button data-key="6">6</button><button type=button data-key="7">7</button><button type=button data-key="8">8</button><button type=button data-key="9">9</button><button type=button data-key="0">0</button></div>
 <div class=nightRouteActions><button type=button data-key=prev aria-label="前の便">▲</button><button type=button data-key=next aria-label="次の便">▼</button><button type=button data-key=enter>確定</button><button type=button data-key=clear>訂正</button></div></div><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
 <section class="board nightLCD" aria-label="1面運賃表示器">
- <div class=LCDPane aria-live=polite><p id=stopType class=LCDKicker>現在の停留所</p><h2 id=stopTitle class=LCDHeading></h2><p id=stopReading class=LCDReading></p><p id=service class=LCDService></p><p id=timing class=LCDReading></p><div class=LCDFare id=nightFarePanel><b>夜行高速の運賃</b><strong id=nightFare aria-label="運賃未確認">—</strong><p class=fareDetail id=nightFareDetail>この区間の設定運賃は未確認です。</p></div></div>
+ <div class=LCDPane aria-live=polite><p id=stopType class=LCDKicker>現在の停留所</p><h2 id=stopTitle class=LCDHeading></h2><p id=stopReading class=LCDReading></p><p id=service class=LCDService></p><p id=timing class=LCDReading></p><div class=LCDFare id=nightFarePanel><b>夜行高速の運賃（架空・試算）</b><strong id=nightFare aria-label="運賃未確認">—</strong><p class=fareDetail id=nightFareDetail>乗降できる区間のみ表示。</p><label>乗車停留所 <select id=nightFareOrigin aria-label="試算の乗車停留所"></select></label><p class=fareDetail>シミュレーター専用。<a href="https://www.nishitetsu.jp/bus/highwaybus/rosen2/dontaku/" target="_blank" rel="noopener">他社の夜行便</a>などを参考にした架空設定で、実際の運賃ではありません。</p></div></div>
  <div class=LCDPane aria-live=polite><div id=upcoming><p class=LCDKicker id=upcomingTitle>この先の停留所</p><ol class=LCDStops id=upcomingStops></ol><p id=nightThanks class=nightThanks><span>ペンギン鉄道バスをご利用いただき、ありがとうございます。</span></p></div><div id=nightCabin class=nCab><p>始発から終点まで <b id=nightDuration>—</b></p><p id=nightManners hidden>車内マナー：全席禁煙・通話はお控えください・混雑時は荷物を座席に置かないでください</p><p id=nightBelt class=nBelt hidden><svg viewBox="0 0 58 34" aria-hidden="true"><circle cx="31" cy="6" r="5" fill="currentColor"/><path d="M31 12L26 23L36 26V31M19 10v16h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="39" y="22" width="12" height="7" rx="2" fill="#fff"/><path class=bLatch d="M20 11L40 25" stroke="#ffbb36" stroke-width="4"/></svg>シートベルトをお締めください</p></div><p class=LCDWarning id=LCDWarning hidden><svg viewBox="0 0 24 34" width="28" height="39" aria-hidden="true"><path d="M5 2h14M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13h6l6 13a3 3 0 0 1-2.6 4H5.6A3 3 0 0 1 3 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>動きますので、<br>ご注意下さい</span></p></div>
 </section>
 <section class=card aria-label="ドアと放送"><h2>ドア操作・車内放送</h2>
@@ -312,6 +312,24 @@ function voice(override,selectedVoice,forceChime=false){cancel();if(isDeadhead&&
  window.KNLVoice.play(text,'B',{online:true,rate:Number($('speed').value),status:t=>{if(epoch!==nightVEpoch)return;$('status').textContent=t;if(t.includes('放送中'))nightCue(cue);},done:()=>playChunk(index+1)});
  };playChunk(0);}
 const stamp=x=>(x.day?'翌日 ':'')+x.time;
+function nightFareEstimate(trip,from,to){
+ const a=trip.stops[from],z=trip.stops[to];
+ if(!a||!z||from>=to||a.access===D||z.access===A)return null;
+ const min=x=>{const [h,m]=x.time.split(':').map(Number);return x.day*1440+h*60+m;}, span=min(z)-min(a);
+ if(!(span>0))return null;
+ if(span<=180)return Math.max(400,Math.round(span*18/100)*100);
+ const band={'群馬・東京〜長崎線':[9300,17000],'あじさい号':[8200,13600],'グリーンライナー':[8400,14500],'つばき号':[5100,9400]}[trip.line];
+ if(!band)return null;
+ return Math.round(Math.min(band[1],Math.max(band[0],span*16))/100)*100;
+}
+function renderNightFare(displayIndex){
+ const origin=$('nightFareOrigin'),fare=$('nightFare'),target=bus.stops[displayIndex];
+ const amount=isDeadhead?null:nightFareEstimate(bus,Number(origin.value),displayIndex);
+ fare.textContent=amount===null?'—':amount.toLocaleString('ja-JP')+'円';
+ fare.setAttribute('aria-label',amount===null?'対象外または運賃未確認':'架空の試算 '+fare.textContent);
+ $('nightFareDetail').textContent=isDeadhead?'':(bus.stops[Number(origin.value)]?.name||'')+' → '+target.name+(amount===null?'（対象外・未確認）':'（大人片道・架空）');
+}
+$('nightFareOrigin').onchange=()=>render();
 function render(){
  const tripMinute=x=>{const [h,m]=x.time.split(':').map(Number);return x.day*1440+h*60+m;};
  const tripDuration=tripMinute(bus.stops.at(-1))-tripMinute(bus.stops[0]);
@@ -327,8 +345,7 @@ function render(){
  $('stopReading').textContent=isDeadhead?'':read[x.name]||'';
  $('timing').textContent=isDeadhead?'':stamp(x)+' ・ '+x.access;
  $('nightFarePanel').hidden=isDeadhead;
- $('nightFare').textContent='—'; // No verified stop-to-stop rates are available for these fictional services.
- $('nightFareDetail').textContent=isDeadhead?'':x.name+'：この停留所までの設定運賃は未確認。';
+ renderNightFare(displayIndex);
  $('upcomingTitle').textContent=isDeadhead?'旅客案内停止':'この先の停留所';
  $('upcomingStops').replaceChildren();
  $('nightThanks').hidden=isDeadhead;
@@ -340,7 +357,7 @@ function render(){
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
-function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;highwayBeltPlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('tableNote').hidden=!bus.note;
+function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;highwayBeltPlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('nightFareOrigin').replaceChildren();bus.stops.forEach((s,j)=>{if(s.access!==D&&j<bus.stops.length-1)$('nightFareOrigin').add(new Option(s.name,String(j)));});$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
 groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(x.line+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
