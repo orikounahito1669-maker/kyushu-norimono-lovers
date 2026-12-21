@@ -190,7 +190,7 @@ function paintHiFare(){
    const i=row+slot,cell=document.createElement('div');cell.className='hiFareCell';
    const num=document.createElement('span');num.className='hiTicketNum';num.textContent=i<=idx?String(i+1):'　';
    const val=document.createElement('b');val.className='hiFareValue';
-   const amount=i<=idx?fare(i):null;const estimated=i<idx&&amount==null&&realFareRoute();const trial=180+Math.round(33*(idx-i-1)/Math.max(1,route.length-2))*10;val.textContent=i>idx?'　':Number.isFinite(amount)?String(amount):estimated?trial+'※':'—';
+   const amount=i<=idx?fare(i):null;const estimated=i<idx&&amount==null&&realFareRoute();const trialBands=hiAeon()?11:33;const trial=180+Math.round(trialBands*(idx-i-1)/Math.max(1,route.length-2))*10;val.textContent=i>idx?'　':Number.isFinite(amount)?String(amount):estimated?trial+'※':'—';
    cell.append(num,val);line.append(cell);
   }rows.push(line);
  }const scroll=grid.scrollTop;grid.replaceChildren(...rows);grid.scrollTop=scroll;
