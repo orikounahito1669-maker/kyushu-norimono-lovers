@@ -186,6 +186,8 @@ function boardingDestination(){
 }
 const trips=groups.flatMap(g=>g[1]);const nightOriginal=trips.map(t=>({label:t.label,stops:t.stops.map(x=>({...x}))}));
 const nightDate=document.getElementById('nightRevisionDate');
+const nightRevisedNames={'群馬・東京〜長崎線':'ペガサス号','あじさい号':'グラバー号','グリーンライナー':'オランダ号','つばき号':'たいよう号'};
+function nightDisplayName(trip){return nightDate.value>='2027-01-08'?(nightRevisedNames[trip.line]||trip.line):trip.line;}
 const nightToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 function applyNightRevision(){
  const after=nightDate.value>='2027-01-08';
@@ -201,14 +203,14 @@ let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=
 function showStopRequest(){const b=$('passengerStop');b.setAttribute('aria-pressed',String(stopRequested));b.textContent=stopRequested?'降車ボタン（受付済み）':'降車ボタン';}
 nightDate.addEventListener('change',()=>{
  if(!nightDate.value)nightDate.value=nightToday();applyNightRevision();
- for(const option of $('trip').options){if(option.value==='deadhead')continue;const t=trips[Number(option.value)];if(t)option.textContent=t.line+'｜'+t.label;}
+ for(const option of $('trip').options){if(option.value==='deadhead')continue;const t=trips[Number(option.value)];if(t)option.textContent=nightDisplayName(t)+'｜'+t.label;}
  populate();
 });
 document.getElementById('nightBefore').onclick=()=>{nightDate.value='2027-01-07';nightDate.dispatchEvent(new Event('change'));};
 document.getElementById('nightAfter').onclick=()=>{nightDate.value='2027-01-08';nightDate.dispatchEvent(new Event('change'));};
 const dep='動きますのでご注意下さい';
 const doorWarning='動きますのでご注意下さい';
-const confirmation=()=> '運行確認。'+nightNumber(bus)+'番系統、'+bus.line+'、'+say(bus.stops.at(-1).name)+'ゆきです。';
+const confirmation=()=> '運行確認。'+nightNumber(bus)+'番系統、'+nightDisplayName(bus)+'、'+say(bus.stops.at(-1).name)+'ゆきです。';
 function showDoorWarning(show){
  clearTimeout(warningTimer); $('LCDWarning').hidden=!show; $('upcoming').hidden=show;
  if(show)warningTimer=setTimeout(()=>showDoorWarning(false),4000);
@@ -216,7 +218,7 @@ function showDoorWarning(show){
 function timeVoice(x){const [h,m]=x.time.split(':').map(Number);return (x.day?'翌日、':'')+(h===0?'午前0時':h+'時')+(m?m+'分':'ちょうど');}
 function firstNightGreeting(trip){
  const first=trip.stops[0],end=trip.stops.at(-1),dest=say(end.name);
- const service=trip.line==='群馬・東京〜長崎線'?'夜行高速バス、'+trip.line:'夜行高速'+trip.line;
+ const service=trip.line==='群馬・東京〜長崎線'?'夜行高速バス、'+nightDisplayName(trip):'夜行高速、'+nightDisplayName(trip);
  const mins=x=>{const [h,m]=x.time.split(':').map(Number);return x.day*1440+h*60+m;};
  const duration=mins(end)-mins(first);
  const h=Math.floor(duration/60),m=duration%60;
@@ -246,7 +248,7 @@ function fullGuide(){
  const after=stops.filter(x=>x!==end);
  const via=after.length?'途中のお降りいただける停留所を、順にご案内します。'+after.map(x=>say(x.name)+'、'+timeVoice(x)+'。').join(''):'';
  return [
-  ('ご乗車ありがとうございます。このバスは、'+nightNumber(bus)+'番系統、'+bus.line+'、'+say(end.name)+'ゆきです。')+'これから、到着予定と車内でのお願いをお伝えします。',
+  ('ご乗車ありがとうございます。このバスは、'+nightDisplayName(bus)+'、'+say(end.name)+'ゆきです。')+'これから、到着予定と車内でのお願いをお伝えします。',
   via+'終点の'+say(end.name)+'には、'+timeVoice(end)+'に到着予定です。道路の混み具合などにより、到着時刻が前後する場合があります。',
   '途中で休憩停車をする際は、出発時刻を車内表示または乗務員の案内でご確認ください。車外に出る方は貴重品をお持ちになり、お戻りのときは行先表示で、乗ってきたバスかどうかお確かめください。',
   '車内のお手洗いなどの位置は、車内の表示をご覧ください。車両が変更になった場合は、乗務員がご案内します。',
@@ -260,7 +262,7 @@ function script(scene){
  const stops=bus.stops,x=stops[i],end=stops.at(-1),endRead=say(end.name),n=say(x.name);
  if(scene==='boarding'){
   if(x.access===D||x===end)return '';
-  const boardingPass='このバスは、'+bus.line+'、'+boardingDestination()+'です。乗車券を乗務員へご提示ください。足元にご注意ください。';
+  const boardingPass='このバスは、'+nightDisplayName(bus)+'、'+boardingDestination()+'です。乗車券を乗務員へご提示ください。足元にご注意ください。';
   return 'ご乗車ありがとうございます。'+boardingPass+' '+boardingPass;
  }
  if(scene==='start')return fullGuide();
@@ -360,7 +362,7 @@ function render(){
  const x=bus.stops[displayIndex], last=i===bus.stops.length-1;
  $('stop').value=String(i);$('stop').disabled=isDeadhead;$('leaveDeadhead').hidden=!isDeadhead;$('tripDetails').hidden=isDeadhead;
  $('stopType').textContent=isDeadhead?'運行モード':nextScene?(displayIndex===bus.stops.length-1?'まもなく終点':'次は'):i===0?'始発':last?'終点':'現在の停留所';
- $('service').textContent=isDeadhead?'回送系統｜お客様はご乗車いただけません':nightNumber(bus)+'番系統｜'+bus.line+'｜'+bus.stops.at(-1).name+'ゆき';
+ $('service').textContent=isDeadhead?'回送系統｜お客様はご乗車いただけません':nightDisplayName(bus)+'｜'+bus.stops.at(-1).name+'ゆき';
  $('stopTitle').textContent=isDeadhead?'回送':x.name;
  $('stopReading').textContent=isDeadhead?'':read[x.name]||'';
  $('timing').textContent=isDeadhead?'':stamp(x)+' ・ '+x.access;
@@ -373,14 +375,14 @@ function render(){
  $('prev').disabled=isDeadhead||i===0;$('next').disabled=isDeadhead||last;
  ['play','fullGuide','scene'].forEach(id=>{$(id).disabled=isDeadhead;});
  $('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';
- $('coachName').textContent=isDeadhead?'回送':bus.line; $('coachModel').textContent='日野セレガ｜LKG-RU1ESBA（12m HD）'; $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
+ $('coachName').textContent=isDeadhead?'回送':nightDisplayName(bus); $('coachModel').textContent='日野セレガ｜LKG-RU1ESBA（12m HD）'; $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
 function populate(){$('coachScene').classList.remove('doorClosing');i=0;isOpen=false;originGuidePlayed=false;highwayBeltPlayed=false;stopRequested=false;showStopRequest();cancel();window.pentetsuTurnAlarm?.resume(0);showDoorWarning(false);$('scene').value='boarding';$('stop').replaceChildren();$('timetable').replaceChildren();$('nightFareOrigin').replaceChildren();bus.stops.forEach((s,j)=>{if(s.access!==D&&j<bus.stops.length-1)$('nightFareOrigin').add(new Option(s.name,String(j)));});$('tableNote').hidden=!bus.note;
  bus.stops.forEach((x,j)=>{ $('stop').add(new Option(x.name+'｜'+stamp(x),String(j)));const tr=document.createElement('tr');[x.name,stamp(x),x.access].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});$('timetable').append(tr);});render();
 }
-groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(x.line+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
+groups.slice().sort((a,b)=>nightNumber(a[1][0])-nightNumber(b[1][0])).forEach(([,items])=>{const g=document.createElement('optgroup');g.label=nightNumber(items[0])+'番系統';items.forEach(x=>g.append(new Option(nightDisplayName(x)+'｜'+x.label,String(trips.indexOf(x)))));$('trip').append(g);});
 $('trip').append(new Option('回送','deadhead'));
 const requestedNightNumber=new URLSearchParams(location.search).get('routeNumber');
 const requestedNightIndex=trips.findIndex(x=>String(nightNumber(x))===requestedNightNumber);
@@ -403,7 +405,7 @@ let nightPadEntry='',nightPadIndex=0;
 function nightPadChoices(entry){return trips.filter(t=>String(nightNumber(t))===entry);}
 function showNightPad(error=''){
  const matches=nightPadChoices(nightPadEntry),candidate=matches[nightPadIndex];
- $('nightPadLine').textContent=!nightPadEntry?(isDeadhead?'回送':nightNumber(bus)+'番 '+bus.line):nightPadEntry==='0'?'回送':nightPadEntry+'番 '+(candidate?.line||'');
+ $('nightPadLine').textContent=!nightPadEntry?(isDeadhead?'回送':nightNumber(bus)+'番 '+nightDisplayName(bus)):nightPadEntry==='0'?'回送':nightPadEntry+'番 '+(candidate?nightDisplayName(candidate):'');
  $('nightPadHint').textContent=error||(!nightPadEntry?(isDeadhead?'番号を入力して営業運行へ':'設定中：'+bus.label+' ／ 番号入力で変更'):candidate?(nightPadIndex+1)+'/'+matches.length+' '+candidate.label+' ／ ▲▼で選択・確定':nightPadEntry==='0'?'確定で回送に切替':'番号を入力し、確定（28・36・79・96）');
 }
 const selectNightTrip=$('trip').onchange;
