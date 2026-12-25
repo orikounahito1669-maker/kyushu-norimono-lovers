@@ -1389,5 +1389,34 @@ function busLocalAd(name){
 }
 installBusExtras({doorOpen:()=>doorOpen||foldBusy,say:(t,v,kind)=>{if(!deadhead)speakText(t,v,englishFor(kind));},ad:()=>busLocalAd(rows[current]),ic:()=>true,highway:()=>{const rt=routes[route];return !!rt&&(rt[3]==='officialHighway'||isShuttle(rt)||isLimousineFare(rt));}});
 </script>
-</html>
+<section id="revisionPreview" style="padding:1rem;margin:1rem 0;border:1px solid #789;border-radius:8px">
+<h2>1月8日改正｜架空ダイヤ試験</h2>
+<p>ペン鉄独自系統の始発時刻を比較します。既存の運転操作と公開資料の時刻はそのままです。</p>
+<label>運行日 <input type="date" id="revisionDate"></label>
+<button type="button" id="revisionBefore">改正前</button>
+<button type="button" id="revisionAfter">改正後</button>
+<p id="revisionStatus" role="status"></p><div id="revisionTimes"></div></section>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),date=el('revisionDate');
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m;};
+ const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ function show(){
+  const box=el('revisionTimes'),status=el('revisionStatus'),rt=routes[route];box.replaceChildren();
+  if(!rt||route<0||route>11){status.textContent='この系統の改正用ダイヤは未設定です。';return;}
+  const base=[...new Set(rt[4]||[])].map(mins).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(!base.length){status.textContent='この方向の始発時刻は未設定です。';return;}
+  const after=date.value>='2027-01-08',times=base.slice();
+  if(after)for(let i=1;i<base.length;i++)if(base[i]-base[i-1]>=30)times.push(Math.floor((base[i]+base[i-1])/2));
+  times.sort((a,b)=>a-b);
+  status.textContent=rt[1]+'｜'+(after?'改正後・増便案':'改正前')+'｜'+times.length+'便';
+  const list=document.createElement('p');list.textContent=times.map(fmt).join('　');box.append(list);
+ }
+ date.value=today();date.onchange=()=>{if(!date.value)date.value=today();show();};
+ el('revisionBefore').onclick=()=>{date.value='2027-01-07';show();};
+ el('revisionAfter').onclick=()=>{date.value='2027-01-08';show();};
+ el('route').addEventListener('change',show);show();
+})();
+</script></html>
 
