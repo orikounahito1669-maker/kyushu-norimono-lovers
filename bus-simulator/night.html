@@ -373,7 +373,7 @@ function render(){
  $('prev').disabled=isDeadhead||i===0;$('next').disabled=isDeadhead||last;
  ['play','fullGuide','scene'].forEach(id=>{$(id).disabled=isDeadhead;});
  $('door').setAttribute('aria-pressed',String(isOpen));$('door').textContent=isOpen?'前扉を閉める':'前扉を開く';
- $('coachName').textContent=isDeadhead?'回送':nightNumber(bus)+'番系統｜'+bus.line; $('coachModel').textContent='日野セレガ｜LKG-RU1ESBA（12m HD）'; $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
+ $('coachName').textContent=isDeadhead?'回送':bus.line; $('coachModel').textContent='日野セレガ｜LKG-RU1ESBA（12m HD）'; $('coachScene').classList.toggle('open',isOpen);$('coachState').textContent=isOpen?'前扉：開':'前扉：閉';
  $('script').textContent=isDeadhead?'':script($('scene').value);
 }
 function move(j){if(isDeadhead||j<0||j>=bus.stops.length)return;if(isOpen){$('status').textContent='先に乗降扉を閉めてね。';$('door').focus();return;}cancel();showDoorWarning(false);i=j;$('scene').value='next';render();}
