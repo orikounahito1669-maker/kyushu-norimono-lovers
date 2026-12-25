@@ -85,7 +85,7 @@
 <section class=card aria-label="便と停留所の選択"><div class=nightRoutePad id=nightRoutePad>
 <h2>系統設定器</h2><div class=nightRouteLCD role=status aria-live=polite><b id=nightPadLine></b><span id=nightPadHint></span></div>
 <div class=nightRouteDigits><button type=button data-key="1">1</button><button type=button data-key="2">2</button><button type=button data-key="3">3</button><button type=button data-key="4">4</button><button type=button data-key="5">5</button><button type=button data-key="6">6</button><button type=button data-key="7">7</button><button type=button data-key="8">8</button><button type=button data-key="9">9</button><button type=button data-key="0">0</button></div>
-<div class=nightRouteActions><button type=button data-key=prev aria-label="前の便">▲</button><button type=button data-key=next aria-label="次の便">▼</button><button type=button data-key=enter>確定</button><button type=button data-key=clear>訂正</button></div></div><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
+<div class=nightRouteActions><button type=button data-key=prev aria-label="前の便">▲</button><button type=button data-key=next aria-label="次の便">▼</button><button type=button data-key=enter>確定</button><button type=button data-key=clear>訂正</button></div></div><div class=fields><label>試験運行日 <input type="date" id="nightRevisionDate"></label><p id="nightRevisionStatus" class="muted" role="status"></p></div><div class=row><button type="button" id="nightBefore">改正前</button><button type="button" id="nightAfter">改正後</button></div><div class=fields><label>路線・便<select id=trip></select></label><label>停留所<select id=stop></select></label></div><div class=row><button id=prev type=button>前の停留所</button><button id=next type=button>次の停留所</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=leaveDeadhead type=button hidden>元の便に戻る</button></div></section>
 <section class="board nightLCD" aria-label="1面運賃表示器">
  <div class=LCDPane aria-live=polite><p id=stopType class=LCDKicker>現在の停留所</p><h2 id=stopTitle class=LCDHeading></h2><p id=stopReading class=LCDReading></p><p id=service class=LCDService></p><p id=timing class=LCDReading></p><div class=LCDFare id=nightFarePanel><b>夜行高速の運賃（架空・試算）</b><strong id=nightFare aria-label="運賃未確認">—</strong><p class=fareDetail id=nightFareDetail>乗降できる区間のみ表示。</p><label>乗車停留所 <select id=nightFareOrigin aria-label="試算の乗車停留所"></select></label><p class=fareDetail>シミュレーター専用。<a href="https://www.nishitetsu.jp/bus/highwaybus/rosen2/dontaku/" target="_blank" rel="noopener">他社の夜行便</a>などを参考にした架空設定で、実際の運賃ではありません。</p></div></div>
  <div class=LCDPane aria-live=polite><div id=upcoming><p class=LCDKicker id=upcomingTitle>この先の停留所</p><ol class=LCDStops id=upcomingStops></ol><p id=nightThanks class=nightThanks><span>ペンギン鉄道バスをご利用いただき、ありがとうございます。</span></p></div><div id=nightCabin class=nCab><p>始発から終点まで <b id=nightDuration>—</b></p><p id=nightManners hidden>車内マナー：全席禁煙・通話はお控えください・混雑時は荷物を座席に置かないでください</p><p id=nightBelt class=nBelt hidden><svg viewBox="0 0 58 34" aria-hidden="true"><circle cx="31" cy="6" r="5" fill="currentColor"/><path d="M31 12L26 23L36 26V31M19 10v16h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="39" y="22" width="12" height="7" rx="2" fill="#fff"/><path class=bLatch d="M20 11L40 25" stroke="#ffbb36" stroke-width="4"/></svg>シートベルトをお締めください</p></div><p class=LCDWarning id=LCDWarning hidden><svg viewBox="0 0 24 34" width="28" height="39" aria-hidden="true"><path d="M5 2h14M12 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 13h6l6 13a3 3 0 0 1-2.6 4H5.6A3 3 0 0 1 3 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>動きますので、<br>ご注意下さい</span></p></div>
@@ -184,8 +184,28 @@ function boardingDestination(){
  const via=stations.slice(i+1,-1).filter(stop=>nightVia[bus.line]?.includes(stop.name));
  return (via.length?via.map(stop=>say(stop.name)).join('、')+'経由、':'')+say(end.name)+'ゆき';
 }
-const trips=groups.flatMap(g=>g[1]);let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false,originGuidePlayed=false,highwayBeltPlayed=false;
+const trips=groups.flatMap(g=>g[1]);const nightOriginal=trips.map(t=>({label:t.label,stops:t.stops.map(x=>({...x}))}));
+const nightDate=document.getElementById('nightRevisionDate');
+const nightToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function applyNightRevision(){
+ const after=nightDate.value>='2027-01-08';
+ trips.forEach((t,index)=>{
+  const original=nightOriginal[index], shift=after?({'群馬・東京〜長崎線':10,'あじさい号':5,'グリーンライナー':10,'つばき号':5}[t.line]||0):0;
+  t.stops=original.stops.map(x=>{const [h,m]=x.time.split(':').map(Number),total=x.day*1440+h*60+m+shift,day=Math.floor(total/1440),minute=total%1440;return {...x,day,time:Math.floor(minute/60)+':'+String(minute%60).padStart(2,'0')};});
+  t.label=shift?original.label.replace(/\d{1,2}:\d{2}/,t.stops[0].time):original.label;
+ });
+ document.getElementById('nightRevisionStatus').textContent=after?'1月8日改正後｜架空の試験ダイヤ（全停留所を同じ分数だけ変更）':'改正前｜既存の試験ダイヤ';
+}
+nightDate.value=nightToday();applyNightRevision();
+let bus=trips[1],i=0,isOpen=false,isDeadhead=false,warningTimer=0,stopRequested=false,originGuidePlayed=false,highwayBeltPlayed=false;
 function showStopRequest(){const b=$('passengerStop');b.setAttribute('aria-pressed',String(stopRequested));b.textContent=stopRequested?'降車ボタン（受付済み）':'降車ボタン';}
+nightDate.addEventListener('change',()=>{
+ if(!nightDate.value)nightDate.value=nightToday();applyNightRevision();
+ for(const option of $('trip').options){if(option.value==='deadhead')continue;const t=trips[Number(option.value)];if(t)option.textContent=t.line+'｜'+t.label;}
+ populate();
+});
+document.getElementById('nightBefore').onclick=()=>{nightDate.value='2027-01-07';nightDate.dispatchEvent(new Event('change'));};
+document.getElementById('nightAfter').onclick=()=>{nightDate.value='2027-01-08';nightDate.dispatchEvent(new Event('change'));};
 const dep='動きますのでご注意下さい';
 const doorWarning='動きますのでご注意下さい';
 const confirmation=()=> '運行確認。'+nightNumber(bus)+'番系統、'+bus.line+'、'+say(bus.stops.at(-1).name)+'ゆきです。';
