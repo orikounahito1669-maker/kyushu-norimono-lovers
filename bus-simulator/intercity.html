@@ -151,7 +151,7 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <div class=coachPadDigits aria-label="番号キー"><button type=button data-coach-key="1">1</button><button type=button data-coach-key="2">2</button><button type=button data-coach-key="3">3</button><button type=button data-coach-key="4">4</button><button type=button data-coach-key="5">5</button><button type=button data-coach-key="6">6</button><button type=button data-coach-key="7">7</button><button type=button data-coach-key="8">8</button><button type=button data-coach-key="9">9</button><button type=button data-coach-key="0">0</button></div>
  <div class=coachPadActions><button type=button id=coachPadUp aria-label="前の候補">▲</button><button type=button id=coachPadDown aria-label="次の候補">▼</button><button type=button id=coachPadCorrect class=coachPadCorrect>訂正</button><button type=button id=coachPadConfirm class=coachPadConfirm>確定</button></div>
 </section>
-<div class="selector routepanel"><details><summary>系統・行先一覧（補助操作）</summary><label>系統・行先<select id=route></select></label></details><label>始発の時刻（資料掲載便）<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=approachStop type=button hidden title="停留所に着く手前で再生">まもなく（到着前）</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button aria-pressed="false">ドア操作（開く）</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
+<div class="selector routepanel"><details><summary>系統・行先一覧（補助操作）</summary><label>系統・行先<select id=route></select></label></details><div id="coachRevisionControls" hidden><label>試験運行日 <input type="date" id="coachRevisionDate"></label><button type="button" id="coachBefore">改正前</button><button type="button" id="coachAfter">改正後</button><p id="coachRevisionStatus" role="status"></p></div><label>始発の時刻<select id=trip></select></label><button id=returnService type=button hidden>元の営業便へ戻る</button></div><div class=bar><button id=prev>前の停留所</button><button class=primary id=next>次の停留所</button><button id=approachStop type=button hidden title="停留所に着く手前で再生">まもなく（到着前）</button><button id=passengerStop type=button aria-pressed="false">降車ボタン</button><button id=speak class=primary>車内放送を再生</button><button id=silence>放送停止</button><button id=jumpDoors type=button aria-pressed="false">ドア操作（開く）</button><button id=focus>表示器だけ表示</button><button class=reset id=toggleEdit>運賃設定を開く</button></div>
 <nav id=localCoachAirportLinks aria-label="シミュレーターの空港系統"><a href="?route=airport-isahaya-express&amp;v=20261220-airport">10番 空港特急</a> ／ <a href="?route=furumachi-airport&amp;v=20261220-airport">4番 古町ターミナル → 長崎空港</a></nav>
 <p class=hint id=fictionalAirportNote hidden></p>
 <details id=airportCoachDetails hidden><summary>空港特急の停車・通過停留所</summary><p id=airportCoachLeg class=hint></p><ol id=airportCoachStops></ol></details>
@@ -391,6 +391,30 @@ const initialCandidates=coachModeRoutes.filter(([rt])=>String(rt[7])===initialRo
 const initialRouteIndex=(initialCandidates.find(([rt])=>['keneiExpress','officialHighway'].includes(rt[3]))||initialCandidates[0])?.[1]??-1;
 const initialAirportIndex=initialAirportKind&&!coachHighwayMode?routes.findIndex(rt=>rt[3]===initialAirportKind&&rt[2][0]===initialAirportOrigin):-1;
 let route=initialAirportIndex>=0?initialAirportIndex:initialRouteIndex>=0?initialRouteIndex:coachModeRoutes[0][1], rows=routes[route][2], trip='', deadhead=false;
+
+const coachRevisionDate=$('coachRevisionDate');
+const coachToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const coachDraftTimes={
+ 18:[['6:30','8:30','11:30','14:30','17:30'],['7:00','9:30','12:30','15:30','18:30']],
+ 19:[['7:00','10:00','13:00','16:00','18:00'],['7:15','10:15','13:15','16:15','18:15']],
+ 29:[['7:30','11:00','14:30','17:30'],['7:00','10:30','14:00','17:00']]
+};
+function applyCoachRevision(){
+ const after=coachRevisionDate.value>='2027-01-08';
+ for(const rt of routes){
+  if(!isOutOfPrefectureCoach(rt))continue;
+  const outbound=rt[2][0].startsWith('長崎'),base=coachDraftTimes[rt[7]][outbound?0:1];
+  const delta=after?({18:10,19:5,29:10}[rt[7]]):0;
+  rt[4]=base.map(t=>{const [h,m]=t.split(':').map(Number),v=h*60+m+delta;return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');});
+ }
+ $('coachRevisionStatus').textContent=(after?'2027年1月8日改正後':'改正前')+'｜ペン鉄用の架空試験ダイヤ。途中時刻は目安です。';
+}
+$('coachRevisionControls').hidden=!coachHighwayMode;
+coachRevisionDate.value=coachToday();applyCoachRevision();
+coachRevisionDate.onchange=()=>{if(!coachRevisionDate.value)coachRevisionDate.value=coachToday();applyCoachRevision();trips();render();};
+$('coachBefore').onclick=()=>{coachRevisionDate.value='2027-01-07';coachRevisionDate.dispatchEvent(new Event('change'));};
+$('coachAfter').onclick=()=>{coachRevisionDate.value='2027-01-08';coachRevisionDate.dispatchEvent(new Event('change'));};
+
 const lookup=Object.fromEntries(master.map(row=>[row[0],row]));
 const readAs={'サンスパ大村':'サンスパおおむら','消防学校前':'しょうぼうがっこうまえ','五島町':'ごとうまち','Ｐタウン２１':'ピータウンにじゅういち','ＯＴＢ喜々津':'オーティービーききつ','古町ターミナル':'ふるまちターミナル','富賀駅前バスターミナル':'とみかえきまえバスターミナル','大村駅南':'おおむらえきみなみ','イオン東長崎店':'いおんひがしながさきてん','大学生協':'だいがくせいきょう','西トンネル口':'にしトンネルぐち','富長大橋ＢＳ':'ふちょうおおはしバスストップ','木1':'きいち'};
 function readName(n){return readAs[n]||lookup[n]?.[1]||n;}
@@ -469,7 +493,15 @@ function simulatedFare(rt,fromIndex,toIndex){
  return {amount:amountEstimate,estimated:true};
 }
 function stopFare(i){const rt=routes[route];if(!rt)return demo(current,i);return simulatedFare(rt,i,current)?.amount??null;}
-function timing(n){if(!trip)return '';const ix=P.is.indexOf(n);
+function timing(n){
+ if(!trip)return '';
+ const coachRt=routes[route];
+ if(isOutOfPrefectureCoach(coachRt)){
+  const ix=rows.indexOf(n);if(ix<0)return '';
+  const outbound=rows[0].startsWith('長崎'),duration=({18:outbound?205:193,19:outbound?240:250,29:outbound?262:263})[coachRt[7]];
+  return at(trip,Math.round(duration*ix/Math.max(1,rows.length-1)));
+ }
+ const ix=P.is.indexOf(n);
  if(route===1)return at(trip,omOffsets[rev(P.om).indexOf(n)]);
  if(route===2)return at(trip,isOut[ix]);if(route===3)return at(trip,isIn[rev(P.is).indexOf(n)]);
  if(route===4)return at(trip,localOut[ix]);if(route===5)return at(trip,localIn[rev(P.is).indexOf(n)]);
@@ -1106,7 +1138,7 @@ function render(){
  const fareBegins=!!rt&&current===0&&rows.slice(1).some((_,i)=>simulatedFare(rt,0,i+1)!=null);
  $('grid').toggleAttribute('data-start',fareBegins);const visibleIndex=coachLCDStopIndex??current,visibleName=rows[visibleIndex];
 $('stopName').textContent=visibleName;$('kana').textContent=readName(visibleName)===visibleName?'':readName(visibleName);$('roman').textContent=lookup[visibleName]?.[2]||'';$('service').textContent=rt?rt[7]+'番系統｜'+(isLimousineFare(rt)?'✈︎ ':'')+rt[0]:'停名資料';$('destination').textContent=rt?.[1]||'全227停留所';$('stopType').textContent=(visibleIndex===0?'始発':visibleIndex===rows.length-1?'終点':'次は')+(shuttleRule(rt,visibleName)?'｜'+shuttleRule(rt,visibleName):'');const custom=hasCustom();$('badge').textContent=custom?'手入力の運賃・確認用':isLimousineFare(rt)?'空港リムジン｜大人片道・空港発着のみ':isPublicCoach(rt)?'大人・片道／「仮」はペン鉄試算':rt?'架空の資料運賃／「仮」はペン鉄試算':'サンプル運賃・実際の運賃ではありません';const fares=values();const shown=rt?Math.max(32,Math.ceil((current+1)/8)*8):32;$('grid').toggleAttribute('data-dense',shown>32);
-fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;const estimate=!custom&&v!=null&&simulatedFare(rt,i,current)?.estimated;cells[i].textContent=v===null?'—':(estimate?'仮 ':'')+v;cells[i].toggleAttribute('data-estimated',!!estimate);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?'資料の時刻：'+tt:'';const city=isIntercity(rt);$('speechText').textContent=serviceMessage();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
+fares.forEach((v,i)=>{cells[i].parentNode.hidden=i>=shown;inputs[i].parentNode.hidden=i>=shown;const estimate=!custom&&v!=null&&simulatedFare(rt,i,current)?.estimated;cells[i].textContent=v===null?'—':(estimate?'仮 ':'')+v;cells[i].toggleAttribute('data-estimated',!!estimate);cells[i].toggleAttribute('data-empty',v===null);if(!$('editor').hidden)inputs[i].value=custom?(v??''):'';});$('prev').disabled=current===0;$('next').disabled=current===rows.length-1;$('editTitle').textContent=name+'｜運賃設定';const tt=timing(name);$('timed').textContent=tt?(isOutOfPrefectureCoach(rt)?'試験時刻（目安）：':'資料の時刻：')+tt:'';const city=isIntercity(rt);$('speechText').textContent=serviceMessage();$('citySpeechInfo').hidden=!city;$('speak').textContent=city?'都市間バス放送を再生':'車内放送を再生';populate();}
 function move(i,preserveSpeech=false){if(deadhead||coachBeltInFlight||i<0||i>=rows.length)return;if(!preserveSpeech)$('silence').click();current=i;$('saveState').textContent='';$('find').value='';render();}
 function persist(){try{localStorage.setItem(key,JSON.stringify(overrides));return true}catch{return false}}
 $('prev').onclick=()=>move(current-1);$('next').onclick=()=>move(current+1);$('find').oninput=populate;$('select').onchange=e=>{if(e.target.value!=='')move(Number(e.target.value));};
