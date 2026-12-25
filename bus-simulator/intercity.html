@@ -238,8 +238,8 @@ body.focus .controls,body.focus .editor{display:none}body.focus main{width:min(1
  <g id="frontDestinationLed" font-family="system-ui,sans-serif" font-weight="800" fill="#ffae39">
   <title id="frontLedTitle">エアロバス前面LED</title>
   <rect id="frontLedFace" x="93" y="144" width="75" height="12" rx="1.8" fill="#050506" stroke="#525c64" stroke-width=".6"/>
-  <path d="M151 145.4v5.5" stroke="#493319" stroke-width=".5"/>
-  <text id="frontLedDestination" x="123.5" y="150.8" text-anchor="middle" font-size="5.9"></text>
+  
+  <text id="frontLedDestination" x="130.5" y="150.8" text-anchor="middle" font-size="5.9"></text>
   <text id="frontLedRoute" x="159.5" y="150.8" text-anchor="middle" font-size="5.4"></text>
   <text id="frontLedService" x="95.5" y="154.6" font-size="3"></text>
   <text id="frontLedVia" x="165.5" y="154.6" text-anchor="end" font-size="3"></text>
@@ -610,7 +610,7 @@ function updateFrontDestinationLed(rt){
  else $('retroDayCoach').setAttribute('aria-describedby','frontLedTitle');
  const kind=active?frontLedType(rt):'';
  $('frontLedService').textContent=kind;
- $('frontLedRoute').textContent=active&&rt[7]!=null?String(rt[7]):'';
+ $('frontLedRoute').textContent='';
  const destination=deadhead?'回送':dest||'';
  $('daySelegaLED').textContent=usesDaySelega(rt)?destination:'';
  $('aceLiveLED').textContent=destination;
@@ -621,7 +621,7 @@ function updateFrontDestinationLed(rt){
  if(tiny.textContent.length>16){tiny.setAttribute('textLength','56');tiny.setAttribute('lengthAdjust','spacingAndGlyphs');}
  else {tiny.removeAttribute('textLength');tiny.removeAttribute('lengthAdjust');}
  for(const prefix of ['ledMirrorFront','ledMirrorSide']){
-  $(prefix+'Type').textContent=[active&&rt[7]!=null?rt[7]+'番':'',kind].filter(Boolean).join('　');
+  $(prefix+'Type').textContent=kind;
   $(prefix+'Dest').textContent=destination;
   const label=$(prefix+'Via'),nextVia=via?via+' 経由':'';
   if(label.textContent!==nextVia)label.textContent=nextVia;
@@ -631,7 +631,7 @@ function updateFrontDestinationLed(rt){
  place.textContent=destination;
  viaLine.textContent=pending.length?pending[0]+' 経由':'';
  $('frontLedTitle').textContent='前面LED：'+[kind,destination].filter(Boolean).join(' ');
- for(const [el,width] of [[place,53],[viaLine,kind?43:68],[typeLine,24]]){
+ for(const [el,width] of [[place,68],[viaLine,kind?43:68],[typeLine,24]]){
   const size=Number(el.getAttribute('font-size'));
   const estimated=Array.from(el.textContent).reduce((n,c)=>n+(/[\x00-\x7f]/.test(c) ? .6 : 1),0)*size;
   if(estimated>width){el.setAttribute('textLength',String(width));el.setAttribute('lengthAdjust','spacingAndGlyphs');}
