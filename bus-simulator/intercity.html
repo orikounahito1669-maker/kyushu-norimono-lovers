@@ -801,7 +801,8 @@ function boardingDestinationMessage(){
  if(deadhead||!rt)return '';
  if(current>=rows.length-1||!boardsAt(rows[current]))return '';
  const destination=doorDestination();
- const pass='お待たせしました。'+destination+' 整理券をお取りください。ICカードご利用のかたは、カードをタッチしてください。足元にご注意下さい。';
+ const paymentGuide=isOutOfPrefectureCoach(rt)?'乗車券をお持ちのかたは、乗務員へご提示ください。現金精算のかたは、整理券をお取りください。足元にご注意下さい。':'整理券をお取りください。ICカードご利用のかたは、カードをタッチしてください。足元にご注意下さい。';
+ const pass='お待たせしました。'+destination+' '+paymentGuide;
  return pass+' '+pass;
 }
 function doorDestination(){
@@ -1449,7 +1450,7 @@ function busLocalAd(name){
  const facilities={'イオン東長崎店':'イオン東長崎店','ペンギン水族館前':'ペンギン水族館','現川駅前':'現川駅','長崎駅前':'長崎駅','長崎駅前交通広場':'長崎駅','浦上駅前':'浦上駅','諫早駅前':'諫早駅','大村駅前':'大村駅','長崎空港':'長崎空港','茂木港':'茂木港'};
  return facilities[name]?facilities[name]+'へお越しのかたは、こちらが最寄りの停留所です。':'毎日のお出かけに、ペン鉄バスをどうぞご利用ください。';
 }
-installBusExtras({doorOpen:()=>doorOpen||foldBusy,say:(t,v,kind)=>{if(!deadhead)speakText(t,v,englishFor(kind));},ad:()=>busLocalAd(rows[current]),ic:()=>true,highway:()=>{const rt=routes[route];return !!rt&&(rt[3]==='officialHighway'||isShuttle(rt)||isLimousineFare(rt));}});
+installBusExtras({doorOpen:()=>doorOpen||foldBusy,say:(t,v,kind)=>{if(!deadhead)speakText(t,v,englishFor(kind));},ad:()=>busLocalAd(rows[current]),ic:()=>!isOutOfPrefectureCoach(routes[route]),highway:()=>{const rt=routes[route];return !!rt&&(rt[3]==='officialHighway'||isShuttle(rt)||isLimousineFare(rt));}});
 </script>
 <section id="revisionPreview" style="padding:1rem;margin:1rem 0;border:1px solid #789;border-radius:8px">
 <h2>1月8日改正｜架空ダイヤ試験</h2>
