@@ -801,6 +801,7 @@ function boardingDestinationMessage(){
  if(deadhead||!rt)return '';
  if(current>=rows.length-1||!boardsAt(rows[current]))return '';
  const destination=doorDestination();
+ if(isLimousineFare(rt))return 'お待たせしました。'+destination+' 運賃は、後払いです。ご乗車のかたは、乗車口右側の整理券をお取りください。交通系ICカードご利用のかたは、乗車口右側のカードリーダーにタッチしてください。足元にご注意下さい。';
  const paymentGuide=isOutOfPrefectureCoach(rt)?'乗車券をお持ちのかたは、乗務員へご提示ください。現金精算のかたは、整理券をお取りください。足元にご注意下さい。':'整理券をお取りください。ICカードご利用のかたは、カードをタッチしてください。足元にご注意下さい。';
  const pass='お待たせしました。'+destination+' '+paymentGuide;
  return pass+' '+pass;
