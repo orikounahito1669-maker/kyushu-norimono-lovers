@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B4F6C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="有明湊バス">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>有明湊バス</title>
+<style>
+/*
+  Three things this page could be:
+  1. A coastal town bus stop's porcelain enamel signboard (Ariake teal #0B4F6C, sun-bleached ivory #F5F1E6, riveted circular route badges)
+  2. A folding paper pocket timetable (accordion-creased off-white stock, red-ink holiday columns)
+  3. A bus terminal's LED departure marquee (matte charcoal housing, amber dot-matrix numerals)
+
+  Chosen: #1 porcelain enamel bus-stop signboard with an embedded #3 LED departure display for live next buses.
+  Ground: warm coastal ivory (#F5F1E6) with deep Ariake teal (#0B4F6C) structural signage, dark mode shifts to terminal charcoal (#0E1518).
+  Everything sits cleanly like printed transit signage: crisp hairlines, circular route badges, and tactile full-width interactive panels.
+*/
+
+:root {
+  --bg: #F5F1E6;
+  --surface: #FFFDF8;
+  --surface-2: #EBE5D5;
+  --ink: #162229;
+  --muted: #53646D;
+  --line: #D5CCB8;
+  --primary: #0B4F6C;
+  --primary-ink: #FFFFFF;
+  --led-bg: #121A1F;
+  --led-amber: #FFBE3B;
+  --led-green: #5CE08C;
+  --r1: #0B4F6C; /* 湊本線 */
+  --r2: #C84B31; /* 湯の峰温泉線 */
+  --r3: #2D6A4F; /* みかん畑線 */
+  --r4: #A8761E; /* 空港リムジン */
+  --shadow: 0 2px 10px rgba(11, 79, 108, 0.08);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1518;
+    --surface: #162026;
+    --surface-2: #1E2C34;
+    --ink: #EDF2F4;
+    --muted: #9DB0BA;
+    --line: #2C3E47;
+    --primary: #1F7A9F;
+    --primary-ink: #FFFFFF;
+    --led-bg: #090E11;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+/* Header Signboard */
+.masthead {
+  background: var(--primary);
+  color: var(--primary-ink);
+  padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
+  border-bottom: 4px solid #E9B44C;
+}
+.masthead-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  color: #0B4F6C;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 18px;
+  flex-shrink: 0;
+  border: 2px solid #E9B44C;
+}
+.brand-text h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  opacity: 0.88;
+  letter-spacing: 0.06em;
+}
+.clock-chip {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.24);
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Status Ticker */
+.status-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+}
+.status-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.status-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1B7F4B;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.status-pill.warn {
+  background: #C84B31;
+}
+
+/* Main Container */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* LED Departure Board */
+.led-board {
+  background: var(--led-bg);
+  color: #EAF2F6;
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 16px;
+  border: 2px solid #2A3840;
+  box-shadow: var(--shadow);
+}
+.led-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.led-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9FB4BF;
+}
+.terminal-select {
+  background: #1F2D35;
+  color: #FFFFFF;
+  border: 1px solid #3C505C;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 44px;
+  font-family: inherit;
+}
+.led-row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px;
+  border-top: 1px dashed #2A3942;
+}
+.led-row:first-of-type { border-top: 1px solid #2A3942; }
+.led-time {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--led-amber);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+  line-height: 1.1;
+}
+.led-min {
+  font-size: 11px;
+  color: var(--led-green);
+  text-align: right;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.led-dest {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.led-meta {
+  font-size: 12px;
+  color: #9AB0BC;
+  margin-top: 2px;
+}
+
+/* Route Badge */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 15px;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+.badge.sm { width: 26px; height: 26px; font-size: 12px; }
+.b1 { background: var(--r1); }
+.b2 { background: var(--r2); }
+.b3 { background: var(--r3); }
+.b4 { background: var(--r4); }
+
+/* Section Card */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel h2 small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Route Grid */
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .route-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.route-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+  min-height: 64px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.08s ease;
+}
+.route-card:active { transform: scale(0.985); }
+.route-card-body { flex: 1; min-width: 0; }
+.route-card-title { font-size: 15px; font-weight: 800; }
+.route-card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.route-card-arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
+
+/* News list */
+.news-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.news-item:first-of-type { border-top: none; padding-top: 2px; }
+.news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #FFFFFF;
+}
+.tag.event { background: #2D6A4F; }
+.tag.warn { background: #C84B31; }
+
+/* Map SVG */
+.map-wrap {
+  background: var(--surface-2);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.map-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stop-node { cursor: pointer; }
+.stop-node circle { transition: r 0.12s ease; }
+.stop-node:active circle { r: 10; }
+.stop-detail {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stop-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stop-detail h3 { margin: 0; font-size: 17px; }
+.fav-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fav-btn.on {
+  background: #E9B44C;
+  color: #162229;
+  border-color: #C79229;
+}
+
+/* Timetable Controls */
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (min-width: 600px) {
+  .controls-row { grid-template-columns: 2fr 1fr 1fr; }
+}
+.ctrl-select, .seg {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 10px;
+  font-family: inherit;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  gap: 3px;
+}
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+}
+.seg button.active {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Timetable Grid */
+.tt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tt-table th, .tt-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 6px;
+  vertical-align: top;
+}
+.tt-table th {
+  width: 44px;
+  text-align: center;
+  background: var(--surface-2);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 800;
+}
+.tt-mins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.min-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+}
+.min-btn.exp {
+  border-color: #C84B31;
+  color: #C84B31;
+}
+.min-btn.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.min-btn sup {
+  font-size: 10px;
+  font-family: inherit;
+  margin-left: 1px;
+}
+.tt-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* Fare Finder */
+.fare-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .fare-form { grid-template-columns: 1fr auto 1fr; align-items: end; }
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.swap-btn {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 12px;
+}
+.fare-result {
+  margin-top: 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px;
+}
+.fare-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.fare-yen {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--primary);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.fare-sub {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Fleet */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.fleet-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.fleet-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.fleet-card h3 { margin: 0 0 4px; font-size: 16px; }
+.fleet-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Door Simulator */
+.door-sim {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.door-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.door-tabs button {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: inherit;
+}
+.door-tabs button.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+.door-stage {
+  background: #222B31;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #394852;
+  position: relative;
+}
+.door-stage svg { display: block; width: 100%; height: auto; }
+.door-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.door-action {
+  min-height: 46px;
+  border-radius: 10px;
+  border: none;
+  background: #C84B31;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.08s ease;
+}
+.door-action.open { background: #0B4F6C; }
+.door-action:active { transform: scale(0.985); }
+.sound-toggle {
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.door-leaf { transition: transform 0.75s cubic-bezier(0.32, 0.72, 0, 1); }
+.door-leaf-fast { transition: transform 0.6s cubic-bezier(0.25, 0.85, 0.25, 1); }
+
+/* Announcement Unit */
+.pa-box {
+  background: var(--surface);
+  border: 2px solid #0B4F6C;
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.pa-lcd {
+  background: #101A1F;
+  color: #FFBE3B;
+  border: 2px solid #2E3F48;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+.pa-lcd-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #5CE08C;
+  margin-bottom: 4px;
+}
+.pa-lcd-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFBE3B;
+  font-family: inherit;
+}
+.pa-script {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+.pa-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.pa-list button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pa-list button.active {
+  background: #0B4F6C;
+  color: #FFFFFF;
+  border-color: #0B4F6C;
+}
+.pa-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.pa-script {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.pa-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0 12px;
+}
+.pa-btn.play { background: #0B4F6C; color: #FFFFFF; }
+.pa-btn.copy { background: #E9B44C; color: #162229; }
+.pa-btn.stop { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+
+/* Bottom Nav */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+.tabbar button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-family: inherit;
+}
+.tabbar button.active {
+  color: var(--primary);
+  background: var(--surface-2);
+}
+.tabbar .ico { font-size: 18px; line-height: 1; }
+
+.small-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.footer-copy {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 14px 8px 4px;
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">湊</div>
+      <div class="brand-text">
+        <h1>有明湊バス</h1>
+        <p>ARIAKE MINATO BUS · 地域とともに走る</p>
+      </div>
+    </div>
+    <div class="clock-chip" id="clock">--:--</div>
+  </div>
+</header>
+
+<div class="status-strip">
+  <div class="status-inner">
+    <span class="status-pill warn">一部遅れ</span>
+    <span>湊線・みかん畑線・空港直通は平常運行。<strong>湯の峰線</strong>は海霧のため約5分遅れの見込みです。</span>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="led-board">
+      <div class="led-head">
+        <div>
+          <div class="led-title">次の発車案内（現在時刻から自動表示）</div>
+        </div>
+        <select class="terminal-select" id="home-terminal" aria-label="停留所を選択">
+          <option value="有明湊駅">有明湊駅 発</option>
+          <option value="旧港ターミナル">旧港ターミナル 発</option>
+          <option value="湯の峰温泉">湯の峰温泉 発</option>
+        </select>
+      </div>
+      <div id="led-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>運行路線一覧 <small>タップで時刻表へ</small></h2>
+      <div class="route-grid" id="home-routes"></div>
+    </div>
+
+    <div class="panel">
+      <h2>お知らせ <small>2026年12月</small></h2>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
+        年末年始（12/30〜1/3）は「土日祝ダイヤ」で運行します。元日のみ空港直通1便が運休です。
+      </div>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag event">企画</span><span>2026/12/20</span></div>
+        復刻ツートン車両「108号車」による冬の海岸ドライブ便（旧港〜湯の峰）を土日限定で増便中！
+      </div>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag">案内</span><span>2026/12/10</span></div>
+        全車両で交通系ICカード（SUGOCA / nimoca / はやかけん / Suica）がご利用いただけます。
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="view" id="view-map">
+    <div class="panel">
+      <h2>路線図 <small>バス停をタップすると詳細表示</small></h2>
+      <div class="map-wrap">
+        <svg viewBox="0 0 640 360" role="img" aria-label="有明湊バス 路線図">
+          <!-- Sea background -->
+          <path d="M 0 250 Q 160 220 320 265 T 640 245 L 640 360 L 0 360 Z" fill="#CFE8F2" opacity="0.65"/>
+          <text x="480" y="330" font-size="14" font-weight="700" fill="#0B4F6C" opacity="0.65">有明海（架空）</text>
+          <!-- Hills -->
+          <path d="M 380 0 Q 480 95 640 55 L 640 0 Z" fill="#D9EAD8" opacity="0.7"/>
+          <text x="495" y="34" font-size="12" font-weight="700" fill="#2D6A4F" opacity="0.75">湯の峰山地</text>
+
+          <!-- Route 1: 湊本線 -->
+          <polyline points="80,190 210,190 340,190 480,190" fill="none" stroke="#0B4F6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Route 2: 湯の峰温泉線 -->
+          <polyline points="210,190 280,120 410,95 540,78" fill="none" stroke="#C84B31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Route 3: みかん畑循環線 -->
+          <path d="M 80,190 C 80,85 210,60 280,120" fill="none" stroke="#2D6A4F" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+          <!-- Route 4: 空港リムジン -->
+          <polyline points="210,190 230,275 430,282 570,270" fill="none" stroke="#A8761E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Stops -->
+          <g class="stop-node" data-stop="有明湊駅" transform="translate(80,190)">
+            <circle r="11" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
+            <text y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">有明湊駅</text>
+          </g>
+          <g class="stop-node" data-stop="市役所前" transform="translate(210,190)">
+            <circle r="10" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
+            <text y="-16" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">市役所前</text>
+          </g>
+          <g class="stop-node" data-stop="潮風公園" transform="translate(340,190)">
+            <circle r="8" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="3.5"/>
+            <text y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">潮風公園</text>
+          </g>
+          <g class="stop-node" data-stop="旧港ターミナル" transform="translate(480,190)">
+            <circle r="10" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
+            <text y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">旧港ターミナル</text>
+          </g>
+
+          <g class="stop-node" data-stop="みかんの丘" transform="translate(155,86)">
+            <circle r="8" fill="#FFFDF8" stroke="#2D6A4F" stroke-width="3.5"/>
+            <text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">みかんの丘</text>
+          </g>
+          <g class="stop-node" data-stop="湊高校前" transform="translate(280,120)">
+            <circle r="8" fill="#FFFDF8" stroke="#C84B31" stroke-width="3.5"/>
+            <text x="-8" y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">湊高校前</text>
+          </g>
+          <g class="stop-node" data-stop="棚田展望台" transform="translate(410,95)">
+            <circle r="8" fill="#FFFDF8" stroke="#C84B31" stroke-width="3.5"/>
+            <text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">棚田展望台</text>
+          </g>
+          <g class="stop-node" data-stop="湯の峰温泉" transform="translate(540,78)">
+            <circle r="10" fill="#FFFDF8" stroke="#C84B31" stroke-width="4"/>
+            <text y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">湯の峰温泉</text>
+          </g>
+
+          <g class="stop-node" data-stop="干潟橋" transform="translate(230,275)">
+            <circle r="8" fill="#FFFDF8" stroke="#A8761E" stroke-width="3.5"/>
+            <text y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">干潟橋</text>
+          </g>
+          <g class="stop-node" data-stop="みなと大橋" transform="translate(430,282)">
+            <circle r="8" fill="#FFFDF8" stroke="#A8761E" stroke-width="3.5"/>
+            <text y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">みなと大橋</text>
+          </g>
+          <g class="stop-node" data-stop="有明湊空港" transform="translate(570,270)">
+            <circle r="10" fill="#FFFDF8" stroke="#A8761E" stroke-width="4"/>
+            <text y="-16" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">有明湊空港</text>
+          </g>
+        </svg>
+      </div>
+      <div class="stop-detail" id="stop-detail">
+        <div class="stop-detail-head">
+          <h3 id="sd-name">有明湊駅</h3>
+          <button class="fav-btn" id="sd-fav" type="button">★ お気に入り</button>
+        </div>
+        <p id="sd-desc" style="margin:6px 0 8px;font-size:13px;color:var(--muted);"></p>
+        <div id="sd-routes" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section class="view" id="view-tt">
+    <div class="panel">
+      <h2>時刻表 <small>分をタップすると詳細を表示</small></h2>
+      <div class="controls-row">
+        <select class="ctrl-select" id="tt-route" aria-label="路線選択">
+          <option value="1">① 湊本線（有明湊駅〜旧港）</option>
+          <option value="2">② 湯の峰温泉線（有明湊駅〜湯の峰）</option>
+          <option value="3">③ みかん畑循環線（左回り）</option>
+          <option value="4">④ 空港直通リムジン（駅〜空港）</option>
+        </select>
+        <div class="seg" role="group" aria-label="上下線">
+          <button type="button" data-dir="out" class="active">下り</button>
+          <button type="button" data-dir="in">上り</button>
+        </div>
+        <div class="seg" role="group" aria-label="曜日">
+          <button type="button" data-day="weekday" class="active">平日</button>
+          <button type="button" data-day="holiday">土日祝</button>
+        </div>
+      </div>
+      <table class="tt-table">
+        <tbody id="tt-body"></tbody>
+      </table>
+      <div class="tt-note" id="tt-note">※ 赤字の「特」は特急便（主要停留所のみ停車）。時刻をタップすると使用車両・行先が出ます。</div>
+    </div>
+  </section>
+
+  <!-- FARE -->
+  <section class="view" id="view-fare">
+    <div class="panel">
+      <h2>運賃・所要時間検索</h2>
+      <div class="fare-form">
+        <div class="field">
+          <label for="fare-from">乗車バス停</label>
+          <select class="ctrl-select" id="fare-from"></select>
+        </div>
+        <button class="swap-btn" id="fare-swap" type="button" aria-label="乗車と降車を入れ替え">⇄</button>
+        <div class="field">
+          <label for="fare-to">降車バス停</label>
+          <select class="ctrl-select" id="fare-to"></select>
+        </div>
+      </div>
+      <div class="fare-result" id="fare-result"></div>
+      <p class="small-note">※ 整理券方式・後払い。小児は大人運賃の半額（10円未満切り上げ）。全路線で交通系ICカード対応です。</p>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="view" id="view-fleet">
+    <div class="pa-box">
+      <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全5系統）</h2>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>全10トラックすべて音読さんリアルMP3音声を内蔵</strong>しました（読み修正用テキストつき）。</p>
+      <div class="pa-lcd">
+        <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー</span><span id="pa-state">待機中</span></div>
+        <div class="pa-lcd-title" id="pa-title">① 有明湊駅 発車案内</div>
+      </div>
+      <div class="pa-list" id="pa-list"></div>
+      <div class="pa-script" id="pa-script"></div>
+      <div class="pa-actions">
+        <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
+        <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
+      </div>
+      <p class="small-note">音声：音読さん（ななみ(案内) / 音声アシスタント） / 放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+    </div>
+
+    <div class="door-sim">
+      <h2 style="margin:0 0 4px;font-size:17px;">🚪 ドア開閉シミュレーター</h2>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">車内側から見た「有明湊バス」標準ドア。タイプを選んで開け閉めしてみてね！</p>
+      <div class="door-tabs" role="group" aria-label="ドアタイプ">
+        <button type="button" class="active" data-dtype="slide">中扉・引戸</button>
+        <button type="button" data-dtype="fold4">中扉・4枚折戸</button>
+        <button type="button" data-dtype="swing">高速・スイング</button>
+      </div>
+      <div class="door-stage">
+        <svg viewBox="0 0 360 220" id="door-svg" role="img" aria-label="バスドア開閉イメージ">
+          <!-- Interior wall -->
+          <rect x="0" y="0" width="360" height="220" fill="#D9D7CE"/>
+          <!-- Outside view (shown when open) -->
+          <rect x="108" y="34" width="144" height="170" fill="#1C2730"/>
+          <rect x="108" y="34" width="144" height="72" fill="#42677D"/>
+          <rect x="108" y="106" width="144" height="98" fill="#4E5659"/>
+          <!-- Step yellow line -->
+          <rect x="108" y="192" width="144" height="12" fill="#E9B44C"/>
+          <!-- EXIT header plate -->
+          <rect x="148" y="10" width="64" height="18" rx="3" fill="#EEF2F4" stroke="#6E787D" stroke-width="1"/>
+          <text x="180" y="23" text-anchor="middle" font-size="11" font-weight="900" fill="#162229">出 口 EXIT</text>
+          <!-- Warning sticker left -->
+          <rect x="112" y="12" width="28" height="14" rx="2" fill="#FFCE3A" stroke="#C84B31" stroke-width="1"/>
+          <text x="126" y="22" text-anchor="middle" font-size="6.5" font-weight="800" fill="#162229">注意</text>
+
+          <!-- Door leaves: Slide (default) -->
+          <g id="doors-slide">
+            <g id="slide-panel" class="door-leaf">
+              <rect x="108" y="34" width="144" height="162" fill="#C7C9C4" stroke="#535D63" stroke-width="2"/>
+              <rect x="124" y="48" width="112" height="84" rx="4" fill="#2A3942" stroke="#485359" stroke-width="3"/>
+              <!-- Do not touch sticker -->
+              <circle cx="216" cy="116" r="10" fill="#FFF" stroke="#C84B31" stroke-width="2"/>
+              <line x1="209" y1="109" x2="223" y2="123" stroke="#C84B31" stroke-width="2"/>
+              <rect x="132" y="106" width="18" height="18" rx="2" fill="#FFCE3A"/>
+              <line x1="108" y1="142" x2="252" y2="142" stroke="#4E585E" stroke-width="2"/>
+            </g>
+          </g>
+
+          <!-- Door leaves: 4-fold -->
+          <g id="doors-fold4" style="display:none;">
+            <g id="fold-l" class="door-leaf-fast" style="transform-origin:108px 115px;">
+              <rect x="108" y="34" width="36" height="162" fill="#BFC2BC" stroke="#4E585E" stroke-width="2"/>
+              <rect x="115" y="46" width="22" height="92" rx="2" fill="#2A3942"/>
+              <rect x="144" y="34" width="36" height="162" fill="#C9CCC6" stroke="#4E585E" stroke-width="2"/>
+              <rect x="151" y="46" width="22" height="92" rx="2" fill="#2A3942"/>
+            </g>
+            <g id="fold-r" class="door-leaf-fast" style="transform-origin:252px 115px;">
+              <rect x="180" y="34" width="36" height="162" fill="#C9CCC6" stroke="#4E585E" stroke-width="2"/>
+              <rect x="187" y="46" width="22" height="92" rx="2" fill="#2A3942"/>
+              <rect x="216" y="34" width="36" height="162" fill="#BFC2BC" stroke="#4E585E" stroke-width="2"/>
+              <rect x="223" y="46" width="22" height="92" rx="2" fill="#2A3942"/>
+            </g>
+          </g>
+
+          <!-- Door leaves: Swing (Highway) -->
+          <g id="doors-swing" style="display:none;">
+            <g id="swing-panel" class="door-leaf" style="transform-origin:252px 115px;">
+              <rect x="108" y="34" width="144" height="162" fill="#BFC8CE" stroke="#0B4F6C" stroke-width="3"/>
+              <rect x="130" y="48" width="100" height="96" rx="6" fill="#1F313B" stroke="#485B66" stroke-width="3"/>
+              <rect x="108" y="154" width="144" height="16" fill="#0B4F6C"/>
+              <rect x="108" y="170" width="144" height="4" fill="#E9B44C"/>
+            </g>
+          </g>
+
+          <!-- Door frame side panels & orange grab bars (foreground) -->
+          <rect x="0" y="0" width="108" height="220" fill="#D5D3C9"/>
+          <rect x="252" y="0" width="108" height="220" fill="#D5D3C9"/>
+          <!-- Side window -->
+          <rect x="272" y="38" width="76" height="72" rx="6" fill="#2A3942" stroke="#6E787D" stroke-width="3"/>
+          <!-- Blue seat peek -->
+          <path d="M 278 134 Q 290 124 306 134 L 312 204 L 274 204 Z" fill="#2952A3"/>
+          <!-- IC card reader left -->
+          <rect x="70" y="88" width="24" height="36" rx="3" fill="#2C3E47"/>
+          <rect x="74" y="96" width="16" height="14" rx="2" fill="#4BA3E3"/>
+          <!-- Orange grab bars -->
+          <rect x="92" y="0" width="8" height="220" fill="#E86A24" rx="4"/>
+          <rect x="260" y="0" width="8" height="220" fill="#E86A24" rx="4"/>
+          <rect x="248" y="54" width="16" height="6" fill="#E86A24" rx="3"/>
+          <rect x="96" y="128" width="14" height="6" fill="#E86A24" rx="3"/>
+          <!-- Stop bell button on pole -->
+          <rect x="259" y="88" width="10" height="18" rx="3" fill="#FFCE3A" stroke="#162229" stroke-width="1"/>
+          <!-- Overhead frame -->
+          <rect x="108" y="28" width="144" height="8" fill="#4B555B"/>
+          <!-- Step light -->
+          <circle id="step-lamp" cx="180" cy="32" r="4" fill="#6F7A80"/>
+        </svg>
+      </div>
+      <div class="door-controls">
+        <button type="button" class="door-action" id="door-toggle-btn">ドアを開く（プーッ）</button>
+        <button type="button" class="sound-toggle" id="door-sound-btn">🔊 音ON</button>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:12px;">
+      <h2>車両ラインナップ <small>統一カラー：有明ホワイト × 有明ブルー × 湊レッド斜線</small></h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">大型ノンステップからマイクロ・高速ハイデッカーまで、全車種を「有明湊バス」統一デザインで展開。前扉・中扉の折戸/引戸、オレンジ手すり、青いモケットシートを標準採用しています。</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="28" y="24" width="260" height="68" rx="8" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="28" y="66" width="260" height="18" fill="#0B4F6C"/>
+          <rect x="28" y="84" width="260" height="4" fill="#E9B44C"/>
+          <!-- Diagonal red triple stripe -->
+          <polygon points="88,92 104,64 114,64 98,92" fill="#C84B31"/>
+          <polygon points="103,92 119,64 127,64 111,92" fill="#C84B31"/>
+          <polygon points="116,92 132,64 138,64 122,92" fill="#C84B31"/>
+          <!-- Windows -->
+          <rect x="38" y="34" width="46" height="22" rx="3" fill="#BFE0EE"/>
+          <rect x="90" y="34" width="52" height="22" rx="3" fill="#BFE0EE"/>
+          <rect x="148" y="34" width="52" height="22" rx="3" fill="#BFE0EE"/>
+          <rect x="206" y="34" width="46" height="22" rx="3" fill="#BFE0EE"/>
+          <rect x="258" y="34" width="22" height="50" rx="2" fill="#9BC3D4"/>
+          <rect x="140" y="36" width="22" height="48" rx="2" fill="#9BC3D4" opacity="0.45"/>
+          <!-- LED destination -->
+          <rect x="242" y="26" width="38" height="7" rx="1" fill="#121A1F"/>
+          <text x="246" y="32" font-size="5.5" fill="#FFBE3B" font-weight="700">1 旧港</text>
+          <circle cx="88" cy="94" r="14" fill="#223038"/>
+          <circle cx="88" cy="94" r="6" fill="#DCE4E8"/>
+          <circle cx="228" cy="94" r="14" fill="#223038"/>
+          <circle cx="228" cy="94" r="6" fill="#DCE4E8"/>
+          <text x="146" y="78" font-size="8.5" font-weight="800" fill="#FFF">有明湊バス · 204</text>
+        </svg>
+        <h3>204号車（大型ノンステップ路線車）</h3>
+        <p>湊本線（①）の主力車両。低床・中扉引戸・ICカード対応で朝夕の混雑にも対応。</p>
+      </div>
+
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="42" y="28" width="232" height="64" rx="8" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="42" y="68" width="232" height="16" fill="#0B4F6C"/>
+          <rect x="42" y="84" width="232" height="4" fill="#E9B44C"/>
+          <polygon points="98,92 112,66 121,66 107,92" fill="#C84B31"/>
+          <polygon points="111,92 125,66 132,66 118,92" fill="#C84B31"/>
+          <polygon points="122,92 136,66 141,66 127,92" fill="#C84B31"/>
+          <rect x="52" y="38" width="44" height="20" rx="3" fill="#BFE0EE"/>
+          <rect x="102" y="38" width="48" height="20" rx="3" fill="#BFE0EE"/>
+          <rect x="156" y="38" width="48" height="20" rx="3" fill="#BFE0EE"/>
+          <rect x="210" y="38" width="32" height="20" rx="3" fill="#BFE0EE"/>
+          <rect x="246" y="38" width="20" height="46" rx="2" fill="#9BC3D4"/>
+          <circle cx="96" cy="94" r="13" fill="#223038"/>
+          <circle cx="96" cy="94" r="5.5" fill="#DCE4E8"/>
+          <circle cx="222" cy="94" r="13" fill="#223038"/>
+          <circle cx="222" cy="94" r="5.5" fill="#DCE4E8"/>
+          <text x="150" y="79" font-size="8.5" font-weight="800" fill="#FFF">有明湊バス · 312</text>
+        </svg>
+        <h3>312号車（中型ノンステップ路線車）</h3>
+        <p>湯の峰温泉線（②）の主力。市街地と温泉街の坂道を快適に結びます。</p>
+      </div>
+
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="64" y="34" width="188" height="58" rx="12" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="64" y="68" width="188" height="15" fill="#0B4F6C"/>
+          <rect x="64" y="83" width="188" height="4" fill="#E9B44C"/>
+          <polygon points="108,92 121,67 129,67 116,92" fill="#C84B31"/>
+          <polygon points="120,92 133,67 139,67 126,92" fill="#C84B31"/>
+          <polygon points="130,92 143,67 148,67 135,92" fill="#C84B31"/>
+          <rect x="76" y="44" width="42" height="18" rx="4" fill="#BFE0EE"/>
+          <rect x="124" y="44" width="46" height="18" rx="4" fill="#BFE0EE"/>
+          <rect x="176" y="44" width="44" height="18" rx="4" fill="#BFE0EE"/>
+          <rect x="224" y="44" width="18" height="40" rx="2" fill="#9BC3D4"/>
+          <circle cx="106" cy="94" r="12" fill="#223038"/>
+          <circle cx="106" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="212" cy="94" r="12" fill="#223038"/>
+          <circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
+          <text x="150" y="79" font-size="8" font-weight="800" fill="#FFF">有明湊 · 401</text>
+        </svg>
+        <h3>401号車（小型ノンステップ車）</h3>
+        <p>みかん畑循環線（③）専用。狭い坂道や住宅街でも小回り抜群。</p>
+      </div>
+
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="78" y="38" width="166" height="54" rx="10" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="78" y="68" width="166" height="10" fill="#0B4F6C"/>
+          <rect x="78" y="78" width="166" height="3" fill="#E9B44C"/>
+          <polygon points="114,90 126,65 133,65 121,90" fill="#C84B31"/>
+          <polygon points="124,90 136,65 141,65 129,90" fill="#C84B31"/>
+          <polygon points="133,90 145,65 149,65 137,90" fill="#C84B31"/>
+          <rect x="88" y="46" width="38" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="132" y="46" width="38" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="176" y="46" width="36" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="216" y="46" width="18" height="38" rx="2" fill="#9BC3D4"/>
+          <circle cx="116" cy="94" r="11" fill="#223038"/>
+          <circle cx="116" cy="94" r="4.5" fill="#DCE4E8"/>
+          <circle cx="204" cy="94" r="11" fill="#223038"/>
+          <circle cx="204" cy="94" r="4.5" fill="#DCE4E8"/>
+          <text x="155" y="76" font-size="7.5" font-weight="800" fill="#FFF">501号車</text>
+        </svg>
+        <h3>501号車（マイクロバス・支線用）</h3>
+        <p>山間部・港湾支線や予約制乗合便で活躍。白×ネイビー細帯×赤3本斜線。</p>
+      </div>
+
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="24" y="20" width="270" height="72" rx="10" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <!-- Black mask front -->
+          <path d="M 262 20 L 284 20 Q 294 20 294 30 L 294 60 L 262 60 Z" fill="#131C22"/>
+          <!-- Arrow stripe -->
+          <polygon points="36,68 205,68 230,52 246,52 214,76 36,76" fill="#C84B31"/>
+          <rect x="24" y="76" width="270" height="10" fill="#0B4F6C"/>
+          <rect x="24" y="86" width="270" height="4" fill="#E9B44C"/>
+          <rect x="38" y="30" width="52" height="24" rx="3" fill="#243845"/>
+          <rect x="94" y="30" width="54" height="24" rx="3" fill="#243845"/>
+          <rect x="152" y="30" width="54" height="24" rx="3" fill="#243845"/>
+          <rect x="210" y="30" width="46" height="24" rx="3" fill="#243845"/>
+          <rect x="266" y="28" width="22" height="28" rx="2" fill="#243845"/>
+          <circle cx="86" cy="94" r="14" fill="#223038"/>
+          <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
+          <circle cx="232" cy="94" r="14" fill="#223038"/>
+          <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
+          <text x="48" y="64" font-size="8.5" font-weight="900" fill="#0B4F6C">ARIAKE LINER · 801</text>
+        </svg>
+        <h3>801号車（空港直通・高速ハイデッカー）</h3>
+        <p>ブラックマスクに湊レッドの鋭い矢印帯。有明湊空港まで直通運転・Wi-Fi/USB完備。</p>
+      </div>
+
+      <div class="fleet-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="24" y="20" width="270" height="72" rx="10" fill="#ECEFF1" stroke="#0B4F6C" stroke-width="2.5"/>
+          <polygon points="24,62 195,78 294,58 294,68 195,86 24,72" fill="#C84B31"/>
+          <polygon points="24,72 195,86 294,68 294,88 24,88" fill="#0B4F6C"/>
+          <rect x="24" y="88" width="270" height="3" fill="#E9B44C"/>
+          <rect x="38" y="30" width="52" height="24" rx="3" fill="#243845"/>
+          <rect x="94" y="30" width="54" height="24" rx="3" fill="#243845"/>
+          <rect x="152" y="30" width="54" height="24" rx="3" fill="#243845"/>
+          <rect x="210" y="30" width="46" height="24" rx="3" fill="#243845"/>
+          <rect x="264" y="30" width="22" height="26" rx="2" fill="#243845"/>
+          <circle cx="86" cy="94" r="14" fill="#223038"/>
+          <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
+          <circle cx="232" cy="94" r="14" fill="#223038"/>
+          <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
+          <text x="44" y="84" font-size="8" font-weight="800" fill="#FFF">ARIAKE EXPRESS · 901</text>
+        </svg>
+        <h3>901号車（高速・貸切ハイデッカー）</h3>
+        <p>シルバーホワイト×V字のネイビー＆湊レッド帯。福岡・長崎方面の都市間高速・貸切用。</p>
+      </div>
+    </div>
+    <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」のデモサイトです。</p>
+  </section>
+
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="メニュー">
+  <button type="button" class="active" data-tab="home"><span class="ico">🏠</span><span>運行案内</span></button>
+  <button type="button" data-tab="map"><span class="ico">🗺️</span><span>路線図</span></button>
+  <button type="button" data-tab="tt"><span class="ico">🕒</span><span>時刻表</span></button>
+  <button type="button" data-tab="fare"><span class="ico">💴</span><span>運賃</span></button>
+  <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
+</nav>
+
+<script>
+const ROUTES = [
+  { id: "1", badge: "1", cls: "b1", name: "湊本線", desc: "有明湊駅 〜 市役所前 〜 潮風公園 〜 旧港ターミナル", time: "約24分" },
+  { id: "2", badge: "2", cls: "b2", name: "湯の峰温泉線", desc: "有明湊駅 〜 市役所前 〜 湊高校前 〜 湯の峰温泉", time: "約32分" },
+  { id: "3", badge: "3", cls: "b3", name: "みかん畑循環線", desc: "有明湊駅 〜 みかんの丘 〜 湊高校前 〜 市役所前", time: "約28分" },
+  { id: "4", badge: "4", cls: "b4", name: "空港直通リムジン", desc: "有明湊駅 〜 干潟橋 〜 みなと大橋 〜 有明湊空港", time: "約38分" },
+];
+
+const STOPS = {
+  "有明湊駅": { zone: 0, desc: "JR乗り換え駅。1〜4番のりば。待合室・ICチャージ機あり。", routes: ["1","2","3","4"] },
+  "市役所前": { zone: 1, desc: "湊町中心部の主要停留所。全方向への乗り継ぎ拠点。", routes: ["1","2","3"] },
+  "潮風公園": { zone: 2, desc: "有明海沿いの遊歩道・干潟観察スポット前。", routes: ["1"] },
+  "旧港ターミナル": { zone: 3, desc: "フェリー発着場・海産物市場が隣接。", routes: ["1"] },
+  "みかんの丘": { zone: 2, desc: "段々畑の景色が名物の丘陵ルート。", routes: ["3"] },
+  "湊高校前": { zone: 2, desc: "通学時間帯は増便運行あり。", routes: ["2","3"] },
+  "棚田展望台": { zone: 3, desc: "天気のいい日は対岸まで見渡せます。", routes: ["2"] },
+  "湯の峰温泉": { zone: 4, desc: "名湯・湯の峰温泉街の入口。土日祝は復刻車も運行。", routes: ["2"] },
+  "干潟橋": { zone: 2, desc: "有明干潟を渡る大橋の手前。", routes: ["4"] },
+  "みなと大橋": { zone: 3, desc: "空港直通リムジンのみ停車。", routes: ["4"] },
+  "有明湊空港": { zone: 5, desc: "国内線ターミナル1階到着ロビー前。", routes: ["4"] },
+};
+
+// Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
+const BASE_TT = {
+  "1": {
+    out: {
+      weekday: {6:[10,40],7:[5,25,45],8:[10,30,50],9:[15,45],10:[15,45],11:[15,45],12:[15,45],13:[15,45],14:[15,45],15:[10,35,55],16:[20,45],17:[10,30,50],18:[15,40],19:[10,40],20:[15,50],21:[30]},
+      holiday: {7:[20,50],8:[20,50],9:[20,50],10:[20,50],11:[20,50],12:[20,50],13:[20,50],14:[20,50],15:[20,50],16:[20,50],17:[20,50],18:[25,55],19:[30],20:[20],21:[10]}
+    },
+    in: {
+      weekday: {6:[35],7:[5,30,55],8:[18,40],9:[5,35],10:[5,35],11:[5,35],12:[5,35],13:[5,35],14:[5,35],15:[5,35],16:[5,30,55],17:[20,45],18:[10,35],19:[5,35],20:[10,45],21:[25]},
+      holiday: {7:[50],8:[20,50],9:[20,50],10:[20,50],11:[20,50],12:[20,50],13:[20,50],14:[20,50],15:[20,50],16:[20,50],17:[20,50],18:[20,55],19:[35],20:[30],21:[15]}
+    }
+  },
+  "2": {
+    out: {
+      weekday: {6:[45],7:[40],8:[35],9:[30],10:[30],11:[30],12:[30],13:[30],14:[30],15:[30],16:[25],17:[25],18:[20],19:[20],20:[30]},
+      holiday: {8:[0],9:[15],10:[15],11:[15],12:[15],13:[15],14:[15],15:[15],16:[15],17:[15],18:[15],19:[15]}
+    },
+    in: {
+      weekday: {7:[10],8:[10],9:[10],10:[10],11:[10],12:[10],13:[10],14:[10],15:[10],16:[10],17:[10],18:[10],19:[10],20:[10]},
+      holiday: {8:[50],9:[55],10:[55],11:[55],12:[55],13:[55],14:[55],15:[55],16:[55],17:[55],18:[55],19:[55]}
+    }
+  },
+  "3": {
+    out: {
+      weekday: {7:[15,50],8:[30],9:[40],10:[40],11:[40],12:[40],13:[40],14:[40],15:[40],16:[40],17:[35],18:[35]},
+      holiday: {9:[0],10:[30],11:[30],12:[30],13:[30],14:[30],15:[30],16:[30],17:[30]}
+    },
+    in: {
+      weekday: {7:[45],8:[20],9:[0],10:[10],11:[10],12:[10],13:[10],14:[10],15:[10],16:[10],17:[10],18:[5],19:[5]},
+      holiday: {9:[30],11:[0],12:[0],13:[0],14:[0],15:[0],16:[0],17:[0],18:[0]}
+    }
+  },
+  "4": {
+    out: {
+      weekday: {6:[0],7:[0],8:[0],9:[20],11:[20],13:[20],15:[20],17:[0],18:[30],20:[0]},
+      holiday: {6:[0],7:[30],9:[20],11:[20],13:[20],15:[20],17:[0],18:[30]}
+    },
+    in: {
+      weekday: {7:[45],9:[0],10:[40],12:[40],14:[40],16:[40],18:[20],19:[50],21:[20]},
+      holiday: {8:[45],10:[40],12:[40],14:[40],16:[40],18:[20],19:[50]}
+    }
+  }
+};
+
+const TERMINAL_MAP = {
+  "有明湊駅": [
+    { route: "1", dir: "out", dest: "旧港ターミナル 行", plat: "1番のりば" },
+    { route: "2", dir: "out", dest: "湯の峰温泉 行", plat: "2番のりば" },
+    { route: "3", dir: "out", dest: "みかん畑循環（左回り）", plat: "3番のりば" },
+    { route: "4", dir: "out", dest: "有明湊空港 直通", plat: "4番のりば" },
+  ],
+  "旧港ターミナル": [
+    { route: "1", dir: "in", dest: "有明湊駅 行", plat: "駅前方面のりば" },
+  ],
+  "湯の峰温泉": [
+    { route: "2", dir: "in", dest: "有明湊駅 行", plat: "温泉街のりば" },
+  ],
+};
+
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  document.getElementById("clock").textContent = `${hh}:${mm}`;
+}
+
+function getNextDepartures(terminal) {
+  const now = new Date();
+  const isHol = (now.getDay() === 0 || now.getDay() === 6) ? "holiday" : "weekday";
+  const curMin = now.getHours() * 60 + now.getMinutes();
+  const items = [];
+  for (const cfg of TERMINAL_MAP[terminal] || []) {
+    const r = ROUTES.find(x => x.id === cfg.route);
+    const tbl = BASE_TT[cfg.route][cfg.dir][isHol];
+    for (const [hStr, mins] of Object.entries(tbl)) {
+      const h = Number(hStr);
+      for (const m of mins) {
+        const total = h * 60 + m;
+        if (total >= curMin) {
+          items.push({
+            total,
+            time: `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`,
+            diff: total - curMin,
+            route: r,
+            dest: cfg.dest,
+            plat: cfg.plat,
+          });
+        }
+      }
+    }
+  }
+  items.sort((a, b) => a.total - b.total);
+  return items.slice(0, 4);
+}
+
+function renderLED() {
+  const term = document.getElementById("home-terminal").value;
+  const list = getNextDepartures(term);
+  const el = document.getElementById("led-list");
+  if (!list.length) {
+    el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">本日の運行は終了しました</div><div class="led-time">--:--</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(it => `
+    <div class="led-row">
+      <div class="badge ${it.route.cls}">${it.route.badge}</div>
+      <div>
+        <div class="led-dest">${it.dest}</div>
+        <div class="led-meta">${it.route.name} · ${it.plat}</div>
+      </div>
+      <div>
+        <div class="led-time">${it.time}</div>
+        <div class="led-min">${it.diff === 0 ? "まもなく発車" : `あと ${it.diff} 分`}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderHomeRoutes() {
+  const el = document.getElementById("home-routes");
+  el.innerHTML = ROUTES.map(r => `
+    <button type="button" class="route-card" data-open-route="${r.id}">
+      <div class="badge ${r.cls}">${r.badge}</div>
+      <div class="route-card-body">
+        <div class="route-card-title">${r.name}</div>
+        <div class="route-card-sub">${r.desc} · ${r.time}</div>
+      </div>
+      <div class="route-card-arrow">›</div>
+    </button>
+  `).join("");
+  el.querySelectorAll("[data-open-route]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("tt-route").value = btn.dataset.openRoute;
+      renderTimetable();
+      switchTab("tt");
+    });
+  });
+}
+
+// Tabs
+function switchTab(tab) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(`view-${tab}`).classList.add("active");
+  document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+document.querySelectorAll(".tabbar button").forEach(b => {
+  b.addEventListener("click", () => switchTab(b.dataset.tab));
+});
+
+// Map stop detail + favorite saved in localStorage
+let currentStop = localStorage.getItem("fav_stop") || "有明湊駅";
+function showStop(name) {
+  currentStop = name;
+  const info = STOPS[name];
+  if (!info) return;
+  document.getElementById("sd-name").textContent = name;
+  document.getElementById("sd-desc").textContent = info.desc;
+  const isFav = localStorage.getItem("fav_stop") === name;
+  const favBtn = document.getElementById("sd-fav");
+  favBtn.classList.toggle("on", isFav);
+  favBtn.textContent = isFav ? "★ お気に入り登録中" : "☆ お気に入りに登録";
+  document.getElementById("sd-routes").innerHTML = info.routes.map(id => {
+    const r = ROUTES.find(x => x.id === id);
+    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;font-weight:700;"><span class="badge sm ${r.cls}">${r.badge}</span>${r.name}</span>`;
+  }).join("");
+}
+document.getElementById("sd-fav").addEventListener("click", () => {
+  localStorage.setItem("fav_stop", currentStop);
+  showStop(currentStop);
+});
+document.querySelectorAll(".stop-node").forEach(g => {
+  g.addEventListener("click", () => showStop(g.dataset.stop));
+});
+
+// Timetable
+let ttDir = "out";
+let ttDay = (new Date().getDay() === 0 || new Date().getDay() === 6) ? "holiday" : "weekday";
+
+function syncSegs() {
+  document.querySelectorAll("[data-dir]").forEach(b => b.classList.toggle("active", b.dataset.dir === ttDir));
+  document.querySelectorAll("[data-day]").forEach(b => b.classList.toggle("active", b.dataset.day === ttDay));
+}
+document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click", () => { ttDir = b.dataset.dir; syncSegs(); renderTimetable(); }));
+document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => { ttDay = b.dataset.day; syncSegs(); renderTimetable(); }));
+document.getElementById("tt-route").addEventListener("change", renderTimetable);
+
+function renderTimetable() {
+  const rid = document.getElementById("tt-route").value;
+  const tbl = BASE_TT[rid][ttDir][ttDay];
+  const r = ROUTES.find(x => x.id === rid);
+  const body = document.getElementById("tt-body");
+  body.innerHTML = Object.keys(tbl).sort((a,b) => Number(a)-Number(b)).map(h => {
+    const mins = tbl[h].map(m => {
+      const isExp = (rid === "4" || (rid === "1" && (h === "7" || h === "8") && m === 25));
+      const isRetro = (rid === "2" && ttDay === "holiday" && (h === "10" || h === "13" || h === "15"));
+      const sup = isExp ? "<sup>特</sup>" : (isRetro ? "<sup>復</sup>" : "");
+      return `<button type="button" class="min-btn ${isExp ? "exp" : ""}" data-h="${h}" data-m="${m}" data-exp="${isExp}" data-retro="${isRetro}">${String(m).padStart(2,"0")}${sup}</button>`;
+    }).join("");
+    return `<tr><th>${h}</th><td><div class="tt-mins">${mins}</div></td></tr>`;
+  }).join("");
+
+  body.querySelectorAll(".min-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      body.querySelectorAll(".min-btn").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      const mm = String(btn.dataset.m).padStart(2,"0");
+      const veh = btn.dataset.retro === "true" ? "312号車（中型ノンステップ）" : (rid === "4" ? "801号車（有明ライナー）" : (rid === "3" ? "401号車（小型ノンステップ）" : (rid === "2" ? "312号車（中型ノンステップ）" : "204号車（大型ノンステップ）")));
+      const kind = btn.dataset.exp === "true" ? "特急便" : "各停";
+      document.getElementById("tt-note").textContent = `${r.name} ${btn.dataset.h}:${mm}発 · ${kind} · 担当予定：${veh} · ICカード利用可`;
+    });
+  });
+}
+
+// Fare calculator
+const stopNames = Object.keys(STOPS);
+const fromSel = document.getElementById("fare-from");
+const toSel = document.getElementById("fare-to");
+stopNames.forEach(s => {
+  fromSel.add(new Option(s, s));
+  toSel.add(new Option(s, s));
+});
+fromSel.value = "有明湊駅";
+toSel.value = "湯の峰温泉";
+
+function calcFare() {
+  const a = fromSel.value;
+  const b = toSel.value;
+  const el = document.getElementById("fare-result");
+  if (a === b) {
+    el.innerHTML = `<div class="fare-sub">乗車と降車に別のバス停を選んでください。</div>`;
+    return;
+  }
+  const za = STOPS[a].zone;
+  const zb = STOPS[b].zone;
+  const diff = Math.abs(za - zb) || 1;
+  const isAir = (a === "有明湊空港" || b === "有明湊空港");
+  const adult = isAir ? Math.max(480, 200 + diff * 120) : (180 + diff * 60);
+  const child = Math.ceil(adult / 20) * 10;
+  const mins = isAir ? 12 + diff * 6 : 6 + diff * 7;
+  el.innerHTML = `
+    <div style="font-size:13px;font-weight:700;margin-bottom:6px;">${a} → ${b}</div>
+    <div class="fare-price-row">
+      <div class="fare-yen">¥${adult.toLocaleString()}</div>
+      <div class="fare-sub">大人（小児 ¥${child.toLocaleString()}）</div>
+    </div>
+    <div style="margin-top:8px;font-size:13px;">目安所要時間：<strong>約${mins}分</strong> · 交通系ICカード対応</div>
+  `;
+}
+fromSel.addEventListener("change", calcFare);
+toSel.addEventListener("change", calcFare);
+document.getElementById("fare-swap").addEventListener("click", () => {
+  const tmp = fromSel.value;
+  fromSel.value = toSel.value;
+  toSel.value = tmp;
+  calcFare();
+});
+
+// Terminal selector save
+const savedTerm = localStorage.getItem("home_terminal");
+if (savedTerm && TERMINAL_MAP[savedTerm]) {
+  document.getElementById("home-terminal").value = savedTerm;
+}
+document.getElementById("home-terminal").addEventListener("change", e => {
+  localStorage.setItem("home_terminal", e.target.value);
+  renderLED();
+});
+
+// Announcement Unit (Ariake Liner - inspired by Nishitetsu Fukufuku-go AI flow)
+const PA_TRACKS = [
+  {
+    id: "dep",
+    label: "① 有明湊駅 発車",
+    title: "① 有明湊駅 発車案内",
+    audio: "audio/01-dep.mp3",
+    text: "動きますのでご注意ください。ご乗車ありがとうございます。このバスは、みなと大橋経由、有明湊空港行き、高速リムジンバス「有明ライナー」です。お客様にお願いいたします。走行中は安全のため、座席のベルトをお締めください。座席にお荷物を置かれますと、他のお客様のご迷惑となりますのでご遠慮ください。"
+  },
+  {
+    id: "manner",
+    label: "② 車内マナー・安全",
+    title: "② 走行中のお願い",
+    audio: "audio/02-manner.mp3",
+    text: "本日も有明湊バスをご利用いただきまして、誠にありがとうございます。安全運転には十分心がけておりますが、事故防止のため、やむを得ず急ブレーキを使用することがありますので、お手回り品、お足元には十分ご注意ください。また、車内では携帯電話はマナーモードに設定の上、通話はご遠慮ください。このバスは全席禁煙です。車内でのおタバコはご遠慮ください。"
+  },
+  {
+    id: "pay",
+    label: "③ IC・タッチ決済",
+    title: "③ キャッシュレスお支払い案内",
+    audio: "audio/03-pay.mp3",
+    text: "有明湊バスでは、SUGOCA、nimoca、はやかけん、Suicaなどの交通系ICカード、およびクレジットカードなどによるタッチ決済が運賃のお支払いにご利用いただけます。また、交通系ICカードはバス車内でもチャージができます。有明湊バスは便利でお得なキャッシュレスでご利用ください。それでは到着までごゆっくりおくつろぎください。"
+  },
+  {
+    id: "next1",
+    label: "④ 次は 干潟橋",
+    title: "④ 次停案内：干潟橋 → みなと大橋",
+    audio: "audio/04-next1.mp3",
+    text: "次は干潟橋、干潟橋です。お降りのお客様はお知らせください。干潟橋の次はみなと大橋です。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。"
+  },
+  {
+    id: "next2",
+    label: "⑤ 次は みなと大橋",
+    title: "⑤ 次停案内：みなと大橋 → 空港",
+    audio: "audio/05-next2.mp3",
+    text: "本日も有明湊バスをご利用いただきありがとうございました。次はみなと大橋、みなと大橋です。海産物市場・フェリーターミナル方面へお越しの方は、次でお降りください。みなと大橋の次は終点、有明湊空港です。"
+  },
+  {
+    id: "arr",
+    route: "系統：④ 有明ライナー",
+    label: "⑥ まもなく終点 空港",
+    title: "⑥ 終点到着前：有明湊空港",
+    audio: "audio/06-arr.mp3",
+    text: "本日も有明湊バスをご利用いただき、ありがとうございました。まもなく終点、有明湊空港に到着いたします。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。またのご利用をお待ちしております。"
+  },
+  {
+    id: "city",
+    route: "系統：① 市街地循環（長崎/西肥風）",
+    label: "⑦ 市街地循環 🔊",
+    title: "⑦ みなと循環線（市街地・長崎バス/西肥バス風）",
+    audio: "audio/07-city.mp3",
+    text: "お待たせいたしました。ご乗車ありがとうございます。このバスは、1番系統、市役所前、中央橋経由、みなと循環線です。次は市役所前、市役所前です。おおりのかたは降車ボタンでお知らせください。走行中は危険ですので、お立ち歩きにならないようお願いいたします。"
+  },
+  {
+    id: "onsen",
+    route: "系統：② 温泉ローカル（JR九州/島鉄風）",
+    label: "⑧ 温泉ローカル 🔊",
+    title: "⑧ 汐湯温泉線（山道ローカル・JR九州/島鉄バス風）",
+    audio: "audio/08-onsen.mp3",
+    text: "今日も有明湊バスをご利用いただきありがとうございます。このバスは、峠の茶屋経由、汐湯温泉行きです。おおりのかたはボタンでお知らせください。整理券をお取りのうえ、運賃は前の運賃表示器でお確かめください。"
+  },
+  {
+    id: "island",
+    route: "系統：③ 海沿い島めぐり（さいかい/伊王島風）",
+    label: "⑨ 海沿い島めぐり 🔊",
+    title: "⑨ 夕凪島灯台線（海沿い・大橋ルート）",
+    audio: "audio/09-island.mp3",
+    text: "ご乗車ありがとうございます。このバスは、有明大橋経由、夕凪島灯台行きです。大橋を渡りますと、次は漁港入口、漁港入口です。海辺を走りますので、おおりの際はお足元にご注意ください。"
+  },
+  {
+    id: "brt",
+    route: "系統：⑤ 都市高速BRT（西鉄BRT風）",
+    label: "⑩ 都市高速BRT 🔊",
+    title: "⑩ みなとBRT急行（都市高速・ポートライン）",
+    audio: "audio/10-brt.mp3",
+    text: "ご乗車ありがとうございます。このバスは、都市高速経由、有明ポートターミナル行き、BRT急行です。次はベイサイド中央、ベイサイド中央です。途中、おおりの際は前扉からおおりいただき、交通系ICカードまたはタッチ決済でお支払いください。"
+  }
+];
+
+let paIndex = 0;
+let paAudio = null;
+let paTimer = null;
+
+function renderPA() {
+  const list = document.getElementById("pa-list");
+  list.innerHTML = PA_TRACKS.map((t, i) =>
+    `<button type="button" class="${i === paIndex ? "active" : ""}" data-pa="${i}">${t.label}</button>`
+  ).join("");
+  list.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      paIndex = Number(b.dataset.pa);
+      stopPA();
+      renderPA();
+    });
+  });
+  const t = PA_TRACKS[paIndex];
+  document.getElementById("pa-route").textContent = t.route || "系統：④ 有明ライナー";
+  document.getElementById("pa-title").textContent = t.title;
+  document.getElementById("pa-script").textContent = t.text;
+}
+
+function playChime() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    const ctx = new AC();
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.16);
+      gain.gain.setValueAtTime(0.06, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.36);
+    });
+  } catch (e) {}
+}
+
+function stopPA() {
+  if (paTimer) { clearTimeout(paTimer); paTimer = null; }
+  if (paAudio) {
+    try { paAudio.pause(); paAudio.currentTime = 0; } catch (e) {}
+    paAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  document.getElementById("pa-state").textContent = "待機中";
+}
+
+document.getElementById("pa-play").addEventListener("click", () => {
+  stopPA();
+  const track = PA_TRACKS[paIndex];
+  const state = document.getElementById("pa-state");
+  state.textContent = "チャイム…";
+  playChime();
+  if (track.audio) {
+    const audio = new Audio(track.audio);
+    audio.preload = "auto";
+    paAudio = audio;
+    audio.addEventListener("playing", () => { state.textContent = "放送中（音読さん）"; });
+    audio.addEventListener("ended", () => { state.textContent = "放送完了"; paAudio = null; });
+    audio.addEventListener("error", () => { state.textContent = "再生エラー"; paAudio = null; });
+    paTimer = setTimeout(() => {
+      paTimer = null;
+      if (paAudio === audio) {
+        audio.play().catch(() => { state.textContent = "タップで再試行"; });
+      }
+    }, 520);
+  } else if ("speechSynthesis" in window) {
+    paTimer = setTimeout(() => {
+      paTimer = null;
+      const u = new SpeechSynthesisUtterance(track.text);
+      u.lang = "ja-JP";
+      u.rate = 0.96;
+      u.onstart = () => { state.textContent = "仮音声再生中"; };
+      u.onend = () => { state.textContent = "再生完了"; };
+      u.onerror = () => { state.textContent = "台本のみ表示"; };
+      try { window.speechSynthesis.speak(u); } catch (e) { state.textContent = "台本のみ表示"; }
+    }, 520);
+  } else {
+    state.textContent = "台本のみ表示";
+  }
+});
+
+document.getElementById("pa-stop").addEventListener("click", stopPA);
+
+renderPA();
+
+// Door Simulator
+let doorType = "slide";
+let doorOpen = false;
+let doorSound = true;
+
+function playDoorBuzzer(opening) {
+  if (!doorSound) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    const ctx = new AC();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = opening ? "triangle" : "sawtooth";
+    osc.frequency.setValueAtTime(opening ? 660 : 280, ctx.currentTime);
+    if (opening) osc.frequency.setValueAtTime(523, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch (e) {}
+}
+
+function applyDoorState() {
+  document.getElementById("doors-slide").style.display = doorType === "slide" ? "" : "none";
+  document.getElementById("doors-fold4").style.display = doorType === "fold4" ? "" : "none";
+  document.getElementById("doors-swing").style.display = doorType === "swing" ? "" : "none";
+
+  const slidePanel = document.getElementById("slide-panel");
+  const foldL = document.getElementById("fold-l");
+  const foldR = document.getElementById("fold-r");
+  const swingPanel = document.getElementById("swing-panel");
+  const lamp = document.getElementById("step-lamp");
+  const btn = document.getElementById("door-toggle-btn");
+
+  slidePanel.style.transform = doorOpen ? "translateX(-124px)" : "translateX(0px)";
+  foldL.style.transform = doorOpen ? "scaleX(0.18)" : "scaleX(1)";
+  foldR.style.transform = doorOpen ? "scaleX(0.18)" : "scaleX(1)";
+  swingPanel.style.transform = doorOpen ? "translateX(124px) scaleX(0.16)" : "translateX(0px) scaleX(1)";
+  lamp.setAttribute("fill", doorOpen ? "#FFEB7A" : "#6F7A80");
+  btn.textContent = doorOpen ? "ドアを閉じる（ブザー）" : "ドアを開く（チャイム）";
+  btn.classList.toggle("open", doorOpen);
+}
+
+document.querySelectorAll("[data-dtype]").forEach(b => {
+  b.addEventListener("click", () => {
+    doorType = b.dataset.dtype;
+    doorOpen = false;
+    document.querySelectorAll("[data-dtype]").forEach(x => x.classList.toggle("active", x.dataset.dtype === doorType));
+    applyDoorState();
+  });
+});
+
+document.getElementById("door-toggle-btn").addEventListener("click", () => {
+  doorOpen = !doorOpen;
+  playDoorBuzzer(doorOpen);
+  applyDoorState();
+});
+
+document.getElementById("door-sound-btn").addEventListener("click", e => {
+  doorSound = !doorSound;
+  e.currentTarget.textContent = doorSound ? "🔊 音ON" : "🔇 音OFF";
+});
+
+// Init
+updateClock();
+setInterval(updateClock, 30000);
+renderLED();
+renderHomeRoutes();
+showStop(currentStop);
+syncSegs();
+renderTimetable();
+calcFare();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
