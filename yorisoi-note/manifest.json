@@ -1,0 +1,22 @@
+{
+  "name": "よりそいノート",
+  "short_name": "よりそい",
+  "description": "見通しスケジュール・ヘルプカード・コミュ支援・セルフケア・特性ノート（わたしのトリセツ）をまとめたやさしい支援Webアプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F6F4",
+  "theme_color": "#2C6E63",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

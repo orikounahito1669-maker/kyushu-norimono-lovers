@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ja" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2C6E63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="よりそいノート">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>よりそいノート</title>
+<style>
+:root {
+  --bg: #F3F6F4;
+  --surface: #FFFFFF;
+  --surface-2: #E9EFEA;
+  --ink: #1F2D2A;
+  --muted: #526661;
+  --accent: #2C6E63;
+  --accent-soft: #DCEBE7;
+  --warm: #C27A3A;
+  --warm-soft: #F7EBDE;
+  --alert: #B84242;
+  --alert-soft: #FBEAEA;
+  --line: #D4DFD9;
+  --radius: 16px;
+  --fs: 15px;
+  --shadow: 0 2px 10px rgba(24, 48, 42, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121A18;
+    --surface: #1A2422;
+    --surface-2: #22302D;
+    --ink: #E8F0ED;
+    --muted: #9CB2AC;
+    --accent: #68B5A7;
+    --accent-soft: #1E3833;
+    --warm: #E3A76A;
+    --warm-soft: #36281C;
+    --alert: #EA7A7A;
+    --alert-soft: #3A2020;
+    --line: #2B3B37;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: "Hiragino Sans", "Noto Sans JP", Pretendard, system-ui, sans-serif; font-size: var(--fs); line-height: 1.55; }
+body.big-text { --fs: 18px; }
+body.reduce-motion * { transition: none !important; animation: none !important; }
+
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px 10px;
+}
+.head-row {
+  max-width: 820px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand h1 { margin: 0; font-size: 1.15em; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+.a11y-btns { display: flex; gap: 6px; }
+.chip-btn {
+  min-height: 36px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  font-size: 0.78em; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.chip-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 14px 14px calc(92px + env(safe-area-inset-bottom)); }
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 6px; font-size: 1.08em; font-weight: 800; }
+.card p.sub { margin: 0 0 12px; font-size: 0.86em; color: var(--muted); }
+
+/* Schedule */
+.next-banner {
+  background: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  margin-bottom: 12px;
+}
+.next-banner .lbl { font-size: 0.78em; font-weight: 800; color: var(--accent); }
+.next-banner .val { font-size: 1.18em; font-weight: 800; margin-top: 2px; }
+
+.sched-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 8px;
+  min-height: 52px;
+  cursor: pointer;
+}
+.sched-item.done { opacity: 0.55; background: var(--surface-2); }
+.sched-item .check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--accent); display: grid; place-items: center;
+  flex-shrink: 0; font-size: 13px; font-weight: 900; color: #fff;
+}
+.sched-item.done .check { background: var(--accent); }
+.sched-item .t { font-weight: 800; color: var(--accent); font-size: 0.9em; width: 52px; flex-shrink: 0; }
+.sched-item .name { font-weight: 700; flex: 1; }
+.sched-item.done .name { text-decoration: line-through; }
+
+.add-row { display: grid; grid-template-columns: 82px 1fr auto; gap: 6px; margin-top: 10px; }
+.inp, .sel, .txt {
+  min-height: 44px; padding: 8px 10px;
+  border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink);
+  font-family: inherit; font-size: 0.92em; width: 100%;
+}
+.txt { min-height: 76px; resize: vertical; }
+.btn {
+  min-height: 44px; padding: 0 14px; border-radius: 12px;
+  border: 1px solid transparent; font-family: inherit;
+  font-size: 0.9em; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-soft { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.btn-alert { background: var(--alert); color: #fff; }
+.btn-warm { background: var(--warm); color: #fff; }
+
+/* Visual Timer */
+.timer-wrap { text-align: center; padding: 8px 0 4px; }
+.timer-ring {
+  width: 170px; height: 170px; margin: 0 auto 10px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0deg, var(--surface-2) 0deg);
+  display: grid; place-items: center;
+}
+.timer-inner {
+  width: 136px; height: 136px; border-radius: 50%;
+  background: var(--surface); display: grid; place-items: center;
+}
+.timer-num { font-size: 1.9em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+
+/* Mood & Help Card */
+.mood-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.mood-btn {
+  min-height: 64px; border-radius: 12px;
+  border: 1.5px solid var(--line); background: var(--surface-2);
+  color: var(--ink); cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 0.72em; font-weight: 700;
+}
+.mood-btn .em { font-size: 1.65em; }
+.mood-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.help-preview {
+  background: var(--alert-soft);
+  border: 2px solid var(--alert);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.help-preview .big { font-size: 1.25em; font-weight: 900; color: var(--alert); margin-bottom: 6px; }
+.help-preview .msg { font-size: 1.02em; font-weight: 700; line-height: 1.65; }
+.tag-grid { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+.tag-btn {
+  min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--surface-2);
+  color: var(--ink); font-size: 0.85em; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.tag-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tag-btn.on-alert { background: var(--alert); color: #fff; border-color: var(--alert); }
+
+/* AAC Communication Board */
+.aac-out {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px;
+  min-height: 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px;
+}
+.aac-text { font-size: 1.15em; font-weight: 800; }
+.aac-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 560px) { .aac-grid { grid-template-columns: repeat(3, 1fr); } }
+.aac-btn {
+  min-height: 76px; padding: 10px 8px; border-radius: 14px;
+  border: 1.5px solid var(--line); background: var(--surface);
+  color: var(--ink); cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 0.88em; font-weight: 800; text-align: center;
+}
+.aac-btn .em { font-size: 1.5em; }
+.aac-btn:active { background: var(--accent-soft); border-color: var(--accent); }
+
+/* Self-care */
+.breath-circle {
+  width: 150px; height: 150px; margin: 12px auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 4px solid var(--accent);
+  display: grid; place-items: center;
+  text-align: center; font-weight: 800;
+  transition: transform 3.8s ease-in-out;
+}
+.breath-circle.inhale { transform: scale(1.18); }
+.breath-circle.exhale { transform: scale(0.86); }
+.ground-step {
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px 12px; border-radius: 12px;
+  background: var(--surface-2); margin-bottom: 8px;
+  cursor: pointer; min-height: 48px;
+}
+.ground-step.done { opacity: 0.55; text-decoration: line-through; }
+.ground-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--warm); color: #fff; font-weight: 900;
+  display: grid; place-items: center; flex-shrink: 0;
+}
+
+/* Profile / Torisetsu */
+.tori-card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.tori-section { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.tori-section h3 { margin: 0 0 4px; font-size: 0.92em; color: var(--accent); font-weight: 800; }
+.tori-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tori-pill {
+  padding: 5px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--ink);
+  font-size: 0.84em; font-weight: 700;
+}
+.tori-pill.care { background: var(--warm-soft); }
+.tori-pill.sos { background: var(--alert-soft); color: var(--alert); }
+
+/* Fullscreen show overlay */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: var(--surface); padding: 26px 20px calc(26px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.overlay.open { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.overlay .big-msg { font-size: 1.55em; font-weight: 900; line-height: 1.55; }
+
+/* Bottom Nav */
+.tabbar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+}
+.tabbar button {
+  min-height: 50px; border: none; background: transparent;
+  color: var(--muted); font-family: inherit;
+  font-size: 0.68em; font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+}
+.tabbar button .ico { font-size: 1.45em; }
+.tabbar button.active { color: var(--accent); font-weight: 800; }
+
+.small-note { font-size: 0.78em; color: var(--muted); margin: 8px 0 0; }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="head-row">
+    <div class="brand">
+      <span style="font-size:1.3em">🌿</span>
+      <h1>よりそいノート</h1>
+    </div>
+    <div class="a11y-btns">
+      <button type="button" class="chip-btn" id="btn-big">文字 大</button>
+      <button type="button" class="chip-btn" id="btn-calm">動き少なめ</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. SCHEDULE & TIMER -->
+  <section class="view active" id="view-plan">
+    <div class="next-banner">
+      <div class="lbl">つぎの予定（見通し）</div>
+      <div class="val" id="next-sched-label">読み込み中…</div>
+    </div>
+
+    <div class="card">
+      <h2>📅 今日のスケジュール</h2>
+      <p class="sub">終わった予定をタップするとチェックできます。流れが見えるだけで少し安心できます。</p>
+      <div id="sched-list"></div>
+      <div class="add-row">
+        <input class="inp" type="text" id="new-time" placeholder="14:00" maxlength="5">
+        <input class="inp" type="text" id="new-name" placeholder="予定を追加（例：休憩・おやつ）">
+        <button type="button" class="btn btn-primary" id="btn-add-sched">追加</button>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-soft" id="btn-reset-sched">チェックを全部はずす</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⏳ 見えるタイマー</h2>
+      <p class="sub">あとどのくらいかが色の減り具合でわかるタイマーです。</p>
+      <div class="timer-wrap">
+        <div class="timer-ring" id="timer-ring">
+          <div class="timer-inner">
+            <div class="timer-num" id="timer-num">05:00</div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn" data-min="1">1分</button>
+          <button type="button" class="chip-btn" data-min="3">3分</button>
+          <button type="button" class="chip-btn" data-min="5">5分</button>
+          <button type="button" class="chip-btn" data-min="10">10分</button>
+          <button type="button" class="chip-btn" data-min="15">15分</button>
+        </div>
+        <div class="row-btns" style="justify-content:center;">
+          <button type="button" class="btn btn-primary" id="timer-start">▶ スタート</button>
+          <button type="button" class="btn btn-soft" id="timer-reset">↺ リセット</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MOOD & HELP CARD -->
+  <section class="view" id="view-help">
+    <div class="card">
+      <h2>🫧 今の気持ち・調子</h2>
+      <p class="sub">言葉にしにくい時は、今の気持ちに近いものを選んでみてください。</p>
+      <div class="mood-grid" id="mood-grid"></div>
+      <p class="small-note" id="mood-feedback">今の調子をタップして記録できます。</p>
+    </div>
+
+    <div class="card">
+      <h2>🆘 外出・困った時のヘルプカード</h2>
+      <p class="sub">助けてほしいことを選ぶと、下のカードが切り替わります。「大きく見せる」で相手にそのまま見せられます。</p>
+      <div class="tag-grid" id="help-tags"></div>
+      <div class="help-preview">
+        <div class="big">お願いがあります</div>
+        <div class="msg" id="help-msg"></div>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-alert" id="btn-show-help">📺 相手に見せる（大きく表示）</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AAC BOARD -->
+  <section class="view" id="view-talk">
+    <div class="card">
+      <h2>💬 タップでつたえるボード</h2>
+      <p class="sub">声が出にくい時・疲れた時に、タップするだけで言葉を表示＆読み上げします。</p>
+      <div class="aac-out">
+        <div class="aac-text" id="aac-text">ここをタップした言葉が出ます</div>
+        <button type="button" class="btn btn-primary" id="aac-speak">🔊</button>
+      </div>
+      <div class="aac-grid" id="aac-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. SELF-SUPPORT -->
+  <section class="view" id="view-care">
+    <div class="card">
+      <h2>🌬 ゆっくり呼吸ガイド</h2>
+      <p class="sub">4秒すって、2秒とめて、6秒ゆっくりはく。呼吸をととのえる練習です。</p>
+      <div class="breath-circle" id="breath-circle">スタートを<br>押してね</div>
+      <div class="row-btns" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" id="breath-toggle">▶ はじめる</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌱 5-4-3-2-1 安心チェック</h2>
+      <p class="sub">不安やパニックが強くなった時、「今ここ」に意識をもどすためのセルフケアです。できたらタップでチェック。</p>
+      <div id="ground-list"></div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-soft" id="ground-reset">↺ リセット</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TRAIT EXPLANATION / TORISETSU -->
+  <section class="view" id="view-tori">
+    <div class="card">
+      <h2>📘 特性ノート（わたしのトリセツ）</h2>
+      <p class="sub">自閉症スペクトラム・ADHD・感覚過敏など、あてはまる特性や「うれしい配慮」を選ぶだけで、職場・学校・病院・家族に説明しやすいカードが作れます。</p>
+
+      <label style="font-size:0.84em;font-weight:800;display:block;margin-bottom:4px;">表示する名前（ニックネームでOK）</label>
+      <input class="inp" id="tori-name" type="text" placeholder="例：はな / わたし">
+
+      <div style="margin-top:12px;">
+        <div style="font-size:0.84em;font-weight:800;margin-bottom:4px;">あてはまる特性（複数選択OK）</div>
+        <div class="tag-grid" id="tori-traits"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:0.84em;font-weight:800;margin-bottom:4px;">うれしい配慮・つたえ方</div>
+        <div class="tag-grid" id="tori-cares"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="font-size:0.84em;font-weight:800;margin-bottom:4px;">困った時・つらい時の対応</div>
+        <div class="tag-grid" id="tori-sos"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label style="font-size:0.84em;font-weight:800;display:block;margin-bottom:4px;">ひとことメモ（自由記入）</label>
+        <textarea class="txt" id="tori-memo" placeholder="例：急な予定変更がある時は、先に文字で伝えてもらえると助かります。"></textarea>
+      </div>
+    </div>
+
+    <div class="tori-card" id="tori-preview">
+      <div style="font-size:0.8em;font-weight:800;color:var(--accent);">相手に見せる説明カード</div>
+      <h2 id="tp-name" style="margin:2px 0 0;font-size:1.25em;">わたしのトリセツ</h2>
+      <div class="tori-section">
+        <h3>🧩 特性・感じ方</h3>
+        <div class="tori-chips" id="tp-traits"></div>
+      </div>
+      <div class="tori-section">
+        <h3>🤝 うれしい配慮</h3>
+        <div class="tori-chips" id="tp-cares"></div>
+      </div>
+      <div class="tori-section">
+        <h3>🆘 困った時のお願い</h3>
+        <div class="tori-chips" id="tp-sos"></div>
+      </div>
+      <div class="tori-section" id="tp-memo-wrap">
+        <h3>📝 ひとことメモ</h3>
+        <div id="tp-memo" style="font-size:0.94em;white-space:pre-wrap;"></div>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn btn-primary" id="btn-show-tori">📺 この説明カードを大きく表示</button>
+      </div>
+      <p class="small-note">※ このアプリの入力内容は、あなたの端末内だけに保存されます。</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Fullscreen display overlay -->
+<div class="overlay" id="overlay">
+  <div style="font-size:0.9em;font-weight:800;color:var(--accent);" id="ov-label">お願いがあります</div>
+  <div class="big-msg" id="ov-content"></div>
+  <button type="button" class="btn btn-soft" id="ov-close" style="min-height:54px;font-size:1.05em;">✕ とじる</button>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="メニュー">
+  <button type="button" class="active" data-tab="plan"><span class="ico">📅</span><span>見通し</span></button>
+  <button type="button" data-tab="help"><span class="ico">🆘</span><span>ヘルプ</span></button>
+  <button type="button" data-tab="talk"><span class="ico">💬</span><span>つたえる</span></button>
+  <button type="button" data-tab="care"><span class="ico">🌿</span><span>セルフ</span></button>
+  <button type="button" data-tab="tori"><span class="ico">📘</span><span>特性ノート</span></button>
+</nav>
+
+<script>
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+// Tabs
+document.querySelectorAll(".tabbar button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".tabbar button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + t));
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+});
+
+// Accessibility toggles
+const bigBtn = document.getElementById("btn-big");
+const calmBtn = document.getElementById("btn-calm");
+function applyA11y() {
+  const big = lsGet("ys_big", false);
+  const calm = lsGet("ys_calm", false);
+  document.body.classList.toggle("big-text", big);
+  document.body.classList.toggle("reduce-motion", calm);
+  bigBtn.classList.toggle("on", big);
+  calmBtn.classList.toggle("on", calm);
+}
+bigBtn.addEventListener("click", () => { lsSet("ys_big", !lsGet("ys_big", false)); applyA11y(); });
+calmBtn.addEventListener("click", () => { lsSet("ys_calm", !lsGet("ys_calm", false)); applyA11y(); });
+applyA11y();
+
+// 1. Schedule
+const DEFAULT_SCHED = [
+  { id: "s1", time: "09:00", name: "朝ごはん・飲みもの", done: false },
+  { id: "s2", time: "10:00", name: "今日のやること確認", done: false },
+  { id: "s3", time: "12:00", name: "お昼ごはん・休憩", done: false },
+  { id: "s4", time: "15:00", name: "おやつ・ひと息", done: false },
+  { id: "s5", time: "19:00", name: "夜ごはん・リラックス", done: false }
+];
+let sched = lsGet("ys_sched", DEFAULT_SCHED);
+function renderSched() {
+  const el = document.getElementById("sched-list");
+  el.innerHTML = sched.map((s, i) =>
+    `<div class="sched-item ${s.done ? "done" : ""}" data-i="${i}">
+      <div class="check">${s.done ? "✓" : ""}</div>
+      <div class="t">${s.time || "--:--"}</div>
+      <div class="name">${s.name}</div>
+    </div>`
+  ).join("");
+  el.querySelectorAll(".sched-item").forEach(row => {
+    row.addEventListener("click", () => {
+      const idx = Number(row.dataset.i);
+      sched[idx].done = !sched[idx].done;
+      lsSet("ys_sched", sched);
+      renderSched();
+    });
+  });
+  const next = sched.find(s => !s.done);
+  document.getElementById("next-sched-label").textContent = next
+    ? `${next.time ? next.time + " " : ""}${next.name}`
+    : "今日の予定はぜんぶ完了！おつかれさま🌿";
+}
+document.getElementById("btn-add-sched").addEventListener("click", () => {
+  const t = document.getElementById("new-time").value.trim();
+  const n = document.getElementById("new-name").value.trim();
+  if (!n) return;
+  sched.push({ id: "s" + Date.now(), time: t, name: n, done: false });
+  document.getElementById("new-time").value = "";
+  document.getElementById("new-name").value = "";
+  lsSet("ys_sched", sched);
+  renderSched();
+});
+document.getElementById("btn-reset-sched").addEventListener("click", () => {
+  sched = sched.map(s => ({ ...s, done: false }));
+  lsSet("ys_sched", sched);
+  renderSched();
+});
+renderSched();
+
+// Visual Timer
+let totalSec = 300, remainSec = 300, timerId = null;
+function updateTimerUI() {
+  const m = String(Math.floor(remainSec / 60)).padStart(2, "0");
+  const s = String(remainSec % 60).padStart(2, "0");
+  document.getElementById("timer-num").textContent = `${m}:${s}`;
+  const deg = totalSec > 0 ? (remainSec / totalSec) * 360 : 0;
+  document.getElementById("timer-ring").style.background = `conic-gradient(var(--accent) ${deg}deg, var(--surface-2) ${deg}deg)`;
+}
+document.querySelectorAll("[data-min]").forEach(b => {
+  b.addEventListener("click", () => {
+    clearInterval(timerId); timerId = null;
+    totalSec = Number(b.dataset.min) * 60;
+    remainSec = totalSec;
+    document.getElementById("timer-start").textContent = "▶ スタート";
+    updateTimerUI();
+  });
+});
+document.getElementById("timer-start").addEventListener("click", () => {
+  const btn = document.getElementById("timer-start");
+  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "▶ スタート"; return; }
+  if (remainSec <= 0) remainSec = totalSec;
+  btn.textContent = "⏸ いったん停止";
+  timerId = setInterval(() => {
+    remainSec = Math.max(0, remainSec - 1);
+    updateTimerUI();
+    if (remainSec === 0) {
+      clearInterval(timerId); timerId = null;
+      btn.textContent = "▶ スタート";
+      document.getElementById("timer-num").textContent = "おわり";
+    }
+  }, 1000);
+});
+document.getElementById("timer-reset").addEventListener("click", () => {
+  clearInterval(timerId); timerId = null;
+  remainSec = totalSec;
+  document.getElementById("timer-start").textContent = "▶ スタート";
+  updateTimerUI();
+});
+updateTimerUI();
+
+// 2. Mood & Help Card
+const MOODS = [
+  { id: "m1", em: "😊", lbl: "いい感じ", note: "いい調子だね！そのまま自分のペースで過ごそう。" },
+  { id: "m2", em: "🙂", lbl: "ふつう", note: "いつも通りだね。こまめに水分もとろうね。" },
+  { id: "m3", em: "😐", lbl: "少し疲れ", note: "少し休憩してみよう。5分だけ目を閉じるのもおすすめ。" },
+  { id: "m4", em: "😣", lbl: "しんどい", note: "無理しないで大丈夫。静かな場所に移動して深呼吸しよう。" },
+  { id: "m5", em: "😭", lbl: "限界・SOS", note: "下のヘルプカードを開いて、周りの人や家族に助けを求めよう。" }
+];
+let selMood = lsGet("ys_mood", "m2");
+function renderMood() {
+  document.getElementById("mood-grid").innerHTML = MOODS.map(m =>
+    `<button type="button" class="mood-btn ${selMood === m.id ? "active" : ""}" data-m="${m.id}">
+      <span class="em">${m.em}</span><span>${m.lbl}</span>
+    </button>`
+  ).join("");
+  document.querySelectorAll("[data-m]").forEach(b => b.addEventListener("click", () => {
+    selMood = b.dataset.m; lsSet("ys_mood", selMood); renderMood();
+  }));
+  const cur = MOODS.find(m => m.id === selMood);
+  document.getElementById("mood-feedback").textContent = cur ? cur.note : "";
+}
+renderMood();
+
+const HELP_OPTS = [
+  "今、言葉が出にくくなっています。",
+  "静かな場所で少し休みたいです。",
+  "ゆっくり・短い言葉で話してもらえると助かります。",
+  "文字やメモで見せてもらえると分かりやすいです。",
+  "感覚過敏（音・光）でつらい状態です。",
+  "急いでいるので、家族へ連絡を手伝ってください。"
+];
+let selHelp = lsGet("ys_help", [HELP_OPTS[0], HELP_OPTS[1], HELP_OPTS[2]]);
+function renderHelp() {
+  document.getElementById("help-tags").innerHTML = HELP_OPTS.map((h, i) =>
+    `<button type="button" class="tag-btn ${selHelp.includes(h) ? "on-alert" : ""}" data-hi="${i}">${h}</button>`
+  ).join("");
+  document.querySelectorAll("[data-hi]").forEach(b => b.addEventListener("click", () => {
+    const val = HELP_OPTS[Number(b.dataset.hi)];
+    selHelp = selHelp.includes(val) ? selHelp.filter(x => x !== val) : [...selHelp, val];
+    lsSet("ys_help", selHelp); renderHelp();
+  }));
+  document.getElementById("help-msg").textContent = selHelp.length
+    ? selHelp.join(" ")
+    : "少し体調がつらいです。そばで見守ってもらえると助かります。";
+}
+renderHelp();
+
+// 3. AAC Communication Board
+const AAC = [
+  { em: "🙋", t: "はい" }, { em: "🙅", t: "いいえ" }, { em: "🙏", t: "ありがとう" },
+  { em: "💦", t: "少し待って" }, { em: "🤫", t: "静かにしたい" }, { em: "🚶", t: "休憩したい" },
+  { em: "💧", t: "水が飲みたい" }, { em: "🚻", t: "トイレに行きたい" }, { em: "✍️", t: "文字で教えて" },
+  { em: "🆘", t: "助けてほしい" }, { em: "😣", t: "体調がつらい" }, { em: "👍", t: "大丈夫です" }
+];
+let lastAac = "";
+document.getElementById("aac-grid").innerHTML = AAC.map((a, i) =>
+  `<button type="button" class="aac-btn" data-ai="${i}"><span class="em">${a.em}</span><span>${a.t}</span></button>`
+).join("");
+document.querySelectorAll("[data-ai]").forEach(b => b.addEventListener("click", () => {
+  const a = AAC[Number(b.dataset.ai)];
+  lastAac = a.t;
+  document.getElementById("aac-text").textContent = `${a.em} ${a.t}`;
+  speakText(a.t);
+}));
+function speakText(txt) {
+  if (!txt || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "ja-JP";
+    u.rate = 0.94;
+    window.speechSynthesis.speak(u);
+  } catch {}
+}
+document.getElementById("aac-speak").addEventListener("click", () => speakText(lastAac));
+
+// 4. Self-care: Breathing & 5-4-3-2-1
+let breathRunning = false, breathTimer = null;
+const bc = document.getElementById("breath-circle");
+function runBreath() {
+  if (!breathRunning) return;
+  bc.classList.remove("exhale"); bc.classList.add("inhale");
+  bc.innerHTML = "ゆっくり<br>すう（4秒）";
+  breathTimer = setTimeout(() => {
+    if (!breathRunning) return;
+    bc.innerHTML = "ちょっと<br>とめる（2秒）";
+    breathTimer = setTimeout(() => {
+      if (!breathRunning) return;
+      bc.classList.remove("inhale"); bc.classList.add("exhale");
+      bc.innerHTML = "ふーっと<br>はく（6秒）";
+      breathTimer = setTimeout(runBreath, 6000);
+    }, 2000);
+  }, 4000);
+}
+document.getElementById("breath-toggle").addEventListener("click", () => {
+  breathRunning = !breathRunning;
+  const btn = document.getElementById("breath-toggle");
+  if (breathRunning) { btn.textContent = "■ とめる"; runBreath(); }
+  else {
+    clearTimeout(breathTimer);
+    bc.classList.remove("inhale", "exhale");
+    bc.innerHTML = "スタートを<br>押してね";
+    btn.textContent = "▶ はじめる";
+  }
+});
+
+const GROUND = [
+  { n: 5, t: "目に見えるものを 5つ 見つける" },
+  { n: 4, t: "手でさわって感じられるものを 4つ" },
+  { n: 3, t: "耳に聞こえる音を 3つ 聞く" },
+  { n: 2, t: "においを 2つ 感じてみる" },
+  { n: 1, t: "安心できること・好きなことを 1つ 思い出す" }
+];
+let gDone = lsGet("ys_ground", []);
+function renderGround() {
+  document.getElementById("ground-list").innerHTML = GROUND.map(g =>
+    `<div class="ground-step ${gDone.includes(g.n) ? "done" : ""}" data-gn="${g.n}">
+      <div class="ground-num">${g.n}</div><div>${g.t}</div>
+    </div>`
+  ).join("");
+  document.querySelectorAll("[data-gn]").forEach(el => el.addEventListener("click", () => {
+    const n = Number(el.dataset.gn);
+    gDone = gDone.includes(n) ? gDone.filter(x => x !== n) : [...gDone, n];
+    lsSet("ys_ground", gDone); renderGround();
+  }));
+}
+document.getElementById("ground-reset").addEventListener("click", () => { gDone = []; lsSet("ys_ground", []); renderGround(); });
+renderGround();
+
+// 5. Trait explanation / Torisetsu
+const TRAIT_OPTS = ["自閉症スペクトラム（ASD）", "ADHD（注意欠如・多動）", "感覚過敏（音・光・におい）", "LD（読み書き・計算）", "精神・不安・パニック", "身体・移動の配慮", "聴覚・聞こえの配慮", "視覚・見え方の配慮", "疲れやすさがある"];
+const CARE_OPTS = ["指示は文字やメモで伝えてほしい", "一度に1つずつお願いしてほしい", "急な予定変更は事前に知らせてほしい", "静かな環境・耳栓を許可してほしい", "こまめな休憩をとらせてほしい", "暗黙のルールは具体的に教えてほしい"];
+const SOS_OPTS = ["そっと1人になれる場所へ案内する", "大きな声や強い光を避ける", "はい・いいえで答えられる質問にする", "メモで筆談に切り替える"];
+
+let tName = lsGet("ys_t_name", "");
+let tTraits = lsGet("ys_t_traits", ["自閉症スペクトラム（ASD）", "感覚過敏（音・光・におい）"]);
+let tCares = lsGet("ys_t_cares", ["指示は文字やメモで伝えてほしい", "急な予定変更は事前に知らせてほしい"]);
+let tSos = lsGet("ys_t_sos", ["そっと1人になれる場所へ案内する", "はい・いいえで答えられる質問にする"]);
+let tMemo = lsGet("ys_t_memo", "");
+
+const nameInp = document.getElementById("tori-name");
+const memoInp = document.getElementById("tori-memo");
+nameInp.value = tName;
+memoInp.value = tMemo;
+nameInp.addEventListener("input", () => { tName = nameInp.value; lsSet("ys_t_name", tName); renderToriPreview(); });
+memoInp.addEventListener("input", () => { tMemo = memoInp.value; lsSet("ys_t_memo", tMemo); renderToriPreview(); });
+
+function renderTagGroup(id, opts, selected, onToggle) {
+  document.getElementById(id).innerHTML = opts.map((o, i) =>
+    `<button type="button" class="tag-btn ${selected.includes(o) ? "on" : ""}" data-ti="${i}">${o}</button>`
+  ).join("");
+  document.querySelectorAll(`#${id} button`).forEach(b => b.addEventListener("click", () => {
+    onToggle(opts[Number(b.dataset.ti)]);
+  }));
+}
+function renderTori() {
+  renderTagGroup("tori-traits", TRAIT_OPTS, tTraits, v => {
+    tTraits = tTraits.includes(v) ? tTraits.filter(x => x !== v) : [...tTraits, v];
+    lsSet("ys_t_traits", tTraits); renderTori();
+  });
+  renderTagGroup("tori-cares", CARE_OPTS, tCares, v => {
+    tCares = tCares.includes(v) ? tCares.filter(x => x !== v) : [...tCares, v];
+    lsSet("ys_t_cares", tCares); renderTori();
+  });
+  renderTagGroup("tori-sos", SOS_OPTS, tSos, v => {
+    tSos = tSos.includes(v) ? tSos.filter(x => x !== v) : [...tSos, v];
+    lsSet("ys_t_sos", tSos); renderTori();
+  });
+  renderToriPreview();
+}
+function renderToriPreview() {
+  document.getElementById("tp-name").textContent = tName ? `${tName} のトリセツ` : "わたしのトリセツ";
+  document.getElementById("tp-traits").innerHTML = tTraits.length
+    ? tTraits.map(x => `<span class="tori-pill">${x}</span>`).join("")
+    : `<span class="small-note">（まだ選ばれていません）</span>`;
+  document.getElementById("tp-cares").innerHTML = tCares.length
+    ? tCares.map(x => `<span class="tori-pill care">${x}</span>`).join("")
+    : `<span class="small-note">（まだ選ばれていません）</span>`;
+  document.getElementById("tp-sos").innerHTML = tSos.length
+    ? tSos.map(x => `<span class="tori-pill sos">${x}</span>`).join("")
+    : `<span class="small-note">（まだ選ばれていません）</span>`;
+  document.getElementById("tp-memo").textContent = tMemo;
+  document.getElementById("tp-memo-wrap").style.display = tMemo.trim() ? "block" : "none";
+}
+renderTori();
+
+// Fullscreen overlay
+const ov = document.getElementById("overlay");
+document.getElementById("btn-show-help").addEventListener("click", () => {
+  document.getElementById("ov-label").textContent = "🆘 お願いがあります";
+  document.getElementById("ov-content").textContent = document.getElementById("help-msg").textContent;
+  ov.classList.add("open");
+});
+document.getElementById("btn-show-tori").addEventListener("click", () => {
+  document.getElementById("ov-label").textContent = "📘 " + document.getElementById("tp-name").textContent;
+  const parts = [];
+  if (tTraits.length) parts.push("【特性】" + tTraits.join("・"));
+  if (tCares.length) parts.push("【うれしい配慮】" + tCares.join("／"));
+  if (tSos.length) parts.push("【困った時】" + tSos.join("／"));
+  if (tMemo.trim()) parts.push("【メモ】" + tMemo.trim());
+  document.getElementById("ov-content").textContent = parts.join("\n\n") || "特性ノートを選んでね。";
+  document.getElementById("ov-content").style.whiteSpace = "pre-wrap";
+  ov.classList.add("open");
+});
+document.getElementById("ov-close").addEventListener("click", () => ov.classList.remove("open"));
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
