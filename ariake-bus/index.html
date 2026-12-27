@@ -334,6 +334,63 @@ body {
 .tag.event { background: #2D6A4F; }
 .tag.warn { background: #C84B31; }
 
+/* Official YouTube links */
+.yt-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.yt-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+.yt-card:active { transform: scale(0.985); }
+.yt-card.channel {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+}
+.yt-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #C84B31;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+.yt-icon.channel { background: var(--primary); }
+.yt-body { flex: 1; min-width: 0; }
+.yt-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.yt-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.yt-arrow {
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
 /* Map SVG */
 .map-wrap {
   background: var(--surface-2);
@@ -834,6 +891,37 @@ body {
         <div class="news-meta"><span class="tag">案内</span><span>2026/12/10</span></div>
         全車両で交通系ICカード（SUGOCA / nimoca / はやかけん / Suica）がご利用いただけます。
       </div>
+    </div>
+
+    <div class="panel">
+      <h2>📺 公式YouTubeチャンネル＆動画 <small>YouTube</small></h2>
+      <div class="yt-list">
+        <a class="yt-card channel" href="https://www.youtube.com/@AriakeMinatoBus" target="_blank" rel="noopener noreferrer">
+          <span class="yt-icon channel" aria-hidden="true">▶</span>
+          <span class="yt-body">
+            <span class="yt-title">有明湊バス【架空路線バス】</span>
+            <span class="yt-sub">公式YouTubeチャンネル ・ @AriakeMinatoBus</span>
+          </span>
+          <span class="yt-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="yt-card" href="https://youtu.be/uQXvqk6OZe0" target="_blank" rel="noopener noreferrer">
+          <span class="yt-icon" aria-hidden="true">▶</span>
+          <span class="yt-body">
+            <span class="yt-title">高速リムジンバス「有明ライナー」車内放送＆運賃表示器</span>
+            <span class="yt-sub">公式動画 ①</span>
+          </span>
+          <span class="yt-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="yt-card" href="https://youtu.be/YnUxgNMJvxI" target="_blank" rel="noopener noreferrer">
+          <span class="yt-icon" aria-hidden="true">▶</span>
+          <span class="yt-body">
+            <span class="yt-title">一般路線＆BRT 4系統まとめ 車内放送＆運賃表示器</span>
+            <span class="yt-sub">公式動画 ②</span>
+          </span>
+          <span class="yt-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="small-note">※ 公式YouTubeチャンネルが開きます。</p>
     </div>
   </section>
 
