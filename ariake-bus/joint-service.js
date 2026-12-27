@@ -16,6 +16,19 @@ window.AriakeJointService = {
       "trips": [
         {
           "times": [
+            "06:00",
+            "06:17",
+            "06:31",
+            "06:49",
+            "06:58",
+            "07:05"
+          ],
+          "operator": "ペン鉄バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
             "07:00",
             "07:17",
             "07:31",
@@ -81,6 +94,45 @@ window.AriakeJointService = {
         },
         {
           "times": [
+            "17:00",
+            "17:17",
+            "17:31",
+            "17:49",
+            "17:58",
+            "18:05"
+          ],
+          "operator": "有明湊バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
+            "19:00",
+            "19:17",
+            "19:31",
+            "19:49",
+            "19:58",
+            "20:05"
+          ],
+          "operator": "ペン鉄バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
+            "20:30",
+            "20:47",
+            "21:01",
+            "21:19",
+            "21:28",
+            "21:35"
+          ],
+          "operator": "ペン鉄バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
             "21:45",
             "22:02",
             "22:16",
@@ -106,6 +158,19 @@ window.AriakeJointService = {
       "trips": [
         {
           "times": [
+            "06:30",
+            "06:37",
+            "06:46",
+            "07:04",
+            "07:18",
+            "07:35"
+          ],
+          "operator": "有明湊バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
             "07:30",
             "07:37",
             "07:46",
@@ -113,7 +178,7 @@ window.AriakeJointService = {
             "08:18",
             "08:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "ペン鉄バス",
           "last": false,
           "finalAriake": false
         },
@@ -126,7 +191,7 @@ window.AriakeJointService = {
             "10:18",
             "10:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス",
           "last": false,
           "finalAriake": false
         },
@@ -139,7 +204,7 @@ window.AriakeJointService = {
             "12:18",
             "12:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "ペン鉄バス",
           "last": false,
           "finalAriake": false
         },
@@ -152,7 +217,7 @@ window.AriakeJointService = {
             "14:18",
             "14:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス",
           "last": false,
           "finalAriake": false
         },
@@ -165,7 +230,7 @@ window.AriakeJointService = {
             "16:18",
             "16:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "ペン鉄バス",
           "last": false,
           "finalAriake": false
         },
@@ -178,7 +243,46 @@ window.AriakeJointService = {
             "18:18",
             "18:35"
           ],
+          "operator": "有明湊バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
+            "19:30",
+            "19:37",
+            "19:46",
+            "20:04",
+            "20:18",
+            "20:35"
+          ],
           "operator": "ペン鉄バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
+            "20:30",
+            "20:37",
+            "20:46",
+            "21:04",
+            "21:18",
+            "21:35"
+          ],
+          "operator": "有明湊バス",
+          "last": false,
+          "finalAriake": false
+        },
+        {
+          "times": [
+            "21:45",
+            "21:52",
+            "22:01",
+            "22:19",
+            "22:33",
+            "22:50"
+          ],
+          "operator": "有明湊バス",
           "last": true,
           "finalAriake": false
         }
