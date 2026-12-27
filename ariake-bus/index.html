@@ -1503,6 +1503,13 @@ body {
   color: var(--muted);
   margin: 8px 0 0;
 }
+.company-lead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.company-lead strong { font-weight: 800; }
 .footer-copy {
   text-align: center;
   font-size: 11px;
@@ -1527,7 +1534,7 @@ body {
       <div class="brand-mark" aria-hidden="true">湊</div>
       <div class="brand-text">
         <h1>有明湊バス</h1>
-        <p>ARIAKE MINATO BUS · 地域とともに走る</p>
+        <p>ARIAKE MINATO BUS · ペン鉄バスグループの子会社 · 地域とともに走る</p>
       </div>
     </div>
     <div class="clock-chip" id="clock">--:--</div>
@@ -1561,6 +1568,11 @@ body {
       <div id="led-list"></div>
     </div>
 
+    <div class="panel" id="company-profile">
+      <h2>会社概要 <small>架空の路線バス会社</small></h2>
+      <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 2027年1月1日運行開始</p>
+    </div>
+
     <div class="panel">
       <h2>車内メニュー <small>タップして起動</small></h2>
       <div class="quick-menu">
@@ -1588,18 +1600,18 @@ body {
       <div class="joint-card" id="joint-highway-card">
         <button type="button" class="joint-main" id="joint-open-tt">
           <span class="joint-top">
-            <span class="joint-chip">共同運行</span>
+            <span class="joint-chip">グループ内共同運行</span>
             <span class="joint-no">⑥</span>
             <span class="joint-name">高速バス「ぺんぎん・有明号」</span>
           </span>
           <span class="joint-route">Pタウン２１ ⇔ 有明湊バスターミナル</span>
-          <span class="joint-meta">ペン鉄バス × 有明湊バス ／ 2027年1月1日運行開始 ／ 片道65分・1日6往復 ／ 有明湊の最終到着 22:50</span>
+          <span class="joint-meta">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ 2027年1月1日運行開始 ／ 片道65分・1日6往復 ／ 有明湊の最終到着 22:50</span>
         </button>
         <div class="joint-actions">
           <button type="button" class="joint-btn primary" id="joint-open-lcd-btn">🖥️ 運賃表示器で見る（⑥）</button>
           <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
-        <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円。架空のシミュレーションです。</p>
+        <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円。ペン鉄バスグループ内の共同運行（有明湊バスはペン鉄バスの子会社）です。架空のシミュレーションです。</p>
         <div class="pt-swatches" aria-label="ペン鉄カラー">
                     <span class="pt-swatches-label">ペン鉄カラー</span>
           <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
@@ -1640,12 +1652,16 @@ body {
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
       <div class="news-item">
+        <div class="news-meta"><span class="tag event">会社</span><span>2026/12/28</span></div>
+        <strong>有明湊バスはペン鉄バスグループの子会社です。</strong>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ）。
+      </div>
+      <div class="news-item">
         <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
         <strong>全路線、始発は6時台〜最終便は22時台。23:00に全車庫到着（営業終了・退勤）となります。</strong>
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">共同運行</span><span>2026/12/27</span></div>
-        <strong>ペン鉄バス × 有明湊バス</strong> 共同運行の連絡高速バス <strong>「ぺんぎん・有明号」</strong> は <strong>2027年1月1日</strong>から、Pタウン２１ 〜 有明湊バスターミナル間で運行します（架空の共同運行）。
+        <strong>ペン鉄バスグループ内の共同運行</strong>（親会社：ペン鉄バス × 子会社：有明湊バス）による連絡高速バス <strong>「ぺんぎん・有明号」</strong> は <strong>2027年1月1日</strong>から、Pタウン２１ 〜 有明湊バスターミナル間で運行します（架空のグループ内共同運行）。
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
@@ -1704,9 +1720,8 @@ body {
   <!-- MAP -->
   <section class="view" id="view-map">
     <div class="panel">
-      <h2>🗺️ 統合エリアマップ <small>ペン鉄バス × 有明湊バス</small></h2>
-      <p class="map-operator">グループ案内：ペン鉄バスと有明湊バスは、いずれも有明湊バスグループの一員です。有明湊バスはペン鉄バスの子会社です（シミュレーター内の設定）。</p>
-      <p class="map-operator">運営：<strong>九州の乗り物LOVERS（架空バスグループ）</strong>｜ペン鉄バス・有明湊バス</p>
+      <h2>🗺️ 統合エリアマップ <small>ペン鉄バスグループ（有明湊バスは子会社）</small></h2>
+      <p class="map-operator">運営：<strong>九州の乗り物LOVERS（架空バスグループ）</strong>｜ペン鉄バスグループ（有明湊バスは子会社）</p>
       <div class="map-chips" role="group" aria-label="表示エリアの切り替え">
         <button type="button" class="map-chip active" data-map-area="all" aria-pressed="true">統合全体</button>
         <button type="button" class="map-chip" data-map-area="pen" aria-pressed="false">ペン鉄バスエリア</button>
@@ -1734,7 +1749,7 @@ body {
           <!-- header plate -->
           <rect x="26" y="24" width="252" height="54" rx="12" fill="#d42c39"/>
           <text x="42" y="49" font-size="20" font-weight="800" fill="#FFFFFF">ペン鉄バスエリア</text>
-          <text x="42" y="67" font-size="11.5" font-weight="600" fill="#FFE1E3">ぺんぎん鉄道グループ｜ペン鉄バス</text>
+          <text x="42" y="67" font-size="11.5" font-weight="600" fill="#FFE1E3">ペン鉄バスグループ｜ペン鉄バス（親会社）</text>
 
           <!-- ===== 有明湊エリア（東） ===== -->
           <rect x="760" y="10" width="390" height="720" rx="22" class="ariake-area"/>
@@ -1744,7 +1759,7 @@ body {
           <text x="1010" y="716" text-anchor="middle" font-size="14" font-weight="700" class="map-sea-label">有明海（架空）</text>
           <rect x="774" y="24" width="200" height="50" rx="12" fill="#0B4F6C"/>
           <text x="788" y="47" font-size="19" font-weight="800" fill="#FFFFFF">有明湊エリア</text>
-          <text x="788" y="65" font-size="11" font-weight="600" fill="#CFE8F2">有明湊バス 4路線＋共同高速</text>
+          <text x="788" y="65" font-size="10" font-weight="600" fill="#CFE8F2">ペン鉄バスグループ子会社｜有明湊バス</text>
 
           <!-- ===== 中央：共同高速「ぺんぎん・有明号」バナー ===== -->
           <g aria-hidden="true">
@@ -2014,7 +2029,7 @@ body {
           <span class="lg-text"><strong>ペン鉄 県外高速・夜行高速</strong>県外高速 18・19・29番／夜行高速 28・36・79・96番</span>
         </li>
       </ul>
-      <p class="map-note">※実在の運行ではなく、架空のバスプロジェクトです。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バス・有明湊バス</p>
+      <p class="map-note">※実在の運行ではなく、架空のバスプロジェクトです。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バスグループ（有明湊バスは子会社）</p>
 
       <div class="stop-detail" id="stop-detail">
         <div class="stop-detail-head">
@@ -2127,7 +2142,7 @@ body {
 
     <div class="pt-panel" id="joint-pa-panel">
       <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス接続案内</h2>
-      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">共同運行：ペン鉄バス × 有明湊バス ／ 停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル</p>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ 停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル</p>
       <div class="pt-swatches" aria-label="ペン鉄カラー">
                 <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
         <span class="pt-swatch"><i style="background:#d42c39"></i>赤</span>
@@ -2491,7 +2506,7 @@ body {
     </div>
     <div class="pt-panel" id="joint-fleet-panel">
       <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス担当車両・接続案内</h2>
-      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バス × 有明湊バス 共同運行 ／ Pタウン２１ ⇔ 有明湊バスターミナル ／ 2027年1月1日運行開始・片道65分・1日6往復</p>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ Pタウン２１ ⇔ 有明湊バスターミナル ／ 2027年1月1日運行開始・片道65分・1日6往復</p>
       <div class="pt-swatches" aria-label="ペン鉄カラー">
                 <span class="pt-swatches-label">ペン鉄カラー</span>
         <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
@@ -2522,7 +2537,7 @@ body {
         <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/sounds.html" target="_blank" rel="noopener noreferrer">県営・長崎バス走行音 ↗</a>
       </div>
     </div>
-    <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」のデモサイトです。</p>
+    <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」（ペン鉄バスグループの子会社／運営：九州の乗り物LOVERS）のデモサイトです。</p>
   </section>
 
 </main>
