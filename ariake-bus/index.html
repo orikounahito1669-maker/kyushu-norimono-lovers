@@ -407,6 +407,168 @@ body {
   color: #CDE4F0;
 }
 
+/* PA direction filter */
+.pa-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pa-filter button {
+  flex: 1 1 0;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pa-filter button.active {
+  background: #0B4F6C;
+  border-color: #0B4F6C;
+  color: #FFFFFF;
+}
+.pa-list button.dir-out { border-left: 4px solid #0B4F6C; }
+.pa-list button.dir-return { border-left: 4px solid #E9B44C; }
+
+/* Joint highway (PenTetsu x AriakeMinato) shared info */
+.pt-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pt-swatches-label {
+  font-size: 11px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.pt-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 4px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.pt-swatch i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.joint-more {
+  margin-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+  padding-top: 8px;
+}
+.joint-more summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFE8A3;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.joint-more-body { margin-top: 6px; }
+.joint-h {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #FFD166;
+}
+.joint-ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #EAF5FB;
+}
+.joint-ul li { margin: 2px 0; }
+.joint-ul a { color: #BDEBFF; text-decoration: underline; }
+.joint-linkgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.joint-linkgrid a {
+  flex: 1 1 150px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #8FB2DE;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+.joint-linkgrid a:active { transform: scale(0.985); }
+.pt-panel {
+  background: var(--surface);
+  border: 2px solid #0B4F6C;
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.pt-panel h2 { margin: 0 0 6px; font-size: 16px; }
+.pt-panel .pt-swatch {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--line);
+}
+.pt-panel .pt-h {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #0B4F6C;
+}
+.pt-ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.pt-ul a { color: #0B4F6C; font-weight: 700; }
+.pt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.pt-links a {
+  flex: 1 1 140px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #0B4F6C;
+  background: var(--surface-2);
+  color: #0B4F6C;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+
 /* News list */
 .news-item {
   padding: 10px 0;
@@ -1279,7 +1441,7 @@ body {
           <span class="q-ico" aria-hidden="true">📢</span>
           <span>
             <span class="q-title">車内放送</span>
-            <span class="q-sub">全6系統（共同高速含む）</span>
+            <span class="q-sub">全6系統・往路／復路対応</span>
           </span>
         </button>
         <button type="button" class="quick-btn lcd-q" data-goto="lcd">
@@ -1308,9 +1470,43 @@ body {
         </button>
         <div class="joint-actions">
           <button type="button" class="joint-btn primary" id="joint-open-lcd-btn">🖥️ 運賃表示器で見る（⑥）</button>
-          <a class="joint-btn" href="../bus-simulator/?v=joint-service#ariake-joint">ペン鉄バス側の共同運行案内</a>
+          <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=joint-service#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
         <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円。架空のシミュレーションです。</p>
+        <div class="pt-swatches" aria-label="ペン鉄カラー">
+                    <span class="pt-swatches-label">ペン鉄カラー</span>
+          <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
+          <span class="pt-swatch"><i style="background:#d42c39"></i>赤</span>
+          <span class="pt-swatch"><i style="background:#80c694"></i>緑</span>
+          <span class="pt-swatch"><i style="background:#7fcce9"></i>水色</span>
+        </div>
+        <details class="joint-more">
+          <summary>🚌 ペン鉄バス担当車両・Pタウン２１乗換案内・公式リンク</summary>
+          <div class="joint-more-body">
+            <p class="joint-h">担当車両</p>
+            <ul class="joint-ul">
+              <li><strong>有明湊バス担当便</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+              <li><strong>ペン鉄バス担当便</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
+            </ul>
+            <p class="joint-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
+            <ul class="joint-ul">
+              <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">23番</a>：特急・諫早方面（諫早インター・諫早駅前）</li>
+              <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">24番</a>：快速・大村方面（大村駅南・古町ターミナル）</li>
+              <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">14番</a> / <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">22番</a>：空港リムジン（出島道路経由 / バイパス経由）</li>
+              <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">21番</a>：長崎〜佐世保 ／ <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">25番</a>：長崎〜小浜・雲仙特急</li>
+              <li>県外高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">18番 出島号（北九州）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">19番 りんどう号（熊本）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">29番 サンライト号（大分）</a></li>
+              <li>夜行高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">28番（群馬・東京）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">36番 あじさい号（名古屋）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">79番 グリーンライナー（岐阜・高山）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">96番 つばき号（呉・広島）</a></li>
+            </ul>
+            <div class="joint-linkgrid">
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/" target="_blank" rel="noopener noreferrer">ペン鉄バス シミュレーター ↗</a>
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">都市間・特急（23番・24番 Pタウン２１発着） ↗</a>
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">県外高速（18・19・29番） ↗</a>
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">夜行高速（28・36・79・96番） ↗</a>
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/nagasaki-depot/?v=20261222-fleet" target="_blank" rel="noopener noreferrer">長崎営業所（車両切替・路線一覧） ↗</a>
+              <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/sounds.html" target="_blank" rel="noopener noreferrer">県営・長崎バス走行音 ↗</a>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -1492,7 +1688,7 @@ body {
           <button type="button" class="joint-btn" data-joint-pa="joint">有明湊担当の始発放送</button>
           <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">ペン鉄担当の始発放送</button>
           <button type="button" class="joint-btn" data-joint-pa="joint-final">終バスの終点放送</button>
-          <a class="joint-btn" href="../bus-simulator/?v=joint-service#ariake-joint">ペン鉄バス側の共同運行案内</a>
+          <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=joint-service#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
       </section>
       <div class="tt-note" id="tt-note">※ 赤字の「特」は特急便（主要停留所のみ停車）。時刻をタップすると使用車両・行先が出ます。</div>
@@ -1523,11 +1719,16 @@ body {
   <!-- PA (車内放送) -->
   <section class="view" id="view-pa">
     <div class="pa-box">
-      <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全6系統・共同高速含む）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>①〜⑪は音読さんリアルMP3音声内蔵（高速バス＝ななみ(案内)、一般路線・BRT＝音声アシスタント）／⑫はペン鉄担当便のVOICEVOX用台本、⑫・⑬は端末音声</strong>で再生します（読み修正用テキストつき）。</p>
+      <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全6系統・往路／復路）</h2>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・復路①r〜⑪rは音読さんリアルMP3音声内蔵（高速バス＝ななみ(案内)、一般路線・BRT＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全25トラック：MP3 22本＋台本 3本・読み修正用テキストつき）。</p>
       <div class="pa-lcd">
-        <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー</span><span id="pa-state">待機中</span></div>
-        <div class="pa-lcd-title" id="pa-title">① 有明湊駅 発車案内</div>
+        <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー（往路）</span><span id="pa-state">待機中</span></div>
+        <div class="pa-lcd-title" id="pa-title">① 往路 有明湊駅 発車案内（有明ライナー）</div>
+      </div>
+      <div class="pa-filter" id="pa-filter" role="group" aria-label="往路・復路の絞り込み">
+        <button type="button" data-padir="all" class="active">すべて</button>
+        <button type="button" data-padir="out">往路</button>
+        <button type="button" data-padir="return">復路</button>
       </div>
       <div class="pa-list" id="pa-list"></div>
       <div class="pa-script" id="pa-script"></div>
@@ -1535,7 +1736,40 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（高速バス＝ななみ(案内) / 一般路線・BRT＝音声アシスタント） / ⑫・⑬の再生は端末音声です。⑫の台本はVOICEVOXに差し替えできます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん（高速バス＝ななみ(案内) / 一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+    </div>
+
+    <div class="pt-panel" id="joint-pa-panel">
+      <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス接続案内</h2>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">共同運行：ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス ／ 停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル</p>
+      <div class="pt-swatches" aria-label="ペン鉄カラー">
+                <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
+        <span class="pt-swatch"><i style="background:#d42c39"></i>赤</span>
+        <span class="pt-swatch"><i style="background:#80c694"></i>緑</span>
+        <span class="pt-swatch"><i style="background:#7fcce9"></i>水色</span>
+      </div>
+      <p class="pt-h">担当車両</p>
+      <ul class="pt-ul">
+        <li><strong>有明湊バス担当便（⑪・⑪r）</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+        <li><strong>ペン鉄バス担当便（⑫・⑫r・台本）</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
+      </ul>
+      <p class="pt-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
+      <ul class="pt-ul">
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">23番</a>：特急・諫早方面（諫早インター・諫早駅前）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">24番</a>：快速・大村方面（大村駅南・古町ターミナル）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">14番</a> / <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">22番</a>：空港リムジン（出島道路経由 / バイパス経由）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">21番</a>：長崎〜佐世保 ／ <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">25番</a>：長崎〜小浜・雲仙特急</li>
+        <li>県外高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">18番 出島号（北九州）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">19番 りんどう号（熊本）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">29番 サンライト号（大分）</a></li>
+        <li>夜行高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">28番（群馬・東京）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">36番 あじさい号（名古屋）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">79番 グリーンライナー（岐阜・高山）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">96番 つばき号（呉・広島）</a></li>
+      </ul>
+      <div class="pt-links">
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/" target="_blank" rel="noopener noreferrer">ペン鉄バス シミュレーター ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">都市間・特急（23番・24番 Pタウン２１発着） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">県外高速（18・19・29番） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">夜行高速（28・36・79・96番） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/nagasaki-depot/?v=20261222-fleet" target="_blank" rel="noopener noreferrer">長崎営業所（車両切替・路線一覧） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/sounds.html" target="_blank" rel="noopener noreferrer">県営・長崎バス走行音 ↗</a>
+      </div>
     </div>
 
     <div class="panel">
@@ -1611,7 +1845,7 @@ body {
           <span class="q-ico" aria-hidden="true">📢</span>
           <span>
             <span class="q-title">車内放送を開く</span>
-            <span class="q-sub">①〜⑪ MP3／⑫・⑬ 端末音声</span>
+            <span class="q-sub">往路・復路MP3＋ペン鉄便台本</span>
           </span>
         </button>
         <button type="button" class="quick-btn lcd-q" data-goto="lcd">
@@ -1867,6 +2101,39 @@ body {
         </svg>
         <h3>901号車（高速・貸切ハイデッカー）</h3>
         <p>シルバーホワイト×V字のネイビー＆湊レッド帯。福岡・長崎方面の都市間高速・貸切用。</p>
+      </div>
+    </div>
+    <div class="pt-panel" id="joint-fleet-panel">
+      <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス担当車両・接続案内</h2>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス 共同運行 ／ Pタウン２１ ⇔ 有明湊バスターミナル ／ 2027年1月1日運行開始・片道65分・1日6往復</p>
+      <div class="pt-swatches" aria-label="ペン鉄カラー">
+                <span class="pt-swatches-label">ペン鉄カラー</span>
+        <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
+        <span class="pt-swatch"><i style="background:#d42c39"></i>赤</span>
+        <span class="pt-swatch"><i style="background:#80c694"></i>緑</span>
+        <span class="pt-swatch"><i style="background:#7fcce9"></i>水色</span>
+      </div>
+      <p class="pt-h">担当車両</p>
+      <ul class="pt-ul">
+        <li><strong>有明湊バス担当便</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+        <li><strong>ペン鉄バス担当便</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
+      </ul>
+      <p class="pt-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
+      <ul class="pt-ul">
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">23番</a>：特急・諫早方面（諫早インター・諫早駅前）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">24番</a>：快速・大村方面（大村駅南・古町ターミナル）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">14番</a> / <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">22番</a>：空港リムジン（出島道路経由 / バイパス経由）</li>
+        <li><a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">21番</a>：長崎〜佐世保 ／ <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">25番</a>：長崎〜小浜・雲仙特急</li>
+        <li>県外高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">18番 出島号（北九州）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">19番 りんどう号（熊本）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">29番 サンライト号（大分）</a></li>
+        <li>夜行高速：<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">28番（群馬・東京）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">36番 あじさい号（名古屋）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">79番 グリーンライナー（岐阜・高山）</a>／<a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">96番 つばき号（呉・広島）</a></li>
+      </ul>
+      <div class="pt-links">
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/" target="_blank" rel="noopener noreferrer">ペン鉄バス シミュレーター ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html" target="_blank" rel="noopener noreferrer">都市間・特急（23番・24番 Pタウン２１発着） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/intercity.html?mode=highway" target="_blank" rel="noopener noreferrer">県外高速（18・19・29番） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/night.html" target="_blank" rel="noopener noreferrer">夜行高速（28・36・79・96番） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/nagasaki-depot/?v=20261222-fleet" target="_blank" rel="noopener noreferrer">長崎営業所（車両切替・路線一覧） ↗</a>
+        <a href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/sounds.html" target="_blank" rel="noopener noreferrer">県営・長崎バス走行音 ↗</a>
       </div>
     </div>
     <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」のデモサイトです。</p>
@@ -2257,114 +2524,260 @@ document.getElementById("home-terminal").addEventListener("change", e => {
 const PA_TRACKS = [
   {
     id: "dep",
-    label: "① 有明湊駅 発車",
-    title: "① 有明湊駅 発車案内",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "① 往路 有明湊駅 発車 🔊",
+    title: "① 往路 有明湊駅 発車案内（有明ライナー）",
     audio: "audio/01-dep.mp3",
     text: "動きますのでご注意ください。ご乗車ありがとうございます。このバスは、みなと大橋経由、有明湊空港行き、高速リムジンバス「有明ライナー」です。お客様にお願いいたします。走行中は安全のため、座席のベルトをお締めください。座席にお荷物を置かれますと、他のお客様のご迷惑となりますのでご遠慮ください。"
   },
   {
     id: "manner",
-    label: "② 車内マナー・安全",
-    title: "② 走行中のお願い",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "② 往路 車内マナー・安全 🔊",
+    title: "② 往路 走行中のお願い",
     audio: "audio/02-manner.mp3",
     text: "本日も有明湊バスをご利用いただきまして、誠にありがとうございます。安全運転には十分心がけておりますが、事故防止のため、やむを得ず急ブレーキを使用することがありますので、お手回り品、お足元には十分ご注意ください。また、車内では携帯電話はマナーモードに設定の上、通話はご遠慮ください。このバスは全席禁煙です。車内でのおタバコはご遠慮ください。"
   },
   {
     id: "pay",
-    label: "③ IC・タッチ決済",
-    title: "③ キャッシュレスお支払い案内",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "③ 往路 IC・タッチ決済 🔊",
+    title: "③ 往路 キャッシュレスお支払い案内",
     audio: "audio/03-pay.mp3",
     text: "有明湊バスでは、SUGOCA、nimoca、はやかけん、Suicaなどの交通系ICカード、およびクレジットカードなどによるタッチ決済が運賃のお支払いにご利用いただけます。また、交通系ICカードはバス車内でもチャージができます。有明湊バスは便利でお得なキャッシュレスでご利用ください。それでは到着までごゆっくりおくつろぎください。"
   },
   {
     id: "next1",
-    label: "④ 次は 干潟橋",
-    title: "④ 次停案内：干潟橋 → みなと大橋",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "④ 往路 次は 干潟橋 🔊",
+    title: "④ 往路 次停案内：干潟橋 → みなと大橋",
     audio: "audio/04-next1.mp3",
     text: "次は干潟橋、干潟橋です。お降りのお客様はお知らせください。干潟橋の次はみなと大橋です。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。"
   },
   {
     id: "next2",
-    label: "⑤ 次は みなと大橋",
-    title: "⑤ 次停案内：みなと大橋 → 空港",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "⑤ 往路 次は みなと大橋 🔊",
+    title: "⑤ 往路 次停案内：みなと大橋 → 空港",
     audio: "audio/05-next2.mp3",
     text: "本日も有明湊バスをご利用いただきありがとうございました。次はみなと大橋、みなと大橋です。海産物市場・フェリーターミナル方面へお越しの方は、次でお降りください。みなと大橋の次は終点、有明湊空港です。"
   },
   {
     id: "arr",
-    route: "系統：④ 有明ライナー",
-    label: "⑥ まもなく終点 空港",
-    title: "⑥ 終点到着前：有明湊空港",
+    dir: "out",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    label: "⑥ 往路 まもなく終点 空港 🔊",
+    title: "⑥ 往路 終点到着前：有明湊空港",
     audio: "audio/06-arr.mp3",
     text: "本日も有明湊バスをご利用いただき、ありがとうございました。まもなく終点、有明湊空港に到着いたします。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。またのご利用をお待ちしております。"
   },
   {
     id: "city",
-    route: "系統：① 市街地循環（長崎/西肥風）",
-    label: "⑦ 市街地循環 🔊",
-    title: "⑦ みなと循環線（市街地・長崎バス/西肥バス風）",
+    dir: "out",
+    route: "系統：① 市街地循環（往路）",
+    label: "⑦ 往路 市街地循環 🔊",
+    title: "⑦ 往路 みなと循環線（市街地・長崎バス/西肥バス風）",
     audio: "audio/07-city.mp3",
     text: "お待たせいたしました。ご乗車ありがとうございます。このバスは、1番系統、市役所前、中央橋経由、みなと循環線です。次は市役所前、市役所前です。おおりのかたは降車ボタンでお知らせください。走行中は危険ですので、お立ち歩きにならないようお願いいたします。"
   },
   {
     id: "onsen",
-    route: "系統：② 温泉ローカル（JR九州/島鉄風）",
-    label: "⑧ 温泉ローカル 🔊",
-    title: "⑧ 汐湯温泉線（山道ローカル・JR九州/島鉄バス風）",
+    dir: "out",
+    route: "系統：② 温泉ローカル（往路）",
+    label: "⑧ 往路 温泉ローカル 🔊",
+    title: "⑧ 往路 汐湯温泉線（山道ローカル・JR九州/島鉄バス風）",
     audio: "audio/08-onsen.mp3",
     text: "今日も有明湊バスをご利用いただきありがとうございます。このバスは、峠の茶屋経由、汐湯温泉行きです。おおりのかたはボタンでお知らせください。整理券をお取りのうえ、運賃は前の運賃表示器でお確かめください。"
   },
   {
     id: "island",
-    route: "系統：③ 海沿い島めぐり（さいかい/伊王島風）",
-    label: "⑨ 海沿い島めぐり 🔊",
-    title: "⑨ 夕凪島灯台線（海沿い・大橋ルート）",
+    dir: "out",
+    route: "系統：③ 海沿い島めぐり（往路）",
+    label: "⑨ 往路 海沿い島めぐり 🔊",
+    title: "⑨ 往路 夕凪島灯台線（海沿い・大橋ルート）",
     audio: "audio/09-island.mp3",
     text: "ご乗車ありがとうございます。このバスは、有明大橋経由、夕凪島灯台行きです。大橋を渡りますと、次は漁港入口、漁港入口です。海辺を走りますので、おおりの際はお足元にご注意ください。"
   },
   {
     id: "brt",
-    route: "系統：⑤ 都市高速BRT（西鉄BRT風）",
-    label: "⑩ 都市高速BRT 🔊",
-    title: "⑩ みなとBRT急行（都市高速・ポートライン）",
+    dir: "out",
+    route: "系統：⑤ 都市高速BRT（往路）",
+    label: "⑩ 往路 都市高速BRT 🔊",
+    title: "⑩ 往路 みなとBRT急行（都市高速・ポートライン）",
     audio: "audio/10-brt.mp3",
     text: "ご乗車ありがとうございます。このバスは、都市高速経由、有明ポートターミナル行き、BRT急行です。次はベイサイド中央、ベイサイド中央です。途中、おおりの際は前扉からおおりいただき、交通系ICカードまたはタッチ決済でお支払いください。"
   },
   {
     id: "joint",
-    route: "系統：⑥ 共同高速（有明湊バス担当便・音読さん）",
-    label: "⑪ 共同高速 有明湊便 🔊",
-    title: "⑪ 共同高速「ぺんぎん・有明号」（有明湊バス担当便）",
+    dir: "out",
+    route: "系統：⑥ 共同高速（有明湊バス担当便・往路・音読さん）",
+    label: "⑪ 往路 共同高速 有明湊便 🔊",
+    title: "⑪ 往路 共同高速「ぺんぎん・有明号」有明湊バス担当便（Pタウン21 → 有明湊バスターミナル）",
     audio: "audio/11-joint-ariake.mp3",
     text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、有明湊バスターミナル行き、有明湊バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-pentetsu",
-    route: "系統：⑥ 共同高速（ペン鉄バス担当便・VOICEVOX用）",
-    label: "⑫ 共同高速 ペン鉄便（台本）",
-    title: "⑫ 共同高速「ぺんぎん・有明号」（ペン鉄バス担当便・VOICEVOX用）",
+    dir: "out",
+    route: "系統：⑥ 共同高速（ペン鉄バス担当便・往路・VOICEVOX用）",
+    label: "⑫ 往路 共同高速 ペン鉄便（台本）",
+    title: "⑫ 往路 共同高速「ぺんぎん・有明号」ペン鉄バス担当便（有明湊バスターミナル → Pタウン21・VOICEVOX用）",
     audio: null,
     text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
   },
   {
     id: "joint-final",
+    dir: "out",
     route: "系統：⑥ 共同高速（終点案内・端末音声）",
-    label: "⑬ 共同高速 終バスの終点案内",
-    title: "⑬ 有明湊バスターミナル 22:50着",
+    label: "⑬ 往路 共同高速 終バスの終点案内（台本）",
+    title: "⑬ 有明湊バスターミナル 22:50着（終バス終点案内・端末音声）",
     audio: null,
     text: "まもなく終点、ありあけみなとバスターミナルです。ターミナルの営業は、23時で終了いたします。おおりの際は、バスが完全にとまってからお立ちください。お忘れ物のないようご注意ください。本日も、ぺんぎん・有明号をご利用いただき、ありがとうございました。"
+  },
+  {
+    id: "dep-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "①r 復路 有明湊空港 発車 🔊",
+    title: "①r 復路 有明湊空港 発車案内（有明ライナー）",
+    audio: "audio/01r-liner-dep.mp3",
+    text: "動きますのでご注意ください。ご乗車ありがとうございます。このバスは、みなと大橋、干潟橋経由、有明湊駅行き、高速リムジンバス「有明ライナー」です。お客様にお願いいたします。走行中は安全のため、座席のベルトをお締めください。座席にお荷物を置かれますと、他のお客様のご迷惑となりますのでご遠慮ください。"
+  },
+  {
+    id: "manner-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "②r 復路 車内マナー・安全 🔊",
+    title: "②r 復路 走行中のお願い",
+    audio: "audio/02r-liner-manner.mp3",
+    text: "本日も有明湊バスをご利用いただきまして、誠にありがとうございます。安全運転には十分心がけておりますが、事故防止のため、やむを得ず急ブレーキを使用することがありますので、お手回り品、お足元には十分ご注意ください。また、車内では携帯電話はマナーモードに設定の上、通話はご遠慮ください。このバスは全席禁煙です。車内でのおタバコはご遠慮ください。"
+  },
+  {
+    id: "pay-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "③r 復路 IC・タッチ決済 🔊",
+    title: "③r 復路 キャッシュレスお支払い案内",
+    audio: "audio/03r-liner-pay.mp3",
+    text: "有明湊バスでは、SUGOCA、nimoca、はやかけん、Suicaなどの交通系ICカード、およびクレジットカードなどによるタッチ決済が運賃のお支払いにご利用いただけます。また、交通系ICカードはバス車内でもチャージができます。有明湊バスは便利でお得なキャッシュレスでご利用ください。それでは到着までごゆっくりおくつろぎください。"
+  },
+  {
+    id: "next1-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "④r 復路 次は みなと大橋 🔊",
+    title: "④r 復路 次停案内：みなと大橋 → 干潟橋",
+    audio: "audio/04r-liner-next1.mp3",
+    text: "次はみなと大橋、みなと大橋です。お降りのお客様はお知らせください。みなと大橋の次は干潟橋です。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。"
+  },
+  {
+    id: "next2-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "⑤r 復路 次は 干潟橋 🔊",
+    title: "⑤r 復路 次停案内：干潟橋 → 有明湊駅",
+    audio: "audio/05r-liner-next2.mp3",
+    text: "本日も有明湊バスをご利用いただきありがとうございました。次は干潟橋、干潟橋です。干潟橋の次は終点、有明湊駅です。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。"
+  },
+  {
+    id: "arr-r",
+    dir: "return",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    label: "⑥r 復路 まもなく終点 有明湊駅 🔊",
+    title: "⑥r 復路 終点到着前：有明湊駅",
+    audio: "audio/06r-liner-arr.mp3",
+    text: "本日も有明湊バスをご利用いただき、ありがとうございました。まもなく終点、有明湊駅に到着いたします。お降りの際はお忘れ物のないようにお確かめください。なお、ドアが開いてから席をお立ちください。またのご利用をお待ちしております。"
+  },
+  {
+    id: "city-r",
+    dir: "return",
+    route: "系統：① 市街地循環（復路・外回り）",
+    label: "⑦r 復路 市街地循環（外回り）🔊",
+    title: "⑦r 復路 みなと循環線・外回り（市街地・長崎バス/西肥バス風）",
+    audio: "audio/07r-city.mp3",
+    text: "お待たせいたしました。ご乗車ありがとうございます。このバスは、1番系統、みかん園入口、旧港ターミナル経由、みなと循環線、外回りです。次はみかん園入口、みかん園入口です。おおりのかたは降車ボタンでお知らせください。走行中は危険ですので、お立ち歩きにならないようお願いいたします。"
+  },
+  {
+    id: "onsen-r",
+    dir: "return",
+    route: "系統：② 温泉ローカル（復路）",
+    label: "⑧r 復路 温泉ローカル 🔊",
+    title: "⑧r 復路 汐湯温泉線（汐湯温泉 → 有明湊駅・JR九州/島鉄バス風）",
+    audio: "audio/08r-onsen.mp3",
+    text: "今日も有明湊バスをご利用いただきありがとうございます。このバスは、峠の茶屋経由、有明湊駅行きです。次は湯の峰中腹、湯の峰中腹です。おおりのかたはボタンでお知らせください。整理券をお取りのうえ、運賃は前の運賃表示器でお確かめください。"
+  },
+  {
+    id: "island-r",
+    dir: "return",
+    route: "系統：③ 海沿い島めぐり（復路）",
+    label: "⑨r 復路 海沿い島めぐり 🔊",
+    title: "⑨r 復路 夕凪島灯台線（夕凪島灯台 → 有明湊駅・海沿い大橋ルート）",
+    audio: "audio/09r-island.mp3",
+    text: "ご乗車ありがとうございます。このバスは、有明大橋経由、有明湊駅行きです。次は漁港入口、漁港入口です。海辺を走りますので、おおりの際はお足元にご注意ください。この先、有明大橋を渡りますと、終点、有明湊駅です。"
+  },
+  {
+    id: "brt-r",
+    dir: "return",
+    route: "系統：⑤ 都市高速BRT（復路）",
+    label: "⑩r 復路 都市高速BRT 🔊",
+    title: "⑩r 復路 みなとBRT急行（有明ポートターミナル → 有明湊駅・都市高速）",
+    audio: "audio/10r-brt.mp3",
+    text: "ご乗車ありがとうございます。このバスは、都市高速経由、有明湊駅行き、BRT急行です。次は海浜アリーナ、海浜アリーナです。おおりの際は前扉からおおりいただき、交通系ICカードまたはタッチ決済でお支払いください。"
+  },
+  {
+    id: "joint-r",
+    dir: "return",
+    route: "系統：⑥ 共同高速（有明湊バス担当便・復路・音読さん）",
+    label: "⑪r 復路 共同高速 有明湊便 🔊",
+    title: "⑪r 復路 共同高速「ぺんぎん・有明号」有明湊バス担当便（有明湊バスターミナル → Pタウン21）",
+    audio: "audio/11r-joint-ariake.mp3",
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、Pタウン21行き、有明湊バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
+  },
+  {
+    id: "joint-pentetsu-return",
+    dir: "return",
+    route: "系統：⑥ 共同高速（ペン鉄バス担当便・復路・VOICEVOX用）",
+    label: "⑫r 復路 共同高速 ペン鉄便（台本）",
+    title: "⑫r 復路 共同高速「ぺんぎん・有明号」ペン鉄バス担当便（Pタウン21 → 有明湊バスターミナル・VOICEVOX用）",
+    audio: null,
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、有明湊バスターミナル行き、ペン鉄バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
   }
 ];
 
 let paIndex = 0;
 let paAudio = null;
 let paTimer = null;
+let paFilter = "all"; // "all" | "out" | "return"
+
+function paVisibleIndices() {
+  const idx = [];
+  PA_TRACKS.forEach((t, i) => {
+    const d = t.dir || "out";
+    if (paFilter === "all" || d === paFilter) idx.push(i);
+  });
+  return idx;
+}
 
 function renderPA() {
   const list = document.getElementById("pa-list");
-  list.innerHTML = PA_TRACKS.map((t, i) =>
-    `<button type="button" class="${i === paIndex ? "active" : ""}" data-pa="${i}">${t.label}</button>`
-  ).join("");
+  const cur = PA_TRACKS[paIndex] || PA_TRACKS[0];
+  const curDir = cur.dir || "out";
+  if (paFilter !== "all" && curDir !== paFilter) paFilter = curDir;
+  const filterEl = document.getElementById("pa-filter");
+  if (filterEl) {
+    filterEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.padir === paFilter));
+  }
+  const visible = paVisibleIndices();
+  list.innerHTML = visible.map(i => {
+    const t = PA_TRACKS[i];
+    const d = t.dir || "out";
+    return `<button type="button" class="${i === paIndex ? "active " : ""}dir-${d}" data-pa="${i}">${t.label}</button>`;
+  }).join("");
   list.querySelectorAll("button").forEach(b => {
     b.addEventListener("click", () => {
       paIndex = Number(b.dataset.pa);
@@ -2377,6 +2790,18 @@ function renderPA() {
   document.getElementById("pa-title").textContent = t.title;
   document.getElementById("pa-script").textContent = t.text;
 }
+
+document.getElementById("pa-filter").addEventListener("click", e => {
+  const b = e.target.closest("button[data-padir]");
+  if (!b) return;
+  paFilter = b.dataset.padir;
+  const visible = paVisibleIndices();
+  if (visible.length && !visible.includes(paIndex)) {
+    paIndex = visible[0];
+    stopPA();
+  }
+  renderPA();
+});
 
 function playChime() {
   const AC = window.AudioContext || window.webkitAudioContext;
