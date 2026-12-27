@@ -1,9 +1,12 @@
-const CACHE_NAME = "ariake-bus-v15";
+const CACHE_NAME = "ariake-bus-v16";
 const ASSETS = [
   "./",
   "./index.html",
   "./joint-service.js",
   "./joint-service.js?v=3",
+  "./fleet-data.js",
+  "./fleet-data.js?v=1",
+  "./fleet-data.json",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",

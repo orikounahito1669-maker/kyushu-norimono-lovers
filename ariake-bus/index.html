@@ -1014,6 +1014,174 @@ body {
 .fleet-card h3 { margin: 0 0 4px; font-size: 16px; }
 .fleet-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
+/* Fleet sub tabs (車両紹介 / 配置表 / 行路表) */
+.fleet-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.fleet-subtabs button {
+  min-height: 46px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  font-family: inherit;
+}
+.fleet-subtabs button.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+.fleet-subtabs button:active { transform: scale(0.985); }
+.fsub[hidden] { display: none !important; }
+.fleet-note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.fleet-note strong { color: var(--ink); }
+.fleet-rule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.fleet-rule span {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fl-summary {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.fl-summary th, .fl-summary td {
+  padding: 7px 6px;
+  border: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+.fl-summary thead th { background: var(--surface-2); color: var(--ink); font-weight: 800; }
+.fl-summary th[scope="row"] { text-align: left; font-weight: 800; background: var(--surface-2); position: sticky; left: 0; }
+.fl-summary tr.total th, .fl-summary tr.total td { font-weight: 800; background: #E3EDF2; color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .fl-summary tr.total th, .fl-summary tr.total td { background: #1E3A47; }
+}
+.fl-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (min-width: 720px) {
+  .fl-filters { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+}
+.fl-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  min-width: 0;
+}
+.fl-filters label.search { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .fl-filters label.search { grid-column: auto; }
+}
+.fl-filters select, .fl-filters input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 10px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.fl-count {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.fl-count small { font-weight: 600; color: var(--muted); }
+.fl-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 720px) { .fl-list { grid-template-columns: repeat(2, 1fr); } }
+.fl-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+}
+.fl-card.hw { border-top: 3px solid #A8761E; }
+.fl-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.fl-no { font-size: 19px; font-weight: 900; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.fl-no small { font-size: 12px; font-weight: 800; }
+.fl-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fl-chip.depot { background: #0B4F6C; color: #FFFFFF; border-color: #0B4F6C; }
+.fl-chip.cat-hw { background: #A8761E; color: #FFFFFF; border-color: #A8761E; }
+.fl-chip.cat-rt { background: #0B4F6C; color: #FFFFFF; border-color: #0B4F6C; }
+.fl-chip.cat-sb { background: #2D6A4F; color: #FFFFFF; border-color: #2D6A4F; }
+.fl-model { font-size: 14px; font-weight: 800; }
+.fl-spec { font-size: 12px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+.fl-rows { font-size: 12px; margin-top: 6px; line-height: 1.6; }
+.fl-rows b { font-weight: 800; color: var(--primary); }
+#op-filters { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 600px) { #op-filters { grid-template-columns: repeat(4, 1fr); } }
+#op-filters button { min-height: 48px; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+#op-filters button small { display: block; font-size: 10px; font-weight: 700; line-height: 1.1; opacity: 0.85; }
+.op-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+}
+.op-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+.op-id { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.op-alias { font-size: 12px; font-weight: 700; color: var(--muted); }
+.op-route { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.op-kv { display: grid; grid-template-columns: 62px 1fr; gap: 6px; font-size: 12px; line-height: 1.55; padding: 2px 0; }
+.op-kv > span:first-child { font-weight: 800; color: var(--muted); }
+.op-kv strong { font-weight: 800; }
+.op-kv small { color: var(--muted); }
+.op-trips-list { margin: 0; padding: 0; list-style: none; font-weight: 600; }
+.op-trips-list li { padding-left: 10px; position: relative; }
+.op-trips-list li::before { content: "・"; position: absolute; left: 0; }
+.op-notes { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--muted); line-height: 1.55; }
+
 /* Door Simulator */
 .door-sim {
   background: var(--surface);
@@ -2239,6 +2407,12 @@ body {
 
   <!-- FLEET -->
   <section class="view" id="view-fleet">
+    <div class="fleet-subtabs" role="tablist" aria-label="車両メニュー切替">
+      <button type="button" class="active" role="tab" aria-selected="true" data-fsub="intro">車両紹介</button>
+      <button type="button" role="tab" aria-selected="false" data-fsub="roster">配置表（160台）</button>
+      <button type="button" role="tab" aria-selected="false" data-fsub="ops">行路表（75行路）</button>
+    </div>
+    <div class="fsub" id="fsub-intro" role="tabpanel">
     <div class="panel">
       <h2>車内放送・運賃表示器 <small>専用メニュー</small></h2>
       <div class="quick-menu">
@@ -2538,6 +2712,51 @@ body {
       </div>
     </div>
     <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」（ペン鉄バスグループの子会社／運営：九州の乗り物LOVERS）のデモサイトです。</p>
+    </div><!-- /fsub-intro -->
+
+    <div class="fsub" id="fsub-roster" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>🚌 車両配置表 <small>在籍160台・営業所別</small></h2>
+        <div class="fleet-rule" aria-label="有明湊バスの運営ルール">
+          <span>ペン鉄バスグループの子会社（運営：九州の乗り物LOVERS）</span>
+          <span>始発6時台〜終バス22時台</span>
+          <span>23:00 全車庫入庫</span>
+          <span>営業時間 6:00〜22:59</span>
+        </div>
+        <p class="fleet-note">社番（号車）は3桁で、百の位が車種クラスを表します（<strong>2</strong>=大型路線／<strong>3</strong>=中型路線／<strong>8</strong>=空港リムジン／<strong>9</strong>=高速・貸切）。ペン鉄バス側の社番・配置表・行路表の様式は閲覧できる範囲では確認できなかったため、有明湊バス独自のルールで統一しています。<br>※ すべて架空の設定です。実在の事業者・路線・車両とは関係ありません。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="営業所別サマリー表">
+          <table class="fl-summary" id="fl-summary-table"></table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>🔎 配置表を絞り込み <small>全160台・社番重複なし</small></h2>
+        <div class="fl-filters">
+          <label class="search">キーワード検索<input type="search" id="fl-q" placeholder="号車番号・所属・車種・用途・行路" autocomplete="off"></label>
+          <label>営業所<select id="fl-depot"></select></label>
+          <label>車種<select id="fl-model"></select></label>
+          <label>用途<select id="fl-use"></select></label>
+        </div>
+        <p class="fl-count" id="fl-roster-count" role="status"></p>
+        <div class="fl-list" id="fl-roster-list"></div>
+      </div>
+      <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」（ペン鉄バスグループの子会社／運営：九州の乗り物LOVERS）のデモサイトです。</p>
+    </div>
+
+    <div class="fsub" id="fsub-ops" role="tabpanel" hidden>
+      <div class="panel">
+        <h2>🕒 行路表 <small>全75行路・平日基準</small></h2>
+        <div class="fleet-rule" aria-label="有明湊バスの運営ルール">
+          <span>ペン鉄バスグループの子会社（運営：九州の乗り物LOVERS）</span>
+          <span>始発6時台〜終バス22時台</span>
+          <span>全行路 23:00までに入庫</span>
+        </div>
+        <p class="fleet-note">固定行路64（高速・リムジン20／一般路線・BRT44）＋増発・予備の運用枠11＝75行路。出庫は6時台以降、入庫は全件23:00以前（最遅22:58）です。担当号車は配置表の運用プールから日替わりで充当し、増発・予備の運用枠は専用の予備車が固定で担当します。<br>※ すべて架空の設定です。実在の事業者・路線・車両とは関係ありません。</p>
+        <div class="seg" id="op-filters" role="group" aria-label="行路の区分"></div>
+        <p class="fl-count" id="fl-ops-count" role="status" style="margin:10px 0 0;"></p>
+      </div>
+      <div class="fl-list" id="fl-ops-list"></div>
+      <p class="footer-copy">※ このサイトは架空の路線バス会社「有明湊バス」（ペン鉄バスグループの子会社／運営：九州の乗り物LOVERS）のデモサイトです。</p>
+    </div>
   </section>
 
 </main>
@@ -2553,6 +2772,7 @@ body {
 </nav>
 
 <script src="./joint-service.js?v=3"></script>
+<script src="./fleet-data.js?v=1"></script>
 <script>
 const JOINT = window.AriakeJointService;
 const ROUTES = [
@@ -3850,6 +4070,231 @@ document.querySelectorAll("[data-joint-pa]").forEach(btn=>btn.addEventListener("
 document.getElementById("joint-open-lcd-btn").addEventListener("click", openJointLcd);
 
 renderLCD();
+
+/* ===== 有明湊バス 配置表（160台）・行路表（75行路） ===== */
+(function initFleetData(){
+  const subBtns = document.querySelectorAll("[data-fsub]");
+  const subPanes = document.querySelectorAll(".fsub");
+  subBtns.forEach(b => b.addEventListener("click", () => {
+    subBtns.forEach(x => {
+      const on = x.dataset.fsub === b.dataset.fsub;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    subPanes.forEach(p => { p.hidden = p.id !== "fsub-" + b.dataset.fsub; });
+  }));
+
+  const FLEET = window.ARIAKE_FLEET;
+  if (!FLEET) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const VEH = FLEET.vehicles || [];
+  const OPS = (FLEET.operations && FLEET.operations.all) || [];
+  const depots = FLEET.depots || [];
+  const models = FLEET.models || [];
+  const ugList = ["行路運用", "予備運用枠", "予備車", "点検整備中"];
+  const depotShort = {};
+  depots.forEach(d => { depotShort[d.id] = d.shortName || d.name; });
+
+  /* 行路 <-> 号車の運用プール割り当て（fleet-data.json の use / useGroup / id から決定論的に導出） */
+  const PREFIX_KEY = [
+    ["ぺんぎん・有明号", "PA"],
+    ["有明エクスプレス", "AE"],
+    ["有明ライナー", "AL"],
+    ["BRT", "BR"],
+    ["みかん畑", "YT"],
+    ["汐湯温泉", "SY"],
+    ["みなと循環", "MN"]
+  ];
+  function useKey(use) {
+    const u = String(use || "");
+    for (const [kw, key] of PREFIX_KEY) if (u.indexOf(kw) >= 0) return key;
+    return null;
+  }
+  const poolByKey = {};
+  const vehOpKey = new Map();
+  VEH.forEach(v => {
+    if (v.useGroup === "行路運用") {
+      const k = useKey(v.use);
+      if (k) { (poolByKey[k] = poolByKey[k] || []).push(v); vehOpKey.set(v.fleetNo, k); }
+    } else if (v.useGroup === "予備運用枠") {
+      const m = String(v.use || "").match(/SP-[A-Z]\d+/);
+      if (m) { (poolByKey[m[0]] = poolByKey[m[0]] || []).push(v); vehOpKey.set(v.fleetNo, m[0]); }
+    }
+  });
+  Object.keys(poolByKey).forEach(k => poolByKey[k].sort((a, b) => a.fleetNoInt - b.fleetNoInt));
+  function opKey(op) {
+    return op.section === "standby" ? op.id : String(op.id).split("-")[0];
+  }
+  const opsByKey = {};
+  OPS.forEach(op => {
+    const k = opKey(op);
+    (opsByKey[k] = opsByKey[k] || []).push(op);
+  });
+  const opAssigned = new Map();
+  const opPool = new Map();
+  Object.keys(opsByKey).forEach(k => {
+    const pool = poolByKey[k] || [];
+    const list = opsByKey[k].slice().sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    list.forEach((op, i) => {
+      opPool.set(op.id, pool);
+      if (pool.length) opAssigned.set(op.id, pool[i % pool.length]);
+    });
+  });
+  function poolSummary(pool) {
+    const nums = pool.map(v => v.fleetNoInt).sort((a, b) => a - b);
+    if (!nums.length) return "";
+    const parts = [];
+    let st = nums[0], prev = nums[0];
+    for (let i = 1; i <= nums.length; i++) {
+      const cur = nums[i];
+      if (i === nums.length || cur !== prev + 1) {
+        parts.push(st === prev ? String(st) : `${st}〜${prev}`);
+        st = cur;
+      }
+      prev = cur;
+    }
+    return parts.join("・") + "号車";
+  }
+  function poolRangeText(ops) {
+    if (!ops.length) return "—";
+    const ids = ops.map(o => o.id).sort();
+    if (ids.length === 1) return ids[0];
+    return `${ids[0]}〜${ids[ids.length - 1]}（${ids.length}行路の運用プール）`;
+  }
+
+  /* ---- 営業所別サマリー表 ---- */
+  (function renderSummary() {
+    const S = FLEET.summary || {};
+    let h = `<thead><tr><th scope="col">営業所・車庫</th><th scope="col">配置車種（台数）</th>`;
+    ugList.forEach(g => { h += `<th scope="col">${g}</th>`; });
+    h += `<th scope="col">計</th></tr></thead><tbody>`;
+    depots.forEach(d => {
+      const sd = (S.byDepot || []).find(x => x.id === d.id) || {};
+      const modelTxt = models.filter(m => (sd.byModel || {})[m.id]).map(m => `${m.model}${sd.byModel[m.id]}`).join("・");
+      h += `<tr><th scope="row">${esc(d.name)}</th><td style="text-align:left;white-space:normal;min-width:160px;">${esc(modelTxt)}</td>`;
+      ugList.forEach(g => { h += `<td>${(sd.byUseGroup || {})[g] || 0}</td>`; });
+      h += `<td><strong>${sd.total || 0}</strong></td></tr>`;
+    });
+    h += `<tr class="total"><th scope="row">合計</th><td style="text-align:left;white-space:normal;">${models.map(m => esc(m.model) + m.count).join("・")}</td>`;
+    ugList.forEach(g => { h += `<td>${(S.byUseGroup || {})[g] || 0}</td>`; });
+    h += `<td>${S.total || VEH.length}</td></tr></tbody>`;
+    document.getElementById("fl-summary-table").innerHTML = h;
+  })();
+
+  /* ---- 配置表（160台） ---- */
+  const depotSel = document.getElementById("fl-depot");
+  const modelSel = document.getElementById("fl-model");
+  const useSel = document.getElementById("fl-use");
+  const qInput = document.getElementById("fl-q");
+  depotSel.innerHTML = `<option value="">すべての営業所（${depots.length}）</option>` + depots.map(d => `<option value="${esc(d.id)}">${esc(d.name)}（${d.total}台）</option>`).join("");
+  modelSel.innerHTML = `<option value="">すべての車種（${models.length}）</option>` + models.map(m => `<option value="${esc(m.id)}">${esc(m.maker)} ${esc(m.model)}（${m.count}台）</option>`).join("");
+  useSel.innerHTML = `<option value="">すべての用途（${ugList.length}）</option>` + ugList.map(g => `<option value="${esc(g)}">${esc(g)}（${(FLEET.summary.byUseGroup || {})[g] || 0}台）</option>`).join("");
+
+  const rosterRows = VEH.map(v => {
+    const key = vehOpKey.get(v.fleetNo);
+    let opText;
+    if (v.useGroup === "行路運用") opText = poolRangeText(opsByKey[key] || []);
+    else if (v.useGroup === "予備運用枠") opText = key ? `${key}（予備運用枠・専用）` : "—";
+    else opText = "—";
+    const opTitles = (opsByKey[key] || []).map(o => o.id + " " + (o.alias || "") + " " + (o.routeLabel || "")).join(" ");
+    const hay = [v.fleetNo, v.label, v.depot, depotShort[v.depotId], v.maker, v.model, v.modelFull, v.spec, v.categoryLabel, v.useGroup, v.use, opText, opTitles, v.notes].join(" ").toLowerCase();
+    return { v, opText, hay };
+  });
+  function renderRoster() {
+    const d = depotSel.value, m = modelSel.value, u = useSel.value;
+    const q = qInput.value.trim().toLowerCase();
+    const list = rosterRows.filter(r =>
+      (!d || r.v.depotId === d) && (!m || r.v.modelId === m) && (!u || r.v.useGroup === u) && (!q || r.hay.indexOf(q) >= 0)
+    );
+    document.getElementById("fl-roster-list").innerHTML = list.map(r => {
+      const v = r.v;
+      return `<div class="fl-card${v.categoryId === "highway" ? " hw" : ""}">
+        <div class="fl-top">
+          <span class="fl-no">${esc(v.fleetNo)}<small>号車</small></span>
+          <span class="fl-chip depot">${esc(depotShort[v.depotId] || v.depot)}</span>
+          <span class="fl-chip">${esc(v.categoryLabel)}</span>
+          <span class="fl-chip">${esc(v.useGroup)}</span>
+        </div>
+        <div class="fl-model">${esc(v.modelFull)}</div>
+        <div class="fl-spec">${esc(v.spec)}</div>
+        <div class="fl-rows"><b>用途</b> ${esc(v.use)}<br><b>担当行路</b> ${esc(r.opText)}</div>
+      </div>`;
+    }).join("");
+    const cnt = document.getElementById("fl-roster-count");
+    cnt.innerHTML = `表示 <strong>${list.length}台</strong> ／ 在籍 ${FLEET.meta.fleetTotal}台・社番重複なし <small>${list.length === VEH.length ? `（全${VEH.length}台を表示中）` : `（絞り込み中・全${VEH.length}台）`}</small>`;
+  }
+  depotSel.addEventListener("change", renderRoster);
+  modelSel.addEventListener("change", renderRoster);
+  useSel.addEventListener("change", renderRoster);
+  qInput.addEventListener("input", renderRoster);
+  renderRoster();
+
+  /* ---- 行路表（75行路） ---- */
+  function sectionKey(o) { return o.section === "highway" ? "hw" : o.section === "route" ? "rt" : "sb"; }
+  const opCounts = { all: OPS.length, hw: 0, rt: 0, sb: 0 };
+  OPS.forEach(o => { opCounts[sectionKey(o)]++; });
+  const OP_FILTERS = [
+    { id: "all", label: "すべて" },
+    { id: "hw", label: "高速・リムジン" },
+    { id: "rt", label: "一般路線・BRT" },
+    { id: "sb", label: "増発・予備" }
+  ];
+  let opFilter = "all";
+  const opFilterEl = document.getElementById("op-filters");
+  opFilterEl.innerHTML = OP_FILTERS.map(f => `<button type="button" data-opf="${f.id}" class="${f.id === "all" ? "active" : ""}">${f.label}<small>${opCounts[f.id]}行路</small></button>`).join("");
+  opFilterEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    opFilter = b.dataset.opf;
+    opFilterEl.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.opf === opFilter));
+    renderOps();
+  }));
+  function splitTrips(s) {
+    const out = [];
+    let cur = "", depth = 0;
+    for (const ch of String(s || "")) {
+      if (ch === "（" || ch === "(") depth++;
+      else if (ch === "）" || ch === ")") depth = Math.max(0, depth - 1);
+      if (ch === "／" && depth === 0) { if (cur.trim()) out.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function renderOps() {
+    const list = OPS.filter(o => opFilter === "all" || sectionKey(o) === opFilter);
+    document.getElementById("fl-ops-list").innerHTML = list.map(o => {
+      const pool = opPool.get(o.id) || [];
+      const v = opAssigned.get(o.id);
+      let carText;
+      if (v) {
+        if (o.section === "standby") carText = `<strong>${esc(v.fleetNo)}号車</strong> <small>（${esc(v.model)}・予備運用枠の専用車）</small>`;
+        else if (pool.length > 1) carText = `<strong>${esc(v.fleetNo)}号車</strong> <small>（運用プール ${pool.length}台：${esc(poolSummary(pool))}／日替わり交代）</small>`;
+        else carText = `<strong>${esc(v.fleetNo)}号車</strong>`;
+      } else carText = "—";
+      const trips = splitTrips(o.mainTrips);
+      const tripsHtml = trips.length
+        ? `<ul class="op-trips-list">${trips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
+        : esc(o.mainTrips || "—");
+      return `<div class="op-card">
+        <div class="op-head">
+          <span class="op-id">${esc(o.id)}</span>
+          ${o.alias ? `<span class="op-alias">${esc(o.alias)}</span>` : ""}
+          <span class="fl-chip cat-${sectionKey(o)}">${esc(o.category)}</span>
+        </div>
+        <div class="op-route">${esc(o.routeLabel || "")}</div>
+        <div class="op-kv"><span>所属</span><span>${esc(o.depot)}</span></div>
+        <div class="op-kv"><span>車種区分</span><span>${esc(o.modelClass)}</span></div>
+        <div class="op-kv"><span>担当号車</span><span>${carText}</span></div>
+        <div class="op-kv"><span>出庫時刻</span><span><strong>${esc(o.dispatch)}</strong> <small>${esc(o.dispatchNote || "")}</small></span></div>
+        <div class="op-kv"><span>入庫時刻</span><span><strong>${esc(o.return)}</strong> <small>${esc(o.returnNote || "")}</small></span></div>
+        <div class="op-kv"><span>主な担当便</span><div>${tripsHtml}</div></div>
+        ${o.notes ? `<div class="op-notes">${esc(o.notes)}</div>` : ""}
+      </div>`;
+    }).join("");
+    const sum = (FLEET.operations && FLEET.operations.summary) || {};
+    document.getElementById("fl-ops-count").innerHTML = `表示 <strong>${list.length}行路</strong> ／ 全${sum.total || OPS.length}行路（固定${sum.scheduled || 64}・増発予備${sum.standby || 11}）／ 出庫 最速${esc(sum.dispatchEarliest || "06:00")}・入庫 最遅${esc(sum.returnLatest || "22:58")}（全件 ${esc(sum.maxReturnAllowed || "23:00")} 以前）`;
+  }
+  renderOps();
+})();
 
 // Init
 updateClock();
