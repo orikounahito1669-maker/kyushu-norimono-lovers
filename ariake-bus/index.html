@@ -1220,6 +1220,14 @@ body {
   color: var(--muted);
   padding: 14px 8px 4px;
 }
+[hidden]{display:none!important}
+.badge.b6{background:#314d83;color:#fff}
+.joint-scroll{max-width:100%;overflow-x:auto}
+#joint-grid{width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#joint-grid th,#joint-grid td{padding:.5rem .65rem;border:1px solid #ccd8e1;text-align:center;white-space:nowrap}
+#joint-grid th[scope=row]{position:sticky;left:0;text-align:left;background:#fff;color:#172e4d}
+#joint-grid thead th{background:#e5eef8;color:#182e4d}
+#joint-grid [data-final]{background:#edf4ff;color:#153761;font-weight:bold}
 </style>
 </head>
 <body>
@@ -1257,6 +1265,8 @@ body {
           <option value="有明湊駅">有明湊駅 発</option>
           <option value="旧港ターミナル">旧港ターミナル 発</option>
           <option value="湯の峰温泉">湯の峰温泉 発</option>
+          <option value="Pタウン21">Pタウン21 発</option>
+          <option value="有明湊バスターミナル">有明湊バスターミナル 発</option>
         </select>
       </div>
       <div id="led-list"></div>
@@ -1287,20 +1297,20 @@ body {
       <div class="route-grid" id="home-routes"></div>
 
       <div class="joint-card" id="joint-highway-card">
-        <button type="button" class="joint-main" id="joint-open-lcd">
+        <button type="button" class="joint-main" id="joint-open-tt">
           <span class="joint-top">
             <span class="joint-chip">共同運行</span>
             <span class="joint-no">⑥</span>
             <span class="joint-name">高速バス「ぺんぎん・有明号」</span>
           </span>
           <span class="joint-route">Pタウン２１ ⇔ 有明湊バスターミナル</span>
-          <span class="joint-meta">ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス ／ 所要約65分・1日6往復</span>
+          <span class="joint-meta">ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス ／ 片道65分・1日6往復 ／ 有明湊の最終到着 22:50</span>
         </button>
         <div class="joint-actions">
           <button type="button" class="joint-btn primary" id="joint-open-lcd-btn">🖥️ 運賃表示器で見る（⑥）</button>
-          <a class="joint-btn" href="../bus-simulator/" target="_blank" rel="noopener noreferrer">ペン鉄バス公式サイト ↗</a>
+          <a class="joint-btn" href="../bus-simulator/?v=joint-service#ariake-joint">ペン鉄バス側の共同運行案内</a>
         </div>
-        <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円</p>
+        <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円。架空のシミュレーションです。</p>
       </div>
     </div>
 
@@ -1460,6 +1470,7 @@ body {
           <option value="2">② 湯の峰温泉線（有明湊駅〜湯の峰）</option>
           <option value="3">③ みかん畑循環線（左回り）</option>
           <option value="4">④ 空港直通リムジン（駅〜空港）</option>
+          <option value="joint">⑥ 高速「ぺんぎん・有明号」</option>
         </select>
         <div class="seg" role="group" aria-label="上下線">
           <button type="button" data-dir="out" class="active">下り</button>
@@ -1470,9 +1481,20 @@ body {
           <button type="button" data-day="holiday">土日祝</button>
         </div>
       </div>
-      <table class="tt-table">
+      <table class="tt-table" id="regular-timetable">
         <tbody id="tt-body"></tbody>
       </table>
+      <section id="joint-timetable" hidden aria-label="共同高速バスの停留所別試験時刻表">
+        <p id="joint-direction"></p>
+        <div tabindex="0" role="region" aria-label="停留所別の時刻" class="joint-scroll"><table id="joint-grid"></table></div>
+        <p class="tt-note" id="joint-ops-note">平日・土日祝共通の架空ダイヤ。各方向6便。有明湊バスターミナルは23:00営業終了。運賃は全区間 大人1,900円／小児950円。</p>
+        <div class="joint-actions">
+          <button type="button" class="joint-btn" data-joint-pa="joint">有明湊担当の始発放送</button>
+          <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">ペン鉄担当の始発放送</button>
+          <button type="button" class="joint-btn" data-joint-pa="joint-final">終バスの終点放送</button>
+          <a class="joint-btn" href="../bus-simulator/?v=joint-service#ariake-joint">ペン鉄バス側の共同運行案内</a>
+        </div>
+      </section>
       <div class="tt-note" id="tt-note">※ 赤字の「特」は特急便（主要停留所のみ停車）。時刻をタップすると使用車両・行先が出ます。</div>
       <div class="tt-note" id="tt-ops-note">※ 全路線とも始発は6時台（6:00〜6:59）、最終バスは22時台（22:00〜22:59）です。23:00に全車庫へ到着し、本日の営業・乗務を終了（退勤）します。</div>
     </div>
@@ -1502,7 +1524,7 @@ body {
   <section class="view" id="view-pa">
     <div class="pa-box">
       <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全6系統・共同高速含む）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>①〜⑪は音読さんリアルMP3音声内蔵（高速バス＝ななみ(案内)、一般路線・BRT＝音声アシスタント）／⑫ペン鉄バス担当便はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（読み修正用テキストつき）。</p>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>①〜⑪は音読さんリアルMP3音声内蔵（高速バス＝ななみ(案内)、一般路線・BRT＝音声アシスタント）／⑫はペン鉄担当便のVOICEVOX用台本、⑫・⑬は端末音声</strong>で再生します（読み修正用テキストつき）。</p>
       <div class="pa-lcd">
         <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー</span><span id="pa-state">待機中</span></div>
         <div class="pa-lcd-title" id="pa-title">① 有明湊駅 発車案内</div>
@@ -1513,7 +1535,7 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（高速バス＝ななみ(案内) / 一般路線・BRT＝音声アシスタント） / ⑫ペン鉄バス担当便はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん（高速バス＝ななみ(案内) / 一般路線・BRT＝音声アシスタント） / ⑫・⑬の再生は端末音声です。⑫の台本はVOICEVOXに差し替えできます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
     </div>
 
     <div class="panel">
@@ -1589,7 +1611,7 @@ body {
           <span class="q-ico" aria-hidden="true">📢</span>
           <span>
             <span class="q-title">車内放送を開く</span>
-            <span class="q-sub">①〜⑪MP3＋⑫台本・端末音声</span>
+            <span class="q-sub">①〜⑪ MP3／⑫・⑬ 端末音声</span>
           </span>
         </button>
         <button type="button" class="quick-btn lcd-q" data-goto="lcd">
@@ -1862,7 +1884,9 @@ body {
   <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
 </nav>
 
+<script src="./joint-service.js?v=1"></script>
 <script>
+const JOINT = window.AriakeJointService;
 const ROUTES = [
   { id: "1", badge: "1", cls: "b1", name: "湊本線", desc: "有明湊駅 〜 市役所前 〜 潮風公園 〜 旧港ターミナル", time: "約24分" },
   { id: "2", badge: "2", cls: "b2", name: "湯の峰温泉線", desc: "有明湊駅 〜 市役所前 〜 湊高校前 〜 湯の峰温泉", time: "約32分" },
@@ -1928,7 +1952,22 @@ const BASE_TT = {
   }
 };
 
+if (JOINT) {
+  ROUTES.push({id:"joint",badge:"6",cls:"b6",name:JOINT.name,desc:"Pタウン21 〜 有明湊バスターミナル",time:"約65分"});
+  BASE_TT.joint = Object.fromEntries(Object.entries(JOINT.routes).map(([dir,r])=>{
+    const hours={};
+    for (const trip of r.trips) {
+      const [h,m]=trip.times[0].split(":").map(Number);
+      (hours[h] ||= []).push(m);
+    }
+    return [dir,{weekday:hours,holiday:hours}];
+  }));
+}
 const TERMINAL_MAP = {
+  ...(JOINT ? {
+    "Pタウン21":[{route:"joint",dir:"out",dest:"有明湊バスターミナル 行",plat:"共同運行"}],
+    "有明湊バスターミナル":[{route:"joint",dir:"in",dest:"Pタウン21 行",plat:"共同運行"}],
+  } : {}),
   "有明湊駅": [
     { route: "1", dir: "out", dest: "旧港ターミナル 行", plat: "1番のりば" },
     { route: "2", dir: "out", dest: "湯の峰温泉 行", plat: "2番のりば" },
@@ -2112,6 +2151,24 @@ document.getElementById("tt-route").addEventListener("change", renderTimetable);
 
 function renderTimetable() {
   const rid = document.getElementById("tt-route").value;
+  const joint = rid === "joint";
+  document.getElementById("regular-timetable").hidden = joint;
+  document.getElementById("tt-note").hidden = joint;
+  document.getElementById("tt-ops-note").hidden = joint;
+  document.getElementById("joint-timetable").hidden = !joint;
+  for (const b of document.querySelectorAll("[data-dir]")) b.textContent = joint
+    ? (b.dataset.dir === "out" ? "有明湊行き" : "Pタウン21行き")
+    : (b.dataset.dir === "out" ? "下り" : "上り");
+  for (const b of document.querySelectorAll("[data-day]")) b.disabled = joint;
+  if (joint) {
+    const grid=document.getElementById("joint-grid");
+    if (!JOINT) { document.getElementById("joint-direction").textContent="共同運行ダイヤを読み込めませんでした。再読み込みしてください。"; grid.textContent=""; return; }
+    const r=JOINT.routes[ttDir];
+    document.getElementById("joint-direction").textContent=r.stops[0]+" → "+r.stops.at(-1)+"（片道"+JOINT.duration+"分）";
+    const col=t=>t.last?' data-final=""':'';
+    grid.innerHTML='<thead><tr><th scope="col">停留所</th>'+r.trips.map(t=>'<th scope="col"'+col(t)+'>'+t.times[0]+'発'+(t.last?' 終バス':'')+'</th>').join('')+'</tr></thead><tbody><tr><th scope="row">担当会社</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.operator+'</td>').join('')+'</tr>'+r.stops.map((n,i)=>'<tr><th scope="row">'+n+'</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.times[i]+'</td>').join('')+'</tr>').join('')+'</tbody>';
+    return;
+  }
   const tbl = BASE_TT[rid][ttDir][ttDay];
   const r = ROUTES.find(x => x.id === rid);
   const body = document.getElementById("tt-body");
@@ -2283,6 +2340,14 @@ const PA_TRACKS = [
     title: "⑫ 共同高速「ぺんぎん・有明号」（ペン鉄バス担当便・VOICEVOX用）",
     audio: null,
     text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+  },
+  {
+    id: "joint-final",
+    route: "系統：⑥ 共同高速（終点案内・端末音声）",
+    label: "⑬ 共同高速 終バスの終点案内",
+    title: "⑬ 有明湊バスターミナル 22:50着",
+    audio: null,
+    text: "まもなく終点、ありあけみなとバスターミナルです。ターミナルの営業は、23時で終了いたします。おおりの際は、バスが完全にとまってからお立ちください。お忘れ物のないようご注意ください。本日も、ぺんぎん・有明号をご利用いただき、ありがとうございました。"
   }
 ];
 
@@ -2661,7 +2726,19 @@ function openJointLcd() {
   renderLCD();
   switchTab("lcd");
 }
-document.getElementById("joint-open-lcd").addEventListener("click", openJointLcd);
+function openJointTimetable(dir="out") {
+  document.getElementById("tt-route").value = "joint";
+  ttDir = dir;
+  syncSegs();
+  renderTimetable();
+  switchTab("tt");
+}
+document.getElementById("joint-open-tt").addEventListener("click",()=>openJointTimetable());
+document.querySelectorAll("[data-joint-pa]").forEach(btn=>btn.addEventListener("click",()=>{
+  const ix=PA_TRACKS.findIndex(track=>track.id===btn.dataset.jointPa);
+  if (ix<0) return;
+  stopPA(); paIndex=ix; renderPA(); switchTab("pa");
+}));
 document.getElementById("joint-open-lcd-btn").addEventListener("click", openJointLcd);
 
 renderLCD();
@@ -2675,6 +2752,8 @@ showStop(currentStop);
 syncSegs();
 renderTimetable();
 calcFare();
+const linkedRoute=new URLSearchParams(location.search);
+if(linkedRoute.get("route")==="joint")openJointTimetable(linkedRoute.get("direction")==="return"?"in":"out");
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
