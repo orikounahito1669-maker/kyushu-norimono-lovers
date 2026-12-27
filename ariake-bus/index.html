@@ -759,8 +759,8 @@ body {
 .map-wrap { position: relative; background: var(--map-paper); border-radius: 12px; border: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-bottom: 8px; }
 .map-wrap svg { display: block; height: auto; width: 100%; }
 .map-wrap[data-area="all"] svg { min-width: 780px; }
-.map-wrap[data-area="pen"] svg { min-width: 430px; }
-.map-wrap[data-area="ariake"] svg { min-width: 300px; }
+.map-wrap[data-area="pen"] svg { min-width: 430px; max-width: 600px; margin: 0 auto; }
+.map-wrap[data-area="ariake"] svg { min-width: 300px; max-width: 460px; margin: 0 auto; }
 .map-hint { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
 .map-paper { fill: var(--map-paper); }
 .pen-area { fill: var(--map-pen); stroke: var(--map-pen-stroke); stroke-width: 3; }
@@ -1709,7 +1709,7 @@ body {
         <button type="button" class="map-chip" data-map-area="ariake" aria-pressed="false">有明湊エリア</button>
       </div>
       <div class="map-wrap" id="area-map-wrap" data-area="all">
-        <svg id="area-map" viewBox="0 0 1160 740" role="img" aria-label="ペン鉄バスエリアと有明湊エリアの統合エリアマップ">
+        <svg id="area-map" viewBox="0 0 1160 740" role="group" aria-label="ペン鉄バスエリアと有明湊エリアの統合エリアマップ">
           <!-- paper -->
           <rect x="0" y="0" width="1160" height="740" class="map-paper"/>
 
@@ -1990,7 +1990,7 @@ body {
           </g>
         </svg>
       </div>
-      <p class="map-hint">地図内のノード・停留所をタップすると下に詳細を表示します。地図は横にスワイプ／スクロールで移動できます。</p>
+      <p class="map-hint">地図内のノード・停留所をタップすると下に詳細を表示します。画面が狭いときは地図を横にスワイプして全体を見られます。</p>
 
       <ul class="map-legend" aria-label="凡例">
         <li class="lg-item">
