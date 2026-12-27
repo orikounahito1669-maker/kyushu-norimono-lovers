@@ -790,16 +790,303 @@ body {
 .pa-btn.copy { background: #E9B44C; color: #162229; }
 .pa-btn.stop { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
 
+/* Home quick menu */
+.quick-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 60px;
+}
+.quick-btn:active { transform: scale(0.985); }
+.quick-btn.pa-q { border-color: #0B4F6C; }
+.quick-btn.lcd-q { background: #070B10; color: #FFFFFF; border-color: #2A5888; }
+.quick-btn .q-ico { font-size: 22px; line-height: 1; flex-shrink: 0; }
+.quick-btn .q-title { font-size: 14px; font-weight: 800; display: block; line-height: 1.25; }
+.quick-btn .q-sub { font-size: 11px; opacity: 0.78; display: block; margin-top: 2px; line-height: 1.2; }
+
+/* Authentic Next-Stop & Fare Display (IMG_6632 style) */
+.lcd-shell {
+  background: #0B1117;
+  border: 1px solid #22303D;
+  border-radius: 14px;
+  padding: 12px;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+.lcd-route-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.lcd-route-tabs button {
+  padding: 7px 10px;
+  min-height: 36px;
+  border-radius: 8px;
+  border: 1px solid #2A3F54;
+  background: #12202E;
+  color: #CFE2F5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.lcd-route-tabs button.active {
+  background: #1D4E7A;
+  color: #FFFFFF;
+  border-color: #8FB2DE;
+}
+.lcd-next-board {
+  position: relative;
+  background: #000000;
+  border: 1px solid #1C2733;
+  border-radius: 10px;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+.lcd-next-top {
+  display: flex;
+  align-items: stretch;
+  min-height: 104px;
+}
+.lcd-accent-bar {
+  width: 14px;
+  background: #92B4DF;
+  flex-shrink: 0;
+}
+.lcd-next-vert {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 12px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.lcd-next-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 14px 12px 4px;
+  text-align: center;
+  min-width: 0;
+}
+.lcd-stop-big {
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  line-height: 1.18;
+  word-break: keep-all;
+}
+.lcd-stop-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #C82E2E;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.lcd-stop-badge.on {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 14px rgba(220, 48, 48, 0.85);
+}
+.lcd-info-rows {
+  display: grid;
+  gap: 6px;
+  padding: 0 10px;
+}
+.lcd-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0F2B4B;
+  border: 1px solid #2A5888;
+  border-radius: 4px;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+.lcd-info-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #9CC0E8;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 66px;
+}
+.lcd-info-val {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.03em;
+  min-width: 0;
+}
+.lcd-fare-board {
+  margin-top: 10px;
+  background: #04070B;
+  border: 1px solid #1C2733;
+  border-radius: 10px;
+  padding: 10px;
+}
+.lcd-fare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #9CC0E8;
+  font-weight: 700;
+}
+.lcd-fare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+@media (min-width: 520px) {
+  .lcd-fare-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.fare-cell {
+  display: flex;
+  align-items: stretch;
+  background: #000000;
+  border: 1px solid #23384D;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  min-height: 44px;
+  font-family: inherit;
+  color: inherit;
+}
+.fare-cell.selected {
+  border-color: #FFB020;
+  box-shadow: 0 0 0 1px #FFB020 inset;
+}
+.fare-no {
+  width: 28px;
+  background: #143A61;
+  color: #DCEBFA;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fare-amt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 10px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFB020;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.fare-detail-bar {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #0F2B4B;
+  border: 1px solid #2A5888;
+  font-size: 12px;
+  color: #E5F0FB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lcd-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.lcd-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #2A5888;
+  background: #12263B;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0 10px;
+}
+.lcd-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lcd-btn.stop-lamp { background: #3E1515; border-color: #9E3434; }
+.lcd-btn.stop-lamp.on { background: #C82E2E; border-color: #FF8A8A; }
+.lcd-btn.play-sync { background: #0B4F6C; border-color: #8FB2DE; grid-column: 1 / -1; }
+.lcd-next-list {
+  margin-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+.lcd-next-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #0D1620;
+  border: 1px solid #1B2938;
+  color: #9BB0C5;
+}
+.lcd-next-item.cur {
+  background: #0F2B4B;
+  border-color: #8FB2DE;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
 /* Bottom Nav */
 .tabbar {
   position: fixed;
   left: 0; right: 0; bottom: 0;
   background: var(--surface);
   border-top: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
   z-index: 20;
+}
+.tabbar::-webkit-scrollbar { display: none; }
+.tabbar button {
+  flex: 1 0 56px;
+  min-width: 56px;
+  white-space: nowrap;
 }
 .tabbar button {
   background: none;
@@ -874,6 +1161,26 @@ body {
         </select>
       </div>
       <div id="led-list"></div>
+    </div>
+
+    <div class="panel">
+      <h2>車内メニュー <small>タップして起動</small></h2>
+      <div class="quick-menu">
+        <button type="button" class="quick-btn pa-q" data-goto="pa">
+          <span class="q-ico" aria-hidden="true">📢</span>
+          <span>
+            <span class="q-title">車内放送</span>
+            <span class="q-sub">全5系統・リアル音声</span>
+          </span>
+        </button>
+        <button type="button" class="quick-btn lcd-q" data-goto="lcd">
+          <span class="q-ico" aria-hidden="true">🖥️</span>
+          <span>
+            <span class="q-title">運賃表示器</span>
+            <span class="q-sub">次は＋整理券別運賃</span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <div class="panel">
@@ -1066,8 +1373,8 @@ body {
     </div>
   </section>
 
-  <!-- FLEET -->
-  <section class="view" id="view-fleet">
+  <!-- PA (車内放送) -->
+  <section class="view" id="view-pa">
     <div class="pa-box">
       <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全5系統）</h2>
       <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>全10トラックすべて音読さんリアルMP3音声を内蔵</strong>しました（読み修正用テキストつき）。</p>
@@ -1082,6 +1389,92 @@ body {
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
       <p class="small-note">音声：音読さん（ななみ(案内) / 音声アシスタント） / 放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+    </div>
+
+    <div class="panel">
+      <h2>🖥️ 運賃表示器とあわせて楽しむ</h2>
+      <p class="small-note" style="margin-top:0;">車内放送にあわせて停留所が進む「次は・ひらがな・整理券別運賃」の表示器シミュレーターを開けます。</p>
+      <button type="button" class="quick-btn lcd-q" data-goto="lcd" style="width:100%;margin-top:10px;">
+        <span class="q-ico" aria-hidden="true">🖥️</span>
+        <span>
+          <span class="q-title">運賃表示器を開く</span>
+          <span class="q-sub">黒背景・水色帯・2段ブルーバー再現</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- LCD (運賃表示器) -->
+  <section class="view" id="view-lcd">
+    <div class="panel">
+      <h2>🖥️ 車内運賃表示器 <small>次停案内＆整理券別</small></h2>
+      <div class="lcd-shell">
+        <div class="lcd-route-tabs" id="lcd-route-tabs" role="group" aria-label="表示系統"></div>
+
+        <div class="lcd-next-board" aria-live="polite">
+          <div class="lcd-next-top">
+            <div class="lcd-accent-bar" aria-hidden="true"></div>
+            <div class="lcd-next-vert" aria-hidden="true"><span>次</span><span>は</span></div>
+            <div class="lcd-next-main">
+              <div class="lcd-stop-big" id="lcd-stop-name">干潟橋</div>
+              <span class="lcd-stop-badge" id="lcd-stop-badge">つぎ とまります</span>
+            </div>
+          </div>
+          <div class="lcd-info-rows">
+            <div class="lcd-info-row">
+              <span class="lcd-info-label">次の停留所</span>
+              <span class="lcd-info-val" id="lcd-row-name">干潟橋</span>
+            </div>
+            <div class="lcd-info-row">
+              <span class="lcd-info-label">ひらがな</span>
+              <span class="lcd-info-val" id="lcd-row-kana">ひがたばし</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lcd-fare-board">
+          <div class="lcd-fare-head">
+            <span id="lcd-route-title">④ 有明ライナー</span>
+            <span id="lcd-step-label">2 / 4</span>
+          </div>
+          <div class="lcd-fare-grid" id="lcd-fare-grid"></div>
+          <div class="fare-detail-bar" id="lcd-fare-detail">整理券番号をタップすると大人・小児運賃を表示します。</div>
+        </div>
+
+        <div class="lcd-controls">
+          <button type="button" class="lcd-btn" id="lcd-prev">◀ 前の停留所</button>
+          <button type="button" class="lcd-btn" id="lcd-next">次の停留所 ▶</button>
+          <button type="button" class="lcd-btn stop-lamp" id="lcd-stop-btn">🔔 降車ボタン</button>
+          <button type="button" class="lcd-btn" id="lcd-pa-stop">■ 放送停止</button>
+          <button type="button" class="lcd-btn play-sync" id="lcd-play-pa">📢 この系統の車内放送を再生</button>
+        </div>
+
+        <div class="lcd-next-list" id="lcd-next-list"></div>
+      </div>
+      <p class="small-note">※ 架空のバス路線イメージ。降車ボタンはピンポン音が鳴り、「つぎ とまります」ランプが点灯します。</p>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="view" id="view-fleet">
+    <div class="panel">
+      <h2>車内放送・運賃表示器 <small>専用メニュー</small></h2>
+      <div class="quick-menu">
+        <button type="button" class="quick-btn pa-q" data-goto="pa">
+          <span class="q-ico" aria-hidden="true">📢</span>
+          <span>
+            <span class="q-title">車内放送を開く</span>
+            <span class="q-sub">全10トラック再生</span>
+          </span>
+        </button>
+        <button type="button" class="quick-btn lcd-q" data-goto="lcd">
+          <span class="q-ico" aria-hidden="true">🖥️</span>
+          <span>
+            <span class="q-title">運賃表示器を開く</span>
+            <span class="q-sub">次停案内＆運賃表</span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <div class="door-sim">
@@ -1339,6 +1732,8 @@ body {
   <button type="button" data-tab="map"><span class="ico">🗺️</span><span>路線図</span></button>
   <button type="button" data-tab="tt"><span class="ico">🕒</span><span>時刻表</span></button>
   <button type="button" data-tab="fare"><span class="ico">💴</span><span>運賃</span></button>
+  <button type="button" data-tab="pa"><span class="ico">📢</span><span>車内放送</span></button>
+  <button type="button" data-tab="lcd"><span class="ico">🖥️</span><span>運賃表示</span></button>
   <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
 </nav>
 
@@ -1870,6 +2265,199 @@ document.getElementById("door-sound-btn").addEventListener("click", e => {
   doorSound = !doorSound;
   e.currentTarget.textContent = doorSound ? "🔊 音ON" : "🔇 音OFF";
 });
+
+// Quick navigation buttons
+document.querySelectorAll("[data-goto]").forEach(b => {
+  b.addEventListener("click", () => switchTab(b.dataset.goto));
+});
+
+// LCD Next-Stop & Fare Display Simulator
+const LCD_ROUTES = [
+  {
+    id: "liner",
+    chip: "④ 有明ライナー",
+    title: "④ 高速リムジン「有明ライナー」",
+    paIndex: 3,
+    stops: [
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
+      { name: "干潟橋", kana: "ひがたばし", fares: [320, 260, 0, 0] },
+      { name: "みなと大橋", kana: "みなとおおはし", fares: [560, 420, 260, 0] },
+      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [850, 680, 480, 0] }
+    ]
+  },
+  {
+    id: "city",
+    chip: "① みなと循環",
+    title: "① みなと循環線（市街地）",
+    paIndex: 6,
+    stops: [
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0, 0, 0] },
+      { name: "市役所前", kana: "しやくしょまえ", fares: [180, 0, 0, 0, 0, 0] },
+      { name: "中央橋", kana: "ちゅうおうばし", fares: [210, 180, 0, 0, 0, 0] },
+      { name: "旧港ターミナル", kana: "きゅうこうたーみなる", fares: [250, 210, 180, 0, 0, 0] },
+      { name: "みかん園入口", kana: "みかんえんいりぐち", fares: [290, 250, 210, 180, 0, 0] },
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [330, 290, 250, 210, 180, 0] }
+    ]
+  },
+  {
+    id: "onsen",
+    chip: "② 汐湯温泉",
+    title: "② 汐湯温泉線（山道ローカル）",
+    paIndex: 7,
+    stops: [
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0, 0, 0] },
+      { name: "市役所前", kana: "しやくしょまえ", fares: [180, 0, 0, 0, 0, 0] },
+      { name: "白浜高校前", kana: "しらはまこうこうまえ", fares: [260, 200, 0, 0, 0, 0] },
+      { name: "峠の茶屋", kana: "とうげのちゃや", fares: [390, 310, 240, 0, 0, 0] },
+      { name: "湯の峰中腹", kana: "ゆのみねちゅうふく", fares: [480, 390, 310, 210, 0, 0] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [560, 480, 390, 290, 200, 0] }
+    ]
+  },
+  {
+    id: "island",
+    chip: "③ 夕凪島灯台",
+    title: "③ 夕凪島灯台線（海沿い大橋）",
+    paIndex: 8,
+    stops: [
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
+      { name: "有明大橋", kana: "ありあけおおはし", fares: [280, 0, 0, 0] },
+      { name: "漁港入口", kana: "ぎょこういりぐち", fares: [410, 240, 0, 0] },
+      { name: "夕凪島灯台", kana: "ゆうなぎじまとうだい", fares: [520, 360, 220, 0] }
+    ]
+  },
+  {
+    id: "brt",
+    chip: "⑤ BRT急行",
+    title: "⑤ みなとBRT急行（都市高速）",
+    paIndex: 9,
+    stops: [
+      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
+      { name: "ベイサイド中央", kana: "べいさいどちゅうおう", fares: [350, 0, 0, 0] },
+      { name: "海浜アリーナ", kana: "かいひんありーな", fares: [440, 220, 0, 0] },
+      { name: "有明ポートターミナル", kana: "ありあけぽーとたーみなる", fares: [520, 310, 210, 0] }
+    ]
+  }
+];
+
+let lcdRouteIdx = 0;
+let lcdStopIdx = 1;
+let lcdStopLamp = false;
+let lcdTicketNo = 0;
+
+function playStopChime() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    const ctx = new AC();
+    const notes = [880, 698.46];
+    notes.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.16);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.34);
+    });
+  } catch (e) {}
+}
+
+function renderLCD() {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const s = r.stops[lcdStopIdx];
+
+  const tabsEl = document.getElementById("lcd-route-tabs");
+  tabsEl.innerHTML = LCD_ROUTES.map((rt, i) =>
+    `<button type="button" class="${i === lcdRouteIdx ? "active" : ""}" data-lcdr="${i}">${rt.chip}</button>`
+  ).join("");
+  tabsEl.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      lcdRouteIdx = Number(b.dataset.lcdr);
+      lcdStopIdx = Math.min(1, LCD_ROUTES[lcdRouteIdx].stops.length - 1);
+      lcdStopLamp = false;
+      lcdTicketNo = 0;
+      renderLCD();
+    });
+  });
+
+  document.getElementById("lcd-stop-name").textContent = s.name;
+  document.getElementById("lcd-row-name").textContent = s.name;
+  document.getElementById("lcd-row-kana").textContent = s.kana;
+  document.getElementById("lcd-route-title").textContent = r.title;
+  document.getElementById("lcd-step-label").textContent = `${lcdStopIdx + 1} / ${r.stops.length}`;
+
+  const badge = document.getElementById("lcd-stop-badge");
+  const lampBtn = document.getElementById("lcd-stop-btn");
+  badge.classList.toggle("on", lcdStopLamp);
+  lampBtn.classList.toggle("on", lcdStopLamp);
+  lampBtn.textContent = lcdStopLamp ? "🔔 とまります点灯中" : "🔔 降車ボタン";
+
+  const grid = document.getElementById("lcd-fare-grid");
+  const cells = s.fares.map((amt, i) => {
+    const val = amt > 0 ? amt : "—";
+    return `<button type="button" class="fare-cell ${i === lcdTicketNo ? "selected" : ""}" data-tno="${i}">
+      <span class="fare-no">${i}</span>
+      <span class="fare-amt">${val}</span>
+    </button>`;
+  }).join("");
+  grid.innerHTML = cells;
+  grid.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      lcdTicketNo = Number(b.dataset.tno);
+      renderLCD();
+    });
+  });
+
+  const selFare = s.fares[lcdTicketNo] || 0;
+  const detail = document.getElementById("lcd-fare-detail");
+  if (selFare > 0) {
+    const child = Math.ceil((selFare / 2) / 10) * 10;
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo}番</strong>（${s.name}まで）</span><span>大人 <strong>${selFare}円</strong> ／ 小児 <strong>${child}円</strong></span>`;
+  } else {
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo}番</strong></span><span>発車前または対象外の区間です</span>`;
+  }
+
+  document.getElementById("lcd-prev").disabled = lcdStopIdx <= 0;
+  document.getElementById("lcd-next").disabled = lcdStopIdx >= r.stops.length - 1;
+
+  const listEl = document.getElementById("lcd-next-list");
+  listEl.innerHTML = r.stops.map((st, i) =>
+    `<div class="lcd-next-item ${i === lcdStopIdx ? "cur" : ""}"><span>${i + 1}. ${st.name}（${st.kana}）</span><span>${i === lcdStopIdx ? "つぎは" : (i < lcdStopIdx ? "通過" : "")}</span></div>`
+  ).join("");
+}
+
+document.getElementById("lcd-prev").addEventListener("click", () => {
+  if (lcdStopIdx > 0) {
+    lcdStopIdx--;
+    lcdStopLamp = false;
+    renderLCD();
+  }
+});
+document.getElementById("lcd-next").addEventListener("click", () => {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  if (lcdStopIdx < r.stops.length - 1) {
+    lcdStopIdx++;
+    lcdStopLamp = false;
+    renderLCD();
+  }
+});
+document.getElementById("lcd-stop-btn").addEventListener("click", () => {
+  lcdStopLamp = !lcdStopLamp;
+  if (lcdStopLamp) playStopChime();
+  renderLCD();
+});
+document.getElementById("lcd-pa-stop").addEventListener("click", stopPA);
+document.getElementById("lcd-play-pa").addEventListener("click", () => {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  paIndex = r.paIndex;
+  renderPA();
+  document.getElementById("pa-play").click();
+});
+
+renderLCD();
 
 // Init
 updateClock();
