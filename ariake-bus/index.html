@@ -155,6 +155,9 @@ body {
 .status-pill.warn {
   background: #C84B31;
 }
+.status-pill.closed {
+  background: #4A5568;
+}
 
 /* Main Container */
 .container {
@@ -1236,8 +1239,8 @@ body {
 
 <div class="status-strip">
   <div class="status-inner">
-    <span class="status-pill warn">一部遅れ</span>
-    <span>湊線・みかん畑線・空港直通は平常運行。<strong>湯の峰線</strong>は海霧のため約5分遅れの見込みです。</span>
+    <span class="status-pill warn" id="status-pill">一部遅れ</span>
+    <span id="status-text">湊線・みかん畑線・空港直通は平常運行。<strong>湯の峰線</strong>は海霧のため約5分遅れの見込みです。</span>
   </div>
 </div>
 
@@ -1303,6 +1306,10 @@ body {
 
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
+        <strong>全路線、始発は6時台〜最終便は22時台。23:00に全車庫到着（営業終了・退勤）となります。</strong>
+      </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">共同運行</span><span>2026/12/27</span></div>
         <strong>ペン鉄バス × 有明湊バス</strong> 共同運行の連絡高速バス <strong>「ぺんぎん・有明号」</strong> が Pタウン２１ 〜 有明湊バスターミナル間で運行開始！
@@ -1467,6 +1474,7 @@ body {
         <tbody id="tt-body"></tbody>
       </table>
       <div class="tt-note" id="tt-note">※ 赤字の「特」は特急便（主要停留所のみ停車）。時刻をタップすると使用車両・行先が出ます。</div>
+      <div class="tt-note" id="tt-ops-note">※ 全路線とも始発は6時台（6:00〜6:59）、最終バスは22時台（22:00〜22:59）です。23:00に全車庫へ到着し、本日の営業・乗務を終了（退勤）します。</div>
     </div>
   </section>
 
@@ -1935,11 +1943,40 @@ const TERMINAL_MAP = {
   ],
 };
 
+// 営業時間: 始発 6:00〜最終 22:59、23:00〜5:59 は営業時間外（23:00 全車庫入庫）
+const OPEN_FROM_HOUR = 6;
+const GARAGE_HOUR = 23;
+function isClosedHours(now) {
+  const h = now.getHours();
+  return h >= GARAGE_HOUR || h < OPEN_FROM_HOUR;
+}
+
+function updateStatusStrip() {
+  const now = new Date();
+  const pill = document.getElementById("status-pill");
+  const text = document.getElementById("status-text");
+  if (!pill || !text) return;
+  if (isClosedHours(now)) {
+    pill.textContent = "営業終了";
+    pill.classList.remove("warn");
+    pill.classList.add("closed");
+    text.innerHTML = now.getHours() >= GARAGE_HOUR
+      ? "本日の営業は終了しました。<strong>23:00 全車庫入庫済み</strong>。始発は6:00です。"
+      : "営業時間前です。<strong>始発は6:00</strong>、前日23:00に全車庫入庫済みです。";
+  } else {
+    pill.textContent = "一部遅れ";
+    pill.classList.remove("closed");
+    pill.classList.add("warn");
+    text.innerHTML = "湊線・みかん畑線・空港直通は平常運行。<strong>湯の峰線</strong>は海霧のため約5分遅れの見込みです。";
+  }
+}
+
 function updateClock() {
   const now = new Date();
   const hh = String(now.getHours()).padStart(2, "0");
   const mm = String(now.getMinutes()).padStart(2, "0");
   document.getElementById("clock").textContent = `${hh}:${mm}`;
+  updateStatusStrip();
 }
 
 function getNextDepartures(terminal) {
@@ -1975,10 +2012,20 @@ function renderLED() {
   const term = document.getElementById("home-terminal").value;
   const list = getNextDepartures(term);
   const el = document.getElementById("led-list");
+  const now = new Date();
   if (!list.length) {
-    el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">本日の運行は終了しました</div><div class="led-time">--:--</div></div>`;
+    const closedMsg = now.getHours() >= GARAGE_HOUR ? "本日の運行は終了しました（23:00 全車庫入庫済み）" : "本日の運行は終了しました";
+    el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">${closedMsg}</div><div class="led-time">--:--</div></div>`;
     return;
   }
+  const diffLabel = d => {
+    if (d === 0) return "まもなく発車";
+    if (d >= 60) {
+      const h = Math.floor(d / 60), m = d % 60;
+      return `あと ${h}時間${m ? `${m}分` : ""}`;
+    }
+    return `あと ${d} 分`;
+  };
   el.innerHTML = list.map(it => `
     <div class="led-row">
       <div class="badge ${it.route.cls}">${it.route.badge}</div>
@@ -1988,7 +2035,7 @@ function renderLED() {
       </div>
       <div>
         <div class="led-time">${it.time}</div>
-        <div class="led-min">${it.diff === 0 ? "まもなく発車" : `あと ${it.diff} 分`}</div>
+        <div class="led-min">${diffLabel(it.diff)}</div>
       </div>
     </div>
   `).join("");
