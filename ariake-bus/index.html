@@ -703,6 +703,130 @@ body {
   border-color: #C79229;
 }
 
+/* ===== 統合エリアマップ（ペン鉄バス × 有明湊バス） ===== */
+:root {
+  --map-paper: #F0EBDD;
+  --map-pen: #F7FBF7;
+  --map-pen-stroke: #d42c39;
+  --map-ariake: #EAF4F8;
+  --map-ariake-stroke: #0B4F6C;
+  --map-sea: #CFE8F2;
+  --map-sea-label: #0B4F6C;
+  --map-hill: #D9EAD8;
+  --map-hill-label: #2D6A4F;
+  --map-node: #FFFDF8;
+  --map-halo: #F4F1E6;
+  --map-board: #FFFFFF;
+  --map-joint: #15263F;
+  --map-joint-banner: #15263F;
+  --map-gold: #F2C14E;
+  --map-r1: #0B4F6C;
+  --map-r2: #C84B31;
+  --map-r3: #2D6A4F;
+  --map-r4: #A8761E;
+  --map-link: #0B4F6C;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --map-paper: #0B1317;
+    --map-pen: #0F1D18;
+    --map-pen-stroke: #E2515C;
+    --map-ariake: #0D2027;
+    --map-ariake-stroke: #4E9FBE;
+    --map-sea: #13303B;
+    --map-sea-label: #8FD0EA;
+    --map-hill: #17301F;
+    --map-hill-label: #7FC8A0;
+    --map-node: #0E181D;
+    --map-halo: #0C1519;
+    --map-board: #0E1A16;
+    --map-joint: #3A5F86;
+    --map-joint-banner: #1F3853;
+    --map-gold: #F2C14E;
+    --map-r1: #5CB6D9;
+    --map-r2: #E8785F;
+    --map-r3: #62BA8B;
+    --map-r4: #D8AC52;
+    --map-link: #6FC3E8;
+  }
+}
+.map-operator { margin: -4px 0 10px; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.map-operator strong { font-weight: 800; }
+.map-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); margin-bottom: 10px; }
+.map-chip { min-height: 44px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; padding: 4px 2px; line-height: 1.2; }
+.map-chip.active { background: var(--primary); color: #FFFFFF; }
+.map-chip:active { transform: scale(0.98); }
+.map-wrap { position: relative; background: var(--map-paper); border-radius: 12px; border: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-bottom: 8px; }
+.map-wrap svg { display: block; height: auto; width: 100%; }
+.map-wrap[data-area="all"] svg { min-width: 780px; }
+.map-wrap[data-area="pen"] svg { min-width: 430px; }
+.map-wrap[data-area="ariake"] svg { min-width: 300px; }
+.map-hint { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
+.map-paper { fill: var(--map-paper); }
+.pen-area { fill: var(--map-pen); stroke: var(--map-pen-stroke); stroke-width: 3; }
+.pen-area-line { fill: none; stroke: var(--map-pen-stroke); stroke-width: 1.2; opacity: 0.35; }
+.ariake-area { fill: var(--map-ariake); stroke: var(--map-ariake-stroke); stroke-width: 3; }
+.map-hill { fill: var(--map-hill); }
+.map-hill-label { fill: var(--map-hill-label); }
+.map-sea { fill: var(--map-sea); }
+.map-sea-label { fill: var(--map-sea-label); opacity: 0.78; }
+.map-t { fill: var(--ink); }
+.map-t-muted { fill: var(--muted); }
+.map-halo { paint-order: stroke; stroke: var(--map-halo); stroke-width: 3.5px; stroke-linejoin: round; }
+.board-bg { fill: var(--map-board); stroke: #80c694; stroke-width: 2.5; }
+.joint-banner { fill: var(--map-joint-banner); stroke: var(--map-gold); stroke-width: 2; }
+.ln-r1 { stroke: var(--map-r1); stroke-width: 6.5; }
+.ln-r2 { stroke: var(--map-r2); stroke-width: 6; }
+.ln-r3 { stroke: var(--map-r3); stroke-width: 5.5; stroke-dasharray: 10 6; }
+.ln-r4 { stroke: var(--map-r4); stroke-width: 6.5; }
+.ln-pen { stroke: #d42c39; stroke-width: 6; }
+.ln-joint-case { fill: none; stroke: var(--map-joint); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.ln-joint-dash { fill: none; stroke: var(--map-gold); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 11; }
+.hit { fill: transparent; pointer-events: all; }
+.pt-node { cursor: pointer; }
+.pt-node .plate { fill: var(--map-node); stroke-width: 2.2; }
+.pt-node .plate.pen { stroke: #d42c39; }
+.pt-node .plate.hwy { stroke: #80c694; }
+.pt-node .plate.night { stroke: #7fcce9; }
+.pt-node:active .plate { filter: brightness(0.95); }
+.map-legend { list-style: none; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 7px; }
+.lg-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.lg-text strong { color: var(--ink); font-weight: 800; margin-right: 5px; }
+.lg-swatch { flex: 0 0 44px; height: 14px; display: flex; align-items: center; gap: 2px; margin-top: 3px; }
+.lg-ariake i { flex: 1 1 0; height: 5px; border-radius: 3px; }
+.lg-joint { position: relative; height: 8px; border-radius: 4px; background: var(--map-joint); }
+.lg-joint::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 3px; transform: translateY(-50%); border-radius: 2px; background: repeating-linear-gradient(90deg, var(--map-gold) 0 7px, transparent 7px 12px); }
+.lg-pen { height: 5px; border-radius: 3px; background: #d42c39; }
+.lg-hwy i { flex: 1 1 0; height: 5px; border-radius: 3px; background: #80c694; }
+.lg-hwy i.night { background: repeating-linear-gradient(90deg, #7fcce9 0 7px, transparent 7px 11px); }
+.map-note { margin: 0 0 10px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.stop-detail.pt-detail { border-color: var(--map-joint); }
+.pt-tag { display: inline-flex; align-items: center; justify-content: center; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; flex-shrink: 0; line-height: 1.3; }
+.pt-tag.pen { background: #d42c39; color: #FFFFFF; }
+.pt-tag.joint { background: #15263F; color: #F2C14E; border: 1px solid #F2C14E; }
+.pt-tag.hwy { background: #3E9A66; color: #FFFFFF; }
+.pt-tag.night { background: #7fcce9; color: #0B3142; }
+.pt-sub { margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.pt-desc { margin: 6px 0 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.pt-sec { margin: 10px 0 6px; font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.map-line-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-chip-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 5px 10px 5px 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; line-height: 1.3; }
+.map-chip-link.plain { border-style: dashed; }
+.map-chip-link:active { transform: scale(0.98); }
+.map-chip-arrow { color: var(--muted); font-size: 12px; font-weight: 800; }
+.pb { display: inline-grid; place-items: center; min-width: 28px; height: 26px; padding: 0 7px; border-radius: 999px; font-weight: 800; font-size: 11.5px; color: #FFFFFF; flex-shrink: 0; white-space: nowrap; box-sizing: border-box; }
+.pb.pen { background: #d42c39; }
+.pb.hwy { background: #3E9A66; }
+.pb.night { background: #7fcce9; color: #0B3142; }
+.pb.joint { background: #15263F; color: #F2C14E; border: 1px solid #F2C14E; }
+.map-ext-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.map-ext-link { flex: 1 1 150px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--map-link); background: var(--surface-2); color: var(--map-link); font-size: 12px; font-weight: 800; text-decoration: none; text-align: center; box-sizing: border-box; }
+.map-action-btn { width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid #C79229; background: #FFD166; color: #162229; font-weight: 800; font-size: 13px; font-family: inherit; cursor: pointer; }
+.map-action-btn:active { transform: scale(0.985); }
+.sd-joint { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.sd-joint-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
+.sd-joint-inner .map-ext-link { flex: 0 0 auto; min-height: 36px; padding: 4px 12px; }
+
 /* Timetable Controls */
 .controls-row {
   display: grid;
@@ -1577,74 +1701,317 @@ body {
   <!-- MAP -->
   <section class="view" id="view-map">
     <div class="panel">
-      <h2>路線図 <small>バス停をタップすると詳細表示</small></h2>
-      <div class="map-wrap">
-        <svg viewBox="0 0 640 360" role="img" aria-label="有明湊バス 路線図">
-          <!-- Sea background -->
-          <path d="M 0 250 Q 160 220 320 265 T 640 245 L 640 360 L 0 360 Z" fill="#CFE8F2" opacity="0.65"/>
-          <text x="480" y="330" font-size="14" font-weight="700" fill="#0B4F6C" opacity="0.65">有明海（架空）</text>
-          <!-- Hills -->
-          <path d="M 380 0 Q 480 95 640 55 L 640 0 Z" fill="#D9EAD8" opacity="0.7"/>
-          <text x="495" y="34" font-size="12" font-weight="700" fill="#2D6A4F" opacity="0.75">湯の峰山地</text>
+      <h2>🗺️ 統合エリアマップ <small>ペン鉄バス × 有明湊バス</small></h2>
+      <p class="map-operator">運営：<strong>九州の乗り物LOVERS（架空バスグループ）</strong>｜ペン鉄バス・有明湊バス</p>
+      <div class="map-chips" role="group" aria-label="表示エリアの切り替え">
+        <button type="button" class="map-chip active" data-map-area="all" aria-pressed="true">統合全体</button>
+        <button type="button" class="map-chip" data-map-area="pen" aria-pressed="false">ペン鉄バスエリア</button>
+        <button type="button" class="map-chip" data-map-area="ariake" aria-pressed="false">有明湊エリア</button>
+      </div>
+      <div class="map-wrap" id="area-map-wrap" data-area="all">
+        <svg id="area-map" viewBox="0 0 1160 740" role="img" aria-label="ペン鉄バスエリアと有明湊エリアの統合エリアマップ">
+          <!-- paper -->
+          <rect x="0" y="0" width="1160" height="740" class="map-paper"/>
 
-          <!-- Route 1: 湊本線 -->
-          <polyline points="80,190 210,190 340,190 480,190" fill="none" stroke="#0B4F6C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Route 2: 湯の峰温泉線 -->
-          <polyline points="210,190 280,120 410,95 540,78" fill="none" stroke="#C84B31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Route 3: みかん畑循環線 -->
-          <path d="M 80,190 C 80,85 210,60 280,120" fill="none" stroke="#2D6A4F" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
-          <!-- Route 4: 空港リムジン -->
-          <polyline points="210,190 230,275 430,282 570,270" fill="none" stroke="#A8761E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- ===== ペン鉄バスエリア（西） ===== -->
+          <rect x="10" y="10" width="538" height="720" rx="22" class="pen-area"/>
+          <rect x="17" y="17" width="524" height="706" rx="16" class="pen-area-line"/>
+          <!-- ペン鉄カラー帯（緑・水色・赤） -->
+          <rect x="30" y="709" width="150" height="7" rx="3.5" fill="#80c694"/>
+          <rect x="186" y="709" width="150" height="7" rx="3.5" fill="#7fcce9"/>
+          <rect x="342" y="709" width="150" height="7" rx="3.5" fill="#d42c39"/>
+          <!-- ペン鉄カラー スウォッチ -->
+          <g aria-hidden="true">
+            <rect x="416" y="36" width="24" height="24" rx="5" fill="#FFFFFF" stroke="#d42c39" stroke-width="2"/>
+            <rect x="446" y="36" width="24" height="24" rx="5" fill="#d42c39"/>
+            <rect x="476" y="36" width="24" height="24" rx="5" fill="#80c694"/>
+            <rect x="506" y="36" width="24" height="24" rx="5" fill="#7fcce9"/>
+          </g>
+          <!-- header plate -->
+          <rect x="26" y="24" width="252" height="54" rx="12" fill="#d42c39"/>
+          <text x="42" y="49" font-size="20" font-weight="800" fill="#FFFFFF">ペン鉄バスエリア</text>
+          <text x="42" y="67" font-size="11.5" font-weight="600" fill="#FFE1E3">ぺんぎん鉄道グループ｜ペン鉄バス</text>
 
-          <!-- Stops -->
-          <g class="stop-node" data-stop="有明湊駅" transform="translate(80,190)">
-            <circle r="11" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
-            <text y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">有明湊駅</text>
-          </g>
-          <g class="stop-node" data-stop="市役所前" transform="translate(210,190)">
-            <circle r="10" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
-            <text y="-16" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">市役所前</text>
-          </g>
-          <g class="stop-node" data-stop="潮風公園" transform="translate(340,190)">
-            <circle r="8" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="3.5"/>
-            <text y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">潮風公園</text>
-          </g>
-          <g class="stop-node" data-stop="旧港ターミナル" transform="translate(480,190)">
-            <circle r="10" fill="#FFFDF8" stroke="#0B4F6C" stroke-width="4"/>
-            <text y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">旧港ターミナル</text>
-          </g>
+          <!-- ===== 有明湊エリア（東） ===== -->
+          <rect x="760" y="10" width="390" height="720" rx="22" class="ariake-area"/>
+          <path d="M 960 13 L 1128 13 Q 1147 13 1147 32 L 1147 130 Q 1060 110 1010 70 Q 980 45 960 13 Z" class="map-hill"/>
+          <text x="1138" y="88" text-anchor="end" font-size="12" font-weight="700" class="map-hill-label">湯の峰山地</text>
+          <path d="M 763 672 Q 860 652 950 676 T 1147 668 L 1147 708 Q 1147 730 1125 730 L 785 730 Q 763 730 763 708 Z" class="map-sea"/>
+          <text x="1010" y="716" text-anchor="middle" font-size="14" font-weight="700" class="map-sea-label">有明海（架空）</text>
+          <rect x="774" y="24" width="200" height="50" rx="12" fill="#0B4F6C"/>
+          <text x="788" y="47" font-size="19" font-weight="800" fill="#FFFFFF">有明湊エリア</text>
+          <text x="788" y="65" font-size="11" font-weight="600" fill="#CFE8F2">有明湊バス 4路線＋共同高速</text>
 
-          <g class="stop-node" data-stop="みかんの丘" transform="translate(155,86)">
-            <circle r="8" fill="#FFFDF8" stroke="#2D6A4F" stroke-width="3.5"/>
-            <text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">みかんの丘</text>
-          </g>
-          <g class="stop-node" data-stop="湊高校前" transform="translate(280,120)">
-            <circle r="8" fill="#FFFDF8" stroke="#C84B31" stroke-width="3.5"/>
-            <text x="-8" y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">湊高校前</text>
-          </g>
-          <g class="stop-node" data-stop="棚田展望台" transform="translate(410,95)">
-            <circle r="8" fill="#FFFDF8" stroke="#C84B31" stroke-width="3.5"/>
-            <text y="-14" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">棚田展望台</text>
-          </g>
-          <g class="stop-node" data-stop="湯の峰温泉" transform="translate(540,78)">
-            <circle r="10" fill="#FFFDF8" stroke="#C84B31" stroke-width="4"/>
-            <text y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">湯の峰温泉</text>
+          <!-- ===== 中央：共同高速「ぺんぎん・有明号」バナー ===== -->
+          <g aria-hidden="true">
+            <rect x="572" y="24" width="176" height="110" rx="12" class="joint-banner"/>
+            <text x="660" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E" letter-spacing="2">共同高速</text>
+            <text x="660" y="69" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">ぺんぎん・有明号</text>
+            <text x="660" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E">2027.1.1 運行開始</text>
+            <text x="660" y="106" text-anchor="middle" font-size="11" fill="#DCE6F2">片道65分・1日6往復</text>
+            <text x="660" y="122" text-anchor="middle" font-size="11" fill="#DCE6F2">全区間 大人1,900円</text>
           </g>
 
-          <g class="stop-node" data-stop="干潟橋" transform="translate(230,275)">
-            <circle r="8" fill="#FFFDF8" stroke="#A8761E" stroke-width="3.5"/>
-            <text y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">干潟橋</text>
+          <!-- ===== 有明湊バス路線 ===== -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline class="ln-r1" points="836,392 928,392 1012,368 1108,342"/>
+            <polyline class="ln-r2" points="928,392 944,296 1016,236 1100,170"/>
+            <path class="ln-r3" d="M 836 392 Q 822 330 848 282 Q 894 250 944 296"/>
+            <polyline class="ln-r4" points="928,392 884,494 1004,624 1102,646"/>
           </g>
-          <g class="stop-node" data-stop="みなと大橋" transform="translate(430,282)">
-            <circle r="8" fill="#FFFDF8" stroke="#A8761E" stroke-width="3.5"/>
-            <text y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#162229">みなと大橋</text>
+
+          <!-- ===== ペン鉄バス路線（県内・都市間・空港） ===== -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line class="ln-pen" x1="300" y1="430" x2="282" y2="258"/>
+            <line class="ln-pen" x1="300" y1="430" x2="161" y2="330"/>
+            <line class="ln-pen" x1="300" y1="430" x2="161" y2="575"/>
+            <line class="ln-pen" x1="300" y1="430" x2="102" y2="442"/>
+            <polyline class="ln-pen" points="300,430 425,560 480,640"/>
+            <polyline class="ln-pen" points="300,430 470,430 498,318"/>
           </g>
-          <g class="stop-node" data-stop="有明湊空港" transform="translate(570,270)">
-            <circle r="10" fill="#FFFDF8" stroke="#A8761E" stroke-width="4"/>
-            <text y="-16" text-anchor="middle" font-size="12" font-weight="800" fill="#162229">有明湊空港</text>
+
+          <!-- ===== 共同高速「ぺんぎん・有明号」連絡区間 ===== -->
+          <polyline class="ln-joint-case" points="300,430 470,430 610,430 712,430 884,494 1000,512"/>
+          <polyline class="ln-joint-dash" points="300,430 470,430 610,430 712,430 884,494 1000,512"/>
+
+          <!-- ===== 高速バス のりば（県外高速・夜行高速） ===== -->
+          <g>
+            <rect x="20" y="78" width="520" height="180" rx="14" class="board-bg"/>
+            <text x="34" y="100" font-size="12" font-weight="800" class="map-t-muted">高速バス のりば（Pタウン２１ 発）</text>
+            <text x="526" y="100" text-anchor="end" font-size="11" font-weight="600" class="map-t-muted">タップで乗換・リンクを表示</text>
+            <g class="pt-node" data-pt="kitakyushu" role="button" tabindex="0" aria-label="18番 出島号 北九州（ペン鉄バス 県外高速）">
+              <rect class="hit" x="40" y="109" width="120" height="62" rx="12"/>
+              <rect class="plate hwy" x="40" y="115" width="120" height="50" rx="10"/>
+              <circle cx="57" cy="140" r="13.5" fill="#3E9A66"/>
+              <text x="57" y="144.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">18</text>
+              <text x="75" y="138" font-size="13.5" font-weight="800" class="map-t">北九州</text>
+              <text x="75" y="154" font-size="10.3" font-weight="600" class="map-t-muted">出島号</text>
+            </g>
+            <g class="pt-node" data-pt="kumamoto" role="button" tabindex="0" aria-label="19番 りんどう号 熊本（ペン鉄バス 県外高速）">
+              <rect class="hit" x="216" y="109" width="120" height="62" rx="12"/>
+              <rect class="plate hwy" x="216" y="115" width="120" height="50" rx="10"/>
+              <circle cx="233" cy="140" r="13.5" fill="#3E9A66"/>
+              <text x="233" y="144.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">19</text>
+              <text x="251" y="138" font-size="13.5" font-weight="800" class="map-t">熊本</text>
+              <text x="251" y="154" font-size="10.3" font-weight="600" class="map-t-muted">りんどう号</text>
+            </g>
+            <g class="pt-node" data-pt="oita" role="button" tabindex="0" aria-label="29番 サンライト号 大分（ペン鉄バス 県外高速）">
+              <rect class="hit" x="392" y="109" width="120" height="62" rx="12"/>
+              <rect class="plate hwy" x="392" y="115" width="120" height="50" rx="10"/>
+              <circle cx="409" cy="140" r="13.5" fill="#3E9A66"/>
+              <text x="409" y="144.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">29</text>
+              <text x="427" y="138" font-size="13.5" font-weight="800" class="map-t">大分</text>
+              <text x="427" y="154" font-size="10.3" font-weight="600" class="map-t-muted">サンライト号</text>
+            </g>
+            <g class="pt-node" data-pt="gunma-tokyo" role="button" tabindex="0" aria-label="28番 群馬・東京（ペン鉄バス 夜行高速）">
+              <rect class="hit" x="30" y="185" width="120" height="62" rx="12"/>
+              <rect class="plate night" x="30" y="191" width="120" height="50" rx="10"/>
+              <circle cx="47" cy="216" r="13.5" fill="#7fcce9"/>
+              <text x="47" y="220.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B3142">28</text>
+              <text x="65" y="214" font-size="13.5" font-weight="800" class="map-t">群馬・東京</text>
+              <text x="65" y="230" font-size="10.3" font-weight="600" class="map-t-muted">夜行高速</text>
+            </g>
+            <g class="pt-node" data-pt="nagoya" role="button" tabindex="0" aria-label="36番 あじさい号 名古屋（ペン鉄バス 夜行高速）">
+              <rect class="hit" x="159" y="185" width="120" height="62" rx="12"/>
+              <rect class="plate night" x="159" y="191" width="120" height="50" rx="10"/>
+              <circle cx="176" cy="216" r="13.5" fill="#7fcce9"/>
+              <text x="176" y="220.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B3142">36</text>
+              <text x="194" y="214" font-size="13.5" font-weight="800" class="map-t">名古屋</text>
+              <text x="194" y="230" font-size="10.3" font-weight="600" class="map-t-muted">あじさい号</text>
+            </g>
+            <g class="pt-node" data-pt="gifu-takayama" role="button" tabindex="0" aria-label="79番 グリーンライナー 岐阜・高山（ペン鉄バス 夜行高速）">
+              <rect class="hit" x="288" y="185" width="120" height="62" rx="12"/>
+              <rect class="plate night" x="288" y="191" width="120" height="50" rx="10"/>
+              <circle cx="305" cy="216" r="13.5" fill="#7fcce9"/>
+              <text x="305" y="220.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B3142">79</text>
+              <text x="323" y="214" font-size="13.5" font-weight="800" class="map-t">岐阜・高山</text>
+              <text x="323" y="230" font-size="10.3" font-weight="600" class="map-t-muted">グリーンライナー</text>
+            </g>
+            <g class="pt-node" data-pt="kure-hiroshima" role="button" tabindex="0" aria-label="96番 つばき号 呉・広島（ペン鉄バス 夜行高速）">
+              <rect class="hit" x="417" y="185" width="120" height="62" rx="12"/>
+              <rect class="plate night" x="417" y="191" width="120" height="50" rx="10"/>
+              <circle cx="434" cy="216" r="13.5" fill="#7fcce9"/>
+              <text x="434" y="220.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B3142">96</text>
+              <text x="452" y="214" font-size="13.5" font-weight="800" class="map-t">呉・広島</text>
+              <text x="452" y="230" font-size="10.3" font-weight="600" class="map-t-muted">つばき号</text>
+            </g>
+          </g>
+
+          <!-- ===== ペン鉄バス 方面プレート（都市間） ===== -->
+            <g class="pt-node" data-pt="sasebo" role="button" tabindex="0" aria-label="21番 長崎〜佐世保 佐世保方面（ペン鉄バス）">
+              <rect class="hit" x="40" y="299" width="120" height="62" rx="12"/>
+              <rect class="plate pen" x="40" y="305" width="120" height="50" rx="10"/>
+              <circle cx="57" cy="330" r="13.5" fill="#d42c39"/>
+              <text x="57" y="334.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">21</text>
+              <text x="75" y="328" font-size="13.5" font-weight="800" class="map-t">佐世保</text>
+              <text x="75" y="344" font-size="10.3" font-weight="600" class="map-t-muted">長崎〜佐世保</text>
+            </g>
+            <g class="pt-node" data-pt="obama-unzen" role="button" tabindex="0" aria-label="25番 長崎〜小浜・雲仙特急 小浜・雲仙方面（ペン鉄バス）">
+              <rect class="hit" x="40" y="544" width="120" height="62" rx="12"/>
+              <rect class="plate pen" x="40" y="550" width="120" height="50" rx="10"/>
+              <circle cx="57" cy="575" r="13.5" fill="#d42c39"/>
+              <text x="57" y="579.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">25</text>
+              <text x="75" y="573" font-size="13.5" font-weight="800" class="map-t">小浜・雲仙</text>
+              <text x="75" y="589" font-size="10.3" font-weight="600" class="map-t-muted">長崎〜小浜・雲仙</text>
+            </g>
+
+          <!-- ===== Pタウン２１（ペン鉄バス本社・乗換ターミナル／共同高速 起点） ===== -->
+          <g class="pt-node pt-hub" data-pt="ptown" role="button" tabindex="0" aria-label="Pタウン２１ ペン鉄バス本社・乗換ターミナル">
+            <rect class="hit" x="228" y="398" width="144" height="104" rx="14"/>
+            <circle cx="300" cy="430" r="19" fill="var(--map-node)" stroke="#d42c39" stroke-width="6"/>
+            <circle cx="300" cy="430" r="7" fill="#d42c39"/>
+            <text x="300" y="478" text-anchor="middle" font-size="19" font-weight="800" class="map-t map-halo">Pタウン２１</text>
+            <text x="300" y="495" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">ペン鉄バス本社・乗換ターミナル</text>
+          </g>
+
+          <!-- ===== 長崎空港（14・22番 空港リムジン） ===== -->
+          <g class="pt-node" data-pt="nagasaki-airport" role="button" tabindex="0" aria-label="長崎空港（14・22番 空港リムジン）">
+            <rect class="hit" x="44" y="398" width="118" height="88" rx="12"/>
+            <circle cx="102" cy="442" r="12" fill="var(--map-node)" stroke="#d42c39" stroke-width="5"/>
+            <circle cx="102" cy="442" r="4" fill="#d42c39"/>
+            <text x="102" y="415" text-anchor="middle" font-size="14.5" font-weight="800" class="map-t map-halo">長崎空港</text>
+            <text x="102" y="472" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">14・22番 空港リムジン</text>
+          </g>
+
+          <!-- ===== 諫早駅前（23番 特急） ===== -->
+          <g class="pt-node" data-pt="isahaya-ekimae" role="button" tabindex="0" aria-label="諫早駅前（23番 特急・諫早方面）">
+            <rect class="hit" x="446" y="272" width="104" height="92" rx="12"/>
+            <circle cx="498" cy="318" r="11" fill="var(--map-node)" stroke="#d42c39" stroke-width="4.5"/>
+            <text x="498" y="292" text-anchor="middle" font-size="14.5" font-weight="800" class="map-t map-halo">諫早駅前</text>
+            <text x="498" y="345" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">23番 特急 終点</text>
+          </g>
+
+          <!-- ===== 諫早インター（共同高速・23番） ===== -->
+          <g class="pt-node" data-pt="isahaya-ic" role="button" tabindex="0" aria-label="諫早インター（共同高速停車・23番 特急）">
+            <rect class="hit" x="392" y="382" width="132" height="78" rx="12"/>
+            <circle cx="470" cy="430" r="12" fill="var(--map-node)" stroke="var(--map-joint)" stroke-width="4.5"/>
+            <circle cx="470" cy="430" r="5" fill="#F2C14E"/>
+            <text x="458" y="408" text-anchor="end" font-size="14" font-weight="800" class="map-t map-halo">諫早インター</text>
+            <text x="458" y="450" text-anchor="end" font-size="10.5" font-weight="600" class="map-t-muted map-halo">共同高速・23番 特急</text>
+          </g>
+
+          <!-- ===== 大村インター（共同高速） ===== -->
+          <g class="pt-node" data-pt="omura-ic" role="button" tabindex="0" aria-label="大村インター（共同高速停車）">
+            <rect class="hit" x="558" y="398" width="104" height="78" rx="12"/>
+            <circle cx="610" cy="430" r="12" fill="var(--map-node)" stroke="var(--map-joint)" stroke-width="4.5"/>
+            <circle cx="610" cy="430" r="5" fill="#F2C14E"/>
+            <text x="610" y="406" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">大村インター</text>
+            <text x="610" y="452" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">共同高速 停車</text>
+          </g>
+
+          <!-- ===== 有明大橋（共同高速） ===== -->
+          <g class="pt-node" data-pt="ariake-bridge" role="button" tabindex="0" aria-label="有明大橋（共同高速停車）">
+            <rect class="hit" x="662" y="398" width="100" height="78" rx="12"/>
+            <circle cx="712" cy="430" r="12" fill="var(--map-node)" stroke="var(--map-joint)" stroke-width="4.5"/>
+            <circle cx="712" cy="430" r="5" fill="#F2C14E"/>
+            <text x="712" y="406" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">有明大橋</text>
+            <text x="712" y="452" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">共同高速 停車</text>
+          </g>
+
+          <!-- ===== 大村駅南・古町ターミナル（24番 快速・大村方面） ===== -->
+          <g class="pt-node" data-pt="omura-ekiminami" role="button" tabindex="0" aria-label="大村駅南（24番 快速・大村方面）">
+            <rect class="hit" x="385" y="532" width="120" height="58" rx="12"/>
+            <circle cx="425" cy="560" r="11" fill="var(--map-node)" stroke="#d42c39" stroke-width="4.5"/>
+            <text x="444" y="556" font-size="14" font-weight="800" class="map-t map-halo">大村駅南</text>
+            <text x="444" y="573" font-size="10.5" font-weight="600" class="map-t-muted map-halo">24番 快速</text>
+          </g>
+          <g class="pt-node" data-pt="furumachi" role="button" tabindex="0" aria-label="古町ターミナル（24番 快速・大村方面 終点）">
+            <rect class="hit" x="428" y="606" width="104" height="76" rx="12"/>
+            <circle cx="480" cy="640" r="11" fill="var(--map-node)" stroke="#d42c39" stroke-width="4.5"/>
+            <text x="480" y="612" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">古町ターミナル</text>
+            <text x="480" y="666" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">24番 快速 終点</text>
+          </g>
+
+          <!-- ===== 有明湊バス 停留所（既存：タップで時刻表・運賃・お気に入り） ===== -->
+            <g class="stop-node" data-stop="有明湊駅" transform="translate(836,392)" role="button" tabindex="0" aria-label="有明湊駅（有明湊バス停留所）">
+              <rect class="hit" x="-46" y="-50" width="92" height="72" rx="12"/>
+              <circle r="13" fill="var(--map-node)" stroke="var(--map-r1)" stroke-width="4.5"/>
+              <text x="0" y="-30" text-anchor="middle" font-size="15" font-weight="800" class="map-t map-halo">有明湊駅</text>
+            </g>
+            <g class="stop-node" data-stop="市役所前" transform="translate(928,392)" role="button" tabindex="0" aria-label="市役所前（有明湊バス停留所）">
+              <rect class="hit" x="-40" y="-44" width="80" height="64" rx="12"/>
+              <circle r="11" fill="var(--map-node)" stroke="var(--map-r1)" stroke-width="4.5"/>
+              <text x="0" y="-26" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">市役所前</text>
+            </g>
+            <g class="stop-node" data-stop="潮風公園" transform="translate(1012,368)" role="button" tabindex="0" aria-label="潮風公園（有明湊バス停留所）">
+              <rect class="hit" x="-36" y="-38" width="72" height="56" rx="12"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r1)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="13" font-weight="800" class="map-t map-halo">潮風公園</text>
+            </g>
+            <g class="stop-node" data-stop="旧港ターミナル" transform="translate(1108,342)" role="button" tabindex="0" aria-label="旧港ターミナル（有明湊バス停留所）">
+              <rect class="hit" x="-88" y="-40" width="112" height="58" rx="12"/>
+              <circle r="11" fill="var(--map-node)" stroke="var(--map-r1)" stroke-width="4.5"/>
+              <text x="14" y="-26" text-anchor="end" font-size="14" font-weight="800" class="map-t map-halo">旧港ターミナル</text>
+            </g>
+            <g class="stop-node" data-stop="みかんの丘" transform="translate(848,282)" role="button" tabindex="0" aria-label="みかんの丘（有明湊バス停留所）">
+              <rect class="hit" x="-36" y="-38" width="72" height="56" rx="12"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r3)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="13" font-weight="800" class="map-t map-halo">みかんの丘</text>
+            </g>
+            <g class="stop-node" data-stop="湊高校前" transform="translate(944,296)" role="button" tabindex="0" aria-label="湊高校前（有明湊バス停留所）">
+              <rect class="hit" x="-36" y="-38" width="72" height="56" rx="12"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r2)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="13" font-weight="800" class="map-t map-halo">湊高校前</text>
+            </g>
+            <g class="stop-node" data-stop="棚田展望台" transform="translate(1016,236)" role="button" tabindex="0" aria-label="棚田展望台（有明湊バス停留所）">
+              <rect class="hit" x="-40" y="-38" width="80" height="56" rx="12"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r2)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="13" font-weight="800" class="map-t map-halo">棚田展望台</text>
+            </g>
+            <g class="stop-node" data-stop="湯の峰温泉" transform="translate(1100,170)" role="button" tabindex="0" aria-label="湯の峰温泉（有明湊バス停留所）">
+              <rect class="hit" x="-42" y="-44" width="84" height="64" rx="12"/>
+              <circle r="11" fill="var(--map-node)" stroke="var(--map-r2)" stroke-width="4.5"/>
+              <text x="0" y="-24" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">湯の峰温泉</text>
+            </g>
+            <g class="stop-node joint-stop" data-stop="干潟橋" transform="translate(884,494)" role="button" tabindex="0" aria-label="干潟橋（有明湊バス停留所）">
+              <rect class="hit" x="-58" y="-18" width="74" height="72" rx="12"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r4)" stroke-width="4.5"/>
+              <text x="-10" y="30" text-anchor="end" font-size="14" font-weight="800" class="map-t map-halo">干潟橋</text>
+              <text x="-10" y="46" text-anchor="end" font-size="10.5" font-weight="600" class="map-t-muted map-halo">共同高速も停車</text>
+            </g>
+            <g class="stop-node" data-stop="みなと大橋" transform="translate(1004,624)" role="button" tabindex="0" aria-label="みなと大橋（有明湊バス停留所）">
+              <rect class="hit" x="-40" y="-18" width="80" height="60" rx="12"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r4)" stroke-width="4.5"/>
+              <text x="0" y="30" text-anchor="middle" font-size="13" font-weight="800" class="map-t map-halo">みなと大橋</text>
+            </g>
+            <g class="stop-node" data-stop="有明湊空港" transform="translate(1102,646)" role="button" tabindex="0" aria-label="有明湊空港（有明湊バス停留所）">
+              <rect class="hit" x="-44" y="-42" width="88" height="60" rx="12"/>
+              <circle r="11" fill="var(--map-node)" stroke="var(--map-r4)" stroke-width="4.5"/>
+              <text x="0" y="-24" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">有明湊空港</text>
+            </g>
+
+          <!-- ===== 有明湊バスターミナル（共同高速 有明湊側終点） ===== -->
+          <g class="pt-node joint-hub" data-pt="ariake-bt" role="button" tabindex="0" aria-label="有明湊バスターミナル（共同高速 有明湊側終点）">
+            <rect class="hit" x="932" y="486" width="136" height="88" rx="12"/>
+            <circle cx="1000" cy="512" r="15" fill="var(--map-joint)" stroke="#F2C14E" stroke-width="4"/>
+            <circle cx="1000" cy="512" r="5.5" fill="#F2C14E"/>
+            <text x="1002" y="546" text-anchor="middle" font-size="14.5" font-weight="800" class="map-t map-halo">有明湊バスターミナル</text>
+            <text x="1006" y="563" text-anchor="middle" font-size="10.5" font-weight="600" class="map-t-muted map-halo">共同高速 終点</text>
           </g>
         </svg>
       </div>
+      <p class="map-hint">地図内のノード・停留所をタップすると下に詳細を表示します。地図は横にスワイプ／スクロールで移動できます。</p>
+
+      <ul class="map-legend" aria-label="凡例">
+        <li class="lg-item">
+          <span class="lg-swatch lg-ariake" aria-hidden="true"><i style="background:var(--map-r1)"></i><i style="background:var(--map-r2)"></i><i style="background:var(--map-r3)"></i><i style="background:var(--map-r4)"></i></span>
+          <span class="lg-text"><strong>有明湊バス路線</strong>湊本線・湯の峰温泉線・みかん畑循環線・空港直通リムジン</span>
+        </li>
+        <li class="lg-item">
+          <span class="lg-swatch lg-joint" aria-hidden="true"></span>
+          <span class="lg-text"><strong>共同高速「ぺんぎん・有明号」</strong>Pタウン２１ ⇔ 有明湊バスターミナル（2027年1月1日運行開始・片道65分・1日6往復・全区間 大人1,900円）</span>
+        </li>
+        <li class="lg-item">
+          <span class="lg-swatch lg-pen" aria-hidden="true"></span>
+          <span class="lg-text"><strong>ペン鉄バス（県内・都市間・空港）</strong>23・24・14・22・21・25番</span>
+        </li>
+        <li class="lg-item">
+          <span class="lg-swatch lg-hwy" aria-hidden="true"><i></i><i class="night"></i></span>
+          <span class="lg-text"><strong>ペン鉄 県外高速・夜行高速</strong>県外高速 18・19・29番／夜行高速 28・36・79・96番</span>
+        </li>
+      </ul>
+      <p class="map-note">※実在の運行ではなく、架空のバスプロジェクトです。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バス・有明湊バス</p>
+
       <div class="stop-detail" id="stop-detail">
         <div class="stop-detail-head">
           <h3 id="sd-name">有明湊駅</h3>
@@ -1652,6 +2019,21 @@ body {
         </div>
         <p id="sd-desc" style="margin:6px 0 8px;font-size:13px;color:var(--muted);"></p>
         <div id="sd-routes" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div id="sd-joint" class="sd-joint" hidden></div>
+      </div>
+
+      <div class="stop-detail pt-detail" id="pt-detail" hidden>
+        <div class="stop-detail-head">
+          <h3 id="pt-name">Pタウン２１</h3>
+          <span class="pt-tag pen" id="pt-tag">ペン鉄バス</span>
+        </div>
+        <p class="pt-sub" id="pt-sub"></p>
+        <p class="pt-desc" id="pt-desc"></p>
+        <p class="pt-sec">乗換・接続路線（タップでペン鉄バス側のページを開く）</p>
+        <div class="map-line-list" id="pt-lines"></div>
+        <p class="pt-sec">ペン鉄バス 関連ページ</p>
+        <div class="map-ext-links" id="pt-links"></div>
+        <button type="button" class="map-action-btn" id="pt-joint-tt" data-map-action="joint-tt" hidden>🕒 有明湊バスの共同高速時刻表を開く</button>
       </div>
     </div>
   </section>
@@ -2386,27 +2768,304 @@ document.querySelectorAll(".tabbar button").forEach(b => {
 
 // Map stop detail + favorite saved in localStorage
 let currentStop = localStorage.getItem("fav_stop") || "有明湊駅";
+const SD_JOINT_EXTRA = {
+  "干潟橋": '<div class="sd-joint-inner"><span class="pt-tag joint">共同高速 停車</span><span>共同高速「ぺんぎん・有明号」も停車（Pタウン２１ ⇔ 有明湊バスターミナル・2027年1月1日運行開始・全区間 大人1,900円）</span><a class="map-ext-link" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=joint-service#ariake-joint" target="_blank" rel="noopener noreferrer">共同運行案内 ↗</a></div>'
+};
 function showStop(name) {
   currentStop = name;
   const info = STOPS[name];
   if (!info) return;
+  document.getElementById("stop-detail").hidden = false;
+  document.getElementById("pt-detail").hidden = true;
   document.getElementById("sd-name").textContent = name;
   document.getElementById("sd-desc").textContent = info.desc;
   const isFav = localStorage.getItem("fav_stop") === name;
   const favBtn = document.getElementById("sd-fav");
   favBtn.classList.toggle("on", isFav);
   favBtn.textContent = isFav ? "★ お気に入り登録中" : "☆ お気に入りに登録";
-  document.getElementById("sd-routes").innerHTML = info.routes.map(id => {
+  const extraJoint = SD_JOINT_EXTRA[name] || "";
+  const rIds = info.routes.slice();
+  if (extraJoint && ROUTES.some(x => x.id === "joint")) rIds.push("joint");
+  document.getElementById("sd-routes").innerHTML = rIds.map(id => {
     const r = ROUTES.find(x => x.id === id);
     return `<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;font-weight:700;"><span class="badge sm ${r.cls}">${r.badge}</span>${r.name}</span>`;
   }).join("");
+  const sdJoint = document.getElementById("sd-joint");
+  if (sdJoint) { sdJoint.hidden = !extraJoint; sdJoint.innerHTML = extraJoint; }
 }
 document.getElementById("sd-fav").addEventListener("click", () => {
   localStorage.setItem("fav_stop", currentStop);
   showStop(currentStop);
 });
 document.querySelectorAll(".stop-node").forEach(g => {
-  g.addEventListener("click", () => showStop(g.dataset.stop));
+  g.addEventListener("click", () => {
+    showStop(g.dataset.stop);
+    document.getElementById("stop-detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+});
+
+// ===== 統合エリアマップ（ペン鉄バス × 有明湊バス） =====
+const KNL_SIM = "https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/";
+const KNL_INTERCITY = KNL_SIM + "intercity.html";
+const KNL_NIGHT = KNL_SIM + "night.html";
+const KNL_JOINT_URL = KNL_SIM + "?v=joint-service#ariake-joint";
+const KNL_DEPOT_URL = "https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/nagasaki-depot/?v=20261222-fleet";
+const PEN_LINK = {
+  inc: n => `${KNL_INTERCITY}?routeNumber=${n}`,
+  hwy: n => `${KNL_INTERCITY}?mode=highway&routeNumber=${n}`,
+  night: n => `${KNL_NIGHT}?routeNumber=${n}`,
+  route: k => `${KNL_INTERCITY}?route=${k}`
+};
+const PEN_NODES = {
+  ptown: {
+    name: "Pタウン２１", tag: "ペン鉄バス｜共同高速 起点", tagCls: "pen",
+    sub: "ペン鉄バス 本社・乗換ターミナル",
+    desc: "ペン鉄バスの本社を併設する基幹ターミナル。県内特急・快速、空港リムジン、都市間・県外高速・夜行高速、そして有明湊バスと共同運行する高速「ぺんぎん・有明号」が発着します。",
+    lines: [
+      { b: "23", cls: "pen", t: "特急・諫早方面（諫早インター・諫早駅前）", href: PEN_LINK.inc(23) },
+      { b: "24", cls: "pen", t: "快速・大村方面（大村駅南・古町ターミナル）", href: PEN_LINK.inc(24) },
+      { b: "14", cls: "pen", t: "空港リムジン（出島道路経由・長崎空港）", href: PEN_LINK.inc(14) },
+      { b: "22", cls: "pen", t: "空港リムジン（バイパス経由・長崎空港）", href: PEN_LINK.inc(22) },
+      { b: "21", cls: "pen", t: "長崎〜佐世保", href: PEN_LINK.inc(21) },
+      { b: "25", cls: "pen", t: "長崎〜小浜・雲仙特急", href: PEN_LINK.inc(25) },
+      { b: "18", cls: "hwy", t: "出島号（北九州）", href: PEN_LINK.hwy(18) },
+      { b: "19", cls: "hwy", t: "りんどう号（熊本）", href: PEN_LINK.hwy(19) },
+      { b: "29", cls: "hwy", t: "サンライト号（大分）", href: PEN_LINK.hwy(29) },
+      { b: "28", cls: "night", t: "夜行高速（群馬・東京）", href: PEN_LINK.night(28) },
+      { b: "36", cls: "night", t: "あじさい号（名古屋）", href: PEN_LINK.night(36) },
+      { b: "79", cls: "night", t: "グリーンライナー（岐阜・高山）", href: PEN_LINK.night(79) },
+      { b: "96", cls: "night", t: "つばき号（呉・広島）", href: PEN_LINK.night(96) },
+      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」（有明湊バスターミナル方面）", href: KNL_JOINT_URL }
+    ],
+    links: [
+      { t: "ペン鉄バス シミュレーター", href: KNL_SIM },
+      { t: "共同高速 共同運行案内（ペン鉄側）", href: KNL_JOINT_URL },
+      { t: "長崎営業所（車両・路線一覧）", href: KNL_DEPOT_URL }
+    ],
+    jointTt: true
+  },
+  "isahaya-ic": {
+    name: "諫早インター", tag: "共同高速｜ペン鉄バス", tagCls: "joint",
+    sub: "高速「ぺんぎん・有明号」停車 ／ 23番 特急・22番 空港リムジン接続",
+    desc: "高速「ぺんぎん・有明号」の停車地。23番 特急（諫早方面）が接続し、22番 空港リムジン（バイパス経由・長崎空港行き）も経由します。Pタウン２１から約17分、有明湊バスターミナルから約48分。",
+    lines: [
+      { b: "23", cls: "pen", t: "特急・諫早方面（諫早駅前）", href: PEN_LINK.inc(23) },
+      { b: "22", cls: "pen", t: "空港リムジン（長崎空港）", href: PEN_LINK.inc(22) },
+      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL }
+    ],
+    links: [
+      { t: "23番 都市間・特急を開く", href: PEN_LINK.inc(23) },
+      { t: "共同高速 共同運行案内", href: KNL_JOINT_URL }
+    ],
+    jointTt: true
+  },
+  "isahaya-ekimae": {
+    name: "諫早駅前", tag: "ペン鉄バス", tagCls: "pen",
+    sub: "23番 特急・諫早方面 ／ 空港特急 発着",
+    desc: "23番 特急・諫早方面の到着地。諫早駅前から長崎空港へ向かう空港特急も発着します。",
+    lines: [
+      { b: "23", cls: "pen", t: "特急・諫早方面（Pタウン２１方面）", href: PEN_LINK.inc(23) },
+      { b: "空港特急", cls: "pen", t: "諫早駅前 〜 長崎空港", href: PEN_LINK.route("airport-isahaya-express") }
+    ],
+    links: [
+      { t: "23番 都市間・特急を開く", href: PEN_LINK.inc(23) },
+      { t: "空港特急（諫早駅前〜長崎空港）を開く", href: PEN_LINK.route("airport-isahaya-express") }
+    ]
+  },
+  "omura-ic": {
+    name: "大村インター", tag: "共同高速", tagCls: "joint",
+    sub: "高速「ぺんぎん・有明号」停車",
+    desc: "高速「ぺんぎん・有明号」の停車地。Pタウン２１から約31分、有明湊バスターミナルから約34分。諫早・大村と有明湊を結ぶ連絡区間の途中にあります。",
+    lines: [
+      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL }
+    ],
+    links: [ { t: "共同高速 共同運行案内", href: KNL_JOINT_URL } ],
+    jointTt: true
+  },
+  "omura-ekiminami": {
+    name: "大村駅南", tag: "ペン鉄バス", tagCls: "pen",
+    sub: "24番 快速・大村方面",
+    desc: "24番 快速・大村方面の主要停留所。玖島営業所の次が大村駅南、その先が終点の古町ターミナルです。",
+    lines: [ { b: "24", cls: "pen", t: "快速・大村方面（古町ターミナル）", href: PEN_LINK.inc(24) } ],
+    links: [ { t: "24番 都市間・特急を開く", href: PEN_LINK.inc(24) } ]
+  },
+  furumachi: {
+    name: "古町ターミナル", tag: "ペン鉄バス", tagCls: "pen",
+    sub: "24番 快速・大村方面 終点 ／ 長崎空港線 発着",
+    desc: "24番 快速の大村側の終点。古町ターミナルから長崎空港へ向かう都市間の空港線も発着します。",
+    lines: [
+      { b: "24", cls: "pen", t: "快速・大村方面（Pタウン２１方面）", href: PEN_LINK.inc(24) },
+      { b: "空港線", cls: "pen", t: "古町ターミナル 〜 長崎空港", href: PEN_LINK.route("furumachi-airport") }
+    ],
+    links: [
+      { t: "24番 都市間・特急を開く", href: PEN_LINK.inc(24) },
+      { t: "古町ターミナル〜長崎空港 を開く", href: PEN_LINK.route("furumachi-airport") }
+    ]
+  },
+  "nagasaki-airport": {
+    name: "長崎空港", tag: "ペン鉄バス", tagCls: "pen",
+    sub: "14・22番 空港リムジン ／ 空港特急 ／ 古町ターミナル発着 空港線",
+    desc: "長崎空港。空港リムジン14番（出島道路経由・ココウォーク茂里町発着）と22番（バイパス経由・長崎駅前発着）、諫早駅前発着の空港特急、古町ターミナル発着の都市間空港線が乗り入れます。",
+    lines: [
+      { b: "14", cls: "pen", t: "空港リムジン（出島道路経由）", href: PEN_LINK.inc(14) },
+      { b: "22", cls: "pen", t: "空港リムジン（バイパス経由）", href: PEN_LINK.inc(22) },
+      { b: "空港特急", cls: "pen", t: "諫早駅前 〜 長崎空港", href: PEN_LINK.route("airport-isahaya-express") },
+      { b: "空港線", cls: "pen", t: "古町ターミナル 〜 長崎空港", href: PEN_LINK.route("furumachi-airport") }
+    ],
+    links: [
+      { t: "14番 空港リムジンを開く", href: PEN_LINK.inc(14) },
+      { t: "22番 空港リムジンを開く", href: PEN_LINK.inc(22) }
+    ]
+  },
+  sasebo: {
+    name: "佐世保", tag: "ペン鉄バス｜都市間", tagCls: "pen",
+    sub: "21番 長崎〜佐世保（佐世保バスセンター方面）",
+    desc: "21番 長崎〜佐世保の方面ノード。佐世保バスセンターと長崎駅前を結ぶ都市間路線です。",
+    lines: [ { b: "21", cls: "pen", t: "長崎〜佐世保（佐世保バスセンター）", href: PEN_LINK.inc(21) } ],
+    links: [ { t: "21番 長崎〜佐世保を開く", href: PEN_LINK.inc(21) } ]
+  },
+  "obama-unzen": {
+    name: "小浜・雲仙", tag: "ペン鉄バス｜都市間", tagCls: "pen",
+    sub: "25番 長崎〜小浜・雲仙特急（雲仙方面）",
+    desc: "25番 長崎〜小浜・雲仙特急の方面ノード。長崎駅前から小浜・雲仙へ向かう特急です。",
+    lines: [ { b: "25", cls: "pen", t: "長崎〜小浜・雲仙特急（雲仙）", href: PEN_LINK.inc(25) } ],
+    links: [ { t: "25番 雲仙・小浜特急を開く", href: PEN_LINK.inc(25) } ]
+  },
+  kitakyushu: {
+    name: "北九州", tag: "ペン鉄バス｜県外高速", tagCls: "hwy",
+    sub: "18番 出島号（北九州方面）",
+    desc: "18番 出島号の方面ノード。長崎と北九州を結ぶ県外高速バスです。",
+    lines: [ { b: "18", cls: "hwy", t: "出島号（北九州方面）", href: PEN_LINK.hwy(18) } ],
+    links: [ { t: "18番 出島号を開く", href: PEN_LINK.hwy(18) } ]
+  },
+  kumamoto: {
+    name: "熊本", tag: "ペン鉄バス｜県外高速", tagCls: "hwy",
+    sub: "19番 りんどう号（熊本方面）",
+    desc: "19番 りんどう号の方面ノード。長崎と熊本を結ぶ県外高速バスです。",
+    lines: [ { b: "19", cls: "hwy", t: "りんどう号（熊本方面）", href: PEN_LINK.hwy(19) } ],
+    links: [ { t: "19番 りんどう号を開く", href: PEN_LINK.hwy(19) } ]
+  },
+  oita: {
+    name: "大分", tag: "ペン鉄バス｜県外高速", tagCls: "hwy",
+    sub: "29番 サンライト号（大分方面）",
+    desc: "29番 サンライト号の方面ノード。長崎と大分を結ぶ県外高速バスです。",
+    lines: [ { b: "29", cls: "hwy", t: "サンライト号（大分方面）", href: PEN_LINK.hwy(29) } ],
+    links: [ { t: "29番 サンライト号を開く", href: PEN_LINK.hwy(29) } ]
+  },
+  "gunma-tokyo": {
+    name: "群馬・東京", tag: "ペン鉄バス｜夜行高速", tagCls: "night",
+    sub: "28番 夜行高速（群馬・東京方面）",
+    desc: "28番 夜行高速の方面ノード。夜行高速バスで群馬・東京方面へ向かいます。",
+    lines: [ { b: "28", cls: "night", t: "夜行高速（群馬・東京方面）", href: PEN_LINK.night(28) } ],
+    links: [ { t: "28番 夜行高速を開く", href: PEN_LINK.night(28) } ]
+  },
+  nagoya: {
+    name: "名古屋", tag: "ペン鉄バス｜夜行高速", tagCls: "night",
+    sub: "36番 あじさい号（名古屋方面）",
+    desc: "36番 あじさい号の方面ノード。夜行高速バスで名古屋方面へ向かいます。",
+    lines: [ { b: "36", cls: "night", t: "あじさい号（名古屋方面）", href: PEN_LINK.night(36) } ],
+    links: [ { t: "36番 あじさい号を開く", href: PEN_LINK.night(36) } ]
+  },
+  "gifu-takayama": {
+    name: "岐阜・高山", tag: "ペン鉄バス｜夜行高速", tagCls: "night",
+    sub: "79番 グリーンライナー（岐阜・高山方面）",
+    desc: "79番 グリーンライナーの方面ノード。夜行高速バスで岐阜・高山方面へ向かいます。",
+    lines: [ { b: "79", cls: "night", t: "グリーンライナー（岐阜・高山方面）", href: PEN_LINK.night(79) } ],
+    links: [ { t: "79番 グリーンライナーを開く", href: PEN_LINK.night(79) } ]
+  },
+  "kure-hiroshima": {
+    name: "呉・広島", tag: "ペン鉄バス｜夜行高速", tagCls: "night",
+    sub: "96番 つばき号（呉・広島方面）",
+    desc: "96番 つばき号の方面ノード。夜行高速バスで呉・広島方面へ向かいます。",
+    lines: [ { b: "96", cls: "night", t: "つばき号（呉・広島方面）", href: PEN_LINK.night(96) } ],
+    links: [ { t: "96番 つばき号を開く", href: PEN_LINK.night(96) } ]
+  },
+  "ariake-bridge": {
+    name: "有明大橋", tag: "共同高速", tagCls: "joint",
+    sub: "高速「ぺんぎん・有明号」停車",
+    desc: "高速「ぺんぎん・有明号」の停車地。有明海に架かる有明大橋を渡って有明湊へ入ります。Pタウン２１から約49分、有明湊バスターミナルから約16分。",
+    lines: [ { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL } ],
+    links: [ { t: "共同高速 共同運行案内", href: KNL_JOINT_URL } ],
+    jointTt: true
+  },
+  "ariake-bt": {
+    name: "有明湊バスターミナル", tag: "共同高速｜有明湊", tagCls: "joint",
+    sub: "高速「ぺんぎん・有明号」有明湊側 終点",
+    desc: "高速「ぺんぎん・有明号」の有明湊側終点。2027年1月1日運行開始・片道65分・1日6往復・全区間 大人1,900円（小児950円）。ターミナルの営業は23:00までです。Pタウン２１から約65分。",
+    lines: [
+      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」（Pタウン２１方面）", href: KNL_JOINT_URL }
+    ],
+    links: [ { t: "共同高速 共同運行案内（ペン鉄側）", href: KNL_JOINT_URL } ],
+    jointTt: true
+  }
+};
+const MAP_VIEWS = { all: "0 0 1160 740", pen: "0 0 560 740", ariake: "742 0 426 740" };
+const areaWrapEl = document.getElementById("area-map-wrap");
+const areaSvgEl = document.getElementById("area-map");
+const ptDetailEl = document.getElementById("pt-detail");
+const stopDetailEl = document.getElementById("stop-detail");
+
+function renderPenNode(id) {
+  const n = PEN_NODES[id];
+  if (!n) return;
+  stopDetailEl.hidden = true;
+  ptDetailEl.hidden = false;
+  document.getElementById("pt-name").textContent = n.name;
+  const tag = document.getElementById("pt-tag");
+  tag.textContent = n.tag;
+  tag.className = "pt-tag " + (n.tagCls || "pen");
+  document.getElementById("pt-sub").textContent = n.sub;
+  document.getElementById("pt-desc").textContent = n.desc;
+  document.getElementById("pt-lines").innerHTML = n.lines.map(l => {
+    const inner = `<span class="pb ${l.cls}">${l.b}</span><span>${l.t}</span>`;
+    return l.href
+      ? `<a class="map-chip-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${inner}<span class="map-chip-arrow" aria-hidden="true">↗</span></a>`
+      : `<span class="map-chip-link plain">${inner}</span>`;
+  }).join("");
+  document.getElementById("pt-links").innerHTML = n.links.map(l =>
+    `<a class="map-ext-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.t} ↗</a>`
+  ).join("");
+  document.getElementById("pt-joint-tt").hidden = !n.jointTt;
+  ptDetailEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.querySelectorAll("[data-map-area]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const area = btn.dataset.mapArea;
+    areaSvgEl.setAttribute("viewBox", MAP_VIEWS[area] || MAP_VIEWS.all);
+    areaWrapEl.dataset.area = area;
+    areaWrapEl.scrollLeft = 0;
+    document.querySelectorAll("[data-map-area]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+});
+
+document.querySelectorAll(".pt-node").forEach(g => {
+  g.addEventListener("click", () => renderPenNode(g.dataset.pt));
+});
+
+ptDetailEl.addEventListener("click", e => {
+  const act = e.target.closest("[data-map-action]");
+  if (!act) return;
+  if (act.dataset.mapAction === "joint-tt") {
+    document.getElementById("tt-route").value = "joint";
+    ttDir = "out";
+    syncSegs();
+    renderTimetable();
+    switchTab("tt");
+  }
+});
+
+document.querySelectorAll(".pt-node, .stop-node").forEach(g => {
+  g.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      g.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
+  });
 });
 
 // Timetable
