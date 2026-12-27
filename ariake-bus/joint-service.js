@@ -2,6 +2,7 @@
 window.AriakeJointService = {
   "name": "ぺんぎん・有明号",
   "duration": 65,
+  "startsOn": "2027-01-01",
   "routes": {
     "out": {
       "stops": [

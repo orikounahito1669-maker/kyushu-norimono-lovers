@@ -1304,7 +1304,7 @@ body {
             <span class="joint-name">高速バス「ぺんぎん・有明号」</span>
           </span>
           <span class="joint-route">Pタウン２１ ⇔ 有明湊バスターミナル</span>
-          <span class="joint-meta">ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス ／ 片道65分・1日6往復 ／ 有明湊の最終到着 22:50</span>
+          <span class="joint-meta">ペン鉄バス（ぺんぎん鉄道グループ）× 有明湊バス ／ 2027年1月1日運行開始 ／ 片道65分・1日6往復 ／ 有明湊の最終到着 22:50</span>
         </button>
         <div class="joint-actions">
           <button type="button" class="joint-btn primary" id="joint-open-lcd-btn">🖥️ 運賃表示器で見る（⑥）</button>
@@ -1322,7 +1322,7 @@ body {
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">共同運行</span><span>2026/12/27</span></div>
-        <strong>ペン鉄バス × 有明湊バス</strong> 共同運行の連絡高速バス <strong>「ぺんぎん・有明号」</strong> が Pタウン２１ 〜 有明湊バスターミナル間で運行開始！
+        <strong>ペン鉄バス × 有明湊バス</strong> 共同運行の連絡高速バス <strong>「ぺんぎん・有明号」</strong> は <strong>2027年1月1日</strong>から、Pタウン２１ 〜 有明湊バスターミナル間で運行します（架空の共同運行）。
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
@@ -1487,7 +1487,7 @@ body {
       <section id="joint-timetable" hidden aria-label="共同高速バスの停留所別試験時刻表">
         <p id="joint-direction"></p>
         <div tabindex="0" role="region" aria-label="停留所別の時刻" class="joint-scroll"><table id="joint-grid"></table></div>
-        <p class="tt-note" id="joint-ops-note">平日・土日祝共通の架空ダイヤ。各方向6便。有明湊バスターミナルは23:00営業終了。運賃は全区間 大人1,900円／小児950円。</p>
+        <p class="tt-note" id="joint-ops-note">2027年1月1日から運行。平日・土日祝共通の架空ダイヤ。各方向6便。有明湊バスターミナルは23:00営業終了。運賃は全区間 大人1,900円／小児950円。</p>
         <div class="joint-actions">
           <button type="button" class="joint-btn" data-joint-pa="joint">有明湊担当の始発放送</button>
           <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">ペン鉄担当の始発放送</button>
@@ -1884,7 +1884,7 @@ body {
   <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
 </nav>
 
-<script src="./joint-service.js?v=1"></script>
+<script src="./joint-service.js?v=2"></script>
 <script>
 const JOINT = window.AriakeJointService;
 const ROUTES = [
@@ -2024,6 +2024,7 @@ function getNextDepartures(terminal) {
   const curMin = now.getHours() * 60 + now.getMinutes();
   const items = [];
   for (const cfg of TERMINAL_MAP[terminal] || []) {
+    if (cfg.route === "joint" && now.getTime() < Date.parse(JOINT.startsOn + "T00:00:00+09:00")) continue;
     const r = ROUTES.find(x => x.id === cfg.route);
     const tbl = BASE_TT[cfg.route][cfg.dir][isHol];
     for (const [hStr, mins] of Object.entries(tbl)) {
@@ -2053,6 +2054,10 @@ function renderLED() {
   const el = document.getElementById("led-list");
   const now = new Date();
   if (!list.length) {
+    if (JOINT && TERMINAL_MAP[term]?.[0]?.route === "joint" && now.getTime() < Date.parse(JOINT.startsOn + "T00:00:00+09:00")) {
+      el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">2027年1月1日 運行開始</div><div class="led-time">--:--</div></div>`;
+      return;
+    }
     const closedMsg = now.getHours() >= GARAGE_HOUR ? "本日の運行は終了しました（23:00 全車庫入庫済み）" : "本日の運行は終了しました";
     el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">${closedMsg}</div><div class="led-time">--:--</div></div>`;
     return;
