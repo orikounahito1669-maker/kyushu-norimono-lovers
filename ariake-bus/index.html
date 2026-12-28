@@ -2289,7 +2289,7 @@ body {
   <section class="view" id="view-pa">
     <div class="pa-box">
       <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全6系統・往路／復路）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・復路①r〜⑪rは音読さんリアルMP3音声内蔵（高速バス＝ななみ(案内)、一般路線・BRT＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全25トラック：MP3 22本＋台本 3本・読み修正用テキストつき）。</p>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速有明湊便と一般路線・BRT＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全25トラック：MP3 22本＋台本 3本・読み修正用テキストつき）。</p>
       <div class="pa-lcd">
         <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー（往路）</span><span id="pa-state">待機中</span></div>
         <div class="pa-lcd-title" id="pa-title">① 往路 有明湊駅 発車案内（有明ライナー）</div>
@@ -2305,7 +2305,7 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（高速バス＝ななみ(案内) / 一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速有明湊便・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
     </div>
 
     <div class="pt-panel" id="joint-pa-panel">
@@ -3513,7 +3513,7 @@ const PA_TRACKS = [
   {
     id: "joint",
     dir: "out",
-    route: "系統：⑥ 共同高速（有明湊バス担当便・往路・音読さん）",
+    route: "系統：⑥ 共同高速（有明湊バス担当便・往路・音読さん／音声アシスタント）",
     label: "⑪ 往路 共同高速 有明湊便 🔊",
     title: "⑪ 往路 共同高速「ぺんぎん・有明号」有明湊バス担当便（Pタウン21 → 有明湊バスターミナル）",
     audio: "audio/11-joint-ariake.mp3",
@@ -3630,7 +3630,7 @@ const PA_TRACKS = [
   {
     id: "joint-r",
     dir: "return",
-    route: "系統：⑥ 共同高速（有明湊バス担当便・復路・音読さん）",
+    route: "系統：⑥ 共同高速（有明湊バス担当便・復路・音読さん／音声アシスタント）",
     label: "⑪r 復路 共同高速 有明湊便 🔊",
     title: "⑪r 復路 共同高速「ぺんぎん・有明号」有明湊バス担当便（有明湊バスターミナル → Pタウン21）",
     audio: "audio/11r-joint-ariake.mp3",

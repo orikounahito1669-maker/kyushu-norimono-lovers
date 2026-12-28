@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v16";
+const CACHE_NAME = "ariake-bus-v17";
 const ASSETS = [
   "./",
   "./index.html",
