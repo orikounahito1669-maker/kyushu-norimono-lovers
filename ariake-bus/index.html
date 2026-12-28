@@ -6182,6 +6182,7 @@ function lcdSetDoor(which, open) {
   const hadLamp = lcdStopLamp;
   if (which === "front" || which === "all") lcdDoorFront = open;
   if (which === "mid" || which === "all") lcdDoorMid = open;
+  renderLcdDoors();
   if (open) {
     // ドア開：降車ボタンの「次とまります」ランプを自動リセット
     lcdStopLamp = false;
