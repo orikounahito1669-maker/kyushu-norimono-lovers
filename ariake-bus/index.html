@@ -2087,6 +2087,11 @@ body {
 /* 高速・特急・リムジン：スイングドア（大扉1枚が外へ開く） */
 #lcd-door-front-svg .swing-leaf { transform-box: view-box; transform-origin: 8px 40px; }
 .dt-highway #lcd-door-front-svg.open .swing-leaf { transform: translateX(-7px) scaleX(.24) skewY(-4deg); }
+/* 高速・特急（折戸仕様のハイデッカー／越後交通エアロエース折戸仕様風） */
+.lcd-door-panel.dt-highway.hs-fold #lcd-door-front-svg .dv-highway { display: none; }
+.lcd-door-panel.dt-highway.hs-fold #lcd-door-front-svg .dv-local { display: block; }
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-left,
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-right { transform: scaleX(.24) skewY(-2deg); }
 /* 中扉：引戸（両引き） */
 #lcd-door-mid-svg .slide-l { transform-box: view-box; transform-origin: 7px 40px; }
 #lcd-door-mid-svg .slide-r { transform-box: view-box; transform-origin: 57px 40px; }
@@ -3581,7 +3586,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v25）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ：スイングドア（乗降兼用）」で、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行き、発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドアの開閉音（エア音・モーター唸り・閉まり際の「ドン」）はWeb Audio APIで再現しています。降車ボタン・整理券案内・IC案内も音読さん「音声アシスタント（統一）」のリアルMP3（sys-stop-bell／sys-ticket／sys-ic）で再生します。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v25）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行き、発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドアの開閉音（エア音・モーター唸り・閉まり際の「ドン」）はWeb Audio APIで再現しています。降車ボタン・整理券案内・IC案内も音読さん「音声アシスタント（統一）」のリアルMP3（sys-stop-bell／sys-ticket／sys-ic）で再生します。</p>
     </div>
   </section>
 
@@ -5890,6 +5895,7 @@ const LCD_ROUTES = [
     title: "⑮ 長崎特急「ながさきオーシャン号」",
     paIndex: 21,
     singleDoor: true,
+    doorStyle: "fold",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "長崎駅前", kana: "ながさきえきまえ", en: "Nagasaki Sta.", fares: [2400, 0] }
@@ -5901,6 +5907,7 @@ const LCD_ROUTES = [
     title: "⑮ 熊本特急「くまもと火の国リンク」",
     paIndex: 22,
     singleDoor: true,
+    doorStyle: "fold",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "熊本桜町BT", kana: "くまもとさくらまちばすたーみなる", en: "Kumamoto Sakuramachi BT", fares: [2800, 0] }
@@ -5912,6 +5919,7 @@ const LCD_ROUTES = [
     title: "⑮ 佐世保特急「させぼパール号」",
     paIndex: 23,
     singleDoor: true,
+    doorStyle: "fold",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "佐世保駅", kana: "させぼえき", en: "Sasebo Sta.", fares: [2200, 0] }
@@ -5923,6 +5931,7 @@ const LCD_ROUTES = [
     title: "⑮ 大分・別府特急「おおいた湯けむり号」",
     paIndex: 24,
     singleDoor: true,
+    doorStyle: "fold",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "大分駅", kana: "おおいたえき", en: "Oita Sta.", fares: [3200, 0, 0] },
@@ -6248,7 +6257,7 @@ function renderLCD() {
 /* v25: 4本のドア開閉動画から読み取った3タイプ
    - local（一般路線バス）：前扉 折戸（西肥バスF402風・両開き2枚折れ・約1.4秒）＋ 中扉 引戸（県営バス6E03／長崎バス9416風・約0.9秒）
    - community（コミュニティバス）：コンパクト前扉 折戸（片開き・約1.15秒）のみ
-   - highway（高速・特急・空港リムジン）：前扉のみ スイングドア（宮城交通エアロエース3253風・大扉1枚が外へ開く・約1.9秒） */
+   - highway（高速・特急・空港リムジン）：前扉のみ。④⑥⑦⑩はスイングドア（宮城交通エアロエース3253風・大扉1枚が外へ開く・約1.9秒）、⑮県外特急4系統は折戸仕様ハイデッカー（越後交通エアロエース折戸仕様風・約1.7秒） */
 const LCD_DOOR_SPECS = {
   local: {
     name: "一般路線バス",
@@ -6273,8 +6282,24 @@ const LCD_DOOR_SPECS = {
     midLabel: "",
     midNote: "高速車：前扉のみ（乗降兼用）",
     durFront: 1900, durMid: 0
+  },
+  highwayFold: {
+    name: "高速・特急（折戸）",
+    spec: "🚍 高速車｜前扉のみ：折戸（乗降兼用）",
+    frontLabel: "乗降兼用扉（折戸）",
+    midLabel: "",
+    midNote: "高速車：前扉のみ（乗降兼用）",
+    durFront: 1700, durMid: 0
   }
 };
+function lcdDoorSpec() {
+  const type = lcdDoorType();
+  if (type === "highway") {
+    const r = LCD_ROUTES[lcdRouteIdx];
+    if (r && r.doorStyle === "fold") return LCD_DOOR_SPECS.highwayFold;
+  }
+  return LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+}
 function lcdDoorType() {
   const r = LCD_ROUTES[lcdRouteIdx];
   if (!r) return "local";
@@ -6288,11 +6313,12 @@ function lcdIsSingleDoor() {
 function renderLcdDoors() {
   const type = lcdDoorType();
   const single = type !== "local";
-  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+  const spec = lcdDoorSpec();
   if (single) lcdDoorMid = false;
   const panel = document.getElementById("lcd-door-panel");
   if (panel) {
     panel.classList.toggle("single", single);
+    panel.classList.toggle("hs-fold", spec === LCD_DOOR_SPECS.highwayFold);
     panel.classList.remove("dt-local", "dt-community", "dt-highway");
     panel.classList.add("dt-" + type);
   }
@@ -6357,7 +6383,7 @@ function playLcdDoorSound(type, role, opening) {
   const ctx = lcdSoundCtx();
   if (!ctx) return;
   try { if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
-  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+  const spec = (typeof type === "object" && type) ? type : (LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local);
   const dur = (role === "mid" ? spec.durMid : spec.durFront) / 1000;
   if (!dur) return;
   try {
@@ -6516,7 +6542,7 @@ function lcdSetDoor(which, open) {
   const single = type !== "local";
   if (single && which === "mid") return; // 高速車・コミュニティ車は前扉のみ（中扉なし）
   clearLcdDoorTimer();
-  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+  const spec = lcdDoorSpec();
   const role = which === "mid" ? "mid" : "front";
   const label = which === "front" ? "前扉" : which === "mid" ? "中扉" : "全扉";
   if (which === "front" || which === "all") lcdDoorFront = open;
@@ -6526,8 +6552,8 @@ function lcdSetDoor(which, open) {
   const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
   if (open) {
     // ドア開：空圧音 → 降車ボタンの「次とまります」自動リセット → 行先放送（昭和バス風）を自動再生
-    playLcdDoorSound(type, role, true);
-    if (which === "all" && !single) setTimeout(() => playLcdDoorSound(type, "mid", true), 180);
+    playLcdDoorSound(spec, role, true);
+    if (which === "all" && !single) setTimeout(() => playLcdDoorSound(spec, "mid", true), 180);
     lcdStopLamp = false;
     renderLCD();
     stopLcdSpeech();
@@ -6536,8 +6562,8 @@ function lcdSetDoor(which, open) {
     return;
   }
   // ドア閉：閉まり際の音
-  playLcdDoorSound(type, role, false);
-  if (which === "all" && !single) setTimeout(() => playLcdDoorSound(type, "mid", false), 120);
+  playLcdDoorSound(spec, role, false);
+  if (which === "all" && !single) setTimeout(() => playLcdDoorSound(spec, "mid", false), 120);
   renderLCD();
   if (!anyOpen) {
     // 全扉（前扉のみ車は前扉）が閉まったら、閉まり切るタイミングで発車放送を自動連動
