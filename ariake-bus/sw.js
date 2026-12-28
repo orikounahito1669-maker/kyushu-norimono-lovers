@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v21";
+const CACHE_NAME = "ariake-bus-v22";
 const ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,13 @@ const ASSETS = [
   "./audio/23-kumamoto-hinokuni.mp3",
   "./audio/24-sasebo-pearl.mp3",
   "./audio/25-oita-yukemuri.mp3",
-  "./audio/26-event-direct.mp3"
+  "./audio/26-event-direct.mp3",
+  "./assets/minaca-card-standard.jpg",
+  "./assets/minaca-card-launch2027.jpg",
+  "./assets/minaca-card-silver.jpg",
+  "./assets/minaca-card-junior.jpg",
+  "./assets/minaca-card-credit.jpg",
+  "./assets/minaca-card-light.jpg"
 ];
 
 self.addEventListener("install", e => {
