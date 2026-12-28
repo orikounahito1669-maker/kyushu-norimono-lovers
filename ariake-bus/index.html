@@ -1743,6 +1743,145 @@ body {
 #joint-grid th[scope=row]{position:sticky;left:0;text-align:left;background:#fff;color:#172e4d}
 #joint-grid thead th{background:#e5eef8;color:#182e4d}
 #joint-grid [data-final]{background:#edf4ff;color:#153761;font-weight:bold}
+
+/* ===== v19 追加分：新6系統バッジ・昭和バス風運賃表示器・区域ルール・増備車両 ===== */
+:root {
+  --r11: #0077B6;
+  --r12: #D6558A;
+  --r13: #2E8B57;
+  --r14: #E07B1F;
+  --r15: #7B2D8E;
+  --r16: #455A64;
+}
+.b11 { background: var(--r11); font-size: 12.5px; letter-spacing: -0.04em; }
+.b12 { background: var(--r12); font-size: 12.5px; letter-spacing: -0.04em; }
+.b13 { background: var(--r13); font-size: 12.5px; letter-spacing: -0.04em; }
+.b14 { background: var(--r14); font-size: 12.5px; letter-spacing: -0.04em; }
+.b15 { background: var(--r15); font-size: 12.5px; letter-spacing: -0.04em; }
+.b16 { background: var(--r16); font-size: 12.5px; letter-spacing: -0.04em; }
+.pb.b11 { background: var(--r11); }
+.pb.b12 { background: var(--r12); }
+.pb.b13 { background: var(--r13); }
+.pb.b14 { background: var(--r14); }
+.pb.b15 { background: var(--r15); }
+.pb.b16 { background: var(--r16); }
+
+/* --- 昭和バス風 運賃表示器（v19） --- */
+.showa-lcd {
+  display: grid;
+  gap: 8px;
+  background: #000;
+  border: 2px solid #1E2A33;
+  border-radius: 12px;
+  padding: 8px;
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 760px) {
+  .showa-lcd { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+}
+.sl-left, .sl-right { background: #000; border: 1px solid #242424; border-radius: 6px; padding: 8px; min-width: 0; }
+.sl-next-row { display: flex; align-items: stretch; gap: 8px; }
+.sl-next-word { display: flex; align-items: center; font-size: clamp(13px, 2.6vw, 17px); font-weight: 700; white-space: nowrap; color: #fff; padding: 0 2px; }
+.sl-stop-box { flex: 1; min-width: 0; min-height: 46px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3B5F9E; padding: 3px 8px; font-size: clamp(20px, 4.6vw, 32px); font-weight: 800; letter-spacing: 0.04em; line-height: 1.15; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-head-row { display: flex; align-items: stretch; margin-top: 5px; border: 1px solid #5A5A5A; border-bottom: none; }
+.sl-head-tag { display: flex; flex-direction: column; width: 46px; flex-shrink: 0; font-size: 8.5px; line-height: 1.25; text-align: center; font-weight: 800; }
+.sl-head-tag i { font-style: normal; display: block; padding: 1px 0; }
+.sl-head-tag i:first-child { background: #C40000; color: #FFFFFF; }
+.sl-head-tag i:last-child { background: #000; color: #FFEB00; border-top: 1px solid #5A5A5A; }
+.sl-head-note { flex: 1; display: flex; align-items: center; font-size: clamp(9.5px, 2.1vw, 13px); font-weight: 600; color: #F2F2F2; padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-fare-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid #5A5A5A; border-top: 1px solid #5A5A5A; }
+.sl-cell { display: flex; flex-direction: column; padding: 0; margin: 0; border: none; border-right: 1px solid #5A5A5A; border-bottom: 1px solid #5A5A5A; background: #000; cursor: pointer; font-family: inherit; text-align: left; min-width: 0; min-height: 84px; }
+.sl-cell:disabled { cursor: default; }
+.sl-ticket { display: block; background: #C40000; color: #FFFFFF; font-size: clamp(14px, 3vw, 22px); font-weight: 800; line-height: 1.25; padding: 1px 8px 0; min-height: 30px; min-width: 0; white-space: nowrap; }
+.sl-amt { display: block; background: #000; color: #FFEB00; font-family: "Arial Black", "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif; font-size: clamp(24px, 5.6vw, 46px); font-weight: 900; line-height: 1.2; padding: 1px 6px 3px; min-height: 52px; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.sl-cell.empty .sl-amt { color: transparent; }
+.sl-cell.selected { box-shadow: inset 0 0 0 3px #FFF2A6; }
+.sl-detail { margin-top: 6px; padding: 6px 8px; border: 1px solid #3B5F9E; background: #04101F; color: #E8F2FF; font-size: clamp(10.5px, 2.2vw, 12.5px); line-height: 1.45; display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.sl-detail strong { color: #FFEB00; }
+.sl-pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; font-size: 12px; font-weight: 700; color: #CFE2F5; }
+.sl-pager button { min-width: 40px; min-height: 34px; border-radius: 6px; border: 1px solid #3B5F9E; background: #10233A; color: #fff; font-weight: 800; cursor: pointer; font-family: inherit; }
+.sl-pager button:disabled { opacity: 0.35; }
+
+.sl-right { position: relative; display: flex; flex-direction: column; }
+.sl-screen-stage { position: relative; width: 100%; aspect-ratio: 16 / 9.4; background: #000; overflow: hidden; border-radius: 4px; }
+.sl-scr { position: absolute; inset: 0; display: none; padding: 8px 10px 16px; }
+.sl-scr.on { display: block; }
+.sl-credit { position: absolute; right: 10px; bottom: 4px; z-index: 3; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: #9CC0E8; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.sl-credit::before { content: ""; display: inline-block; width: 12px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #19C37D 0 45%, #F2C14E 45% 100%); }
+.sl-scr-dots { display: flex; justify-content: center; gap: 8px; padding-top: 6px; }
+.sl-scr-dot { width: 22px; height: 7px; border-radius: 4px; border: none; background: #2B3B4A; cursor: pointer; padding: 0; }
+.sl-scr-dot.on { background: #FFEB00; }
+
+.sl-bar-list { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 10px; row-gap: 6px; height: 100%; align-content: center; }
+.sl-bar-list::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 34px; border-radius: 6px; background: #FFFFFF; }
+.sl-bar-row { display: contents; }
+.sl-bar-mark { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 34px; }
+.sl-mark-badge { writing-mode: vertical-rl; text-orientation: upright; background: #C40000; color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 3px 3px; line-height: 1; letter-spacing: 1px; }
+.sl-mark-dot { width: 22px; height: 22px; border-radius: 50%; background: #C40000; }
+.sl-mark-more { display: flex; flex-direction: column; gap: 2px; }
+.sl-mark-more i { width: 6px; height: 6px; border-radius: 50%; background: #C40000; }
+.sl-cap { z-index: 1; display: flex; align-items: center; justify-content: center; background: #0074BC; color: #FFFFFF; border-radius: 999px; font-size: clamp(14px, 3.4vw, 26px); font-weight: 800; padding: 4px 14px; min-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.03em; }
+.sl-cap-more { display: block; }
+
+.sl-kana-wrap { display: flex; flex-direction: column; justify-content: center; gap: 3px; height: 100%; }
+.sl-kana-label { font-size: clamp(11px, 2.3vw, 15px); font-weight: 700; color: #fff; }
+.sl-kana-box { border: 1.5px solid #3B5F9E; padding: 2px 8px; min-height: 38px; display: flex; align-items: center; justify-content: center; font-size: clamp(20px, 4.4vw, 36px); font-weight: 700; line-height: 1.15; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-kana-box.en { font-size: clamp(14px, 3.1vw, 26px); font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.sl-icons { display: flex; justify-content: flex-end; align-items: flex-end; gap: 14px; margin-top: 4px; padding-right: 6px; }
+.sl-icons svg { height: clamp(34px, 7vw, 56px); width: auto; }
+
+.sl-caution-wrap { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 0 4px; }
+.sl-caution-text { font-size: clamp(17px, 3.9vw, 32px); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em; white-space: nowrap; }
+.sl-caution-bus { display: flex; justify-content: flex-end; margin-top: 4px; }
+.sl-caution-bus svg { width: clamp(90px, 22vw, 170px); height: auto; }
+
+.sl-manner-wrap { display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 100%; }
+.sl-manner-top { display: flex; align-items: center; gap: 8px; }
+.sl-manner-top svg { width: clamp(46px, 10vw, 84px); height: auto; flex-shrink: 0; }
+.sl-manner-4lang { font-size: clamp(9.5px, 2.0vw, 14px); line-height: 1.3; font-weight: 600; color: #fff; }
+.sl-manner-ja { font-size: clamp(12px, 2.6vw, 20px); font-weight: 700; line-height: 1.35; }
+
+/* --- 営業区域・棲み分けルール --- */
+.area-rules { display: grid; gap: 8px; margin-top: 10px; }
+.area-rules h3 { margin: 0; font-size: 14px; }
+.area-rule { padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--ink); }
+.area-rule strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.area-rule small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.area-rule.r-pen { background: #FDECEC; border-color: #d42c39; }
+.area-rule.r-ariake { background: #E8F1FA; border-color: #0B4F6C; }
+.area-rule.r-joint { background: #FBF3D9; border-color: #C9A227; }
+@media (prefers-color-scheme: dark) {
+  .area-rule.r-pen { background: #2A1416; }
+  .area-rule.r-ariake { background: #12242E; }
+  .area-rule.r-joint { background: #2A2410; }
+}
+
+/* --- v19 新6系統マップ --- */
+.v19-map-title { margin: 14px 0 6px; font-size: 14px; font-weight: 800; }
+.v19-map-title small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.v19-map-wrap svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.ln-r11 { stroke: var(--r11); stroke-width: 6; fill: none; }
+.ln-r12 { stroke: var(--r12); stroke-width: 6; fill: none; }
+.ln-r13 { stroke: var(--r13); stroke-width: 6; fill: none; }
+.ln-r14 { stroke: var(--r14); stroke-width: 6; fill: none; stroke-dasharray: 10 5; }
+.ln-r15 { stroke: var(--r15); stroke-width: 5; fill: none; stroke-dasharray: 14 6; }
+.ln-r16 { stroke: var(--r16); stroke-width: 5; fill: none; stroke-dasharray: 3 6; }
+.ln-ext { stroke: #1F7A9F; stroke-width: 5; fill: none; stroke-dasharray: 10 6; }
+.v19-zone { fill: var(--map-ariake); stroke: var(--map-ariake-stroke); stroke-width: 3; }
+.v19-zone-pen { fill: var(--map-pen); stroke: var(--map-pen-stroke); stroke-width: 3; }
+.v19-zone-tag { font-size: 15px; font-weight: 800; }
+.v19-subtag { font-size: 10.5px; font-weight: 700; }
+
+/* --- v19 増備・特別車両カード --- */
+.v19-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: #0B4F6C; color: #fff; margin-left: 6px; vertical-align: middle; }
+.fleet-card.v19-card { border: 1.5px solid #0B4F6C; position: relative; }
+.fleet-card.v19-card::after { content: "NEW"; position: absolute; top: 10px; right: 10px; font-size: 9px; font-weight: 900; letter-spacing: 0.08em; background: #E9B44C; color: #162229; padding: 1px 6px; border-radius: 4px; }
+.fleet-spec-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.fleet-spec-list li::before { content: "・"; }
+.sl-stop-box.stopping { border-color: #FF4D4D; box-shadow: inset 0 0 0 2px #FF4D4D; }
+.terminal-node text { font-weight: 900; }
+.terminal-node circle { filter: drop-shadow(0 0 3px rgba(11,79,108,.45)); }
 </style>
 </head>
 <body>
@@ -1825,9 +1964,78 @@ body {
       <p class="small-note">※ 新4系統は既存の一般路線・BRT・空港線と同じく有明湊バスターミナル（有明湊駅隣接）発着。在籍台数160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）は変更ありません。</p>
     </div>
 
+    <div class="panel" id="new-routes-v19">
+      <h2>🆕 v19 新6系統追加！ <small>病院3線・お買い物バス・県外特急・イベントダイレクト</small></h2>
+      <p class="small-note" style="margin-top:0;">病院3線（バリアフリー低床車）・有明お買い物バス・九州各地の県外特急4系統・臨時シャトルを追加しました。全便 始発6時台〜終バス22時台、23:00に全車庫入庫します。有明湊バスターミナル発着です。</p>
+      <div class="new-route-list">
+        <div class="new-route-item">
+          <span class="badge b11">11</span>
+          <div>
+            <div class="new-route-name">🏥 みらいライナー（有明医療センター湊光館 線）</div>
+            <div class="new-route-sub">有明湊BT ⇄ 市役所前 ⇄ 有明医療センター湊光館 ／ バリアフリー低床車 ／ 6:20〜22:10発 ／ 約25分 ／ 大人210〜380円・小児半額</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b12">12</span>
+          <div>
+            <div class="new-route-name">🌸 さくらライン（国立有明病院 線）</div>
+            <div class="new-route-sub">有明湊BT ⇄ 干潟大橋南 ⇄ 国立有明病院 ／ バリアフリー低床車 ／ 6:40〜22:15発 ／ 約28分 ／ 大人260〜420円・小児半額</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b13">13</span>
+          <div>
+            <div class="new-route-name">🌱 わかばライナー（有明大学附属病院 線）</div>
+            <div class="new-route-sub">有明湊BT ⇄ 有明大学 ⇄ 有明大学附属病院 ／ バリアフリー低床車 ／ 6:20〜22:00発 ／ 約22分 ／ 大人250〜360円・小児半額</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b14">14</span>
+          <div>
+            <div class="new-route-name">🛒 有明お買い物バス</div>
+            <div class="new-route-sub">有明湊BT ⇄ イオンモール有明湊 ⇄ 有明アウトレットパーク ⇄ 港町商店街 ⇄ 干潟団地 ／ マイクロバス・ポンチョ風 ／ 日中100〜150円均一 ／ 土日祝は増便（週末増便） ／ 約30分</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b15">15</span>
+          <div>
+            <div class="new-route-name">🚄 九州各地の県外特急（各固有愛称・3列独立シート）</div>
+            <div class="new-route-sub">ながさきオーシャン号（有明湊BT ⇄ 長崎駅前）／ くまもと火の国リンク（有明湊BT ⇄ 熊本桜町BT）／ させぼパール号（有明湊BT ⇄ 佐世保駅）／ おおいた湯けむり号（有明湊BT ⇄ 大分駅・別府北浜）／ 1日4〜5往復・6:30〜20:30発・全便23:00入庫</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b16">16</span>
+          <div>
+            <div class="new-route-name">🎉 イベントダイレクト（臨時・増便シャトル）</div>
+            <div class="new-route-sub">有明湊BT ⇄ 有明スタジアム ／ 県立有明高校前 ／ 有明大学 ／ 大学・高校・イベント直行の臨時・増便シャトル ／ 平日朝夕・土日祝イベント開催時に運行 ／ 均一200円</div>
+          </div>
+        </div>
+      </div>
+      <p class="small-note">※ 新6系統もすべて始発6時台〜終バス22時台・23:00全車庫入庫。既存160台の内訳は保持し、「2027年1月 開業増備・特別車両」としてマイクロバス・小型ノンステ・小型EVバス・連節バス・レトロ車・特急ハイデッカーを追加しています（車両タブ参照）。佐賀駅バスセンター・唐津大手口・伊万里駅前は主要バスターミナル（乗換ハブ）です。</p>
+    </div>
+
     <div class="panel" id="company-profile">
       <h2>会社概要 <small>架空の路線バス会社</small></h2>
       <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 2027年1月1日運行開始</p>
+      <div class="area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール</h3>
+        <div class="area-rule r-pen">
+          <strong>🟥 ペン鉄バス 専属区域（親会社・西鉄バス佐賀区域モデルを含む）</strong>
+          長崎・諫早・大村・Pタウン２１市内および周辺（一般路線 21〜25番・空港リムジン14/22番 等）＋ <strong>佐賀東部（鳥栖・神埼・吉野ヶ里・江北・久留米方面など、西鉄バス佐賀に相当する区域）</strong>。<br>※ この一般路線区域は有明湊バス単独では運行しません。有明湊・佐賀駅BC・伊万里・唐津エリアへは一般路線として乗り入れません。
+        </div>
+        <div class="area-rule r-ariake">
+          <strong>🟦 有明湊バス 専属区域（子会社・昭和バス路線モデル／ペン鉄バス乗入不可）</strong>
+          有明湊市内・海沿い・有明湊空港・湯の峰・病院3線（医療センター湊光館／国立有明病院／有明大学附属病院）・有明お買い物バス・あさなぎ号・都心循環線・キラキラ号。<br>
+          <strong>v19拡張：</strong>有明湊エリア → <strong>佐賀駅バスセンター</strong> → 小城・多久・厳木・相知 → <strong>唐津大手口</strong> ／ 多久 → <strong>伊万里駅前</strong>（実際の昭和バス幹線をモデルにした架空延伸区間）。<br>
+          <strong>主要バスターミナル：</strong>佐賀駅バスセンター・唐津大手口・伊万里駅前（タップで乗換案内を表示）。<br>
+          ※ ペン鉄バスは一般路線として乗り入れない専属エリアです。
+        </div>
+        <div class="area-rule r-joint">
+          <strong>🟨 境界・共同運行ハブ</strong>
+          <strong>佐賀駅バスセンター</strong>（有明湊バス⇄ペン鉄バス佐賀東部方面の接続ハブ）および <strong>⑥ フォレスト号</strong>（Pタウン２１ ⇄ 有明湊BT）・<strong>県外特急</strong>（⑮ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）のみ相互乗り入れ。<br>
+          ※ 共同運行・直通特急のみ境界通過可。それ以外の一般路線は境界を越えません。
+        </div>
+      </div>
     </div>
 
     <div class="panel">
@@ -1837,7 +2045,7 @@ body {
           <span class="q-ico" aria-hidden="true">📢</span>
           <span>
             <span class="q-title">車内放送</span>
-            <span class="q-sub">全10系統・往路／復路対応（新4路線⑭〜⑰追加）</span>
+            <span class="q-sub">往路・復路MP3＋ペン鉄便台本（v19 新6系統⑪〜⑯追加）</span>
           </span>
         </button>
         <button type="button" class="quick-btn lcd-q" data-goto="lcd">
@@ -1899,7 +2107,7 @@ body {
           <div class="joint-more-body">
             <p class="joint-h">担当車両</p>
             <ul class="joint-ul">
-              <li><strong>有明湊バス担当便</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+              <li><strong>有明湊バス</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
               <li><strong>ペン鉄バス担当便</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
             </ul>
             <p class="joint-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
@@ -1926,6 +2134,14 @@ body {
 
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag event">開業</span><span>2026/12/28</span></div>
+        <strong>🆕 v19 新6系統と開業増備・特別車両を追加しました！</strong>病院3線（⑪みらいライナー・⑫さくらライン・⑬わかばライナー／バリアフリー低床車）、⑭有明お買い物バス、九州各地の県外特急（⑮ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）、⑯イベントダイレクト。運賃表示器は昭和バス風レイアウトに刷新（社名は有明湊バス）。あわせてマイクロバス・小型ノンステ・小型EVバス・連節バス・レトロ車・特急ハイデッカーを増備しました。
+      </div>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag event">区域</span><span>2026/12/28</span></div>
+        <strong>🟦 有明湊バスは佐賀駅バスセンター〜唐津大手口・伊万里駅前まで延伸します（専属区域・昭和バス路線モデル）。</strong>有明湊エリア → 佐賀駅BC → 小城・多久・厳木・相知 → 唐津大手口 ／ 多久 → 伊万里駅前 は有明湊バスが担当。🟥 ペン鉄バス専属区域は長崎・諫早・大村・Pタウン２１＋佐賀東部（鳥栖・神埼・吉野ヶ里・江北・久留米方面＝西鉄バス佐賀区域モデル）。🟨 境界・共同運行ハブは佐賀駅バスセンター（接続）・⑥フォレスト号・県外特急のみ相互乗り入れです。
+      </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">開業</span><span>2026/12/28</span></div>
         <strong>🆕 2027年1月1日開業 新路線4系統追加！</strong>⑦キラキラ号（有明ナイトエクスプレス）・⑧都心循環線（みなと・温泉・アウトレット循環）・⑨あさなぎ号（通勤・通学ライナー）・⑩ふくおかマリン号（県外特急）が加わります。あわせて共同高速の愛称を「フォレスト号」に統一しました。有明湊バスターミナルでお乗り換えいただけます。
@@ -2026,28 +2242,33 @@ body {
             <rect x="506" y="36" width="24" height="24" rx="5" fill="#7fcce9"/>
           </g>
           <!-- header plate -->
-          <rect x="26" y="24" width="252" height="54" rx="12" fill="#d42c39"/>
-          <text x="42" y="49" font-size="20" font-weight="800" fill="#FFFFFF">ペン鉄バスエリア</text>
-          <text x="42" y="67" font-size="11.5" font-weight="600" fill="#FFE1E3">ペン鉄バスグループ｜ペン鉄バス（親会社）</text>
+          <rect x="26" y="24" width="366" height="56" rx="12" fill="#d42c39"/>
+          <text x="42" y="45" font-size="18" font-weight="800" fill="#FFFFFF">🟥 ペン鉄バス専属区域（親会社）</text>
+          <text x="42" y="61" font-size="9.5" font-weight="600" fill="#FFE1E3">長崎・諫早・大村・Pタウン２１＋佐賀東部（鳥栖・神埼・吉野ヶ里・江北・久留米）</text>
+          <text x="42" y="74" font-size="9" font-weight="600" fill="#FFE1E3">※ 有明湊バスは一般路線で乗入不可（西鉄バス佐賀区域モデルを含む）</text>
 
           <!-- ===== 有明湊エリア（東） ===== -->
           <rect x="760" y="10" width="390" height="720" rx="22" class="ariake-area"/>
-          <path d="M 960 13 L 1128 13 Q 1147 13 1147 32 L 1147 130 Q 1060 110 1010 70 Q 980 45 960 13 Z" class="map-hill"/>
+          <path d="M 1020 13 L 1128 13 Q 1147 13 1147 32 L 1147 130 Q 1095 112 1058 82 Q 1032 58 1020 13 Z" class="map-hill"/>
           <text x="1138" y="88" text-anchor="end" font-size="12" font-weight="700" class="map-hill-label">湯の峰山地</text>
           <path d="M 763 672 Q 860 652 950 676 T 1147 668 L 1147 708 Q 1147 730 1125 730 L 785 730 Q 763 730 763 708 Z" class="map-sea"/>
           <text x="1010" y="716" text-anchor="middle" font-size="14" font-weight="700" class="map-sea-label">有明海（架空）</text>
-          <rect x="774" y="24" width="200" height="50" rx="12" fill="#0B4F6C"/>
-          <text x="788" y="47" font-size="19" font-weight="800" fill="#FFFFFF">有明湊エリア</text>
-          <text x="788" y="65" font-size="10" font-weight="600" fill="#CFE8F2">ペン鉄バスグループ子会社｜有明湊バス</text>
+          <rect x="774" y="24" width="238" height="76" rx="12" fill="#0B4F6C"/>
+          <text x="786" y="44" font-size="15.5" font-weight="800" fill="#FFFFFF">🟦 有明湊バス専属区域</text>
+          <text x="786" y="59" font-size="9.5" font-weight="700" fill="#FFE38A">ペン鉄バス乗入不可｜子会社（昭和バス路線モデル）</text>
+          <text x="786" y="73" font-size="9.5" font-weight="600" fill="#CFE8F2">有明湊〜佐賀駅BC〜伊万里駅前・唐津大手口（延伸）</text>
+          <text x="786" y="86" font-size="9.5" font-weight="600" fill="#CFE8F2">市内・海沿い・空港・湯の峰・病院3線・お買い物</text>
+          <text x="786" y="97" font-size="8.5" font-weight="600" fill="#CFE8F2">※ 佐賀東部（鳥栖・神埼・吉野ヶ里・江北・久留米）は🟥ペン鉄</text>
 
           <!-- ===== 中央：共同高速「フォレスト号」バナー ===== -->
           <g aria-hidden="true">
             <rect x="572" y="24" width="176" height="110" rx="12" class="joint-banner"/>
-            <text x="660" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E" letter-spacing="2">共同高速</text>
-            <text x="660" y="69" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">フォレスト号</text>
-            <text x="660" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E">2027.1.1 運行開始</text>
-            <text x="660" y="106" text-anchor="middle" font-size="11" fill="#DCE6F2">片道65分・1日10往復</text>
-            <text x="660" y="122" text-anchor="middle" font-size="11" fill="#DCE6F2">全区間 大人1,900円</text>
+            <text x="660" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#F2C14E" letter-spacing="1">🟨 共同運行・直通特急のみ</text>
+            <text x="660" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#F2C14E">境界通過可</text>
+            <text x="660" y="78" text-anchor="middle" font-size="15.5" font-weight="800" fill="#FFFFFF">⑥ フォレスト号</text>
+            <text x="660" y="94" text-anchor="middle" font-size="10" fill="#DCE6F2">Pタウン２１ ⇔ 有明湊BT</text>
+            <text x="660" y="109" text-anchor="middle" font-size="10" fill="#DCE6F2">片道65分・1日10往復</text>
+            <text x="660" y="124" text-anchor="middle" font-size="10" fill="#DCE6F2">全区間 大人1,900円</text>
           </g>
 
           <!-- ===== 有明湊バス路線 ===== -->
@@ -2087,7 +2308,7 @@ body {
 
           <!-- ===== 高速バス のりば（県外高速・夜行高速） ===== -->
           <g>
-            <rect x="20" y="78" width="520" height="180" rx="14" class="board-bg"/>
+            <rect x="20" y="90" width="520" height="168" rx="14" class="board-bg"/>
             <text x="34" y="100" font-size="12" font-weight="800" class="map-t-muted">高速バス のりば（Pタウン２１ 発）</text>
             <text x="526" y="100" text-anchor="end" font-size="11" font-weight="600" class="map-t-muted">タップで乗換・リンクを表示</text>
             <g class="pt-node" data-pt="kitakyushu" role="button" tabindex="0" aria-label="18番 出島号 北九州（ペン鉄バス 県外高速）">
@@ -2337,10 +2558,12 @@ body {
               <circle r="9" fill="var(--map-node)" stroke="var(--map-r9)" stroke-width="4.5"/>
               <text x="0" y="-20" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">有明大学</text>
             </g>
-            <g class="stop-node" data-stop="佐賀駅バスセンター" transform="translate(622,352)" role="button" tabindex="0" aria-label="佐賀駅バスセンター（有明湊バス停留所）">
-              <rect class="hit" x="-52" y="-40" width="104" height="62" rx="10"/>
-              <circle r="10" fill="var(--map-node)" stroke="var(--map-r10)" stroke-width="4.5"/>
-              <text x="0" y="-22" text-anchor="middle" font-size="11.5" font-weight="800" class="map-t map-halo">佐賀駅バスセンター</text>
+            <g class="stop-node terminal-node" data-stop="佐賀駅バスセンター" transform="translate(622,352)" role="button" tabindex="0" aria-label="佐賀駅バスセンター（主要バスターミナル・有明湊バス）">
+              <rect class="hit" x="-60" y="-42" width="120" height="76" rx="12"/>
+              <circle r="16" fill="var(--map-node)" stroke="#0B4F6C" stroke-width="5.5"/>
+              <circle r="6.5" fill="#0B4F6C"/>
+              <text x="0" y="-24" text-anchor="middle" font-size="11.5" font-weight="900" class="map-t map-halo">佐賀駅バスセンター</text>
+              <text x="0" y="34" text-anchor="middle" font-size="9.5" font-weight="800" class="map-t map-halo">🚌 主要BT｜🟦佐賀〜伊万里・唐津へ延伸</text>
             </g>
             <g class="stop-node" data-stop="博多バスターミナル" transform="translate(655,265)" role="button" tabindex="0" aria-label="博多バスターミナル（有明湊バス停留所）">
               <rect class="hit" x="-46" y="-36" width="92" height="58" rx="10"/>
@@ -2365,6 +2588,223 @@ body {
       </div>
       <p class="map-hint">地図内のノード・停留所をタップすると下に詳細を表示します。画面が狭いときは地図を横にスワイプして全体を見られます。</p>
 
+      <h3 class="v19-map-title" id="v19-map-title">🩺🛒🚄 v19 新6系統マップ <small>病院3線・お買い物バス・県外特急・イベントダイレクト／佐賀〜唐津大手口・伊万里駅前 延伸</small></h3>
+      <div class="map-wrap v19-map-wrap" id="v19-map-wrap">
+        <svg id="v19-map" viewBox="0 0 1000 660" role="group" aria-label="v19 新6系統と佐賀・伊万里・唐津延伸のエリアマップ">
+          <rect x="0" y="0" width="1000" height="660" class="map-paper"/>
+          <!-- 有明湊バス専属区域 -->
+          <rect x="14" y="10" width="650" height="640" rx="18" class="v19-zone"/>
+          <text x="30" y="34" font-size="16" font-weight="800" class="map-t">🟦 有明湊バス専属区域（子会社・ペン鉄バス乗入不可）</text>
+          <text x="30" y="51" font-size="10.5" font-weight="700" class="map-t-muted">有明湊エリア → 佐賀駅バスセンター → 唐津大手口・伊万里駅前まで延伸（昭和バス路線モデルの架空区間）</text>
+          <text x="30" y="67" font-size="10.5" font-weight="800" fill="#8A6A0A">🟨 境界通過は ⑥共同運行・県外特急のみ可（一般路線は境界を越えません）</text>
+          <g font-size="9.5" font-weight="800" class="map-t">
+            <rect x="30" y="78" width="16" height="4" fill="#0077B6"/><text x="50" y="85">⑪みらいライナー</text>
+            <rect x="132" y="78" width="16" height="4" fill="#D6558A"/><text x="152" y="85">⑫さくらライン</text>
+            <rect x="232" y="78" width="16" height="4" fill="#2E8B57"/><text x="252" y="85">⑬わかばライナー</text>
+            <rect x="346" y="78" width="16" height="4" fill="#E07B1F"/><text x="366" y="85">⑭お買い物バス</text>
+            <rect x="456" y="78" width="16" height="4" fill="#455A64"/><text x="476" y="85">⑯イベントダイレクト</text>
+            <rect x="580" y="78" width="16" height="4" fill="#1F7A9F"/><text x="600" y="85">延伸</text>
+          </g>
+
+          <!-- route lines -->
+          <g>
+            <polyline class="ln-r11" points="330,330 455,250 590,175"/>
+            <polyline class="ln-r12" points="330,330 455,420 590,485"/>
+            <polyline class="ln-r13" points="330,330 205,415 110,470"/>
+            <polyline class="ln-r14" points="330,330 200,235 95,315 125,170 250,115"/>
+            <polyline class="ln-r16" points="330,330 510,330 430,155 205,415"/>
+            <path class="ln-ext" d="M 330 330 Q 220 420 88 585"/>
+            <polyline class="ln-ext" points="88,585 178,590 262,590 348,560 432,560 570,550"/>
+            <polyline class="ln-ext" points="262,590 570,605"/>
+            <!-- 県外特急（直通のみ境界通過） -->
+            <g opacity="0.6">
+              <path class="ln-r15" d="M 330 330 Q 560 250 735 342"/>
+              <path class="ln-r15" d="M 330 330 Q 570 340 735 418"/>
+              <path class="ln-r15" d="M 330 330 Q 570 420 735 492"/>
+              <path class="ln-r15" d="M 330 330 Q 580 480 735 556"/>
+            </g>
+            <line class="ln-r15" x1="790" y1="560" x2="925" y2="588" opacity="0.6"/>
+          </g>
+          <!-- route tags -->
+          <g font-size="12" font-weight="900" class="map-t map-halo">
+            <text x="516" y="216" fill="#0077B6">⑪</text>
+            <text x="516" y="456" fill="#D6558A">⑫</text>
+            <text x="150" y="444" fill="#2E8B57">⑬</text>
+            <text x="150" y="272" fill="#E07B1F">⑭</text>
+            <text x="462" y="246" fill="#455A64">⑯</text>
+          </g>
+
+          <!-- 境界線 -->
+          <line x1="668" y1="10" x2="668" y2="650" stroke="#F2C14E" stroke-width="2.5" stroke-dasharray="7 5"/>
+
+          <!-- ペン鉄バス専属区域 -->
+          <rect x="676" y="10" width="310" height="640" rx="18" class="v19-zone-pen"/>
+          <text x="690" y="34" font-size="14.5" font-weight="800" class="map-t">🟥 ペン鉄バス専属区域（親会社）</text>
+          <text x="690" y="50" font-size="10.5" font-weight="700" class="map-t-muted">長崎・諫早・大村・Pタウン２１</text>
+          <text x="690" y="65" font-size="10.5" font-weight="700" class="map-t-muted">＋佐賀東部（西鉄バス佐賀区域モデル）</text>
+          <text x="690" y="80" font-size="9.5" class="map-t-muted">鳥栖・神埼・吉野ヶ里・江北・久留米方面</text>
+          <text x="690" y="95" font-size="9.5" class="map-t-muted">※ 有明湊バスは一般路線で乗入不可</text>
+          <g font-size="10" font-weight="800">
+            <rect x="690" y="106" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#d42c39" stroke-width="1.5"/><text x="718" y="121" text-anchor="middle" class="map-t">鳥栖</text>
+            <rect x="752" y="106" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#d42c39" stroke-width="1.5"/><text x="780" y="121" text-anchor="middle" class="map-t">神埼</text>
+            <rect x="814" y="106" width="70" height="22" rx="11" fill="#FFFFFF" stroke="#d42c39" stroke-width="1.5"/><text x="849" y="121" text-anchor="middle" class="map-t">吉野ヶ里</text>
+            <rect x="890" y="106" width="56" height="22" rx="11" fill="#FFFFFF" stroke="#d42c39" stroke-width="1.5"/><text x="918" y="121" text-anchor="middle" class="map-t">江北</text>
+            <rect x="690" y="134" width="70" height="22" rx="11" fill="#FFFFFF" stroke="#d42c39" stroke-width="1.5"/><text x="725" y="149" text-anchor="middle" class="map-t">久留米</text>
+          </g>
+          <text x="690" y="188" font-size="11" font-weight="800" class="map-t">🟨 県外特急の直通先（有明湊バス）</text>
+          <text x="690" y="203" font-size="9.5" class="map-t-muted">共同運行・直通特急のみ境界通過可</text>
+
+          <!-- 停留所：新6系統（有明湊バス専属区域） -->
+          <g class="stop-node" data-stop="有明医療センター湊光館" transform="translate(590,175)" role="button" tabindex="0" aria-label="有明医療センター湊光館（有明湊バス停留所）">
+            <rect class="hit" x="-48" y="-16" width="96" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#0077B6" stroke-width="4.5"/>
+            <text x="0" y="26" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">有明医療センター湊光館</text>
+          </g>
+          <g class="stop-node" data-stop="市役所前" transform="translate(455,250)" role="button" tabindex="0" aria-label="市役所前（有明湊バス停留所）">
+            <rect class="hit" x="-36" y="-16" width="72" height="46" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#0077B6" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">市役所前</text>
+          </g>
+          <g class="stop-node" data-stop="干潟大橋南" transform="translate(455,420)" role="button" tabindex="0" aria-label="干潟大橋南（有明湊バス停留所）">
+            <rect class="hit" x="-40" y="-16" width="80" height="46" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#D6558A" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">干潟大橋南</text>
+          </g>
+          <g class="stop-node" data-stop="国立有明病院" transform="translate(590,485)" role="button" tabindex="0" aria-label="国立有明病院（有明湊バス停留所）">
+            <rect class="hit" x="-44" y="-16" width="88" height="46" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#D6558A" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">国立有明病院</text>
+          </g>
+          <g class="stop-node" data-stop="有明大学" transform="translate(205,415)" role="button" tabindex="0" aria-label="有明大学（有明湊バス停留所）">
+            <rect class="hit" x="-38" y="-16" width="76" height="46" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#2E8B57" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">有明大学</text>
+          </g>
+          <g class="stop-node" data-stop="有明大学附属病院" transform="translate(110,470)" role="button" tabindex="0" aria-label="有明大学附属病院（有明湊バス停留所）">
+            <rect class="hit" x="-48" y="-16" width="96" height="46" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#2E8B57" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">有明大学附属病院</text>
+          </g>
+          <g class="stop-node" data-stop="イオンモール有明湊" transform="translate(200,235)" role="button" tabindex="0" aria-label="イオンモール有明湊（有明湊バス停留所）">
+            <rect class="hit" x="-50" y="-34" width="100" height="50" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#E07B1F" stroke-width="4.5"/>
+            <text x="0" y="-20" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">イオンモール有明湊</text>
+          </g>
+          <g class="stop-node" data-stop="有明アウトレットパーク" transform="translate(95,315)" role="button" tabindex="0" aria-label="有明アウトレットパーク（有明湊バス停留所）">
+            <rect class="hit" x="-56" y="-16" width="112" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#E07B1F" stroke-width="4.5"/>
+            <text x="4" y="25" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">有明アウトレットパーク</text>
+          </g>
+          <g class="stop-node" data-stop="港町商店街" transform="translate(125,170)" role="button" tabindex="0" aria-label="港町商店街（有明湊バス停留所）">
+            <rect class="hit" x="-40" y="-16" width="80" height="46" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#E07B1F" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">港町商店街</text>
+          </g>
+          <g class="stop-node" data-stop="干潟団地" transform="translate(250,115)" role="button" tabindex="0" aria-label="干潟団地（有明湊バス停留所）">
+            <rect class="hit" x="-36" y="-14" width="72" height="46" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#E07B1F" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">干潟団地</text>
+          </g>
+          <g class="stop-node" data-stop="有明スタジアム" transform="translate(510,330)" role="button" tabindex="0" aria-label="有明スタジアム（有明湊バス停留所）">
+            <rect class="hit" x="-44" y="-34" width="88" height="50" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#455A64" stroke-width="4"/>
+            <text x="0" y="-20" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">有明スタジアム</text>
+          </g>
+          <g class="stop-node" data-stop="県立有明高校前" transform="translate(430,155)" role="button" tabindex="0" aria-label="県立有明高校前（有明湊バス停留所）">
+            <rect class="hit" x="-44" y="-16" width="88" height="46" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#455A64" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">県立有明高校前</text>
+          </g>
+
+          <!-- ハブ：有明湊バスターミナル -->
+          <g class="stop-node terminal-node" data-stop="有明湊バスターミナル" transform="translate(330,330)" role="button" tabindex="0" aria-label="有明湊バスターミナル（主要バスターミナル・乗換ハブ）">
+            <rect class="hit" x="-56" y="-30" width="112" height="74" rx="12"/>
+            <circle r="17" fill="var(--map-joint)" stroke="#F2C14E" stroke-width="4.5"/>
+            <circle r="6.5" fill="#F2C14E"/>
+            <text x="0" y="34" text-anchor="middle" font-size="12.5" font-weight="900" class="map-t map-halo">有明湊バスターミナル</text>
+            <text x="0" y="49" text-anchor="middle" font-size="9" font-weight="800" class="map-t-muted map-halo">🚌 主要BT・乗換ハブ</text>
+          </g>
+
+          <!-- 佐賀地区〜伊万里・唐津（延伸・主要ターミナル） -->
+          <rect x="28" y="510" width="620" height="134" rx="14" fill="#FFFFFF" fill-opacity="0.55" stroke="#0B4F6C" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="38" y="528" font-size="10.5" font-weight="800" class="map-t">佐賀地区〜伊万里・唐津（有明湊バス専属・架空延伸区間／昭和バス幹線モデル）</text>
+
+          <g class="stop-node terminal-node" data-stop="佐賀駅バスセンター" transform="translate(88,585)" role="button" tabindex="0" aria-label="佐賀駅バスセンター（主要バスターミナル・有明湊バス）">
+            <rect class="hit" x="-58" y="-30" width="116" height="64" rx="12"/>
+            <circle r="16" fill="var(--map-node)" stroke="#0B4F6C" stroke-width="5.5"/>
+            <circle r="6.5" fill="#0B4F6C"/>
+            <text x="0" y="-22" text-anchor="middle" font-size="11" font-weight="900" class="map-t map-halo">佐賀駅バスセンター</text>
+            <text x="0" y="30" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">🚌 主要BT・🟨接続ハブ</text>
+          </g>
+          <g class="stop-node" data-stop="小城" transform="translate(178,590)" role="button" tabindex="0" aria-label="小城（有明湊バス停留所）">
+            <rect class="hit" x="-24" y="-14" width="48" height="40" rx="8"/>
+            <circle r="8" fill="var(--map-node)" stroke="#1F7A9F" stroke-width="3.5"/>
+            <text x="0" y="24" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">小城</text>
+          </g>
+          <g class="stop-node" data-stop="多久" transform="translate(262,590)" role="button" tabindex="0" aria-label="多久（有明湊バス停留所）">
+            <rect class="hit" x="-24" y="-14" width="48" height="40" rx="8"/>
+            <circle r="8" fill="var(--map-node)" stroke="#1F7A9F" stroke-width="3.5"/>
+            <text x="0" y="24" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">多久</text>
+          </g>
+          <g class="stop-node" data-stop="厳木" transform="translate(348,560)" role="button" tabindex="0" aria-label="厳木（有明湊バス停留所）">
+            <rect class="hit" x="-26" y="-28" width="52" height="40" rx="8"/>
+            <circle r="8" fill="var(--map-node)" stroke="#1F7A9F" stroke-width="3.5"/>
+            <text x="0" y="-16" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">厳木</text>
+          </g>
+          <g class="stop-node" data-stop="相知" transform="translate(432,560)" role="button" tabindex="0" aria-label="相知（有明湊バス停留所）">
+            <rect class="hit" x="-26" y="-28" width="52" height="40" rx="8"/>
+            <circle r="8" fill="var(--map-node)" stroke="#1F7A9F" stroke-width="3.5"/>
+            <text x="0" y="-16" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">相知</text>
+          </g>
+          <g class="stop-node terminal-node" data-stop="唐津大手口" transform="translate(570,550)" role="button" tabindex="0" aria-label="唐津大手口（主要バスターミナル・有明湊バス）">
+            <rect class="hit" x="-52" y="-30" width="104" height="62" rx="12"/>
+            <circle r="15" fill="var(--map-node)" stroke="#0B4F6C" stroke-width="5.5"/>
+            <circle r="6" fill="#0B4F6C"/>
+            <text x="0" y="-20" text-anchor="middle" font-size="11" font-weight="900" class="map-t map-halo">唐津大手口</text>
+            <text x="0" y="29" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">🚌 主要BT</text>
+          </g>
+          <g class="stop-node terminal-node" data-stop="伊万里駅前" transform="translate(570,605)" role="button" tabindex="0" aria-label="伊万里駅前（主要バスターミナル・有明湊バス）">
+            <rect class="hit" x="-48" y="-14" width="96" height="46" rx="10"/>
+            <circle r="14" fill="var(--map-node)" stroke="#0B4F6C" stroke-width="5.5"/>
+            <circle r="5.5" fill="#0B4F6C"/>
+            <text x="0" y="31" text-anchor="middle" font-size="11" font-weight="900" class="map-t map-halo">伊万里駅前 🚌主要BT</text>
+          </g>
+
+          <!-- 県外特急 直通先 -->
+          <g class="stop-node" data-stop="長崎駅前" transform="translate(790,345)" role="button" tabindex="0" aria-label="長崎駅前（有明湊バス 県外特急 ながさきオーシャン号）">
+            <rect class="hit" x="-54" y="-20" width="108" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#7B2D8E" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">長崎駅前</text>
+            <text x="0" y="37" text-anchor="middle" font-size="8.5" font-weight="700" class="map-t-muted map-halo">ながさきオーシャン号</text>
+          </g>
+          <g class="stop-node" data-stop="佐世保駅" transform="translate(790,420)" role="button" tabindex="0" aria-label="佐世保駅（有明湊バス 県外特急 させぼパール号）">
+            <rect class="hit" x="-54" y="-20" width="108" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#7B2D8E" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">佐世保駅</text>
+            <text x="0" y="37" text-anchor="middle" font-size="8.5" font-weight="700" class="map-t-muted map-halo">させぼパール号</text>
+          </g>
+          <g class="stop-node" data-stop="熊本桜町BT" transform="translate(790,495)" role="button" tabindex="0" aria-label="熊本桜町BT（有明湊バス 県外特急 くまもと火の国リンク）">
+            <rect class="hit" x="-56" y="-20" width="112" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#7B2D8E" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">熊本桜町BT</text>
+            <text x="0" y="37" text-anchor="middle" font-size="8.5" font-weight="700" class="map-t-muted map-halo">くまもと火の国リンク</text>
+          </g>
+          <g class="stop-node" data-stop="大分駅" transform="translate(790,560)" role="button" tabindex="0" aria-label="大分駅（有明湊バス 県外特急 おおいた湯けむり号）">
+            <rect class="hit" x="-54" y="-20" width="108" height="48" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="#7B2D8E" stroke-width="4.5"/>
+            <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">大分駅</text>
+            <text x="0" y="37" text-anchor="middle" font-size="8.5" font-weight="700" class="map-t-muted map-halo">おおいた湯けむり号</text>
+          </g>
+          <g class="stop-node" data-stop="別府北浜" transform="translate(925,588)" role="button" tabindex="0" aria-label="別府北浜（有明湊バス 県外特急 おおいた湯けむり号）">
+            <rect class="hit" x="-46" y="-14" width="92" height="42" rx="10"/>
+            <circle r="9" fill="var(--map-node)" stroke="#7B2D8E" stroke-width="4"/>
+            <text x="0" y="25" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">別府北浜</text>
+          </g>
+        </svg>
+        <p class="map-hint">新6系統（⑪〜⑯）と佐賀駅バスセンター〜唐津大手口・伊万里駅前の延伸区間を1枚にまとめた地図です。ノードをタップすると下の詳細に乗換・ターミナル案内を表示します。</p>
+      </div>
+
+
       <ul class="map-legend" aria-label="凡例">
         <li class="lg-item">
           <span class="lg-swatch lg-ariake" aria-hidden="true"><i style="background:var(--map-r1)"></i><i style="background:var(--map-r2)"></i><i style="background:var(--map-r3)"></i><i style="background:var(--map-r4)"></i></span>
@@ -2388,6 +2828,29 @@ body {
         </li>
       </ul>
       <p class="map-note">※実在の運行ではなく、架空のバスプロジェクトです。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バスグループ（有明湊バスは子会社）</p>
+
+      <div class="area-rules" id="map-area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（最終確定）</h3>
+        <div class="area-rule r-ariake">
+          <strong>🟦 有明湊バス 専属区域（子会社・昭和バス路線モデル／ペン鉄バス乗入不可）</strong>
+          有明湊エリア（市内・海沿い・空港・湯の峰・病院3線・有明お買い物バス・あさなぎ号・都心循環線・キラキラ号）→ <strong>佐賀駅バスセンター</strong> → 小城・多久・厳木・相知 → <strong>唐津大手口</strong> ／ 多久 → <strong>伊万里駅前</strong>。<br>
+          <small>※ 実際の昭和バス主要幹線（佐賀駅BC〜小城・多久〜厳木・相知〜唐津大手口／佐賀駅BC〜多久〜伊万里駅前）をモデルにした有明湊バスの架空延伸区間です。一般路線はペン鉄バス乗入不可。</small>
+        </div>
+        <div class="area-rule r-pen">
+          <strong>🟥 ペン鉄バス 専属区域（親会社・西鉄バス佐賀区域モデルを含む）</strong>
+          長崎・諫早・大村・Pタウン２１ ＋ <strong>佐賀東部（鳥栖・神埼・吉野ヶ里・江北・久留米方面など、西鉄バス佐賀に相当する区域）</strong>。<br>
+          <small>※ 一般路線は有明湊バス乗入不可。有明湊・佐賀駅BC・伊万里・唐津エリアへ一般路線として乗り入れません。</small>
+        </div>
+        <div class="area-rule r-joint">
+          <strong>🟨 境界・共同運行ハブ</strong>
+          <strong>佐賀駅バスセンター</strong>（有明湊バス⇄ペン鉄バス佐賀東部方面の接続ハブ）および <strong>⑥ フォレスト号</strong>（Pタウン２１ ⇄ 有明湊BT）・<strong>県外特急</strong>のみ相互乗り入れ。<br>
+          <small>※ 共同運行・直通特急のみ境界通過可。</small>
+        </div>
+        <div class="area-rule r-joint">
+          <strong>🚌 主要バスターミナル（タップで乗換案内）</strong>
+          <strong>佐賀駅バスセンター</strong>（JR佐賀駅・⑩ふくおかマリン号・佐賀〜唐津大手口／伊万里駅前 延伸線の接続ハブ）／<strong>唐津大手口</strong>（唐津方面の終点ターミナル。小城・多久・厳木・相知経由）／<strong>伊万里駅前</strong>（伊万里方面の終点ターミナル。多久経由）。地図の太枠ノードをタップすると説明を表示します。
+        </div>
+      </div>
 
       <div class="stop-detail" id="stop-detail">
         <div class="stop-detail-head">
@@ -2431,6 +2894,15 @@ body {
           <option value="9">⑨ あさなぎ号（通勤・通学ライナー）</option>
           <option value="10">⑩ ふくおかマリン号（県外特急）</option>
           <option value="joint">⑥ 高速「フォレスト号」</option>
+          <option value="11">⑪ みらいライナー（有明医療センター湊光館 線）</option>
+          <option value="12">⑫ さくらライン（国立有明病院 線）</option>
+          <option value="13">⑬ わかばライナー（有明大学附属病院 線）</option>
+          <option value="14">⑭ 有明お買い物バス</option>
+          <option value="15a">⑮ ながさきオーシャン号（長崎特急）</option>
+          <option value="15b">⑮ くまもと火の国リンク（熊本特急）</option>
+          <option value="15c">⑮ させぼパール号（佐世保特急）</option>
+          <option value="15d">⑮ おおいた湯けむり号（大分・別府特急）</option>
+          <option value="16">⑯ イベントダイレクト（臨時・増便シャトル）</option>
         </select>
         <div class="seg" role="group" aria-label="上下線">
           <button type="button" data-dir="out" class="active">下り</button>
@@ -2485,7 +2957,7 @@ body {
   <section class="view" id="view-pa">
     <div class="pa-box">
       <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全10系統・往路／復路）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・⑭〜⑰・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速フォレスト号有明湊便と一般路線・BRT・新4路線⑭〜⑰＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全29トラック：MP3 26本＋台本 3本・読み修正用テキストつき）。</p>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・⑭〜⑰・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速フォレスト号と一般路線・BRT・新4路線⑭〜⑰＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全29トラック：MP3 26本＋台本 3本・読み修正用テキストつき）。</p>
       <div class="pa-lcd">
         <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー（往路）</span><span id="pa-state">待機中</span></div>
         <div class="pa-lcd-title" id="pa-title">① 往路 有明湊駅 発車案内（有明ライナー）</div>
@@ -2501,7 +2973,7 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速フォレスト号有明湊便・新4路線⑭〜⑰・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速フォレスト号・新4路線⑭〜⑰・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
     </div>
 
     <div class="pt-panel" id="joint-pa-panel">
@@ -2515,7 +2987,7 @@ body {
       </div>
       <p class="pt-h">担当車両</p>
       <ul class="pt-ul">
-        <li><strong>有明湊バス担当便（⑪・⑪r）</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+        <li><strong>有明湊バス（⑪・⑪r）</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
         <li><strong>ペン鉄バス担当便（⑫・⑫r・台本）</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
       </ul>
       <p class="pt-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
@@ -2553,52 +3025,120 @@ body {
   <!-- LCD (運賃表示器) -->
   <section class="view" id="view-lcd">
     <div class="panel">
-      <h2>🖥️ 車内運賃表示器 <small>次停案内＆整理券別</small></h2>
-      <div class="lcd-shell">
-        <div class="lcd-route-tabs" id="lcd-route-tabs" role="group" aria-label="表示系統"></div>
+      <h2>🖥️ 車内運賃表示器 <small>昭和バス風・次停案内＆整理券別運賃</small></h2>
+      <div class="lcd-route-tabs" id="lcd-route-tabs" role="group" aria-label="表示系統"></div>
 
-        <div class="lcd-next-board" aria-live="polite">
-          <div class="lcd-next-top">
-            <div class="lcd-accent-bar" aria-hidden="true"></div>
-            <div class="lcd-next-vert" aria-hidden="true"><span>次</span><span>は</span></div>
-            <div class="lcd-next-main">
-              <div class="lcd-stop-big" id="lcd-stop-name">干潟橋</div>
-              <span class="lcd-stop-badge" id="lcd-stop-badge">つぎ とまります</span>
-            </div>
+      <div class="showa-lcd" id="showa-lcd">
+        <!-- 左パネル：次は＋赤帯整理券・黄色運賃（2行×4列） -->
+        <div class="sl-left" aria-live="polite">
+          <div class="sl-next-row">
+            <span class="sl-next-word">次は</span>
+            <span class="sl-stop-box" id="lcd-stop-name">干潟橋</span>
           </div>
-          <div class="lcd-info-rows">
-            <div class="lcd-info-row">
-              <span class="lcd-info-label">次の停留所</span>
-              <span class="lcd-info-val" id="lcd-row-name">干潟橋</span>
-            </div>
-            <div class="lcd-info-row">
-              <span class="lcd-info-label">ひらがな</span>
-              <span class="lcd-info-val" id="lcd-row-kana">ひがたばし</span>
-            </div>
+          <div class="sl-head-row">
+            <span class="sl-head-tag" aria-hidden="true"><i>整理券</i><i>運賃</i></span>
+            <span class="sl-head-note">小児は半額 5円は10円に切り上げ</span>
           </div>
+          <div class="sl-fare-grid" id="lcd-fare-grid"></div>
+          <div class="sl-pager" id="lcd-pager" hidden>
+            <button type="button" id="lcd-page-prev" aria-label="前の運賃ページ">◀</button>
+            <span id="lcd-page-label">1 / 2</span>
+            <button type="button" id="lcd-page-next" aria-label="次の運賃ページ">▶</button>
+          </div>
+          <div class="sl-detail" id="lcd-fare-detail">整理券番号をタップすると大人・小児運賃を表示します。</div>
         </div>
 
-        <div class="lcd-fare-board">
-          <div class="lcd-fare-head">
-            <span id="lcd-route-title">④ 有明ライナー</span>
-            <span id="lcd-step-label">2 / 4</span>
+        <!-- 右パネル：4画面の自動＆手動ローテーション -->
+        <div class="sl-right">
+          <div class="sl-screen-stage" id="lcd-screen-stage">
+            <div class="sl-scr sl-scr-bar on" data-scr="0" aria-label="路線バー画面">
+              <div class="sl-bar-list" id="lcd-bar-list"></div>
+            </div>
+            <div class="sl-scr sl-scr-kana" data-scr="1" aria-label="かな・英語画面">
+              <div class="sl-kana-wrap">
+                <div class="sl-kana-label">つぎは</div>
+                <div class="sl-kana-box" id="lcd-kana-box">ひがたばし</div>
+                <div class="sl-kana-label">NEXT</div>
+                <div class="sl-kana-box en" id="lcd-en-box">Higata Bridge</div>
+                <div class="sl-icons">
+                  <svg viewBox="0 0 30 60" aria-hidden="true">
+                    <rect x="8" y="4" width="14" height="12" rx="6" fill="#D8DCE0"/>
+                    <rect x="14" y="16" width="2" height="36" fill="#9AA3AA"/>
+                    <rect x="4" y="52" width="22" height="4" rx="2" fill="#9AA3AA"/>
+                  </svg>
+                  <svg viewBox="0 0 120 52" aria-hidden="true">
+                    <rect x="6" y="10" width="108" height="30" rx="6" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2"/>
+                    <rect x="6" y="28" width="108" height="8" fill="#0B4F6C"/>
+                    <rect x="6" y="36" width="108" height="2" fill="#E9B44C"/>
+                    <polygon points="58,38 66,27 70,27 62,38" fill="#C84B31"/>
+                    <polygon points="65,38 73,27 76,27 68,38" fill="#C84B31"/>
+                    <rect x="14" y="15" width="24" height="10" rx="2" fill="#BFE0EE"/>
+                    <rect x="42" y="15" width="26" height="10" rx="2" fill="#BFE0EE"/>
+                    <rect x="72" y="15" width="26" height="10" rx="2" fill="#BFE0EE"/>
+                    <circle cx="32" cy="42" r="7" fill="#223038"/><circle cx="32" cy="42" r="3" fill="#DCE4E8"/>
+                    <circle cx="90" cy="42" r="7" fill="#223038"/><circle cx="90" cy="42" r="3" fill="#DCE4E8"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="sl-scr sl-scr-caution" data-scr="2" aria-label="急停車注意画面">
+              <div class="sl-caution-wrap">
+                <div class="sl-caution-text">急停車する場合が<br>ありますので、<br>ご注意願います。</div>
+                <div class="sl-caution-bus">
+                  <svg viewBox="0 0 120 52" aria-hidden="true">
+                    <rect x="6" y="10" width="108" height="30" rx="6" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2"/>
+                    <rect x="6" y="28" width="108" height="8" fill="#0B4F6C"/>
+                    <rect x="6" y="36" width="108" height="2" fill="#E9B44C"/>
+                    <polygon points="58,38 66,27 70,27 62,38" fill="#C84B31"/>
+                    <polygon points="65,38 73,27 76,27 68,38" fill="#C84B31"/>
+                    <rect x="14" y="15" width="24" height="10" rx="2" fill="#BFE0EE"/>
+                    <rect x="42" y="15" width="26" height="10" rx="2" fill="#BFE0EE"/>
+                    <rect x="72" y="15" width="26" height="10" rx="2" fill="#BFE0EE"/>
+                    <circle cx="32" cy="42" r="7" fill="#223038"/><circle cx="32" cy="42" r="3" fill="#DCE4E8"/>
+                    <circle cx="90" cy="42" r="7" fill="#223038"/><circle cx="90" cy="42" r="3" fill="#DCE4E8"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="sl-scr sl-scr-manner" data-scr="3" aria-label="携帯マナー画面">
+              <div class="sl-manner-wrap">
+                <div class="sl-manner-top">
+                  <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <rect x="0" y="0" width="80" height="80" fill="#FFFFFF"/>
+                    <rect x="27" y="16" width="26" height="44" rx="4" fill="#111111"/>
+                    <rect x="31" y="22" width="18" height="14" rx="1" fill="#FFFFFF"/>
+                    <g fill="#FFFFFF"><circle cx="33" cy="42" r="2"/><circle cx="39" cy="42" r="2"/><circle cx="45" cy="42" r="2"/><circle cx="33" cy="48" r="2"/><circle cx="39" cy="48" r="2"/><circle cx="45" cy="48" r="2"/><circle cx="33" cy="54" r="2"/><circle cx="39" cy="54" r="2"/><circle cx="45" cy="54" r="2"/></g>
+                    <circle cx="40" cy="40" r="28" fill="none" stroke="#E0201B" stroke-width="8"/>
+                    <line x1="21" y1="21" x2="59" y2="59" stroke="#E0201B" stroke-width="8"/>
+                  </svg>
+                  <div class="sl-manner-4lang">Do not use mobile<br>phones.<br>휴대폰 사용금지<br>禁止使用手机</div>
+                </div>
+                <div class="sl-manner-ja">携帯電話を車内で<br>おかけにならないよう、<br>ご協力お願いします。</div>
+              </div>
+            </div>
+            <div class="sl-credit" aria-hidden="true">有明湊バス</div>
           </div>
-          <div class="lcd-fare-grid" id="lcd-fare-grid"></div>
-          <div class="fare-detail-bar" id="lcd-fare-detail">整理券番号をタップすると大人・小児運賃を表示します。</div>
+          <div class="sl-scr-dots" id="lcd-scr-dots" role="group" aria-label="右画面の切替">
+            <button type="button" class="sl-scr-dot on" data-scr="0" aria-label="路線バー画面"></button>
+            <button type="button" class="sl-scr-dot" data-scr="1" aria-label="かな・英語画面"></button>
+            <button type="button" class="sl-scr-dot" data-scr="2" aria-label="急停車注意画面"></button>
+            <button type="button" class="sl-scr-dot" data-scr="3" aria-label="携帯マナー画面"></button>
+          </div>
         </div>
-
-        <div class="lcd-controls">
-          <button type="button" class="lcd-btn" id="lcd-prev">◀ 前の停留所</button>
-          <button type="button" class="lcd-btn" id="lcd-next">次の停留所 ▶</button>
-          <button type="button" class="lcd-btn stop-lamp" id="lcd-stop-btn">🔔 降車ボタン</button>
-          <button type="button" class="lcd-btn" id="lcd-pa-stop">■ 放送停止</button>
-          <button type="button" class="lcd-btn play-sync" id="lcd-play-pa">📢 この系統の車内放送を再生</button>
-        </div>
-
-        <div class="lcd-next-list" id="lcd-next-list"></div>
-        <div class="lcd-transfer" id="lcd-transfer" hidden></div>
       </div>
-      <p class="small-note">※ 架空のバス路線イメージ。降車ボタンはピンポン音が鳴り、「つぎ とまります」ランプが点灯します。</p>
+
+      <div class="lcd-controls">
+        <button type="button" class="lcd-btn" id="lcd-prev">◀ 前の停留所</button>
+        <button type="button" class="lcd-btn" id="lcd-next">次の停留所 ▶</button>
+        <button type="button" class="lcd-btn" id="lcd-screen-btn">🖥️ 画面切替</button>
+        <button type="button" class="lcd-btn stop-lamp" id="lcd-stop-btn">🔔 降車ボタン</button>
+        <button type="button" class="lcd-btn" id="lcd-pa-stop">■ 放送停止</button>
+        <button type="button" class="lcd-btn play-sync" id="lcd-play-pa">📢 この系統の車内放送を再生</button>
+      </div>
+
+      <div class="lcd-next-list" id="lcd-next-list"></div>
+      <div class="lcd-transfer" id="lcd-transfer" hidden></div>
+      <p class="small-note">※ 昭和バス風レイアウトを参考にした有明湊バスオリジナル表示器です（社名ロゴは「有明湊バス」）。右画面は「路線バー／かな・英語／急停車注意／携帯マナー」の4画面を約8秒ごとに自動切替、ボタンで手動切替もできます。運賃表は2行×4列（最大8区分）でページ切替対応。降車ボタンはピンポン音が鳴り「とまります」表示になります。</p>
     </div>
   </section>
 
@@ -2875,6 +3415,164 @@ body {
         <p>シルバーホワイト×V字のネイビー＆湊レッド帯。福岡・長崎方面の都市間高速・貸切用。</p>
       </div>
     </div>
+
+    <div class="panel" id="fleet-v19-head" style="margin-top:14px;">
+      <h2>🆕 2027年1月 開業増備・特別車両 <small>既存160台はそのまま・v19増備</small></h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">既存160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）の内訳は保持したまま、v19の新6系統と増便に対応する特別車両を追加します。実在事業者の写真・ロゴは使わず、すべて有明湊バス統一カラーのオリジナルSVGデザインです（小型EVバスは参考イメージの丸目ライト×スカイブルー×黒×黄色アクセントを独自デザインで再構成）。</p>
+    </div>
+    <div class="fleet-grid" id="fleet-v19-grid">
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="84" y="34" width="154" height="60" rx="10" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="84" y="68" width="154" height="14" fill="#0B4F6C"/>
+          <rect x="84" y="82" width="154" height="3.5" fill="#E9B44C"/>
+          <polygon points="120,92 132,68 139,68 127,92" fill="#C84B31"/>
+          <polygon points="131,92 143,68 148,68 136,92" fill="#C84B31"/>
+          <polygon points="140,92 152,68 156,68 144,92" fill="#C84B31"/>
+          <rect x="94" y="42" width="36" height="19" rx="3" fill="#BFE0EE"/>
+          <rect x="136" y="42" width="38" height="19" rx="3" fill="#BFE0EE"/>
+          <rect x="180" y="42" width="34" height="19" rx="3" fill="#BFE0EE"/>
+          <rect x="220" y="42" width="14" height="34" rx="2" fill="#9BC3D4"/>
+          <rect x="196" y="36" width="34" height="6" rx="1" fill="#121A1F"/>
+          <text x="200" y="41" font-size="5" fill="#FFBE3B" font-weight="700">お買い物</text>
+          <circle cx="120" cy="94" r="12" fill="#223038"/><circle cx="120" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="204" cy="94" r="12" fill="#223038"/><circle cx="204" cy="94" r="5" fill="#DCE4E8"/>
+          <text x="92" y="63" font-size="8" font-weight="800" fill="#FFF">有明湊バス · 521</text>
+        </svg>
+        <h3>521〜526号車（マイクロバス）</h3>
+        <p>ローザ／リエッセII風のマイクロバス。⑭有明お買い物バス・病院3線の狭隘ルート・コミュニティ便を担当（6台）。</p>
+      </div>
+
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="66" y="36" width="188" height="58" rx="14" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="66" y="68" width="188" height="14" fill="#0B4F6C"/>
+          <rect x="66" y="82" width="188" height="3.5" fill="#E9B44C"/>
+          <rect x="66" y="60" width="188" height="4" fill="#E9B44C"/>
+          <polygon points="110,92 122,68 130,68 118,92" fill="#C84B31"/>
+          <polygon points="121,92 133,68 139,68 127,92" fill="#C84B31"/>
+          <polygon points="131,92 143,68 148,68 136,92" fill="#C84B31"/>
+          <rect x="78" y="44" width="40" height="17" rx="4" fill="#BFE0EE"/>
+          <rect x="124" y="44" width="44" height="17" rx="4" fill="#BFE0EE"/>
+          <rect x="174" y="44" width="42" height="17" rx="4" fill="#BFE0EE"/>
+          <rect x="222" y="44" width="18" height="38" rx="2" fill="#9BC3D4"/>
+          <circle cx="110" cy="94" r="12" fill="#223038"/><circle cx="110" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="212" cy="94" r="12" fill="#223038"/><circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
+          <text x="176" y="79" font-size="7.5" font-weight="800" fill="#FFF">有明湊 · 411</text>
+        </svg>
+        <h3>411〜418号車（小型ノンステップ・ポンチョ風）</h3>
+        <p>干潟団地・団地コミュニティ・100円バス向けの小型低床車。中扉・車いす対応で狭隘路でも扱いやすい8台。</p>
+      </div>
+
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <path d="M 78 88 L 78 48 Q 78 30 96 30 L 234 30 Q 252 30 252 48 L 252 88 Z" fill="#10161A" stroke="#0A7BC4" stroke-width="2.5"/>
+          <path d="M 78 50 Q 78 30 96 30 L 234 30 Q 252 30 252 50 L 252 57 L 78 57 Z" fill="#38B6E8"/>
+          <rect x="78" y="56" width="174" height="4" fill="#FFE000"/>
+          <rect x="92" y="38" width="34" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="132" y="38" width="34" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="172" y="38" width="34" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="212" y="38" width="28" height="16" rx="3" fill="#BFE0EE"/>
+          <rect x="78" y="64" width="174" height="13" fill="#0A7BC4"/>
+          <circle cx="146" cy="70.5" r="7" fill="none" stroke="#FFE000" stroke-width="2.5"/>
+          <circle cx="96" cy="84" r="8" fill="#10161A" stroke="#FFE000" stroke-width="2.5"/><circle cx="96" cy="84" r="3" fill="#FFE000"/>
+          <circle cx="232" cy="84" r="8" fill="#10161A" stroke="#FFE000" stroke-width="2.5"/><circle cx="232" cy="84" r="3" fill="#FFE000"/>
+          <text x="190" y="80" font-size="8" font-weight="900" fill="#FFFFFF">EV</text>
+          <circle cx="102" cy="94" r="13" fill="#223038"/><circle cx="102" cy="94" r="5.5" fill="#DCE4E8"/>
+          <circle cx="226" cy="94" r="13" fill="#223038"/><circle cx="226" cy="94" r="5.5" fill="#DCE4E8"/>
+          <text x="112" y="24" font-size="8" font-weight="900" fill="#0B4F6C">小型EVバス · EV-001</text>
+        </svg>
+        <h3>EV-001〜EV-006号車（小型EVバス）</h3>
+        <p>丸目ライト×スカイブルー×黒×黄色アクセントの環境対応EVバス。⑬わかばライナー・⑭お買い物バスの一部で運行（6台）。</p>
+      </div>
+
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="16" y="34" width="124" height="58" rx="8" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="16" y="66" width="124" height="16" fill="#0B4F6C"/>
+          <rect x="16" y="82" width="124" height="3.5" fill="#E9B44C"/>
+          <polygon points="54,92 66,66 73,66 61,92" fill="#C84B31"/>
+          <polygon points="65,92 77,66 82,66 70,92" fill="#C84B31"/>
+          <polygon points="74,92 86,66 90,66 78,92" fill="#C84B31"/>
+          <rect x="26" y="42" width="32" height="18" rx="3" fill="#BFE0EE"/>
+          <rect x="64" y="42" width="34" height="18" rx="3" fill="#BFE0EE"/>
+          <rect x="104" y="42" width="28" height="18" rx="3" fill="#BFE0EE"/>
+          <rect x="140" y="38" width="26" height="52" fill="#2B343A"/>
+          <g stroke="#8A959C" stroke-width="2"><line x1="142" y1="45" x2="164" y2="45"/><line x1="142" y1="52" x2="164" y2="52"/><line x1="142" y1="59" x2="164" y2="59"/><line x1="142" y1="66" x2="164" y2="66"/><line x1="142" y1="73" x2="164" y2="73"/><line x1="142" y1="80" x2="164" y2="80"/><line x1="142" y1="87" x2="164" y2="87"/></g>
+          <rect x="166" y="34" width="138" height="58" rx="8" fill="#F7F5EE" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="166" y="66" width="138" height="16" fill="#0B4F6C"/>
+          <rect x="166" y="82" width="138" height="3.5" fill="#E9B44C"/>
+          <polygon points="200,92 212,66 219,66 207,92" fill="#C84B31"/>
+          <polygon points="211,92 223,66 228,66 216,92" fill="#C84B31"/>
+          <rect x="176" y="42" width="34" height="18" rx="3" fill="#BFE0EE"/>
+          <rect x="216" y="42" width="34" height="18" rx="3" fill="#BFE0EE"/>
+          <rect x="256" y="42" width="38" height="18" rx="3" fill="#BFE0EE"/>
+          <circle cx="48" cy="94" r="12" fill="#223038"/><circle cx="48" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="122" cy="94" r="12" fill="#223038"/><circle cx="122" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/>
+          <circle cx="280" cy="94" r="12" fill="#223038"/><circle cx="280" cy="94" r="5" fill="#DCE4E8"/>
+          <text x="176" y="63" font-size="8" font-weight="800" fill="#FFF">有明湊バス · 601</text>
+        </svg>
+        <h3>601〜604号車（連節バス）</h3>
+        <p>18m級の連節バス。⑤みなとBRT急行・⑯イベントダイレクトの大量輸送に対応（4台）。</p>
+      </div>
+
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="54" width="320" height="16" fill="#CBD5DC"/>
+          <rect x="40" y="8" width="240" height="38" rx="8" fill="#F4EFE0" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="40" y="32" width="240" height="12" fill="#7FD0E8"/>
+          <rect x="40" y="44" width="240" height="2.5" fill="#E9B44C"/>
+          <rect x="50" y="15" width="40" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="96" y="15" width="44" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="146" y="15" width="44" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="196" y="15" width="42" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="244" y="15" width="26" height="28" rx="2" fill="#9BC3D4"/>
+          <circle cx="86" cy="49" r="9" fill="#223038"/><circle cx="86" cy="49" r="3.5" fill="#DCE4E8"/>
+          <circle cx="232" cy="49" r="9" fill="#223038"/><circle cx="232" cy="49" r="3.5" fill="#DCE4E8"/>
+          <text x="52" y="29" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · 108</text>
+
+          <rect x="40" y="66" width="240" height="38" rx="8" fill="#D9DDE0" stroke="#0B4F6C" stroke-width="2.5"/>
+          <rect x="40" y="88" width="240" height="5" fill="#C84B31"/>
+          <rect x="40" y="93" width="240" height="4" fill="#1565C0"/>
+          <rect x="50" y="73" width="40" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="96" y="73" width="44" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="146" y="73" width="44" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="196" y="73" width="42" height="13" rx="2" fill="#BFE0EE"/>
+          <rect x="244" y="73" width="26" height="26" rx="2" fill="#9BC3D4"/>
+          <circle cx="86" cy="105" r="9" fill="#223038"/><circle cx="86" cy="105" r="3.5" fill="#DCE4E8"/>
+          <circle cx="232" cy="105" r="9" fill="#223038"/><circle cx="232" cy="105" r="3.5" fill="#DCE4E8"/>
+          <text x="52" y="86" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · 107</text>
+        </svg>
+        <h3>107・108号車（観光レトロ・旧塗装リバイバル車）</h3>
+        <p>アイボリー×水色の108号車と、銀×赤青ラインの107号車。有明湊バス独自の復刻塗装で、湯の峰温泉線・観光臨時便を演出します（2台）。</p>
+      </div>
+
+      <div class="fleet-card v19-card">
+        <svg viewBox="0 0 320 124" aria-hidden="true">
+          <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
+          <rect x="22" y="14" width="272" height="78" rx="10" fill="#1C2730" stroke="#E9B44C" stroke-width="2.5"/>
+          <rect x="34" y="22" width="58" height="30" rx="3" fill="#3E6076"/>
+          <rect x="98" y="22" width="58" height="30" rx="3" fill="#3E6076"/>
+          <rect x="162" y="22" width="58" height="30" rx="3" fill="#3E6076"/>
+          <rect x="226" y="22" width="52" height="30" rx="3" fill="#3E6076"/>
+          <rect x="22" y="60" width="272" height="10" fill="#0B4F6C"/>
+          <rect x="22" y="70" width="272" height="4" fill="#E9B44C"/>
+          <rect x="22" y="78" width="272" height="4" fill="#C84B31"/>
+          <text x="40" y="91" font-size="8" font-weight="900" fill="#FFFFFF" letter-spacing="1">ARIAKE EXPRESS · 951</text>
+          <rect x="232" y="11" width="54" height="9" rx="2" fill="#121A1F"/>
+          <text x="237" y="18" font-size="5.5" fill="#FFBE3B" font-weight="700">特急 3列独立</text>
+          <circle cx="82" cy="94" r="13" fill="#223038"/><circle cx="82" cy="94" r="5.5" fill="#E9B44C"/>
+          <circle cx="240" cy="94" r="13" fill="#223038"/><circle cx="240" cy="94" r="5.5" fill="#E9B44C"/>
+        </svg>
+        <h3>951〜960号車（特急ハイデッカー／スーパーハイデッカー増車）</h3>
+        <p>⑮九州各地の県外特急（ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）向け。3列独立シート・Wi-Fi・USB電源付き（10台）。</p>
+      </div>
+    </div>
     <div class="pt-panel" id="joint-fleet-panel">
       <h2>🚌 ⑥ 共同高速「フォレスト号」 ペン鉄バス担当車両・接続案内</h2>
       <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ Pタウン２１ ⇔ 有明湊バスターミナル ／ 2027年1月1日運行開始・片道65分・1日10往復（上下計20本）</p>
@@ -2888,7 +3586,7 @@ body {
       </div>
       <p class="pt-h">担当車両</p>
       <ul class="pt-ul">
-        <li><strong>有明湊バス担当便</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
+        <li><strong>有明湊バス</strong>：高速ハイデッカー「ARIAKE LINER / EXPRESS」系</li>
         <li><strong>ペン鉄バス担当便</strong>：三菱ふそう エアロバス（県内高速）／日野セレガ（県外高速・夜行共通）</li>
       </ul>
       <p class="pt-h">Pタウン２１でのペン鉄バス乗換・接続路線</p>
@@ -2982,7 +3680,7 @@ const ROUTES = [
 
 const STOPS = {
   "有明湊駅": { zone: 0, desc: "JR乗り換え駅。1〜4番のりば。待合室・ICチャージ機あり。", routes: ["1","2","3","4"] },
-  "市役所前": { zone: 1, desc: "湊町中心部の主要停留所。全方向への乗り継ぎ拠点。", routes: ["1","2","3"] },
+  "市役所前": { zone: 1, desc: "湊町中心部の主要停留所。全方向への乗り継ぎ拠点。⑪みらいライナー（有明医療センター湊光館 線）も停車します。", routes: ["1","2","3","11"] },
   "潮風公園": { zone: 2, desc: "有明海沿いの遊歩道・干潟観察スポット前。", routes: ["1"] },
   "旧港ターミナル": { zone: 3, desc: "フェリー発着場・海産物市場が隣接。", routes: ["1"] },
   "みかんの丘": { zone: 2, desc: "段々畑の景色が名物の丘陵ルート。", routes: ["3"] },
@@ -2993,7 +3691,7 @@ const STOPS = {
   "みなと大橋": { zone: 3, desc: "空港直通リムジンのみ停車。", routes: ["4"] },
   "有明湊空港": { zone: 5, desc: "国内線ターミナル1階到着ロビー前。④有明ライナーと、⑦キラキラ号（夜間急行）が乗り入れます。", routes: ["4","7"] },
   // --- v18 新4路線で追加される停留所 ---
-  "有明湊バスターミナル": { zone: 0, desc: "有明湊駅・本社営業所に隣接するバスターミナル。共同高速「フォレスト号」と新4路線（⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）が発着する乗換ハブ。", routes: ["joint","7","8","9","10"] },
+  "有明湊バスターミナル": { zone: 0, desc: "有明湊駅・本社営業所に隣接する主要バスターミナル。共同高速「フォレスト号」・新4路線（⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）・v19新6系統（⑪みらいライナー・⑫さくらライン・⑬わかばライナー・⑭有明お買い物バス・⑮県外特急・⑯イベントダイレクト）が発着する乗換ハブ。", routes: ["joint","7","8","9","10","11","12","13","14","15a","15b","15c","15d","16"] },
   "汐湯温泉": { zone: 4, desc: "湯の峰温泉から約5分の温泉街。⑦キラキラ号・⑧都心循環線が乗り入れます。", routes: ["7","8"] },
   "干潟大橋": { zone: 3, desc: "有明干潟に架かる橋。⑦キラキラ号（夜間急行）が停車し、有明湊空港へのアクセスを担います。", routes: ["7"] },
   "ポートモール有明": { zone: 1, desc: "有明海沿いの商業・アウトレット施設。⑧都心循環線が乗り入れます。", routes: ["8"] },
@@ -3001,12 +3699,33 @@ const STOPS = {
   "有明市場前": { zone: 3, desc: "海産物市場が並ぶ港湾エリア。⑧都心循環線が停車します。", routes: ["8"] },
   "干潟台ニュータウン": { zone: 2, desc: "団地の中心。⑨あさなぎ号（通勤・通学ライナー）の始発地です。", routes: ["9"] },
   "工業団地": { zone: 2, desc: "有明湊工業団地。⑨あさなぎ号が朝夕に停車します。", routes: ["9"] },
-  "県立有明高校前": { zone: 2, desc: "県立有明高校の最寄り停留所。⑨あさなぎ号が朝夕に停車します。", routes: ["9"] },
-  "有明大学": { zone: 2, desc: "有明大学キャンパス前。⑨あさなぎ号が停車します。", routes: ["9"] },
+  "県立有明高校前": { zone: 2, desc: "県立有明高校の最寄り停留所。⑨あさなぎ号が朝夕に停車し、⑯イベントダイレクトも乗り入れます。", routes: ["9","16"] },
+  "有明大学": { zone: 2, desc: "有明大学キャンパス前。⑨あさなぎ号・⑬わかばライナー・⑯イベントダイレクトが停車します。", routes: ["9","13","16"] },
   "有明大橋": { zone: 4, desc: "有明海に架かる有明大橋。共同高速「フォレスト号」と⑩ふくおかマリン号（県外特急）が停車します。", routes: ["10"] },
-  "佐賀駅バスセンター": { zone: 6, desc: "JR佐賀駅のバスセンター。⑩ふくおかマリン号が停車します（有明湊から約50分・大人600円）。", routes: ["10"] },
+  "佐賀駅バスセンター": { zone: 6, desc: "🚌 主要バスターミナル。JR佐賀駅直結のバスセンターで、⑩ふくおかマリン号が停車します（有明湊から約50分・大人600円）。v19から有明湊バス専属区域が佐賀地区まで延伸し、ここから唐津大手口方面（小城・多久・厳木・相知経由）・伊万里駅前方面（多久経由）へ延伸します（昭和バス幹線をモデルにした架空延伸区間）。🟨 ペン鉄バス佐賀東部方面との接続ハブでもあります。", routes: ["10"] },
   "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。", routes: ["10"] },
   "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。", routes: ["10"] },
+  // --- v19 新6系統（病院3線・お買い物バス・県外特急・イベントダイレクト・佐賀〜伊万里・唐津延伸） ---
+  "有明医療センター湊光館": { zone: 3, desc: "有明湊市の総合医療センター。「みらいライナー（⑪）」の終点で、バリアフリー低床車が乗り入れます。", routes: ["11"] },
+  "干潟大橋南": { zone: 3, desc: "有明大橋の南詰。「さくらライン（⑫）」が停車します。", routes: ["12"] },
+  "国立有明病院": { zone: 4, desc: "国立有明病院の正面玄関前。「さくらライン（⑫）」の終点で、バリアフリー低床車が乗り入れます。", routes: ["12"] },
+  "有明大学附属病院": { zone: 3, desc: "有明大学附属病院。「わかばライナー（⑬）」の終点で、バリアフリー低床車が乗り入れます。", routes: ["13"] },
+  "イオンモール有明湊": { zone: 2, desc: "大型ショッピングモール有明湊。「有明お買い物バス（⑭）」が乗り入れます（日中100〜150円均一・週末増便）。", routes: ["14"] },
+  "有明アウトレットパーク": { zone: 2, desc: "海岸沿いのアウトレット施設。「有明お買い物バス（⑭）」が乗り入れます。", routes: ["14"] },
+  "港町商店街": { zone: 1, desc: "湊港の商店街。「有明お買い物バス（⑭）」が乗り入れます。", routes: ["14"] },
+  "干潟団地": { zone: 3, desc: "干潟の団地エリア。「有明お買い物バス（⑭）」の終点です。", routes: ["14"] },
+  "長崎駅前": { zone: 7, desc: "JR長崎駅前の高速バスのりば。県外特急「ながさきオーシャン号（⑮）」の終点です（有明湊BTから約2時間10分・大人2,400円）。", routes: ["15a"] },
+  "熊本桜町BT": { zone: 8, desc: "熊本市中心部のバスターミナル。県外特急「くまもと火の国リンク（⑮）」の終点です（有明湊BTから約2時間20分・大人2,800円）。", routes: ["15b"] },
+  "佐世保駅": { zone: 8, desc: "JR佐世保駅前。県外特急「させぼパール号（⑮）」の終点です（有明湊BTから約1時間50分・大人2,200円）。", routes: ["15c"] },
+  "大分駅": { zone: 8, desc: "JR大分駅前。県外特急「おおいた湯けむり号（⑮）」が停車します（有明湊BTから約2時間30分・大人3,200円）。", routes: ["15d"] },
+  "別府北浜": { zone: 9, desc: "別府温泉街の入口。県外特急「おおいた湯けむり号（⑮）」の終点です（有明湊BTから大人3,500円）。", routes: ["15d"] },
+  "有明スタジアム": { zone: 2, desc: "有明スタジアム前。「イベントダイレクト（⑯）」がスタジアム開催時に直行運転します。", routes: ["16"] },
+  "小城": { zone: 6, desc: "佐賀駅バスセンターから唐津大手口方面への延伸区間（昭和バス幹線モデル・架空）。有明湊バス専属区域です。", routes: [] },
+  "多久": { zone: 6, desc: "唐津大手口方面・伊万里駅前方面の分岐。有明湊バス専属区域（昭和バス幹線モデル・架空延伸区間）です。", routes: [] },
+  "厳木": { zone: 6, desc: "佐賀駅バスセンター〜唐津大手口方面の延伸区間（厳木・相知経由）。有明湊バス専属区域です。", routes: [] },
+  "相知": { zone: 6, desc: "唐津大手口手前の延伸区間。有明湊バス専属区域（昭和バス幹線モデル・架空延伸区間）です。", routes: [] },
+  "唐津大手口": { zone: 7, desc: "🚌 主要バスターミナル。唐津方面の終点で、佐賀駅バスセンターから小城・多久・厳木・相知経由で結ばれます（昭和バス幹線をモデルにした架空延伸区間・有明湊バス専属区域）。", routes: [] },
+  "伊万里駅前": { zone: 7, desc: "🚌 主要バスターミナル。伊万里方面の終点で、佐賀駅バスセンターから多久経由で結ばれます（昭和バス幹線をモデルにした架空延伸区間・有明湊バス専属区域）。", routes: [] },
 };
 
 // Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
@@ -3115,6 +3834,87 @@ ROUTES.push(
   { id: "9", badge: "9", cls: "b9", name: "あさなぎ号（通勤・通学ライナー）", desc: "干潟台ニュータウン 〜 工業団地 〜 県立有明高校前 〜 有明大学 〜 有明湊BT（平日朝夕）", time: "約35分" },
   { id: "10", badge: "10", cls: "b10", name: "ふくおかマリン号（県外特急）", desc: "有明湊BT 〜 有明大橋 〜 佐賀駅バスセンター 〜 博多BT 〜 西鉄天神高速BT", time: "約105分" }
 );
+// 2027年1月1日開業 新6系統（v19：⑪病院3線・⑭有明お買い物バス・⑮県外特急・⑯イベントダイレクト）
+ROUTES.push(
+  { id: "11", badge: "11", cls: "b11", name: "みらいライナー（有明医療センター湊光館 線）", desc: "有明湊BT 〜 市役所前 〜 有明医療センター湊光館（バリアフリー低床車）", time: "約25分" },
+  { id: "12", badge: "12", cls: "b12", name: "さくらライン（国立有明病院 線）", desc: "有明湊BT 〜 干潟大橋南 〜 国立有明病院（バリアフリー低床車）", time: "約28分" },
+  { id: "13", badge: "13", cls: "b13", name: "わかばライナー（有明大学附属病院 線）", desc: "有明湊BT 〜 有明大学 〜 有明大学附属病院（バリアフリー低床車）", time: "約22分" },
+  { id: "14", badge: "14", cls: "b14", name: "有明お買い物バス", desc: "有明湊BT 〜 イオンモール有明湊 〜 有明アウトレットパーク 〜 港町商店街 〜 干潟団地（日中100〜150円均一・週末増便）", time: "約30分" },
+  { id: "15a", badge: "15", cls: "b15", name: "ながさきオーシャン号（長崎特急）", desc: "有明湊BT ⇄ 長崎駅前（県外特急・3列独立シート）", time: "約2時間10分" },
+  { id: "15b", badge: "15", cls: "b15", name: "くまもと火の国リンク（熊本特急）", desc: "有明湊BT ⇄ 熊本桜町BT（県外特急・3列独立シート）", time: "約2時間20分" },
+  { id: "15c", badge: "15", cls: "b15", name: "させぼパール号（佐世保特急）", desc: "有明湊BT ⇄ 佐世保駅（県外特急・3列独立シート）", time: "約1時間50分" },
+  { id: "15d", badge: "15", cls: "b15", name: "おおいた湯けむり号（大分・別府特急）", desc: "有明湊BT ⇄ 大分駅 ⇄ 別府北浜（県外特急・3列独立シート）", time: "約2時間30分" },
+  { id: "16", badge: "16", cls: "b16", name: "イベントダイレクト（臨時・増便シャトル）", desc: "有明湊BT 〜 有明スタジアム 〜 県立有明高校前 〜 有明大学（大学・高校・イベント直行）", time: "約18分" }
+);
+// v19 新6系統の時刻表（全便 始発6時台〜終バス22時台・23:00全車庫入庫）
+Object.assign(BASE_TT, {
+  "11": {
+    out: {
+      weekday: {6:[30],7:[10,50],8:[30],9:[10,50],10:[30],11:[10,50],12:[30],13:[10,50],14:[30],15:[10,50],16:[30],17:[10,50],18:[30],19:[10,50],20:[30],21:[20],22:[10]},
+      holiday: {6:[40],7:[30],8:[20],9:[10],10:[0,50],11:[40],12:[30],13:[20],14:[10],15:[0,50],16:[40],17:[30],18:[20],19:[10],20:[0,50],21:[40],22:[10]}
+    },
+    in: {
+      weekday: {6:[30],7:[15,55],8:[35],9:[15,55],10:[35],11:[15,55],12:[35],13:[15,55],14:[35],15:[15,55],16:[35],17:[15,55],18:[35],19:[15,55],20:[35],21:[25],22:[15]},
+      holiday: {6:[40],7:[30],8:[20],9:[10],10:[0,50],11:[40],12:[30],13:[20],14:[10],15:[0,50],16:[40],17:[30],18:[20],19:[10],20:[0,50],21:[40],22:[15]}
+    }
+  },
+  "12": {
+    out: {
+      weekday: {6:[40],7:[20],8:[0,40],9:[20],10:[0,40],11:[20],12:[0,40],13:[20],14:[0,40],15:[20],16:[0,40],17:[20],18:[0,40],19:[20],20:[0,40],21:[30],22:[15]},
+      holiday: {6:[45],7:[30],8:[15],9:[0,45],10:[30],11:[15],12:[0,45],13:[30],14:[15],15:[0,45],16:[30],17:[15],18:[0,45],19:[30],20:[15],21:[30],22:[15]}
+    },
+    in: {
+      weekday: {6:[40],7:[25],8:[5,45],9:[25],10:[5,45],11:[25],12:[5,45],13:[25],14:[5,45],15:[25],16:[5,45],17:[25],18:[5,45],19:[25],20:[5,45],21:[35],22:[20]},
+      holiday: {6:[45],7:[30],8:[15],9:[0,45],10:[30],11:[15],12:[0,45],13:[30],14:[15],15:[0,45],16:[30],17:[15],18:[0,45],19:[30],20:[15],21:[35],22:[20]}
+    }
+  },
+  "13": {
+    out: {
+      weekday: {6:[20],7:[0,40],8:[20],9:[0,40],10:[20],11:[0,40],12:[20],13:[0,40],14:[20],15:[0,40],16:[20],17:[0,40],18:[20],19:[0,40],20:[20],21:[20],22:[0]},
+      holiday: {6:[30],7:[20],8:[10],9:[0,50],10:[40],11:[30],12:[20],13:[10],14:[0,50],15:[40],16:[30],17:[20],18:[10],19:[0,50],20:[40],21:[30],22:[0]}
+    },
+    in: {
+      weekday: {6:[25],7:[5,45],8:[25],9:[5,45],10:[25],11:[5,45],12:[25],13:[5,45],14:[25],15:[5,45],16:[25],17:[5,45],18:[25],19:[5,45],20:[25],21:[20],22:[10]},
+      holiday: {6:[35],7:[25],8:[15],9:[5,50],10:[40],11:[30],12:[20],13:[10],14:[0,55],15:[45],16:[35],17:[25],18:[15],19:[5,50],20:[40],21:[30],22:[10]}
+    }
+  },
+  "14": {
+    out: {
+      weekday: {7:[0,40],8:[20],9:[0,40],10:[20],11:[0,40],12:[20],13:[0,40],14:[20],15:[0,40],16:[20],17:[0,40],18:[20],19:[0,40],20:[20],21:[10],22:[0]},
+      holiday: {7:[0,30],8:[0,30],9:[0,30],10:[0,30],11:[0,30],12:[0,30],13:[0,30],14:[0,30],15:[0,30],16:[0,30],17:[0,30],18:[0,30],19:[0,30],20:[0,30],21:[10,40],22:[10]}
+    },
+    in: {
+      weekday: {7:[10,50],8:[30],9:[10,50],10:[30],11:[10,50],12:[30],13:[10,50],14:[30],15:[10,50],16:[30],17:[10,50],18:[30],19:[10,50],20:[30],21:[10,50],22:[10]},
+      holiday: {7:[10,40],8:[10,40],9:[10,40],10:[10,40],11:[10,40],12:[10,40],13:[10,40],14:[10,40],15:[10,40],16:[10,40],17:[10,40],18:[10,40],19:[10,40],20:[10,40],21:[10,40],22:[10]}
+    }
+  },
+  "15a": {
+    out: { weekday: {6:[30],9:[40],13:[0],16:[30],20:[30]}, holiday: {6:[30],9:[40],13:[0],16:[30],20:[30]} },
+    in: { weekday: {6:[20],9:[30],13:[0],16:[20],20:[10]}, holiday: {6:[20],9:[30],13:[0],16:[20],20:[10]} }
+  },
+  "15b": {
+    out: { weekday: {6:[40],10:[0],14:[0],18:[0],20:[30]}, holiday: {6:[40],10:[0],14:[0],18:[0],20:[30]} },
+    in: { weekday: {6:[30],9:[40],13:[30],17:[30],20:[0]}, holiday: {6:[30],9:[40],13:[30],17:[30],20:[0]} }
+  },
+  "15c": {
+    out: { weekday: {6:[50],9:[50],13:[10],16:[50],20:[15]}, holiday: {6:[50],9:[50],13:[10],16:[50],20:[15]} },
+    in: { weekday: {6:[40],9:[40],13:[0],16:[40],20:[0]}, holiday: {6:[40],9:[40],13:[0],16:[40],20:[0]} }
+  },
+  "15d": {
+    out: { weekday: {6:[30],10:[30],15:[0],19:[30]}, holiday: {6:[30],10:[30],15:[0],19:[30]} },
+    in: { weekday: {6:[40],10:[20],14:[50],19:[0]}, holiday: {6:[40],10:[20],14:[50],19:[0]} }
+  },
+  "16": {
+    out: {
+      weekday: {6:[50],7:[30],8:[10],16:[20],17:[0],17:[40],18:[20],19:[0],21:[30]},
+      holiday: {8:[30],9:[30],10:[30],11:[30],12:[30],13:[30],14:[30],15:[30],16:[30],17:[30],18:[30],19:[30],20:[30],21:[30],22:[0]}
+    },
+    in: {
+      weekday: {6:[30],7:[10,50],16:[0,40],17:[20],18:[0,40],19:[20],21:[10]},
+      holiday: {8:[10],9:[10],10:[10],11:[10],12:[10],13:[10],14:[10],15:[10],16:[10],17:[10],18:[10],19:[10],20:[10],21:[10],22:[10]}
+    }
+  }
+});
 const TERMINAL_MAP = {
   ...(JOINT ? {
     "Pタウン21":[{route:"joint",dir:"out",dest:"有明湊バスターミナル 行（フォレスト号）",plat:"共同運行"}],
@@ -3125,6 +3925,15 @@ const TERMINAL_MAP = {
     { route: "8", dir: "out", dest: "都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環）", plat: "観光ループ のりば" },
     { route: "9", dir: "in", dest: "干潟台ニュータウン 行（あさなぎ号）", plat: "通勤・通学ライナー のりば" },
     { route: "10", dir: "out", dest: "西鉄天神高速バスターミナル 行（ふくおかマリン号）", plat: "県外特急 のりば" },
+    { route: "11", dir: "out", dest: "有明医療センター湊光館 行（みらいライナー）", plat: "病院線 のりば" },
+    { route: "12", dir: "out", dest: "国立有明病院 行（さくらライン）", plat: "病院線 のりば" },
+    { route: "13", dir: "out", dest: "有明大学附属病院 行（わかばライナー）", plat: "病院線 のりば" },
+    { route: "14", dir: "out", dest: "干潟団地 行（有明お買い物バス）", plat: "お買い物バス のりば" },
+    { route: "15a", dir: "out", dest: "長崎駅前 行（ながさきオーシャン号）", plat: "県外特急 のりば" },
+    { route: "15b", dir: "out", dest: "熊本桜町BT 行（くまもと火の国リンク）", plat: "県外特急 のりば" },
+    { route: "15c", dir: "out", dest: "佐世保駅 行（させぼパール号）", plat: "県外特急 のりば" },
+    { route: "15d", dir: "out", dest: "大分駅・別府北浜 行（おおいた湯けむり号）", plat: "県外特急 のりば" },
+    { route: "16", dir: "out", dest: "有明スタジアム・有明大学 行（イベントダイレクト）", plat: "臨時・増便 のりば" },
   ],
   "有明湊空港": [
     { route: "4", dir: "in", dest: "有明湊駅 行（有明ライナー）", plat: "空港 のりば" },
@@ -3144,6 +3953,18 @@ const TERMINAL_MAP = {
   ],
   "湯の峰温泉": [
     { route: "2", dir: "in", dest: "有明湊駅 行", plat: "温泉街のりば" },
+  ],
+  "有明医療センター湊光館": [
+    { route: "11", dir: "in", dest: "有明湊バスターミナル 行（みらいライナー）", plat: "病院 のりば" },
+  ],
+  "国立有明病院": [
+    { route: "12", dir: "in", dest: "有明湊バスターミナル 行（さくらライン）", plat: "病院 のりば" },
+  ],
+  "有明大学附属病院": [
+    { route: "13", dir: "in", dest: "有明湊バスターミナル 行（わかばライナー）", plat: "病院 のりば" },
+  ],
+  "長崎駅前": [
+    { route: "15a", dir: "in", dest: "有明湊バスターミナル 行（ながさきオーシャン号）", plat: "高速 のりば" },
   ],
 };
 
@@ -3636,15 +4457,33 @@ const ROUTE_VEH = {
   "7": "エアロエース（801〜820号車）／ガーラ（911〜930号車）",
   "8": "エルガミオ（301〜320号車）／エルガ（241〜290号車）",
   "9": "エアロスター（201〜240号車）／エルガ（241〜290号車）",
-  "10": "セレガ（901〜910号車）／エアロエース（801〜820号車）／ガーラ（911〜930号車）"
+  "10": "セレガ（901〜910号車）／エアロエース（801〜820号車）／ガーラ（911〜930号車）",
+  "11": "411〜418号車（小型ノンステップ・バリアフリー低床車）／EV-001〜006号車",
+  "12": "411〜418号車（小型ノンステップ・バリアフリー低床車）",
+  "13": "301〜320号車（エルガミオ・バリアフリー低床車）／EV-001〜006号車",
+  "14": "521〜526号車（マイクロバス）／411〜418号車（小型ノンステップ・ポンチョ風）",
+  "15a": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15b": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15c": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15d": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "16": "601〜604号車（連節バス）／201〜240号車（エアロスター）"
 };
-const ROUTE_KIND = { "7": "夜間急行", "8": "都心循環", "9": "通勤・通学ライナー", "10": "県外特急" };
+const ROUTE_KIND = { "7": "夜間急行", "8": "都心循環", "9": "通勤・通学ライナー", "10": "県外特急", "11": "病院線（バリアフリー低床）", "12": "病院線（バリアフリー低床）", "13": "病院線（バリアフリー低床）", "14": "お買い物バス", "15a": "県外特急", "15b": "県外特急", "15c": "県外特急", "15d": "県外特急", "16": "臨時・増便シャトル" };
 const NEW_ROUTE_INFO = {
   "7": "<strong>🌙 ⑦ キラキラ号（有明ナイトエクスプレス・終バス前急行）</strong>：有明湊バスターミナル → 汐湯温泉 → 干潟大橋 → 有明湊空港（約35分）／ 毎夜 21:00・21:35・22:15発（最終 22:50 空港着 → 23:00 入庫）／ 大人480〜650円・小児半額 ／ エアロエース・ガーラ等 ／ 有明湊BTで⑥フォレスト号に乗換可",
   "8": "<strong>🛍️ ⑧ 都心循環線（みなと・温泉・アウトレット循環）</strong>：有明湊BT → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊BT（循環 約45分）／ 日中 9時台〜20時台・35〜40分間隔 ／ 大人210〜380円・小児半額 ／ エルガミオ・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
   "9": "<strong>🏫 ⑨ あさなぎ号（通勤・通学ライナー）</strong>：干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊BT（約35分）／ 平日 朝 6:40〜8:10発・夕 16:15〜19:15発（土日祝は運休）／ 大人250〜420円・小児半額 ／ エアロスター・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
   "10": "<strong>🚄 ⑩ ふくおかマリン号（県外特急）</strong>：有明湊BT → 有明大橋 → 佐賀駅バスセンター → 博多バスターミナル → 西鉄天神高速バスターミナル（約105分＝1時間45分）／ 1日8往復（下り 6:30〜20:50発・最終 22:35 天神着、上り 6:30〜20:30発）／ 全線 大人1,800円（有明湊〜佐賀 600円）・小児半額 ／ セレガ・エアロエース・ガーラ",
-  "joint": "<strong>⑥ フォレスト号（共同高速・ペン鉄バス × 有明湊バス 共同運行）</strong>：Pタウン２１ ⇔ 有明湊バスターミナル（約65分・1日10往復・全区間 大人1,900円）／ 有明湊BTで ⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号・①〜④・⑤BRT に乗換可"
+  "joint": "<strong>⑥ フォレスト号（共同高速・ペン鉄バス × 有明湊バス 共同運行）</strong>：Pタウン２１ ⇔ 有明湊バスターミナル（約65分・1日10往復・全区間 大人1,900円）／ 有明湊BTで ⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号・①〜④・⑤BRT に乗換可",
+  "11": "<strong>🏥 ⑪ みらいライナー（有明医療センター湊光館 線）</strong>：有明湊BT ⇄ 市役所前 ⇄ 有明医療センター湊光館（約25分）／ バリアフリー低床車 ／ 6:20〜22:10発（全便23:00入庫）／ 大人210〜380円・小児半額 ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "12": "<strong>🌸 ⑫ さくらライン（国立有明病院 線）</strong>：有明湊BT ⇄ 干潟大橋南 ⇄ 国立有明病院（約28分）／ バリアフリー低床車 ／ 6:40〜22:15発（全便23:00入庫）／ 大人260〜420円・小児半額 ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "13": "<strong>🌱 ⑬ わかばライナー（有明大学附属病院 線）</strong>：有明湊BT ⇄ 有明大学 ⇄ 有明大学附属病院（約22分）／ バリアフリー低床車 ／ 6:20〜22:00発（全便23:00入庫）／ 大人250〜360円・小児半額 ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "14": "<strong>🛒 ⑭ 有明お買い物バス</strong>：有明湊BT ⇄ イオンモール有明湊 ⇄ 有明アウトレットパーク ⇄ 港町商店街 ⇄ 干潟団地（約30分）／ マイクロバス・ポンチョ風 ／ 日中100〜150円均一 ／ 土日祝は増便（週末増便）／ 7:00〜22:00発",
+  "15a": "<strong>🚄 ⑮ ながさきオーシャン号（長崎特急）</strong>：有明湊BT ⇄ 長崎駅前（約2時間10分・大人2,400円）／ 1日5往復・6:30〜20:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
+  "15b": "<strong>🚄 ⑮ くまもと火の国リンク（熊本特急）</strong>：有明湊BT ⇄ 熊本桜町BT（約2時間20分・大人2,800円）／ 1日5往復・6:40〜20:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
+  "15c": "<strong>🚄 ⑮ させぼパール号（佐世保特急）</strong>：有明湊BT ⇄ 佐世保駅（約1時間50分・大人2,200円）／ 1日5往復・6:50〜20:15発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
+  "15d": "<strong>🚄 ⑮ おおいた湯けむり号（大分・別府特急）</strong>：有明湊BT ⇄ 大分駅 ⇄ 別府北浜（約2時間30分・大人3,200円／別府まで3,500円）／ 1日4往復・6:30〜19:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
+  "16": "<strong>🎉 ⑯ イベントダイレクト（臨時・増便シャトル）</strong>：有明湊BT ⇄ 有明スタジアム ⇄ 県立有明高校前 ⇄ 有明大学（約18分・均一200円）／ 大学・高校・イベント直行 ／ 平日朝夕・土日祝イベント開催時に運行 ／ 連節バス601〜604号車（全便23:00入庫）"
 };
 
 function renderTimetable() {
@@ -3683,7 +4522,7 @@ function renderTimetable() {
   }
   body.innerHTML = hours.map(h => {
     const mins = tbl[h].map(m => {
-      const isExp = (rid === "4" || rid === "10" || (rid === "1" && (h === "7" || h === "8") && m === 25));
+      const isExp = (rid === "4" || rid === "10" || rid.startsWith("15") || (rid === "1" && (h === "7" || h === "8") && m === 25));
       const isRetro = (rid === "2" && ttDay === "holiday" && (h === "10" || h === "13" || h === "15"));
       const sup = isExp ? "<sup>特</sup>" : (isRetro ? "<sup>復</sup>" : "");
       return `<button type="button" class="min-btn ${isExp ? "exp" : ""}" data-h="${h}" data-m="${m}" data-exp="${isExp}" data-retro="${isRetro}">${String(m).padStart(2,"0")}${sup}</button>`;
@@ -3727,7 +4566,32 @@ const SPECIAL_FARE_GROUPS = [
     mins: [[0,7,13,20,28],[7,0,6,13,21],[13,6,0,7,15],[20,13,7,0,8],[28,21,15,8,0]] },
   { route: "⑩ ふくおかマリン号", names: ["有明湊バスターミナル","有明大橋","佐賀駅バスセンター","博多バスターミナル","西鉄天神高速バスターミナル"],
     adult: [[0,300,600,1500,1800],[300,0,400,1400,1700],[600,400,0,1100,1300],[1500,1400,1100,0,320],[1800,1700,1300,320,0]],
-    mins: [[0,15,50,90,105],[15,0,35,75,90],[50,35,0,40,55],[90,75,40,0,15],[105,90,55,15,0]] }
+    mins: [[0,15,50,90,105],[15,0,35,75,90],[50,35,0,40,55],[90,75,40,0,15],[105,90,55,15,0]] },
+  // v19 新6系統の運賃・所要時間表（大人運賃・分）
+  { route: "⑪ みらいライナー", names: ["有明湊バスターミナル","市役所前","有明医療センター湊光館"],
+    adult: [[0,210,380],[210,0,250],[380,250,0]],
+    mins: [[0,8,25],[8,0,17],[25,17,0]] },
+  { route: "⑫ さくらライン", names: ["有明湊バスターミナル","干潟大橋南","国立有明病院"],
+    adult: [[0,260,420],[260,0,250],[420,250,0]],
+    mins: [[0,10,28],[10,0,18],[28,18,0]] },
+  { route: "⑬ わかばライナー", names: ["有明湊バスターミナル","有明大学","有明大学附属病院"],
+    adult: [[0,250,360],[250,0,200],[360,200,0]],
+    mins: [[0,10,22],[10,0,12],[22,12,0]] },
+  { route: "⑭ 有明お買い物バス", names: ["有明湊バスターミナル","イオンモール有明湊","有明アウトレットパーク","港町商店街","干潟団地"],
+    adult: [[0,150,150,100,150],[150,0,100,100,150],[150,100,0,100,100],[100,100,100,0,100],[150,150,100,100,0]],
+    mins: [[0,8,14,20,30],[8,0,6,12,22],[14,6,0,6,16],[20,12,6,0,10],[30,22,16,10,0]] },
+  { route: "⑮ ながさきオーシャン号", names: ["有明湊バスターミナル","長崎駅前"],
+    adult: [[0,2400],[2400,0]], mins: [[0,130],[130,0]] },
+  { route: "⑮ くまもと火の国リンク", names: ["有明湊バスターミナル","熊本桜町BT"],
+    adult: [[0,2800],[2800,0]], mins: [[0,140],[140,0]] },
+  { route: "⑮ させぼパール号", names: ["有明湊バスターミナル","佐世保駅"],
+    adult: [[0,2200],[2200,0]], mins: [[0,110],[110,0]] },
+  { route: "⑮ おおいた湯けむり号", names: ["有明湊バスターミナル","大分駅","別府北浜"],
+    adult: [[0,3200,3500],[3200,0,500],[3500,500,0]],
+    mins: [[0,150,160],[150,0,15],[160,15,0]] },
+  { route: "⑯ イベントダイレクト", names: ["有明湊バスターミナル","有明スタジアム","県立有明高校前","有明大学"],
+    adult: [[0,200,200,200],[200,0,200,200],[200,200,0,200],[200,200,200,0]],
+    mins: [[0,6,12,18],[6,0,6,12],[12,6,0,7],[18,12,7,0]] }
 ];
 function specialFares(a, b) {
   const hits = [];
@@ -3885,11 +4749,11 @@ const PA_TRACKS = [
   {
     id: "joint",
     dir: "out",
-    route: "系統：⑥ 共同高速（有明湊バス担当便・往路・音読さん／音声アシスタント）",
-    label: "⑪ 往路 共同高速 有明湊便 🔊",
-    title: "⑪ 往路 共同高速「フォレスト号」有明湊バス担当便（Pタウン21 → 有明湊バスターミナル）",
+    route: "系統：⑥ 共同高速「フォレスト号」（往路・音読さん／音声アシスタント）",
+    label: "⑪ 往路 共同高速「フォレスト号」🔊",
+    title: "⑪ 往路 共同高速「フォレスト号」（Pタウン21 → 有明湊バスターミナル）",
     audio: "audio/11-joint-ariake.mp3",
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナル行き、有明湊バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナルいきです。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-pentetsu",
@@ -4038,11 +4902,11 @@ const PA_TRACKS = [
   {
     id: "joint-r",
     dir: "return",
-    route: "系統：⑥ 共同高速（有明湊バス担当便・復路・音読さん／音声アシスタント）",
-    label: "⑪r 復路 共同高速 有明湊便 🔊",
-    title: "⑪r 復路 共同高速「フォレスト号」有明湊バス担当便（有明湊バスターミナル → Pタウン21）",
+    route: "系統：⑥ 共同高速「フォレスト号」（復路・音読さん／音声アシスタント）",
+    label: "⑪r 復路 共同高速「フォレスト号」🔊",
+    title: "⑪r 復路 共同高速「フォレスト号」（有明湊バスターミナル → Pタウン21）",
     audio: "audio/11r-joint-ariake.mp3",
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21行き、有明湊バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21いきです。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-pentetsu-return",
@@ -4260,10 +5124,10 @@ const LCD_ROUTES = [
     title: "④ 高速リムジン「有明ライナー」",
     paIndex: 3,
     stops: [
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
-      { name: "干潟橋", kana: "ひがたばし", fares: [320, 260, 0, 0] },
-      { name: "みなと大橋", kana: "みなとおおはし", fares: [560, 420, 260, 0] },
-      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [850, 680, 480, 0], transfer: [{ b: "7", cls: "r7", t: "キラキラ号（夜間急行・有明湊バスターミナル方面）", d: "毎夜 21:10・21:40・22:10発／約35分" }] }
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0] },
+      { name: "干潟橋", kana: "ひがたばし", en: "Higata Bridge", fares: [320, 260, 0, 0] },
+      { name: "みなと大橋", kana: "みなとおおはし", en: "Minato Ohashi Bridge", fares: [560, 420, 260, 0] },
+      { name: "有明湊空港", kana: "ありあけみなとくうこう", en: "Ariake-Minato Airport", fares: [850, 680, 480, 0], transfer: [{ b: "7", cls: "r7", t: "キラキラ号（夜間急行・有明湊バスターミナル方面）", d: "毎夜 21:10・21:40・22:10発／約35分" }] }
     ]
   },
   {
@@ -4272,12 +5136,12 @@ const LCD_ROUTES = [
     title: "① みなと循環線（市街地）",
     paIndex: 6,
     stops: [
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0, 0, 0] },
-      { name: "市役所前", kana: "しやくしょまえ", fares: [180, 0, 0, 0, 0, 0] },
-      { name: "中央橋", kana: "ちゅうおうばし", fares: [210, 180, 0, 0, 0, 0] },
-      { name: "旧港ターミナル", kana: "きゅうこうたーみなる", fares: [250, 210, 180, 0, 0, 0] },
-      { name: "みかん園入口", kana: "みかんえんいりぐち", fares: [290, 250, 210, 180, 0, 0] },
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [330, 290, 250, 210, 180, 0] }
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0, 0, 0] },
+      { name: "市役所前", kana: "しやくしょまえ", en: "City Hall", fares: [180, 0, 0, 0, 0, 0] },
+      { name: "中央橋", kana: "ちゅうおうばし", en: "Chuo Bridge", fares: [210, 180, 0, 0, 0, 0] },
+      { name: "旧港ターミナル", kana: "きゅうこうたーみなる", en: "Old Port Terminal", fares: [250, 210, 180, 0, 0, 0] },
+      { name: "みかん園入口", kana: "みかんえんいりぐち", en: "Mikan Orchard", fares: [290, 250, 210, 180, 0, 0] },
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [330, 290, 250, 210, 180, 0] }
     ]
   },
   {
@@ -4286,12 +5150,12 @@ const LCD_ROUTES = [
     title: "② 汐湯温泉線（山道ローカル）",
     paIndex: 7,
     stops: [
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0, 0, 0] },
-      { name: "市役所前", kana: "しやくしょまえ", fares: [180, 0, 0, 0, 0, 0] },
-      { name: "白浜高校前", kana: "しらはまこうこうまえ", fares: [260, 200, 0, 0, 0, 0] },
-      { name: "峠の茶屋", kana: "とうげのちゃや", fares: [390, 310, 240, 0, 0, 0] },
-      { name: "湯の峰中腹", kana: "ゆのみねちゅうふく", fares: [480, 390, 310, 210, 0, 0] },
-      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [560, 480, 390, 290, 200, 0] }
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0, 0, 0] },
+      { name: "市役所前", kana: "しやくしょまえ", en: "City Hall", fares: [180, 0, 0, 0, 0, 0] },
+      { name: "白浜高校前", kana: "しらはまこうこうまえ", en: "Shirahama High School", fares: [260, 200, 0, 0, 0, 0] },
+      { name: "峠の茶屋", kana: "とうげのちゃや", en: "Toge no Chaya", fares: [390, 310, 240, 0, 0, 0] },
+      { name: "湯の峰中腹", kana: "ゆのみねちゅうふく", en: "Yunomine Hillside", fares: [480, 390, 310, 210, 0, 0] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", en: "Shioyu Onsen", fares: [560, 480, 390, 290, 200, 0] }
     ]
   },
   {
@@ -4300,10 +5164,10 @@ const LCD_ROUTES = [
     title: "③ 夕凪島灯台線（海沿い大橋）",
     paIndex: 8,
     stops: [
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
-      { name: "有明大橋", kana: "ありあけおおはし", fares: [280, 0, 0, 0] },
-      { name: "漁港入口", kana: "ぎょこういりぐち", fares: [410, 240, 0, 0] },
-      { name: "夕凪島灯台", kana: "ゆうなぎじまとうだい", fares: [520, 360, 220, 0] }
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0] },
+      { name: "有明大橋", kana: "ありあけおおはし", en: "Ariake Ohashi Bridge", fares: [280, 0, 0, 0] },
+      { name: "漁港入口", kana: "ぎょこういりぐち", en: "Fishing Port", fares: [410, 240, 0, 0] },
+      { name: "夕凪島灯台", kana: "ゆうなぎじまとうだい", en: "Yunagi Island Light", fares: [520, 360, 220, 0] }
     ]
   },
   {
@@ -4312,10 +5176,10 @@ const LCD_ROUTES = [
     title: "⑤ みなとBRT急行（都市高速）",
     paIndex: 9,
     stops: [
-      { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
-      { name: "ベイサイド中央", kana: "べいさいどちゅうおう", fares: [350, 0, 0, 0] },
-      { name: "海浜アリーナ", kana: "かいひんありーな", fares: [440, 220, 0, 0] },
-      { name: "有明ポートターミナル", kana: "ありあけぽーとたーみなる", fares: [520, 310, 210, 0] }
+      { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0] },
+      { name: "ベイサイド中央", kana: "べいさいどちゅうおう", en: "Bayside Chuo", fares: [350, 0, 0, 0] },
+      { name: "海浜アリーナ", kana: "かいひんありーな", en: "Kaihin Arena", fares: [440, 220, 0, 0] },
+      { name: "有明ポートターミナル", kana: "ありあけぽーとたーみなる", en: "Ariake Port Terminal", fares: [520, 310, 210, 0] }
     ]
   },
   {
@@ -4324,16 +5188,22 @@ const LCD_ROUTES = [
     title: "⑥ 共同高速「フォレスト号」",
     paIndex: 10,
     stops: [
-      { name: "Pタウン２１", kana: "ぴーたうんにじゅういち", fares: [0, 0, 0, 0, 0, 0] },
-      { name: "諫早インター", kana: "いさはやいんたー", fares: [450, 0, 0, 0, 0, 0] },
-      { name: "大村インター", kana: "おおむらいんたー", fares: [850, 480, 0, 0, 0, 0] },
-      { name: "有明大橋", kana: "ありあけおおはし", fares: [1400, 1050, 720, 0, 0, 0], transfer: [{ b: "10", cls: "r10", t: "ふくおかマリン号（県外特急）も停車", d: "佐賀駅・博多・天神方面" }] },
-      { name: "干潟橋", kana: "ひがたばし", fares: [1680, 1320, 980, 380, 0, 0] },
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [1900, 1550, 1200, 560, 320, 0], transfer: [
+      { name: "Pタウン２１", kana: "ぴーたうんにじゅういち", en: "P-Town 21", fares: [0, 0, 0, 0, 0, 0] },
+      { name: "諫早インター", kana: "いさはやいんたー", en: "Isahaya IC", fares: [450, 0, 0, 0, 0, 0] },
+      { name: "大村インター", kana: "おおむらいんたー", en: "Omura IC", fares: [850, 480, 0, 0, 0, 0] },
+      { name: "有明大橋", kana: "ありあけおおはし", en: "Ariake Ohashi Bridge", fares: [1400, 1050, 720, 0, 0, 0], transfer: [{ b: "10", cls: "r10", t: "ふくおかマリン号（県外特急）も停車", d: "佐賀駅・博多・天神方面" }] },
+      { name: "干潟橋", kana: "ひがたばし", en: "Higata Bridge", fares: [1680, 1320, 980, 380, 0, 0] },
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [1900, 1550, 1200, 560, 320, 0], transfer: [
         { b: "7", cls: "r7", t: "キラキラ号（夜間急行・有明湊空港方面）", d: "21:00・21:35・22:15発／約35分・480〜650円" },
         { b: "8", cls: "r8", t: "都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環）", d: "9時台〜20時台 35〜40分間隔／約45分・210〜380円" },
         { b: "9", cls: "r9", t: "あさなぎ号（通勤・通学ライナー・干潟台ニュータウン方面）", d: "平日夕方16:20〜19:40発／約35分・250〜420円" },
         { b: "10", cls: "r10", t: "ふくおかマリン号（県外特急・佐賀駅・博多・天神方面）", d: "6:30〜20:50発・1日8往復／約1時間45分・全線1,800円（佐賀まで600円）" },
+        { b: "11", cls: "b11", t: "みらいライナー（有明医療センター湊光館 線）", d: "6:20〜22:10発／約25分・210〜380円" },
+        { b: "12", cls: "b12", t: "さくらライン（国立有明病院 線）", d: "6:40〜22:15発／約28分・260〜420円" },
+        { b: "13", cls: "b13", t: "わかばライナー（有明大学附属病院 線）", d: "6:20〜22:00発／約22分・250〜360円" },
+        { b: "14", cls: "b14", t: "有明お買い物バス（イオンモール有明湊・干潟団地方面）", d: "日中100〜150円均一・週末増便" },
+        { b: "15", cls: "b15", t: "九州各地の県外特急（ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）", d: "6:30〜20:30発／3列独立シート" },
+        { b: "16", cls: "b16", t: "イベントダイレクト（有明スタジアム・県立有明高校前・有明大学）", d: "臨時・増便シャトル・均一200円" },
         { b: "4", cls: "b4", t: "有明ライナー（有明湊空港 直通）", d: "有明湊駅 発・約38分" },
         { b: "1", cls: "b1", t: "湊本線・②湯の峰温泉線・③みかん畑循環線", d: "有明湊駅 発（隣接のりば）" },
         { b: "5", cls: "b5", t: "みなとBRT急行", d: "都市高速・ポートライン方面" }
@@ -4346,10 +5216,10 @@ const LCD_ROUTES = [
     title: "⑦ キラキラ号（有明ナイトエクスプレス）",
     paIndex: 13,
     stops: [
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
-      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [480, 0, 0, 0] },
-      { name: "干潟大橋", kana: "ひがたおおはし", fares: [570, 480, 0, 0] },
-      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [650, 560, 480, 0] }
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", en: "Shioyu Onsen", fares: [480, 0, 0, 0] },
+      { name: "干潟大橋", kana: "ひがたおおはし", en: "Higata Ohashi Bridge", fares: [570, 480, 0, 0] },
+      { name: "有明湊空港", kana: "ありあけみなとくうこう", en: "Ariake-Minato Airport", fares: [650, 560, 480, 0] }
     ]
   },
   {
@@ -4358,12 +5228,12 @@ const LCD_ROUTES = [
     title: "⑧ 都心循環線（みなと・温泉・アウトレット循環）",
     paIndex: 14,
     stops: [
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
-      { name: "ポートモール有明", kana: "ぽーともーるありあけ", fares: [210, 0, 0, 0, 0, 0] },
-      { name: "干潟公園", kana: "ひがたこうえん", fares: [260, 210, 0, 0, 0, 0] },
-      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [380, 320, 260, 0, 0, 0] },
-      { name: "有明市場前", kana: "ありあけいちばまえ", fares: [320, 300, 260, 210, 0, 0] },
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [300, 280, 250, 210, 210, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "ポートモール有明", kana: "ぽーともーるありあけ", en: "Port Mall Ariake", fares: [210, 0, 0, 0, 0, 0] },
+      { name: "干潟公園", kana: "ひがたこうえん", en: "Higata Park", fares: [260, 210, 0, 0, 0, 0] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", en: "Shioyu Onsen", fares: [380, 320, 260, 0, 0, 0] },
+      { name: "有明市場前", kana: "ありあけいちばまえ", en: "Ariake Market", fares: [320, 300, 260, 210, 0, 0] },
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [300, 280, 250, 210, 210, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
     ]
   },
   {
@@ -4372,11 +5242,11 @@ const LCD_ROUTES = [
     title: "⑨ 通勤・通学ライナー「あさなぎ号」",
     paIndex: 15,
     stops: [
-      { name: "干潟台ニュータウン", kana: "ひがただいにゅーたうん", fares: [0, 0, 0, 0, 0] },
-      { name: "工業団地", kana: "こうぎょうだんち", fares: [250, 0, 0, 0, 0] },
-      { name: "県立有明高校前", kana: "けんりつありあけこうこうまえ", fares: [300, 250, 0, 0, 0] },
-      { name: "有明大学", kana: "ありあけだいがく", fares: [360, 310, 250, 0, 0] },
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [420, 380, 320, 250, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
+      { name: "干潟台ニュータウン", kana: "ひがただいにゅーたうん", en: "Higatadai New Town", fares: [0, 0, 0, 0, 0] },
+      { name: "工業団地", kana: "こうぎょうだんち", en: "Industrial Park", fares: [250, 0, 0, 0, 0] },
+      { name: "県立有明高校前", kana: "けんりつありあけこうこうまえ", en: "Pref. Ariake High School", fares: [300, 250, 0, 0, 0] },
+      { name: "有明大学", kana: "ありあけだいがく", en: "Ariake University", fares: [360, 310, 250, 0, 0] },
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [420, 380, 320, 250, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
     ]
   },
   {
@@ -4385,11 +5255,111 @@ const LCD_ROUTES = [
     title: "⑩ 県外特急「ふくおかマリン号」",
     paIndex: 16,
     stops: [
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
-      { name: "有明大橋", kana: "ありあけおおはし", fares: [300, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）も停車", d: "Pタウン２１ ⇔ 有明湊バスターミナル" }] },
-      { name: "佐賀駅バスセンター", kana: "さがえきばすせんたー", fares: [600, 400, 0, 0, 0], transfer: [{ b: "JR", cls: "b5", t: "JR佐賀駅 乗換", d: "有明湊から約50分・大人600円" }] },
-      { name: "博多バスターミナル", kana: "はかたばすたーみなる", fares: [1500, 1400, 1100, 0, 0] },
-      { name: "西鉄天神高速バスターミナル", kana: "にしてつてんじんこうそくばすたーみなる", fares: [1800, 1700, 1300, 320, 0] }
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "有明大橋", kana: "ありあけおおはし", en: "Ariake Ohashi Bridge", fares: [300, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）も停車", d: "Pタウン２１ ⇔ 有明湊バスターミナル" }] },
+      { name: "佐賀駅バスセンター", kana: "さがえきばすせんたー", en: "Saga Sta. Bus Center", fares: [600, 400, 0, 0, 0], transfer: [{ b: "JR", cls: "b5", t: "JR佐賀駅 乗換", d: "有明湊から約50分・大人600円" }, { b: "延", cls: "b11", t: "唐津大手口・伊万里駅前 方面へ延伸（有明湊バス）", d: "佐賀駅BC → 小城・多久・厳木・相知 → 唐津大手口／多久 → 伊万里駅前（架空延伸区間）" }] },
+      { name: "博多バスターミナル", kana: "はかたばすたーみなる", en: "Hakata Bus Terminal", fares: [1500, 1400, 1100, 0, 0] },
+      { name: "西鉄天神高速バスターミナル", kana: "にしてつてんじんこうそくばすたーみなる", en: "Nishitetsu Tenjin Highway BT", fares: [1800, 1700, 1300, 320, 0] }
+    ]
+  },
+  // ===== v19 新6系統 =====
+  {
+    id: "mirai",
+    chip: "⑪ みらいライナー",
+    title: "⑪ 有明医療センター湊光館 線「みらいライナー」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "市役所前", kana: "しやくしょまえ", en: "City Hall", fares: [210, 0, 0] },
+      { name: "有明医療センター湊光館", kana: "ありあけいりょうせんたーこうかん", en: "Ariake Medical Center Kokan", fares: [380, 250, 0] }
+    ]
+  },
+  {
+    id: "sakura",
+    chip: "⑫ さくらライン",
+    title: "⑫ 国立有明病院 線「さくらライン」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "干潟大橋南", kana: "ひがたおおはしみなみ", en: "Higata Ohashi South", fares: [260, 0, 0] },
+      { name: "国立有明病院", kana: "こくりつありあけびょういん", en: "National Ariake Hospital", fares: [420, 250, 0] }
+    ]
+  },
+  {
+    id: "wakaba",
+    chip: "⑬ わかばライナー",
+    title: "⑬ 有明大学附属病院 線「わかばライナー」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "有明大学", kana: "ありあけだいがく", en: "Ariake University", fares: [250, 0, 0] },
+      { name: "有明大学附属病院", kana: "ありあけだいがくふぞくびょういん", en: "Ariake Univ. Hospital", fares: [360, 200, 0] }
+    ]
+  },
+  {
+    id: "shopping",
+    chip: "⑭ 有明お買い物バス",
+    title: "⑭ 有明お買い物バス（日中100〜150円均一）",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "イオンモール有明湊", kana: "いおんもーるありあけみなと", en: "AEON Mall Ariake-Minato", fares: [150, 0, 0, 0, 0] },
+      { name: "有明アウトレットパーク", kana: "ありあけあうとれっとぱーく", en: "Ariake Outlet Park", fares: [150, 100, 0, 0, 0] },
+      { name: "港町商店街", kana: "みなとまちしょうてんがい", en: "Minatomachi Shopping St.", fares: [100, 100, 100, 0, 0] },
+      { name: "干潟団地", kana: "ひがただんち", en: "Higata Danchi", fares: [150, 150, 100, 100, 0] }
+    ]
+  },
+  {
+    id: "nagasaki",
+    chip: "⑮ ながさきオーシャン号",
+    title: "⑮ 長崎特急「ながさきオーシャン号」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "長崎駅前", kana: "ながさきえきまえ", en: "Nagasaki Sta.", fares: [2400, 0] }
+    ]
+  },
+  {
+    id: "kumamoto",
+    chip: "⑮ くまもと火の国リンク",
+    title: "⑮ 熊本特急「くまもと火の国リンク」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "熊本桜町BT", kana: "くまもとさくらまちばすたーみなる", en: "Kumamoto Sakuramachi BT", fares: [2800, 0] }
+    ]
+  },
+  {
+    id: "sasebo",
+    chip: "⑮ させぼパール号",
+    title: "⑮ 佐世保特急「させぼパール号」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "佐世保駅", kana: "させぼえき", en: "Sasebo Sta.", fares: [2200, 0] }
+    ]
+  },
+  {
+    id: "oita",
+    chip: "⑮ おおいた湯けむり号",
+    title: "⑮ 大分・別府特急「おおいた湯けむり号」",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "大分駅", kana: "おおいたえき", en: "Oita Sta.", fares: [3200, 0, 0] },
+      { name: "別府北浜", kana: "べっぷきたはま", en: "Beppu Kitahama", fares: [3500, 500, 0] }
+    ]
+  },
+  {
+    id: "event",
+    chip: "⑯ イベントダイレクト",
+    title: "⑯ イベントダイレクト（臨時・増便シャトル）",
+    paIndex: -1,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "有明スタジアム", kana: "ありあけすたじあむ", en: "Ariake Stadium", fares: [200, 0, 0, 0] },
+      { name: "県立有明高校前", kana: "けんりつありあけこうこうまえ", en: "Pref. Ariake High School", fares: [200, 200, 0, 0] },
+      { name: "有明大学", kana: "ありあけだいがく", en: "Ariake University", fares: [200, 200, 200, 0] }
     ]
   }
 ];
@@ -4398,6 +5368,10 @@ let lcdRouteIdx = 0;
 let lcdStopIdx = 1;
 let lcdStopLamp = false;
 let lcdTicketNo = 0;
+let lcdPage = 0;
+let lcdScreen = 0;
+let lcdScreenTimer = null;
+const LCD_SCREEN_COUNT = 4;
 
 function playStopChime() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -4420,6 +5394,68 @@ function playStopChime() {
   } catch (e) {}
 }
 
+/* 右パネル：路線バー画面（白い縦帯＋赤丸＋青カプセル） */
+function renderLCDBar() {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const s = r.stops[lcdStopIdx];
+  const n = r.stops.length;
+  const rows = [];
+  if (lcdStopIdx >= n - 1) {
+    rows.push({ mark: "end", name: s.name });
+  } else {
+    rows.push({ mark: "now", name: s.name });
+    for (let k = 1; k <= 2; k++) {
+      const i = lcdStopIdx + k;
+      if (i < n - 1) rows.push({ mark: "dot", name: r.stops[i].name });
+    }
+    let skipped = false;
+    for (let i = lcdStopIdx + 3; i < n - 1; i++) skipped = true;
+    if (skipped) rows.push({ mark: "more", name: "" });
+    rows.push({ mark: "end", name: r.stops[n - 1].name });
+  }
+  const barEl = document.getElementById("lcd-bar-list");
+  if (!barEl) return;
+  barEl.innerHTML = rows.map(row => {
+    let mark = "";
+    if (row.mark === "now") mark = '<span class="sl-mark-badge">次は</span>';
+    else if (row.mark === "end") mark = '<span class="sl-mark-badge">終点</span>';
+    else if (row.mark === "dot") mark = '<span class="sl-mark-dot"></span>';
+    else mark = '<span class="sl-mark-more"><i></i><i></i><i></i></span>';
+    const cap = row.mark === "more"
+      ? '<span class="sl-cap-more"></span>'
+      : '<span class="sl-cap">' + row.name + '</span>';
+    return '<div class="sl-bar-row"><span class="sl-bar-mark">' + mark + '</span>' + cap + '</div>';
+  }).join("");
+}
+
+function renderLCDScreens() {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const s = r.stops[lcdStopIdx];
+  renderLCDBar();
+  const kanaEl = document.getElementById("lcd-kana-box");
+  const enEl = document.getElementById("lcd-en-box");
+  if (kanaEl) kanaEl.textContent = s.kana || s.name;
+  if (enEl) enEl.textContent = s.en || s.kana || s.name;
+}
+
+function setLcdScreen(i) {
+  lcdScreen = ((i % LCD_SCREEN_COUNT) + LCD_SCREEN_COUNT) % LCD_SCREEN_COUNT;
+  document.querySelectorAll(".sl-scr").forEach(el => {
+    el.classList.toggle("on", Number(el.dataset.scr) === lcdScreen);
+  });
+  document.querySelectorAll(".sl-scr-dot").forEach(el => {
+    el.classList.toggle("on", Number(el.dataset.scr) === lcdScreen);
+  });
+}
+
+function restartLcdScreenTimer() {
+  if (lcdScreenTimer) clearInterval(lcdScreenTimer);
+  lcdScreenTimer = setInterval(() => {
+    const v = document.getElementById("view-lcd");
+    if (v && v.classList.contains("active")) setLcdScreen(lcdScreen + 1);
+  }, 8000);
+}
+
 function renderLCD() {
   const r = LCD_ROUTES[lcdRouteIdx];
   const s = r.stops[lcdStopIdx];
@@ -4434,30 +5470,38 @@ function renderLCD() {
       lcdStopIdx = Math.min(1, LCD_ROUTES[lcdRouteIdx].stops.length - 1);
       lcdStopLamp = false;
       lcdTicketNo = 0;
+      lcdPage = 0;
       renderLCD();
     });
   });
 
-  document.getElementById("lcd-stop-name").textContent = s.name;
-  document.getElementById("lcd-row-name").textContent = s.name;
-  document.getElementById("lcd-row-kana").textContent = s.kana;
-  document.getElementById("lcd-route-title").textContent = r.title;
-  document.getElementById("lcd-step-label").textContent = `${lcdStopIdx + 1} / ${r.stops.length}`;
+  const stopBox = document.getElementById("lcd-stop-name");
+  stopBox.textContent = s.name;
+  stopBox.classList.toggle("stopping", lcdStopLamp);
 
-  const badge = document.getElementById("lcd-stop-badge");
   const lampBtn = document.getElementById("lcd-stop-btn");
-  badge.classList.toggle("on", lcdStopLamp);
   lampBtn.classList.toggle("on", lcdStopLamp);
   lampBtn.textContent = lcdStopLamp ? "🔔 とまります点灯中" : "🔔 降車ボタン";
 
+  // 2行×4列（最大8区分）の運賃表＋ページ切替
+  const fares = s.fares || [];
+  const pages = Math.max(1, Math.ceil(fares.length / 8));
+  if (lcdPage >= pages) lcdPage = pages - 1;
+  if (lcdPage < 0) lcdPage = 0;
+  const start = lcdPage * 8;
   const grid = document.getElementById("lcd-fare-grid");
-  const cells = s.fares.map((amt, i) => {
-    const val = amt > 0 ? amt : "—";
-    return `<button type="button" class="fare-cell ${i === lcdTicketNo ? "selected" : ""}" data-tno="${i}">
-      <span class="fare-no">${i}</span>
-      <span class="fare-amt">${val}</span>
+  let cells = "";
+  for (let k = 0; k < 8; k++) {
+    const i = start + k;
+    const inRange = i < fares.length;
+    const amt = inRange ? fares[i] : 0;
+    const hasAmt = inRange && amt > 0;
+    const sel = inRange && i === lcdTicketNo;
+    cells += `<button type="button" class="sl-cell${hasAmt ? "" : " empty"}${sel ? " selected" : ""}" data-tno="${i}" ${inRange ? "" : "disabled"}>
+      <span class="sl-ticket">${inRange ? i + 1 : ""}</span>
+      <span class="sl-amt">${hasAmt ? amt : ""}</span>
     </button>`;
-  }).join("");
+  }
   grid.innerHTML = cells;
   grid.querySelectorAll("button").forEach(b => {
     b.addEventListener("click", () => {
@@ -4466,22 +5510,39 @@ function renderLCD() {
     });
   });
 
-  const selFare = s.fares[lcdTicketNo] || 0;
+  const pager = document.getElementById("lcd-pager");
+  pager.hidden = pages <= 1;
+  document.getElementById("lcd-page-label").textContent = `${lcdPage + 1} / ${pages}`;
+  document.getElementById("lcd-page-prev").disabled = lcdPage <= 0;
+  document.getElementById("lcd-page-next").disabled = lcdPage >= pages - 1;
+
+  const selFare = fares[lcdTicketNo] || 0;
   const detail = document.getElementById("lcd-fare-detail");
   if (selFare > 0) {
     const child = Math.ceil((selFare / 2) / 10) * 10;
-    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo}番</strong>（${s.name}まで）</span><span>大人 <strong>${selFare}円</strong> ／ 小児 <strong>${child}円</strong></span>`;
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong>（${s.name}まで）</span><span>大人 <strong>${selFare}円</strong> ／ 小児 <strong>${child}円</strong></span>`;
   } else {
-    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo}番</strong></span><span>発車前または対象外の区間です</span>`;
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong></span><span>発車前または対象外の区間です（${r.title}）</span>`;
   }
 
   document.getElementById("lcd-prev").disabled = lcdStopIdx <= 0;
   document.getElementById("lcd-next").disabled = lcdStopIdx >= r.stops.length - 1;
 
+  const playBtn = document.getElementById("lcd-play-pa");
+  if (typeof r.paIndex === "number" && r.paIndex >= 0) {
+    playBtn.disabled = false;
+    playBtn.textContent = "📢 この系統の車内放送を再生";
+  } else {
+    playBtn.disabled = true;
+    playBtn.textContent = "📢 車内放送（この系統は準備中）";
+  }
+
   const listEl = document.getElementById("lcd-next-list");
   listEl.innerHTML = r.stops.map((st, i) =>
     `<div class="lcd-next-item ${i === lcdStopIdx ? "cur" : ""}"><span>${i + 1}. ${st.name}（${st.kana}）</span><span>${i === lcdStopIdx ? "つぎは" : (i < lcdStopIdx ? "通過" : "")}</span></div>`
   ).join("");
+
+  renderLCDScreens();
 
   // 降車・乗換チップ（v18：新4路線 ⇔ ⑥フォレスト号 乗換案内を含む）
   const trEl = document.getElementById("lcd-transfer");
@@ -4510,6 +5571,23 @@ document.getElementById("lcd-next").addEventListener("click", () => {
     renderLCD();
   }
 });
+document.getElementById("lcd-screen-btn").addEventListener("click", () => {
+  setLcdScreen(lcdScreen + 1);
+  restartLcdScreenTimer();
+});
+document.querySelectorAll(".sl-scr-dot").forEach(d => {
+  d.addEventListener("click", () => {
+    setLcdScreen(Number(d.dataset.scr));
+    restartLcdScreenTimer();
+  });
+});
+document.getElementById("lcd-page-prev").addEventListener("click", () => {
+  if (lcdPage > 0) { lcdPage--; renderLCD(); }
+});
+document.getElementById("lcd-page-next").addEventListener("click", () => {
+  const pages = Math.max(1, Math.ceil((LCD_ROUTES[lcdRouteIdx].stops[lcdStopIdx].fares || []).length / 8));
+  if (lcdPage < pages - 1) { lcdPage++; renderLCD(); }
+});
 document.getElementById("lcd-stop-btn").addEventListener("click", () => {
   lcdStopLamp = !lcdStopLamp;
   if (lcdStopLamp) playStopChime();
@@ -4518,10 +5596,13 @@ document.getElementById("lcd-stop-btn").addEventListener("click", () => {
 document.getElementById("lcd-pa-stop").addEventListener("click", stopPA);
 document.getElementById("lcd-play-pa").addEventListener("click", () => {
   const r = LCD_ROUTES[lcdRouteIdx];
+  if (typeof r.paIndex !== "number" || r.paIndex < 0) return;
   paIndex = r.paIndex;
   renderPA();
   document.getElementById("pa-play").click();
 });
+setLcdScreen(0);
+restartLcdScreenTimer();
 
 function openJointLcd() {
   const idx = LCD_ROUTES.findIndex(r => r.id === "joint");
@@ -4530,6 +5611,7 @@ function openJointLcd() {
   lcdStopIdx = Math.min(1, LCD_ROUTES[idx].stops.length - 1);
   lcdStopLamp = false;
   lcdTicketNo = 0;
+  lcdPage = 0;
   renderLCD();
   switchTab("lcd");
 }
