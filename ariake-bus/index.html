@@ -2065,6 +2065,33 @@ body {
 .lcd-door-item.single-note { background: #111A22; border-style: dashed; border-color: #C9962B; }
 .lcd-door-item.single-note .lcd-door-name { font-size: 11.5px; color: #FFE29A; white-space: normal; line-height: 1.25; }
 .lcd-door-panel.single #lcd-door-front-item .door-svg { width: 54px; height: 68px; }
+/* ===== v25 追加: 3ドアタイプ自動切替（一般路線：折戸＋引戸／コミュニティ：コンパクト折戸／高速：スイング） ===== */
+.lcd-door-typespec { font-size: 10px; font-weight: 800; color: #9FC6E6; background: #0A1622; border: 1px dashed #34587A; border-radius: 6px; padding: 3px 7px; margin-bottom: 6px; }
+.lcd-door-panel.dt-highway .lcd-door-typespec { border-color: #C9962B; color: #FFE29A; }
+.lcd-door-panel.dt-community .lcd-door-typespec { border-color: #2FA88B; color: #9BE1B4; }
+.door-svg .dv-local, .door-svg .dv-community, .door-svg .dv-highway { display: none; }
+.lcd-door-panel.dt-local #lcd-door-front-svg .dv-local { display: block; }
+.lcd-door-panel.dt-community #lcd-door-front-svg .dv-community { display: block; }
+.lcd-door-panel.dt-highway #lcd-door-front-svg .dv-highway { display: block; }
+.door-svg .door-leaf { transition: transform var(--door-dur, .9s) cubic-bezier(.4,.05,.2,1); }
+/* 一般路線：前扉 折戸（両開き・2枚折れ） */
+#lcd-door-front-svg .fold-left { transform-box: view-box; transform-origin: 7px 40px; }
+#lcd-door-front-svg .fold-right { transform-box: view-box; transform-origin: 57px 40px; }
+.dt-local #lcd-door-front-svg.open .fold-left,
+.dt-local #lcd-door-front-svg.open .fold-right { transform: scaleX(.2) skewY(-2deg); }
+/* コミュニティ：コンパクト前扉 折戸（片開き） */
+#lcd-door-front-svg .comm-a { transform-box: view-box; transform-origin: 12px 40px; }
+#lcd-door-front-svg .comm-b { transform-box: view-box; transform-origin: 32px 40px; }
+.dt-community #lcd-door-front-svg.open .comm-a { transform: scaleX(.42) skewY(-2deg); }
+.dt-community #lcd-door-front-svg.open .comm-b { transform: translateX(-20px) scaleX(.12); }
+/* 高速・特急・リムジン：スイングドア（大扉1枚が外へ開く） */
+#lcd-door-front-svg .swing-leaf { transform-box: view-box; transform-origin: 8px 40px; }
+.dt-highway #lcd-door-front-svg.open .swing-leaf { transform: translateX(-7px) scaleX(.24) skewY(-4deg); }
+/* 中扉：引戸（両引き） */
+#lcd-door-mid-svg .slide-l { transform-box: view-box; transform-origin: 7px 40px; }
+#lcd-door-mid-svg .slide-r { transform-box: view-box; transform-origin: 57px 40px; }
+#lcd-door-mid-svg.open .slide-l { transform: translateX(-19px); }
+#lcd-door-mid-svg.open .slide-r { transform: translateX(19px); }
 </style>
 </head>
 <body>
@@ -3444,47 +3471,89 @@ body {
             <span>🚪 ドア開閉（ワンマンバス）</span>
             <span class="lcd-door-status" id="lcd-door-status">全扉 閉 — 発車可能</span>
           </div>
+          <div class="lcd-door-typespec" id="lcd-door-typespec">🚌 一般路線｜前扉：折戸 ＋ 中扉：引戸（2扉）</div>
           <div class="lcd-door-visual">
             <div class="lcd-door-item" id="lcd-door-front-item">
               <span class="door-lamp" id="lcd-door-front-lamp" aria-hidden="true"></span>
               <svg class="door-svg" id="lcd-door-front-svg" viewBox="0 0 64 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lcdGlassFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4A86B4"/>
+                    <stop offset="1" stop-color="#1B3348"/>
+                  </linearGradient>
+                  <clipPath id="lcdCommClip"><rect x="12" y="7" width="40" height="66" rx="2"/></clipPath>
+                </defs>
                 <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
-                <rect x="7" y="7" width="50" height="66" rx="2" fill="#101B26"/>
-                <g class="door-leaf left">
-                  <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                  <rect x="11" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
-                  <rect x="28" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                <rect x="7" y="7" width="50" height="66" rx="2" fill="#0D1721"/>
+                <rect x="10" y="11" width="44" height="20" rx="2" fill="#1C2C3A"/>
+                <path d="M7 60 H57 M7 66 H57 M7 72 H57" stroke="#3D5163" stroke-width="2.2"/>
+                <g class="dv dv-local">
+                  <g class="door-leaf fold-left">
+                    <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="11" y="12" width="17" height="30" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
+                    <rect x="24" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
+                  <g class="door-leaf fold-right">
+                    <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="36" y="12" width="17" height="30" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
+                    <rect x="34" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
                 </g>
-                <g class="door-leaf right">
-                  <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                  <rect x="36" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
-                  <rect x="34" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                <g class="dv dv-community" clip-path="url(#lcdCommClip)">
+                  <g class="door-leaf comm-a">
+                    <rect x="12" y="7" width="20" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="15" y="12" width="14" height="28" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
+                    <rect x="29" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
+                  <g class="door-leaf comm-b">
+                    <rect x="32" y="7" width="20" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="35" y="12" width="14" height="28" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
+                    <rect x="33" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
+                </g>
+                <g class="dv dv-highway">
+                  <g class="door-leaf swing-leaf">
+                    <rect x="8" y="7" width="48" height="66" rx="3" fill="#1E3A52" stroke="#6C9CC6" stroke-width="1.8"/>
+                    <rect x="13" y="12" width="38" height="32" rx="2" fill="url(#lcdGlassFront)" opacity=".92"/>
+                    <rect x="30" y="38" width="2" height="12" rx="1" fill="#9FC0DA"/>
+                    <rect x="12" y="58" width="40" height="3" rx="1.5" fill="#E9B44C" opacity=".75"/>
+                  </g>
                 </g>
               </svg>
               <div class="lcd-door-info">
                 <span class="lcd-door-name" id="lcd-door-front-label">前扉 閉</span>
-                <span class="lcd-door-sub" id="lcd-door-front-sub">乗車扉（整理券）</span>
+                <span class="lcd-door-sub" id="lcd-door-front-sub">乗車扉（折戸）</span>
               </div>
             </div>
             <div class="lcd-door-item" id="lcd-door-mid-item">
               <span class="door-lamp" id="lcd-door-mid-lamp" aria-hidden="true"></span>
               <svg class="door-svg" id="lcd-door-mid-svg" viewBox="0 0 64 80" aria-hidden="true">
+                <defs>
+                  <linearGradient id="lcdGlassMid" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#4A86B4"/>
+                    <stop offset="1" stop-color="#1B3348"/>
+                  </linearGradient>
+                  <clipPath id="lcdMidClip"><rect x="7" y="7" width="50" height="66" rx="2"/></clipPath>
+                </defs>
                 <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
-                <rect x="7" y="7" width="50" height="66" rx="2" fill="#101B26"/>
-                <g class="door-leaf left">
-                  <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                  <rect x="11" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
-                  <rect x="28" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
-                </g>
-                <g class="door-leaf right">
-                  <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                  <rect x="36" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
-                  <rect x="34" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                <rect x="7" y="7" width="50" height="66" rx="2" fill="#0D1721"/>
+                <path d="M7 60 H57 M7 66 H57 M7 72 H57" stroke="#3D5163" stroke-width="2.2"/>
+                <g clip-path="url(#lcdMidClip)">
+                  <g class="door-leaf slide-l">
+                    <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="11" y="12" width="17" height="32" rx="1.5" fill="url(#lcdGlassMid)" opacity=".9"/>
+                    <rect x="28" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
+                  <g class="door-leaf slide-r">
+                    <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                    <rect x="36" y="12" width="17" height="32" rx="1.5" fill="url(#lcdGlassMid)" opacity=".9"/>
+                    <rect x="34" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  </g>
                 </g>
               </svg>
               <div class="lcd-door-info">
                 <span class="lcd-door-name" id="lcd-door-mid-label">中扉 閉</span>
-                <span class="lcd-door-sub" id="lcd-door-mid-sub">降車扉（降車ボタン）</span>
+                <span class="lcd-door-sub" id="lcd-door-mid-sub">降車扉（引戸）</span>
               </div>
             </div>
           </div>
@@ -3512,7 +3581,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、ドアを開けると「次とまります」ランプを自動リセットしてその系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生し、全扉が閉まると音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）を自動再生します（ワンマンバス仕様）。高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は前扉のみ（乗降兼用）仕様で、中扉インジケーターに「高速車：前扉のみ（乗降兼用）」と表示し中扉スイッチを非表示にします。降車ボタン・整理券案内・IC案内も音読さん「音声アシスタント（統一）」のリアルMP3（sys-stop-bell／sys-ticket／sys-ic）で再生します。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v25）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ：スイングドア（乗降兼用）」で、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行き、発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドアの開閉音（エア音・モーター唸り・閉まり際の「ドン」）はWeb Audio APIで再現しています。降車ボタン・整理券案内・IC案内も音読さん「音声アシスタント（統一）」のリアルMP3（sys-stop-bell／sys-ticket／sys-ic）で再生します。</p>
     </div>
   </section>
 
@@ -5771,6 +5840,7 @@ const LCD_ROUTES = [
     chip: "⑪ みらいライナー",
     title: "⑪ 有明医療センター湊光館 線「みらいライナー」",
     paIndex: 17,
+    doorType: "community",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "市役所前", kana: "しやくしょまえ", en: "City Hall", fares: [210, 0, 0] },
@@ -5782,6 +5852,7 @@ const LCD_ROUTES = [
     chip: "⑫ さくらライン",
     title: "⑫ 国立有明病院 線「さくらライン」",
     paIndex: 18,
+    doorType: "community",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "干潟大橋南", kana: "ひがたおおはしみなみ", en: "Higata Ohashi South", fares: [260, 0, 0] },
@@ -5804,6 +5875,7 @@ const LCD_ROUTES = [
     chip: "⑭ 有明お買い物バス",
     title: "⑭ 有明お買い物バス（日中100〜150円均一）",
     paIndex: 20,
+    doorType: "community",
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "イオンモール有明湊", kana: "いおんもーるありあけみなと", en: "AEON Mall Ariake-Minato", fares: [150, 0, 0, 0, 0] },
@@ -6081,7 +6153,7 @@ function renderLCD() {
       lcdTicketNo = 11;
       lcdPage = 0;
       stopLcdSpeech();
-      if (LCD_ROUTES[lcdRouteIdx].singleDoor) lcdDoorMid = false;
+      if (lcdDoorType() !== "local") lcdDoorMid = false;
       renderLCD();
       setLcdSubtitle("系統切替", `${LCD_ROUTES[lcdRouteIdx].chip} を選択しました。「系統セット」で始発の放車案内から始められます。`, "idle");
     });
@@ -6172,19 +6244,62 @@ function renderLCD() {
   renderLcdDoors();
 }
 
-/* ===== v23 追加: ドア開閉（ワンマンバス）連動 ＝ v24: 高速車は前扉のみ／ドア開で行先放送自動・全扉閉で発車注意MP3 ===== */
-function lcdIsSingleDoor() {
+/* ===== v23 追加: ドア開閉（ワンマンバス）連動 ＝ v24: 高速車は前扉のみ ＝ v25: 3ドアタイプ自動切替 ===== */
+/* v25: 4本のドア開閉動画から読み取った3タイプ
+   - local（一般路線バス）：前扉 折戸（西肥バスF402風・両開き2枚折れ・約1.4秒）＋ 中扉 引戸（県営バス6E03／長崎バス9416風・約0.9秒）
+   - community（コミュニティバス）：コンパクト前扉 折戸（片開き・約1.15秒）のみ
+   - highway（高速・特急・空港リムジン）：前扉のみ スイングドア（宮城交通エアロエース3253風・大扉1枚が外へ開く・約1.9秒） */
+const LCD_DOOR_SPECS = {
+  local: {
+    name: "一般路線バス",
+    spec: "🚌 一般路線｜前扉：折戸 ＋ 中扉：引戸（2扉）",
+    frontLabel: "乗車扉（折戸）",
+    midLabel: "降車扉（引戸）",
+    midNote: "",
+    durFront: 1400, durMid: 900
+  },
+  community: {
+    name: "コミュニティバス",
+    spec: "🚐 コミュニティ｜コンパクト前扉：折戸（1扉）",
+    frontLabel: "乗車扉（折戸・コンパクト）",
+    midLabel: "",
+    midNote: "コミュニティ車：前扉のみ（コンパクト折戸）",
+    durFront: 1150, durMid: 0
+  },
+  highway: {
+    name: "高速・特急・リムジン",
+    spec: "🚍 高速車｜前扉のみ：スイングドア（乗降兼用）",
+    frontLabel: "乗降兼用扉（スイング）",
+    midLabel: "",
+    midNote: "高速車：前扉のみ（乗降兼用）",
+    durFront: 1900, durMid: 0
+  }
+};
+function lcdDoorType() {
   const r = LCD_ROUTES[lcdRouteIdx];
-  return !!(r && r.singleDoor);
+  if (!r) return "local";
+  if (r.doorType) return r.doorType;
+  return r.singleDoor ? "highway" : "local";
+}
+function lcdIsSingleDoor() {
+  return lcdDoorType() !== "local";
 }
 
 function renderLcdDoors() {
-  const single = lcdIsSingleDoor();
+  const type = lcdDoorType();
+  const single = type !== "local";
+  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
   if (single) lcdDoorMid = false;
   const panel = document.getElementById("lcd-door-panel");
-  if (panel) panel.classList.toggle("single", single);
-  const items = [["front", lcdDoorFront], ["mid", lcdDoorMid]];
-  items.forEach(([k, open]) => {
+  if (panel) {
+    panel.classList.toggle("single", single);
+    panel.classList.remove("dt-local", "dt-community", "dt-highway");
+    panel.classList.add("dt-" + type);
+  }
+  const tsEl = document.getElementById("lcd-door-typespec");
+  if (tsEl) tsEl.textContent = spec.spec;
+  const items = [["front", lcdDoorFront, spec.durFront], ["mid", lcdDoorMid, spec.durMid]];
+  items.forEach(([k, open, dur]) => {
     const item = document.getElementById("lcd-door-" + k + "-item");
     const svg = document.getElementById("lcd-door-" + k + "-svg");
     const lamp = document.getElementById("lcd-door-" + k + "-lamp");
@@ -6192,20 +6307,24 @@ function renderLcdDoors() {
     const sub = document.getElementById("lcd-door-" + k + "-sub");
     const btn = document.getElementById("lcd-door-" + k + "-btn");
     if (k === "mid" && single) {
-      // 高速・特急・空港リムジン：中扉なし → 中扉インジケーターに「高速車：前扉のみ（乗降兼用）」を表示し、中扉ボタンは非表示
+      // 高速車・コミュニティ車：中扉なし → 中扉インジケーターに注記を表示し、中扉ボタンは非表示
       if (item) { item.classList.add("single-note"); item.classList.remove("open"); }
-      if (svg) svg.style.display = "none";
+      if (svg) { svg.style.display = "none"; svg.classList.remove("open"); }
       if (lamp) lamp.style.display = "none";
-      if (label) label.textContent = "高速車：前扉のみ（乗降兼用）";
+      if (label) label.textContent = spec.midNote;
       if (sub) sub.textContent = "中扉なし（前扉で乗降）";
       if (btn) { btn.hidden = true; btn.disabled = true; btn.classList.remove("on"); }
       return;
     }
     if (item) { item.classList.remove("single-note"); item.classList.toggle("open", open); }
-    if (svg) { svg.style.display = ""; svg.classList.toggle("open", open); }
+    if (svg) {
+      svg.style.display = "";
+      svg.classList.toggle("open", open);
+      if (dur) svg.style.setProperty("--door-dur", (dur / 1000) + "s");
+    }
     if (lamp) lamp.style.display = "";
     if (label) label.textContent = (k === "front" ? "前扉 " : "中扉 ") + (open ? "開" : "閉");
-    if (sub) sub.textContent = k === "front" ? (single ? "乗降兼用扉（前扉のみ）" : "乗車扉（整理券）") : "降車扉（降車ボタン）";
+    if (sub) sub.textContent = k === "front" ? spec.frontLabel : spec.midLabel;
     if (btn) { btn.hidden = false; btn.disabled = false; btn.classList.toggle("on", open); }
   });
   const status = document.getElementById("lcd-door-status");
@@ -6222,6 +6341,74 @@ function renderLcdDoors() {
     status.textContent = txt;
     status.classList.toggle("open", anyOpen);
   }
+}
+
+/* v25: ドア開閉の空圧・モーター・閉まり際の音を Web Audio で再現（動画のタイミングに合わせる） */
+let lcdSoundCtxRef = null;
+function lcdSoundCtx() {
+  if (!lcdSoundCtxRef) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { lcdSoundCtxRef = new AC(); } catch (e) { return null; }
+  }
+  return lcdSoundCtxRef;
+}
+function playLcdDoorSound(type, role, opening) {
+  const ctx = lcdSoundCtx();
+  if (!ctx) return;
+  try { if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
+  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+  const dur = (role === "mid" ? spec.durMid : spec.durFront) / 1000;
+  if (!dur) return;
+  try {
+    const t0 = ctx.currentTime + 0.02;
+    // 1) エア音（「シューッ」）
+    const noiseLen = Math.min(dur, 0.62);
+    const nb = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * noiseLen)), ctx.sampleRate);
+    const nd = nb.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    const ns = ctx.createBufferSource(); ns.buffer = nb;
+    const nf = ctx.createBiquadFilter(); nf.type = "bandpass"; nf.Q.value = 1.1;
+    nf.frequency.setValueAtTime(opening ? 2600 : 1800, t0);
+    nf.frequency.exponentialRampToValueAtTime(opening ? 720 : 520, t0 + noiseLen);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t0);
+    ng.gain.exponentialRampToValueAtTime(opening ? 0.15 : 0.11, t0 + 0.05);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t0 + noiseLen);
+    ns.connect(nf); nf.connect(ng); ng.connect(ctx.destination);
+    ns.start(t0); ns.stop(t0 + noiseLen);
+    // 2) モーター唸り
+    const mo = ctx.createOscillator(); mo.type = "sawtooth";
+    const mf = ctx.createBiquadFilter(); mf.type = "lowpass"; mf.frequency.value = 380;
+    const mg = ctx.createGain();
+    mo.frequency.setValueAtTime(opening ? 72 : 108, t0);
+    mo.frequency.linearRampToValueAtTime(opening ? 108 : 72, t0 + Math.max(0.2, dur - 0.15));
+    mg.gain.setValueAtTime(0.0001, t0);
+    mg.gain.linearRampToValueAtTime(0.035, t0 + 0.08);
+    mg.gain.setValueAtTime(0.035, t0 + Math.max(0.1, dur - 0.18));
+    mg.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    mo.connect(mf); mf.connect(mg); mg.connect(ctx.destination);
+    mo.start(t0); mo.stop(t0 + dur + 0.02);
+    // 3) 開き際の「カチッ」／閉まり際の「ドン」
+    const hit = ctx.createOscillator(); hit.type = "sine";
+    const hg = ctx.createGain();
+    const th = t0 + (opening ? 0.16 : Math.max(0.1, dur - 0.12));
+    if (opening) {
+      hit.frequency.setValueAtTime(180, th);
+      hit.frequency.exponentialRampToValueAtTime(90, th + 0.09);
+      hg.gain.setValueAtTime(0.0001, th);
+      hg.gain.exponentialRampToValueAtTime(0.07, th + 0.015);
+      hg.gain.exponentialRampToValueAtTime(0.0001, th + 0.1);
+    } else {
+      hit.frequency.setValueAtTime(120, th);
+      hit.frequency.exponentialRampToValueAtTime(52, th + 0.16);
+      hg.gain.setValueAtTime(0.0001, th);
+      hg.gain.exponentialRampToValueAtTime(0.2, th + 0.02);
+      hg.gain.exponentialRampToValueAtTime(0.0001, th + 0.2);
+    }
+    hit.connect(hg); hg.connect(ctx.destination);
+    hit.start(th); hit.stop(th + 0.22);
+  } catch (e) {}
 }
 
 /* ===== v24: 共通システム音声（音読さん「音声アシスタント（統一）」のリアルMP3） ===== */
@@ -6248,22 +6435,34 @@ function lcdPlaySys(key, label, text, opts) {
   if (opts.chime) { try { playStopChime(); } catch (e) {} }
   const src = LCD_SYS_AUDIO[key];
   const st = document.getElementById("lcd-sub-state");
+  let done = false;
+  const finish = () => {
+    if (done || seq !== lcdSysSeq) return;
+    done = true;
+    if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
+    if (opts.after) { const fn = opts.after; opts.after = null; try { fn(); } catch (e) {} }
+  };
   const start = () => {
     if (seq !== lcdSysSeq) return;
-    if (!src) { lcdSpeak(text); return; }
+    if (!src) { lcdSpeak(text); finish(); return; }
     const a = new Audio(src);
     a.preload = "auto";
     lcdSysAudio = a;
     a.addEventListener("playing", () => { if (st) st.textContent = label + "（音声アシスタント）"; });
     a.addEventListener("ended", () => {
       if (lcdSysAudio === a) lcdSysAudio = null;
-      if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
+      finish();
     });
     a.addEventListener("error", () => {
       if (lcdSysAudio === a) lcdSysAudio = null;
-      lcdSpeak(text);
+      if (!opts.after) lcdSpeak(text);
+      finish();
     });
-    a.play().catch(() => { lcdSpeak(text); });
+    a.play().catch(() => {
+      if (lcdSysAudio === a) lcdSysAudio = null;
+      if (!opts.after) lcdSpeak(text);
+      finish();
+    });
   };
   if (opts.chime) setTimeout(start, 520); else start();
 }
@@ -6289,9 +6488,36 @@ function lcdDestinationAnnounce(auto) {
   }
 }
 
+/* v25: 昭和バス風 発車放送（全扉閉で自動連動） */
+function lcdDepartureText(r) {
+  const term = r.stops[r.stops.length - 1].name;
+  const via = lcdViaLabel(r);
+  const nextName = r.stops[lcdStopIdx].name;
+  return `ご乗車ありがとうございます。${via ? via + "経由、" : ""}${term}行き、発車いたします。次は、${nextName}です。進行中の急ブレーキにご注意ください。`;
+}
+function lcdDepartureAnnounce(auto) {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const text = lcdDepartureText(r);
+  // 1) チャイム → 音読さん「発車します、ご注意ください。」（sys-door-close.mp3）
+  // 2) 続けて昭和バス風の発車放送（字幕＋読み上げ）
+  lcdPlaySys("doorClose", auto ? "ドア閉・発車注意（自動）" : "発車注意", "発車します、ご注意ください。", {
+    chime: true,
+    after: () => lcdAnnounce(auto ? "ドア閉・発車放送（自動）" : "発車放送", text)
+  });
+}
+
+let lcdDoorTimer = null;
+function clearLcdDoorTimer() {
+  if (lcdDoorTimer) { clearTimeout(lcdDoorTimer); lcdDoorTimer = null; }
+}
+
 function lcdSetDoor(which, open) {
-  const single = lcdIsSingleDoor();
-  if (single && which === "mid") return; // 高速車は前扉のみ（中扉なし）
+  const type = lcdDoorType();
+  const single = type !== "local";
+  if (single && which === "mid") return; // 高速車・コミュニティ車は前扉のみ（中扉なし）
+  clearLcdDoorTimer();
+  const spec = LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local;
+  const role = which === "mid" ? "mid" : "front";
   const label = which === "front" ? "前扉" : which === "mid" ? "中扉" : "全扉";
   if (which === "front" || which === "all") lcdDoorFront = open;
   if ((which === "mid" || which === "all") && !single) lcdDoorMid = open;
@@ -6299,7 +6525,9 @@ function lcdSetDoor(which, open) {
   renderLcdDoors();
   const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
   if (open) {
-    // ドア開：降車ボタンの「次とまります」ランプを自動リセット＋その系統の行先放送を自動再生
+    // ドア開：空圧音 → 降車ボタンの「次とまります」自動リセット → 行先放送（昭和バス風）を自動再生
+    playLcdDoorSound(type, role, true);
+    if (which === "all" && !single) setTimeout(() => playLcdDoorSound(type, "mid", true), 180);
     lcdStopLamp = false;
     renderLCD();
     stopLcdSpeech();
@@ -6307,10 +6535,18 @@ function lcdSetDoor(which, open) {
     lcdDestinationAnnounce(true);
     return;
   }
+  // ドア閉：閉まり際の音
+  playLcdDoorSound(type, role, false);
+  if (which === "all" && !single) setTimeout(() => playLcdDoorSound(type, "mid", false), 120);
   renderLCD();
   if (!anyOpen) {
-    // 全扉（前扉のみ車は前扉）が閉まったら「発車します、ご注意ください。」を自動再生
-    lcdPlaySys("doorClose", "ドア閉・発車注意", "発車します、ご注意ください。", { chime: true });
+    // 全扉（前扉のみ車は前扉）が閉まったら、閉まり切るタイミングで発車放送を自動連動
+    const waitMs = Math.round((role === "mid" ? spec.durMid : spec.durFront) * 0.9);
+    setLcdSubtitle("ドア閉・発車放送（自動）", lcdDepartureText(LCD_ROUTES[lcdRouteIdx]), "speaking");
+    lcdDoorTimer = setTimeout(() => {
+      lcdDoorTimer = null;
+      lcdDepartureAnnounce(true);
+    }, waitMs);
   } else {
     stopLcdSpeech();
     setLcdSubtitle("ドア閉", label + "を閉めました。まだ開いている扉があります。", "idle");
