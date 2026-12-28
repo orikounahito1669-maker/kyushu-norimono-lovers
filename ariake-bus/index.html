@@ -1964,8 +1964,8 @@ body {
 .sz-fare-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 3px; margin-top: 5px; }
 .sz-cell { display: flex; flex-direction: column; align-items: stretch; padding: 0; border: none; background: #000; cursor: pointer; font-family: inherit; min-width: 0; }
 .sz-num { display: block; background: #8E1B10; color: #fff; font-size: clamp(10px, 2.5vw, 15px); font-weight: 800; line-height: 1.3; border-bottom: 1px solid #000; }
-.sz-amt { display: block; background: #000; color: #FFC21E; font-family: "Arial Black", "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif; font-size: clamp(17px, 5vw, 37px); font-weight: 900; line-height: 1.08; padding: 1px 0 2px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.sz-amt.len4 { font-size: clamp(12px, 3.6vw, 26px); letter-spacing: -0.03em; }
+.sz-amt { display: block; background: #000; color: #FFC21E; font-family: "Arial Black", "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif; font-size: clamp(17px, 4.7vw, 26px); font-weight: 900; line-height: 1.12; padding: 1px 0 2px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-align: center; }
+.sz-amt.len4 { font-size: clamp(12px, 3.4vw, 19px); letter-spacing: -0.04em; }
 .sz-cell.empty .sz-amt { color: #2E2E2E; }
 .sz-cell.selected .sz-num { background: #C22A1B; box-shadow: inset 0 0 0 1.5px #FFE27A; }
 .sz-cell.selected .sz-amt { color: #FFF3B0; }
@@ -5901,7 +5901,9 @@ function setLcdSubtitle(label, text, tone) {
   if (st) { st.textContent = label; st.classList.remove("idle", "speaking"); if (tone) st.classList.add(tone); }
   if (tx) tx.textContent = text;
 }
+let lcdSpeechSeq = 0;
 function stopLcdSpeech() {
+  lcdSpeechSeq++;
   if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
@@ -5909,19 +5911,23 @@ function stopLcdSpeech() {
 function lcdSpeak(text) {
   if (!("speechSynthesis" in window)) return false;
   try {
-    stopLcdSpeech();
+    const seq = ++lcdSpeechSeq;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ja-JP";
     u.rate = 0.98;
     u.onstart = () => {
+      if (seq !== lcdSpeechSeq) return;
       const st = document.getElementById("lcd-sub-state");
       if (st) st.textContent = "読み上げ中";
     };
     u.onend = () => {
+      if (seq !== lcdSpeechSeq) return;
       const st = document.getElementById("lcd-sub-state");
       if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
     };
     u.onerror = () => {
+      if (seq !== lcdSpeechSeq) return;
       const st = document.getElementById("lcd-sub-state");
       if (st) st.textContent = "字幕のみ";
     };
