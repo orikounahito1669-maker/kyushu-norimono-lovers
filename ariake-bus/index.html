@@ -2033,6 +2033,32 @@ body {
 @media (prefers-color-scheme: dark) { .miitan-sheet figcaption { background: #102430; color: #CFE8F2; } }
 .cd-miitan { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; object-fit: contain; background: #F2FAFF; border: 1.5px solid rgba(255,255,255,.7); padding: 2px; position: relative; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
 @media (max-width: 370px) { .cd-miitan { width: 44px; height: 44px; } }
+
+/* ===== v23 追加: ドア開閉連動パネル・行先放送 ===== */
+.lcd-door-panel { margin-bottom: 8px; padding: 8px 9px; border-radius: 9px; background: #04070A; border: 1px solid #2C3A48; }
+.lcd-door-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: #CFE0F0; margin-bottom: 6px; }
+.lcd-door-status { font-size: 10.5px; font-weight: 800; color: #9BE1B4; text-align: right; }
+.lcd-door-status.open { color: #FFB3A8; }
+.lcd-door-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lcd-door-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; background: #0C141C; border: 1px solid #263543; min-width: 0; }
+.lcd-door-item.open { border-color: #C85A4C; box-shadow: 0 0 10px rgba(220,70,50,.22) inset; }
+.door-lamp { flex: 0 0 auto; width: 13px; height: 13px; border-radius: 50%; background: #2A3B2E; border: 1px solid #46604D; }
+.lcd-door-item.open .door-lamp { background: radial-gradient(circle at 35% 35%, #FFB0A0, #D62B18); border-color: #FF8A7A; box-shadow: 0 0 8px rgba(255,90,60,.85); }
+.door-svg { flex: 0 0 auto; width: 44px; height: 55px; display: block; }
+.door-leaf { transition: transform .55s cubic-bezier(.45,0,.2,1); }
+.door-svg.open .door-leaf.left { transform: translateX(-15px); }
+.door-svg.open .door-leaf.right { transform: translateX(15px); }
+.lcd-door-info { min-width: 0; }
+.lcd-door-name { display: block; font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; }
+.lcd-door-sub { display: block; font-size: 10px; color: #8FA5B8; font-weight: 700; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lcd-door-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.lcd-door-btns .lcd-btn { min-height: 44px; font-size: 12px; border-radius: 8px; padding: 0 4px; background: #17304A; border: 1px solid #3E6C96; color: #fff; }
+.lcd-door-btns .lcd-btn:active { transform: scale(.98); }
+.lcd-door-btns .lcd-btn.on { background: #8E2A1E; border-color: #FF8A7A; }
+.lcd-door-btns .lcd-btn.all-open { background: #14403A; border-color: #2FA88B; }
+.lcd-door-btns .lcd-btn.all-close { background: #3B3215; border-color: #C9962B; color: #FFE29A; }
+@media (max-width: 360px) { .lcd-door-btns .lcd-btn { font-size: 11px; } }
+.lcd-desk-grid .desk-dest { background: #233A58; border-color: #7FA8D9; color: #EAF3FF; }
 </style>
 </head>
 <body>
@@ -3407,10 +3433,67 @@ body {
           <span class="lcd-sub-state idle" id="lcd-sub-state">待機中</span>
           <span class="lcd-sub-text" id="lcd-sub-text">ボタンを押すと、今流れる放送の字幕がここに出ます。</span>
         </div>
+        <div class="lcd-door-panel" id="lcd-door-panel">
+          <div class="lcd-door-head">
+            <span>🚪 ドア開閉（ワンマンバス）</span>
+            <span class="lcd-door-status" id="lcd-door-status">全扉 閉 — 発車可能</span>
+          </div>
+          <div class="lcd-door-visual">
+            <div class="lcd-door-item" id="lcd-door-front-item">
+              <span class="door-lamp" id="lcd-door-front-lamp" aria-hidden="true"></span>
+              <svg class="door-svg" id="lcd-door-front-svg" viewBox="0 0 64 80" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
+                <rect x="7" y="7" width="50" height="66" rx="2" fill="#101B26"/>
+                <g class="door-leaf left">
+                  <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                  <rect x="11" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
+                  <rect x="28" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                </g>
+                <g class="door-leaf right">
+                  <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                  <rect x="36" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
+                  <rect x="34" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                </g>
+              </svg>
+              <div class="lcd-door-info">
+                <span class="lcd-door-name" id="lcd-door-front-label">前扉 閉</span>
+                <span class="lcd-door-sub">乗車扉（整理券）</span>
+              </div>
+            </div>
+            <div class="lcd-door-item" id="lcd-door-mid-item">
+              <span class="door-lamp" id="lcd-door-mid-lamp" aria-hidden="true"></span>
+              <svg class="door-svg" id="lcd-door-mid-svg" viewBox="0 0 64 80" aria-hidden="true">
+                <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
+                <rect x="7" y="7" width="50" height="66" rx="2" fill="#101B26"/>
+                <g class="door-leaf left">
+                  <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                  <rect x="11" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
+                  <rect x="28" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                </g>
+                <g class="door-leaf right">
+                  <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
+                  <rect x="36" y="12" width="17" height="28" rx="1.5" fill="#2E5B7E" opacity=".85"/>
+                  <rect x="34" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                </g>
+              </svg>
+              <div class="lcd-door-info">
+                <span class="lcd-door-name" id="lcd-door-mid-label">中扉 閉</span>
+                <span class="lcd-door-sub">降車扉（降車ボタン）</span>
+              </div>
+            </div>
+          </div>
+          <div class="lcd-door-btns">
+            <button type="button" class="lcd-btn" id="lcd-door-front-btn">前扉 開/閉</button>
+            <button type="button" class="lcd-btn" id="lcd-door-mid-btn">中扉 開/閉</button>
+            <button type="button" class="lcd-btn all-open" id="lcd-door-all-open">全扉 開</button>
+            <button type="button" class="lcd-btn all-close" id="lcd-door-all-close">全扉 閉</button>
+          </div>
+        </div>
         <div class="lcd-desk-grid">
           <button type="button" class="lcd-btn desk-set" id="lcd-set-route">系統セット</button>
           <button type="button" class="lcd-btn desk-prev" id="lcd-prev">◀ 戻し</button>
           <button type="button" class="lcd-btn desk-next" id="lcd-next">▶ 送り</button>
+          <button type="button" class="lcd-btn desk-dest" id="lcd-dest-announce">📣 行先放送</button>
           <button type="button" class="lcd-btn stop-lamp desk-stop" id="lcd-stop-btn">🔔 降車ボタン</button>
           <button type="button" class="lcd-btn desk-caution" id="lcd-depart-caution-btn">⚠️ 発車注意</button>
           <button type="button" class="lcd-btn desk-play play-sync" id="lcd-play-pa">📢 この系統の放送を再生</button>
@@ -3423,7 +3506,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は開扉で「次とまります」ランプを自動リセットし、全扉が閉まると「発車します、ご注意ください。」のドア閉・発車注意アナウンスが自動で流れます（ワンマンバス仕様）。</p>
     </div>
   </section>
 
@@ -5782,6 +5865,8 @@ let lcdPage = 0;
 let lcdScreen = 0;
 let lcdScreenTimer = null;
 let lcdDepartCaution = false;
+let lcdDoorFront = false;
+let lcdDoorMid = false;
 const LCD_SCREEN_COUNT = 4;
 
 /* v23: 系統番号＋車両No.の6桁コード（緑文字） */
@@ -6069,6 +6154,65 @@ function renderLCD() {
   }
 }
 
+/* ===== v23 追加: ドア開閉（ワンマンバス）連動 ===== */
+function renderLcdDoors() {
+  const items = [["front", lcdDoorFront], ["mid", lcdDoorMid]];
+  items.forEach(([k, open]) => {
+    const item = document.getElementById("lcd-door-" + k + "-item");
+    const svg = document.getElementById("lcd-door-" + k + "-svg");
+    const label = document.getElementById("lcd-door-" + k + "-label");
+    const btn = document.getElementById("lcd-door-" + k + "-btn");
+    if (item) item.classList.toggle("open", open);
+    if (svg) svg.classList.toggle("open", open);
+    if (label) label.textContent = (k === "front" ? "前扉 " : "中扉 ") + (open ? "開" : "閉");
+    if (btn) btn.classList.toggle("on", open);
+  });
+  const status = document.getElementById("lcd-door-status");
+  if (status) {
+    const anyOpen = lcdDoorFront || lcdDoorMid;
+    status.textContent = anyOpen
+      ? (lcdDoorFront && lcdDoorMid ? "前扉・中扉 開 — 乗降中" : (lcdDoorFront ? "前扉 開 — 乗車中" : "中扉 開 — 降車中"))
+      : "全扉 閉 — 発車可能";
+    status.classList.toggle("open", anyOpen);
+  }
+}
+
+function lcdSetDoor(which, open) {
+  const label = which === "front" ? "前扉" : which === "mid" ? "中扉" : "全扉";
+  const hadLamp = lcdStopLamp;
+  if (which === "front" || which === "all") lcdDoorFront = open;
+  if (which === "mid" || which === "all") lcdDoorMid = open;
+  if (open) {
+    // ドア開：降車ボタンの「次とまります」ランプを自動リセット
+    lcdStopLamp = false;
+    renderLCD();
+    stopLcdSpeech();
+    setLcdSubtitle("ドア開", label + "が開きました。" + (hadLamp ? "降車ボタンの「次とまります」ランプを自動リセットしました。" : "乗降が済んだら「全扉 閉」で閉扉してください。"), "idle");
+    return;
+  }
+  renderLCD();
+  if (!lcdDoorFront && !lcdDoorMid) {
+    // 全扉が閉まったらドア閉・発車注意アナウンスを自動連動
+    lcdAnnounce("ドア閉・発車注意", "発車します、ご注意ください。", { chime: true });
+  } else {
+    stopLcdSpeech();
+    setLcdSubtitle("ドア閉", label + "を閉めました。まだ開いている扉があります。", "idle");
+  }
+}
+
+document.getElementById("lcd-door-front-btn").addEventListener("click", () => lcdSetDoor("front", !lcdDoorFront));
+document.getElementById("lcd-door-mid-btn").addEventListener("click", () => lcdSetDoor("mid", !lcdDoorMid));
+document.getElementById("lcd-door-all-open").addEventListener("click", () => lcdSetDoor("all", true));
+document.getElementById("lcd-door-all-close").addEventListener("click", () => lcdSetDoor("all", false));
+
+document.getElementById("lcd-dest-announce").addEventListener("click", () => {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const term = r.stops[r.stops.length - 1].name;
+  const via = lcdViaLabel(r);
+  const text = `このバスは、${via ? via + "経由、" : ""}${term}行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。`;
+  lcdAnnounce("📣 行先放送", text);
+});
+
 /* ===== v23 運転席操作盤（昭和バス風の放送リズム） ===== */
 document.getElementById("lcd-set-route").addEventListener("click", () => {
   const r = LCD_ROUTES[lcdRouteIdx];
@@ -6162,6 +6306,7 @@ document.getElementById("lcd-play-pa").addEventListener("click", () => {
 });
 setLcdScreen(0);
 restartLcdScreenTimer();
+renderLcdDoors();
 
 function openJointLcd() {
   const idx = LCD_ROUTES.findIndex(r => r.id === "joint");
