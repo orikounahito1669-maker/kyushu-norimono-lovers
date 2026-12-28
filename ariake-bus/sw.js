@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v17";
+const CACHE_NAME = "ariake-bus-v18";
 const ASSETS = [
   "./",
   "./index.html",
@@ -31,7 +31,11 @@ const ASSETS = [
   "./audio/08r-onsen.mp3",
   "./audio/09r-island.mp3",
   "./audio/10r-brt.mp3",
-  "./audio/11r-joint-ariake.mp3"
+  "./audio/11r-joint-ariake.mp3",
+  "./audio/14-kirakira-night.mp3",
+  "./audio/15-toshin-loop.mp3",
+  "./audio/16-asanagi.mp3",
+  "./audio/17-fukuoka-marine.mp3"
 ];
 
 self.addEventListener("install", e => {

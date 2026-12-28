@@ -38,6 +38,10 @@
   --r2: #C84B31; /* 湯の峰温泉線 */
   --r3: #2D6A4F; /* みかん畑線 */
   --r4: #A8761E; /* 空港リムジン */
+  --r7: #6A3FB5; /* キラキラ号（有明ナイトエクスプレス） */
+  --r8: #C2185B; /* 都心循環線 */
+  --r9: #00897B; /* あさなぎ号 */
+  --r10: #1565C0; /* ふくおかマリン号 */
   --shadow: 0 2px 10px rgba(11, 79, 108, 0.08);
   --radius: 14px;
 }
@@ -255,6 +259,10 @@ body {
 .b2 { background: var(--r2); }
 .b3 { background: var(--r3); }
 .b4 { background: var(--r4); }
+.b7 { background: var(--r7); }
+.b8 { background: var(--r8); }
+.b9 { background: var(--r9); }
+.b10 { background: var(--r10); font-size: 12.5px; letter-spacing: -0.04em; }
 
 /* Section Card */
 .panel {
@@ -724,6 +732,10 @@ body {
   --map-r2: #C84B31;
   --map-r3: #2D6A4F;
   --map-r4: #A8761E;
+  --map-r7: #6A3FB5;
+  --map-r8: #C2185B;
+  --map-r9: #00897B;
+  --map-r10: #1565C0;
   --map-link: #0B4F6C;
 }
 @media (prefers-color-scheme: dark) {
@@ -747,6 +759,10 @@ body {
     --map-r2: #E8785F;
     --map-r3: #62BA8B;
     --map-r4: #D8AC52;
+    --map-r7: #B39DDB;
+    --map-r8: #F48FB1;
+    --map-r9: #4DB6AC;
+    --map-r10: #64B5F6;
     --map-link: #6FC3E8;
   }
 }
@@ -781,6 +797,10 @@ body {
 .ln-r2 { stroke: var(--map-r2); stroke-width: 6; }
 .ln-r3 { stroke: var(--map-r3); stroke-width: 5.5; stroke-dasharray: 10 6; }
 .ln-r4 { stroke: var(--map-r4); stroke-width: 6.5; }
+.ln-r7 { stroke: var(--map-r7); stroke-width: 5; stroke-dasharray: 1 9; stroke-linecap: round; }
+.ln-r8 { stroke: var(--map-r8); stroke-width: 4.5; stroke-dasharray: 8 5; }
+.ln-r9 { stroke: var(--map-r9); stroke-width: 4.5; }
+.ln-r10 { stroke: var(--map-r10); stroke-width: 4.5; stroke-dasharray: 14 5; }
 .ln-pen { stroke: #d42c39; stroke-width: 6; }
 .ln-joint-case { fill: none; stroke: var(--map-joint); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
 .ln-joint-dash { fill: none; stroke: var(--map-gold); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 11; }
@@ -822,6 +842,37 @@ body {
 .pb.hwy { background: #3E9A66; }
 .pb.night { background: #7fcce9; color: #0B3142; }
 .pb.joint { background: #15263F; color: #F2C14E; border: 1px solid #F2C14E; }
+.pb.b1 { background: var(--r1); }
+.pb.b2 { background: var(--r2); }
+.pb.b3 { background: var(--r3); }
+.pb.b4 { background: var(--r4); }
+.pb.b5 { background: #4A6FA5; }
+.pb.r7 { background: var(--r7); }
+.pb.r8 { background: var(--r8); }
+.pb.r9 { background: var(--r9); }
+.pb.r10 { background: var(--r10); }
+.hub-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); font-size: 11.5px; line-height: 1.4; color: var(--muted); font-weight: 600; }
+.hub-node { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 800; color: var(--ink); }
+.hub-node.joint { background: #15263F; color: #F2C14E; border-color: #F2C14E; }
+.hub-arrow { font-weight: 900; color: var(--muted); }
+.map-line-group { width: 100%; font-size: 11px; font-weight: 800; color: var(--muted); margin: 4px 0 -2px; }
+.joint-transfer { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.joint-transfer h3 { margin: 0 0 6px; font-size: 13px; }
+.jt-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; margin-bottom: 8px; }
+.jt-flow .jt-p { padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.jt-flow .jt-j { padding: 3px 8px; border-radius: 999px; background: #15263F; color: #F2C14E; border: 1px solid #F2C14E; }
+.jt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12px; line-height: 1.45; }
+.jt-list li { display: flex; gap: 6px; align-items: flex-start; }
+.jt-list .pb { margin-top: 1px; }
+.new-route-list { display: grid; gap: 8px; margin-top: 8px; }
+.new-route-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.new-route-name { font-size: 13.5px; font-weight: 800; }
+.new-route-sub { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--muted); font-weight: 600; }
+.lcd-transfer { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.lcd-transfer h4 { margin: 0 0 6px; font-size: 12.5px; }
+.lcd-transfer-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lcd-tchip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px 5px 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink); }
+.lcd-tchip small { font-weight: 600; color: var(--muted); font-size: 11px; }
 .map-ext-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .map-ext-link { flex: 1 1 150px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--map-link); background: var(--surface-2); color: var(--map-link); font-size: 12px; font-weight: 800; text-decoration: none; text-align: center; box-sizing: border-box; }
 .map-action-btn { width: 100%; min-height: 44px; margin-top: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid #C79229; background: #FFD166; color: #162229; font-weight: 800; font-size: 13px; font-family: inherit; cursor: pointer; }
@@ -1731,9 +1782,47 @@ body {
           <option value="湯の峰温泉">湯の峰温泉 発</option>
           <option value="Pタウン21">Pタウン21 発</option>
           <option value="有明湊バスターミナル">有明湊バスターミナル 発</option>
+          <option value="有明湊空港">有明湊空港 発</option>
+          <option value="西鉄天神高速バスターミナル">西鉄天神高速バスターミナル 発</option>
         </select>
       </div>
       <div id="led-list"></div>
+    </div>
+
+    <div class="panel" id="new-routes-v18">
+      <h2>🆕 2027年1月1日開業 新路線4系統追加！ <small>有明湊バス 新4路線</small></h2>
+      <p class="small-note" style="margin-top:0;">おまかせでバランスよく増やした新4路線です。既存4営業所・在籍160台（予備車・予備運行枠を活用）の範囲で運行し、有明湊バスターミナルで共同高速「フォレスト号」と乗り換えできます。</p>
+      <div class="new-route-list">
+        <div class="new-route-item">
+          <span class="badge b7">7</span>
+          <div>
+            <div class="new-route-name">🌙 キラキラ号（有明ナイトエクスプレス・終バス前急行）</div>
+            <div class="new-route-sub">有明湊バスターミナル → 汐湯温泉 → 干潟大橋 → 有明湊空港 ／ 毎夜 21:00台〜22:15発（最終便 22:15発 → 22:50 空港着、23:00 入庫）／ 約35分 ／ 大人480〜650円・小児半額 ／ エアロエース・ガーラ等</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b8">8</span>
+          <div>
+            <div class="new-route-name">🛍️ 都心循環線（みなと・温泉・アウトレット循環）</div>
+            <div class="new-route-sub">有明湊バスターミナル → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊バスターミナル ／ 日中 9時台〜20時台・35〜40分間隔 ／ 循環 約45分 ／ 大人210〜380円・小児半額 ／ エルガミオ・エルガ</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b9">9</span>
+          <div>
+            <div class="new-route-name">🏫 あさなぎ号（通勤・通学ライナー）</div>
+            <div class="new-route-sub">干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊バスターミナル ／ 平日朝 6:40〜8:10発・平日夕 16:15〜19:15発（土日祝運休）／ 約35分 ／ 大人250〜420円・小児半額 ／ エアロスター・エルガ</div>
+          </div>
+        </div>
+        <div class="new-route-item">
+          <span class="badge b10">10</span>
+          <div>
+            <div class="new-route-name">🚄 ふくおかマリン号（県外特急）</div>
+            <div class="new-route-sub">有明湊バスターミナル → 有明大橋 → 佐賀駅バスセンター → 博多バスターミナル → 西鉄天神高速バスターミナル ／ 1日8往復（6:30〜20:50発、最終 22:35 天神着 → 23:00 入庫）／ 約1時間45分（105分）／ 全線 大人1,800円（有明湊〜佐賀 600円）・小児半額 ／ セレガ・エアロエース・ガーラ</div>
+          </div>
+        </div>
+      </div>
+      <p class="small-note">※ 新4系統は既存の一般路線・BRT・空港線と同じく有明湊バスターミナル（有明湊駅隣接）発着。在籍台数160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）は変更ありません。</p>
     </div>
 
     <div class="panel" id="company-profile">
@@ -1748,7 +1837,7 @@ body {
           <span class="q-ico" aria-hidden="true">📢</span>
           <span>
             <span class="q-title">車内放送</span>
-            <span class="q-sub">全6系統・往路／復路対応</span>
+            <span class="q-sub">全10系統・往路／復路対応（新4路線⑭〜⑰追加）</span>
           </span>
         </button>
         <button type="button" class="quick-btn lcd-q" data-goto="lcd">
@@ -1770,7 +1859,7 @@ body {
           <span class="joint-top">
             <span class="joint-chip">グループ内共同運行</span>
             <span class="joint-no">⑥</span>
-            <span class="joint-name">高速バス「ぺんぎん・有明号」</span>
+            <span class="joint-name">高速バス「フォレスト号」</span>
           </span>
           <span class="joint-route">Pタウン２１ ⇔ 有明湊バスターミナル</span>
           <span class="joint-meta">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ 2027年1月1日運行開始 ／ 片道65分・1日10往復（上下計20本） ／ 有明湊の最終到着 22:50</span>
@@ -1780,6 +1869,24 @@ body {
           <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
         <p class="joint-note">停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル ／ 全線 大人1,900円・小児950円。ペン鉄バスグループ内の共同運行（有明湊バスはペン鉄バスの子会社）です。架空のシミュレーションです。</p>
+        <div class="joint-transfer" id="joint-transfer-home">
+          <h3>🔁 有明湊バスターミナル 乗換案内（フォレスト号 ⇔ 新4路線・一般路線・BRT・空港線）</h3>
+          <div class="jt-flow">
+            <span class="jt-p">Pタウン２１（ペン鉄バス 各線）</span>
+            <span class="hub-arrow">⟷</span>
+            <span class="jt-j">⑥ フォレスト号（共同高速・約65分）</span>
+            <span class="hub-arrow">⟷</span>
+            <span class="jt-p">有明湊バスターミナル（有明湊エリア各線）</span>
+          </div>
+          <ul class="jt-list">
+            <li><span class="pb r7">7</span><span><strong>🌙 キラキラ号（有明ナイトエクスプレス・夜間急行）</strong>：有明湊BT 21:00・21:35・22:15発 → 汐湯温泉・干潟大橋経由 有明湊空港 約35分。フォレスト号 20:05着→21:00発（乗継目安55分）／21:35着→22:15発（同40分）。</span></li>
+            <li><span class="pb r8">8</span><span><strong>🛍️ 都心循環線（ポートモール有明・干潟公園・汐湯温泉・有明市場前 循環）</strong>：9時台〜20時台 35〜40分間隔・循環 約45分。到着後 10〜40分で乗継（例：10:05着→10:15発、14:05着→14:20発、18:05着→18:25発）。</span></li>
+            <li><span class="pb r9">9</span><span><strong>🏫 あさなぎ号（通勤・通学ライナー・干潟台ニュータウン方面）</strong>：平日夕方 16:20〜19:40発（有明湊BT発・約35分）。フォレスト号 16:05着→16:20発（乗継目安15分）／18:05着→18:20発・19:00発。</span></li>
+            <li><span class="pb r10">10</span><span><strong>🚄 ふくおかマリン号（県外特急・佐賀駅・博多・天神方面）</strong>：有明湊BT 6:30〜20:50発・1日8往復・約1時間45分。例：フォレスト号 7:05着→7:50発、10:05着→11:00発（乗継目安55分）。</span></li>
+            <li><span class="pb b4">4</span><span><strong>既存の一般路線・BRT・空港線</strong>：④有明ライナー（有明湊空港 直通・約38分）・①湊本線（旧港ターミナル方面）・②湯の峰温泉線・③みかん畑循環線は有明湊駅（バスターミナル隣接）発、⑤みなとBRT急行は都市高速・ポートライン方面です。</span></li>
+            <li><span class="pb joint">6</span><span><strong>Pタウン２１側の接続</strong>：ペン鉄バス 23番（諫早）・24番（大村）・14/22番（長崎空港）・21番（佐世保）・25番（小浜・雲仙）・県外高速18/19/29番・夜行28/36/79/96番。</span></li>
+          </ul>
+        </div>
         <div class="pt-swatches" aria-label="ペン鉄カラー">
                     <span class="pt-swatches-label">ペン鉄カラー</span>
           <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
@@ -1820,6 +1927,10 @@ body {
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
       <div class="news-item">
+        <div class="news-meta"><span class="tag event">開業</span><span>2026/12/28</span></div>
+        <strong>🆕 2027年1月1日開業 新路線4系統追加！</strong>⑦キラキラ号（有明ナイトエクスプレス）・⑧都心循環線（みなと・温泉・アウトレット循環）・⑨あさなぎ号（通勤・通学ライナー）・⑩ふくおかマリン号（県外特急）が加わります。あわせて共同高速の愛称を「フォレスト号」に統一しました。有明湊バスターミナルでお乗り換えいただけます。
+      </div>
+      <div class="news-item">
         <div class="news-meta"><span class="tag event">会社</span><span>2026/12/28</span></div>
         <strong>有明湊バスはペン鉄バスグループの子会社です。</strong>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ）。
       </div>
@@ -1829,7 +1940,7 @@ body {
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">共同運行</span><span>2026/12/27</span></div>
-        <strong>ペン鉄バスグループ内の共同運行</strong>（親会社：ペン鉄バス × 子会社：有明湊バス）による連絡高速バス <strong>「ぺんぎん・有明号」</strong> は <strong>2027年1月1日</strong>から、Pタウン２１ 〜 有明湊バスターミナル間で1日10往復（上下計20本）運行します（架空のグループ内共同運行）。
+        <strong>ペン鉄バスグループ内の共同運行</strong>（親会社：ペン鉄バス × 子会社：有明湊バス）による連絡高速バス <strong>「フォレスト号」</strong> は <strong>2027年1月1日</strong>から、Pタウン２１ 〜 有明湊バスターミナル間で1日10往復（上下計20本）運行します（架空のグループ内共同運行）。
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag warn">運行</span><span>2026/12/27</span></div>
@@ -1929,11 +2040,11 @@ body {
           <text x="788" y="47" font-size="19" font-weight="800" fill="#FFFFFF">有明湊エリア</text>
           <text x="788" y="65" font-size="10" font-weight="600" fill="#CFE8F2">ペン鉄バスグループ子会社｜有明湊バス</text>
 
-          <!-- ===== 中央：共同高速「ぺんぎん・有明号」バナー ===== -->
+          <!-- ===== 中央：共同高速「フォレスト号」バナー ===== -->
           <g aria-hidden="true">
             <rect x="572" y="24" width="176" height="110" rx="12" class="joint-banner"/>
             <text x="660" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E" letter-spacing="2">共同高速</text>
-            <text x="660" y="69" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">ぺんぎん・有明号</text>
+            <text x="660" y="69" text-anchor="middle" font-size="16.5" font-weight="800" fill="#FFFFFF">フォレスト号</text>
             <text x="660" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#F2C14E">2027.1.1 運行開始</text>
             <text x="660" y="106" text-anchor="middle" font-size="11" fill="#DCE6F2">片道65分・1日10往復</text>
             <text x="660" y="122" text-anchor="middle" font-size="11" fill="#DCE6F2">全区間 大人1,900円</text>
@@ -1957,9 +2068,22 @@ body {
             <polyline class="ln-pen" points="300,430 470,430 498,318"/>
           </g>
 
-          <!-- ===== 共同高速「ぺんぎん・有明号」連絡区間 ===== -->
+          <!-- ===== 共同高速「フォレスト号」連絡区間 ===== -->
           <polyline class="ln-joint-case" points="300,430 470,430 610,430 712,430 884,494 1000,512"/>
           <polyline class="ln-joint-dash" points="300,430 470,430 610,430 712,430 884,494 1000,512"/>
+
+          <!-- ===== 新4路線（2027年1月1日開業：⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号） ===== -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- ⑦ キラキラ号（有明湊BT → 汐湯温泉 → 干潟大橋 → 有明湊空港） -->
+            <polyline class="ln-r7" points="1000,512 1085,205 884,598"/>
+            <path class="ln-r7" d="M 884 598 Q 900 690 1000 700 T 1102 646"/>
+            <!-- ⑧ 都心循環線（有明湊BT → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊BT） -->
+            <polygon class="ln-r8" points="1000,512 812,442 794,240 1085,205 1085,480"/>
+            <!-- ⑨ あさなぎ号（干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊BT） -->
+            <polyline class="ln-r9" points="808,110 818,180 892,225 950,460 1000,512"/>
+            <!-- ⑩ ふくおかマリン号（有明湊BT → 有明大橋 → 佐賀駅バスセンター → 博多バスターミナル → 西鉄天神高速バスターミナル） -->
+            <path class="ln-r10" d="M 1000 512 Q 860 420 712 430 L 622 352 L 655 265 L 680 175"/>
+          </g>
 
           <!-- ===== 高速バス のりば（県外高速・夜行高速） ===== -->
           <g>
@@ -2167,8 +2291,70 @@ body {
               <text x="0" y="-24" text-anchor="middle" font-size="14" font-weight="800" class="map-t map-halo">有明湊空港</text>
             </g>
 
+            <!-- ===== 新4路線 新停留所（v18：タップで時刻表・運賃・お気に入り） ===== -->
+            <g class="stop-node" data-stop="汐湯温泉" transform="translate(1085,205)" role="button" tabindex="0" aria-label="汐湯温泉（有明湊バス停留所）">
+              <rect class="hit" x="-30" y="-16" width="60" height="52" rx="10"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r8)" stroke-width="4.5"/>
+              <text x="0" y="26" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">汐湯温泉</text>
+            </g>
+            <g class="stop-node" data-stop="干潟大橋" transform="translate(884,598)" role="button" tabindex="0" aria-label="干潟大橋（有明湊バス停留所）">
+              <rect class="hit" x="-36" y="-14" width="72" height="46" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r7)" stroke-width="4.5"/>
+              <text x="0" y="25" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">干潟大橋</text>
+            </g>
+            <g class="stop-node" data-stop="ポートモール有明" transform="translate(812,442)" role="button" tabindex="0" aria-label="ポートモール有明（有明湊バス停留所）">
+              <rect class="hit" x="-44" y="-14" width="88" height="46" rx="10"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r8)" stroke-width="4.5"/>
+              <text x="0" y="26" text-anchor="middle" font-size="11.5" font-weight="800" class="map-t map-halo">ポートモール有明</text>
+            </g>
+            <g class="stop-node" data-stop="干潟公園" transform="translate(794,240)" role="button" tabindex="0" aria-label="干潟公園（有明湊バス停留所）">
+              <rect class="hit" x="-34" y="-32" width="68" height="50" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r8)" stroke-width="4.5"/>
+              <text x="0" y="-20" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">干潟公園</text>
+            </g>
+            <g class="stop-node" data-stop="有明市場前" transform="translate(1085,480)" role="button" tabindex="0" aria-label="有明市場前（有明湊バス停留所）">
+              <rect class="hit" x="-44" y="-46" width="88" height="58" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r8)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">有明市場前</text>
+            </g>
+            <g class="stop-node" data-stop="干潟台ニュータウン" transform="translate(808,110)" role="button" tabindex="0" aria-label="干潟台ニュータウン（有明湊バス停留所）">
+              <rect class="hit" x="-46" y="-14" width="92" height="46" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r9)" stroke-width="4.5"/>
+              <text x="0" y="25" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">干潟台ニュータウン</text>
+            </g>
+            <g class="stop-node" data-stop="工業団地" transform="translate(818,180)" role="button" tabindex="0" aria-label="工業団地（有明湊バス停留所）">
+              <rect class="hit" x="-36" y="-32" width="72" height="50" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r9)" stroke-width="4.5"/>
+              <text x="0" y="-18" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">工業団地</text>
+            </g>
+            <g class="stop-node" data-stop="県立有明高校前" transform="translate(892,225)" role="button" tabindex="0" aria-label="県立有明高校前（有明湊バス停留所）">
+              <rect class="hit" x="-42" y="-30" width="84" height="50" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r9)" stroke-width="4.5"/>
+              <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="800" class="map-t map-halo">県立有明高校前</text>
+            </g>
+            <g class="stop-node" data-stop="有明大学" transform="translate(950,460)" role="button" tabindex="0" aria-label="有明大学（有明湊バス停留所）">
+              <rect class="hit" x="-40" y="-34" width="80" height="52" rx="10"/>
+              <circle r="9" fill="var(--map-node)" stroke="var(--map-r9)" stroke-width="4.5"/>
+              <text x="0" y="-20" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">有明大学</text>
+            </g>
+            <g class="stop-node" data-stop="佐賀駅バスセンター" transform="translate(622,352)" role="button" tabindex="0" aria-label="佐賀駅バスセンター（有明湊バス停留所）">
+              <rect class="hit" x="-52" y="-40" width="104" height="62" rx="10"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r10)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="11.5" font-weight="800" class="map-t map-halo">佐賀駅バスセンター</text>
+            </g>
+            <g class="stop-node" data-stop="博多バスターミナル" transform="translate(655,265)" role="button" tabindex="0" aria-label="博多バスターミナル（有明湊バス停留所）">
+              <rect class="hit" x="-46" y="-36" width="92" height="58" rx="10"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r10)" stroke-width="4.5"/>
+              <text x="0" y="-20" text-anchor="middle" font-size="11.5" font-weight="800" class="map-t map-halo">博多バスターミナル</text>
+            </g>
+            <g class="stop-node" data-stop="西鉄天神高速バスターミナル" transform="translate(680,175)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（有明湊バス停留所）">
+              <rect class="hit" x="-70" y="-40" width="140" height="64" rx="10"/>
+              <circle r="10" fill="var(--map-node)" stroke="var(--map-r10)" stroke-width="4.5"/>
+              <text x="0" y="-22" text-anchor="middle" font-size="10.5" font-weight="800" class="map-t map-halo">西鉄天神高速バスターミナル</text>
+            </g>
+
           <!-- ===== 有明湊バスターミナル（共同高速 有明湊側終点） ===== -->
-          <g class="pt-node joint-hub" data-pt="ariake-bt" role="button" tabindex="0" aria-label="有明湊バスターミナル（共同高速 有明湊側終点）">
+          <g class="pt-node joint-hub" data-pt="ariake-bt" role="button" tabindex="0" aria-label="有明湊バスターミナル（乗換ハブ：フォレスト号 有明湊側終点・新4路線発着）">
             <rect class="hit" x="932" y="486" width="136" height="88" rx="12"/>
             <circle cx="1000" cy="512" r="15" fill="var(--map-joint)" stroke="#F2C14E" stroke-width="4"/>
             <circle cx="1000" cy="512" r="5.5" fill="#F2C14E"/>
@@ -2185,8 +2371,12 @@ body {
           <span class="lg-text"><strong>有明湊バス路線</strong>湊本線・湯の峰温泉線・みかん畑循環線・空港直通リムジン</span>
         </li>
         <li class="lg-item">
+          <span class="lg-swatch lg-ariake" aria-hidden="true"><i style="background:var(--map-r7)"></i><i style="background:var(--map-r8)"></i><i style="background:var(--map-r9)"></i><i style="background:var(--map-r10)"></i></span>
+          <span class="lg-text"><strong>有明湊バス 新4路線（2027年1月1日開業）</strong>⑦キラキラ号（夜間急行）・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号</span>
+        </li>
+        <li class="lg-item">
           <span class="lg-swatch lg-joint" aria-hidden="true"></span>
-          <span class="lg-text"><strong>共同高速「ぺんぎん・有明号」</strong><span class="lg-nw">Pタウン２１</span> ⇔ 有明湊バスターミナル（2027年1月1日運行開始・片道65分・1日10往復（上下計20本）・全区間 大人1,900円）</span>
+          <span class="lg-text"><strong>共同高速「フォレスト号」</strong><span class="lg-nw">Pタウン２１</span> ⇔ 有明湊バスターミナル（2027年1月1日運行開始・片道65分・1日10往復（上下計20本）・全区間 大人1,900円）</span>
         </li>
         <li class="lg-item">
           <span class="lg-swatch lg-pen" aria-hidden="true"></span>
@@ -2216,6 +2406,7 @@ body {
         </div>
         <p class="pt-sub" id="pt-sub"></p>
         <p class="pt-desc" id="pt-desc"></p>
+        <div id="pt-hub" hidden></div>
         <p class="pt-sec">乗換・接続路線（タップでペン鉄バス側のページを開く）</p>
         <div class="map-line-list" id="pt-lines"></div>
         <p class="pt-sec">ペン鉄バス 関連ページ</p>
@@ -2234,8 +2425,12 @@ body {
           <option value="1">① 湊本線（有明湊駅〜旧港）</option>
           <option value="2">② 湯の峰温泉線（有明湊駅〜湯の峰）</option>
           <option value="3">③ みかん畑循環線（左回り）</option>
-          <option value="4">④ 空港直通リムジン（駅〜空港）</option>
-          <option value="joint">⑥ 高速「ぺんぎん・有明号」</option>
+          <option value="4">④ 空港直通リムジン（駅〜空港・有明ライナー）</option>
+          <option value="7">⑦ キラキラ号（有明ナイトエクスプレス）</option>
+          <option value="8">⑧ 都心循環線（みなと・温泉・アウトレット循環）</option>
+          <option value="9">⑨ あさなぎ号（通勤・通学ライナー）</option>
+          <option value="10">⑩ ふくおかマリン号（県外特急）</option>
+          <option value="joint">⑥ 高速「フォレスト号」</option>
         </select>
         <div class="seg" role="group" aria-label="上下線">
           <button type="button" data-dir="out" class="active">下り</button>
@@ -2260,6 +2455,7 @@ body {
           <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
       </section>
+      <div class="tt-note" id="tt-route-info" hidden></div>
       <div class="tt-note" id="tt-note">※ 赤字の「特」は特急便（主要停留所のみ停車）。時刻をタップすると使用車両・行先が出ます。</div>
       <div class="tt-note" id="tt-ops-note">※ 全路線とも始発は6時台（6:00〜6:59）、最終バスは22時台（22:00〜22:59）です。23:00に全車庫へ到着し、本日の営業・乗務を終了（退勤）します。</div>
     </div>
@@ -2288,8 +2484,8 @@ body {
   <!-- PA (車内放送) -->
   <section class="view" id="view-pa">
     <div class="pa-box">
-      <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全6系統・往路／復路）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速有明湊便と一般路線・BRT＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全25トラック：MP3 22本＋台本 3本・読み修正用テキストつき）。</p>
+      <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全10系統・往路／復路）</h2>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・⑭〜⑰・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速フォレスト号有明湊便と一般路線・BRT・新4路線⑭〜⑰＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全29トラック：MP3 26本＋台本 3本・読み修正用テキストつき）。</p>
       <div class="pa-lcd">
         <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー（往路）</span><span id="pa-state">待機中</span></div>
         <div class="pa-lcd-title" id="pa-title">① 往路 有明湊駅 発車案内（有明ライナー）</div>
@@ -2305,12 +2501,12 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速有明湊便・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速フォレスト号有明湊便・新4路線⑭〜⑰・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
     </div>
 
     <div class="pt-panel" id="joint-pa-panel">
-      <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス接続案内</h2>
-      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ 停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル</p>
+      <h2>🚌 ⑥ 共同高速「フォレスト号」 ペン鉄バス接続案内</h2>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ 停車：Pタウン２１ → 諫早インター → 大村インター → 有明大橋 → 干潟橋 → 有明湊バスターミナル<br>🔁 <strong>有明湊バスターミナル乗換</strong>：⑦キラキラ号（夜間急行・有明湊空港）／⑧都心循環線／⑨あさなぎ号（平日朝夕）／⑩ふくおかマリン号（県外特急）／④有明ライナー・①〜③・⑤みなとBRT急行（有明湊駅 隣接）。Pタウン２１側は下のペン鉄バス接続路線へ。</p>
       <div class="pt-swatches" aria-label="ペン鉄カラー">
                 <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
         <span class="pt-swatch"><i style="background:#d42c39"></i>赤</span>
@@ -2400,6 +2596,7 @@ body {
         </div>
 
         <div class="lcd-next-list" id="lcd-next-list"></div>
+        <div class="lcd-transfer" id="lcd-transfer" hidden></div>
       </div>
       <p class="small-note">※ 架空のバス路線イメージ。降車ボタンはピンポン音が鳴り、「つぎ とまります」ランプが点灯します。</p>
     </div>
@@ -2679,8 +2876,9 @@ body {
       </div>
     </div>
     <div class="pt-panel" id="joint-fleet-panel">
-      <h2>🚌 ⑥ 共同高速「ぺんぎん・有明号」 ペン鉄バス担当車両・接続案内</h2>
+      <h2>🚌 ⑥ 共同高速「フォレスト号」 ペン鉄バス担当車両・接続案内</h2>
       <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">ペン鉄バスグループ内 共同運行（親会社：ペン鉄バス × 子会社：有明湊バス） ／ Pタウン２１ ⇔ 有明湊バスターミナル ／ 2027年1月1日運行開始・片道65分・1日10往復（上下計20本）</p>
+      <p style="margin:0 0 6px;font-size:12px;color:var(--muted);">🔁 有明湊バスターミナル乗換：⑦キラキラ号（夜間急行・有明湊空港）／⑧都心循環線／⑨あさなぎ号（平日朝夕）／⑩ふくおかマリン号（県外特急）／④有明ライナー・①〜③・⑤BRT（有明湊駅 隣接）／新4系統も既存の在籍160台・4営業所の予備車・予備運行枠を活用して運行します。</p>
       <div class="pt-swatches" aria-label="ペン鉄カラー">
                 <span class="pt-swatches-label">ペン鉄カラー</span>
         <span class="pt-swatch"><i style="background:#FFFFFF"></i>白</span>
@@ -2793,7 +2991,22 @@ const STOPS = {
   "湯の峰温泉": { zone: 4, desc: "名湯・湯の峰温泉街の入口。土日祝は復刻車も運行。", routes: ["2"] },
   "干潟橋": { zone: 2, desc: "有明干潟を渡る大橋の手前。", routes: ["4"] },
   "みなと大橋": { zone: 3, desc: "空港直通リムジンのみ停車。", routes: ["4"] },
-  "有明湊空港": { zone: 5, desc: "国内線ターミナル1階到着ロビー前。", routes: ["4"] },
+  "有明湊空港": { zone: 5, desc: "国内線ターミナル1階到着ロビー前。④有明ライナーと、⑦キラキラ号（夜間急行）が乗り入れます。", routes: ["4","7"] },
+  // --- v18 新4路線で追加される停留所 ---
+  "有明湊バスターミナル": { zone: 0, desc: "有明湊駅・本社営業所に隣接するバスターミナル。共同高速「フォレスト号」と新4路線（⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）が発着する乗換ハブ。", routes: ["joint","7","8","9","10"] },
+  "汐湯温泉": { zone: 4, desc: "湯の峰温泉から約5分の温泉街。⑦キラキラ号・⑧都心循環線が乗り入れます。", routes: ["7","8"] },
+  "干潟大橋": { zone: 3, desc: "有明干潟に架かる橋。⑦キラキラ号（夜間急行）が停車し、有明湊空港へのアクセスを担います。", routes: ["7"] },
+  "ポートモール有明": { zone: 1, desc: "有明海沿いの商業・アウトレット施設。⑧都心循環線が乗り入れます。", routes: ["8"] },
+  "干潟公園": { zone: 2, desc: "干潟を望む海浜公園。⑧都心循環線が停車します。", routes: ["8"] },
+  "有明市場前": { zone: 3, desc: "海産物市場が並ぶ港湾エリア。⑧都心循環線が停車します。", routes: ["8"] },
+  "干潟台ニュータウン": { zone: 2, desc: "団地の中心。⑨あさなぎ号（通勤・通学ライナー）の始発地です。", routes: ["9"] },
+  "工業団地": { zone: 2, desc: "有明湊工業団地。⑨あさなぎ号が朝夕に停車します。", routes: ["9"] },
+  "県立有明高校前": { zone: 2, desc: "県立有明高校の最寄り停留所。⑨あさなぎ号が朝夕に停車します。", routes: ["9"] },
+  "有明大学": { zone: 2, desc: "有明大学キャンパス前。⑨あさなぎ号が停車します。", routes: ["9"] },
+  "有明大橋": { zone: 4, desc: "有明海に架かる有明大橋。共同高速「フォレスト号」と⑩ふくおかマリン号（県外特急）が停車します。", routes: ["10"] },
+  "佐賀駅バスセンター": { zone: 6, desc: "JR佐賀駅のバスセンター。⑩ふくおかマリン号が停車します（有明湊から約50分・大人600円）。", routes: ["10"] },
+  "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。", routes: ["10"] },
+  "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。", routes: ["10"] },
 };
 
 // Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
@@ -2837,11 +3050,55 @@ const BASE_TT = {
       weekday: {7:[45],9:[0],10:[40],12:[40],14:[40],16:[40],18:[20],19:[50],21:[20],22:[10]},
       holiday: {8:[45],10:[40],12:[40],14:[40],16:[40],18:[20],19:[50],22:[10]}
     }
+  },
+  // ⑦ キラキラ号（有明ナイトエクスプレス・終バス前急行）：毎夜 21時台〜22:15発、最終 22:50 空港着→23:00入庫
+  "7": {
+    out: {
+      weekday: {21:[0,35],22:[15]},
+      holiday: {21:[0,35],22:[15]}
+    },
+    in: {
+      weekday: {21:[10,40],22:[10]},
+      holiday: {21:[10,40],22:[10]}
+    }
+  },
+  // ⑧ 都心循環線（みなと・温泉・アウトレット循環）：日中 9時台〜20時台・35〜40分間隔・循環約45分
+  "8": {
+    out: {
+      weekday: {9:[0,40],10:[15,50],11:[25],12:[0,35],13:[10,45],14:[20,55],15:[30],16:[5,40],17:[15,50],18:[25],19:[0,35],20:[10]},
+      holiday: {9:[0,40],10:[15,50],11:[25],12:[0,35],13:[10,45],14:[20,55],15:[30],16:[5,40],17:[15,50],18:[25],19:[0,35],20:[10]}
+    },
+    in: {
+      weekday: {9:[20,55],10:[30],11:[5,40],12:[15,50],13:[25],14:[0,35],15:[10,45],16:[20,55],17:[30],18:[5,40],19:[15,50],20:[25]},
+      holiday: {9:[20,55],10:[30],11:[5,40],12:[15,50],13:[25],14:[0,35],15:[10,45],16:[20,55],17:[30],18:[5,40],19:[15,50],20:[25]}
+    }
+  },
+  // ⑨ あさなぎ号（通勤・通学ライナー）：平日 朝6:40〜8:10発・夕16:15〜19:15発（土日祝は運休）
+  "9": {
+    out: {
+      weekday: {6:[40],7:[10,40],8:[10],16:[15,50],17:[25],18:[0,40],19:[15]},
+      holiday: {}
+    },
+    in: {
+      weekday: {6:[20],7:[5,50],8:[30],16:[20],17:[0,40],18:[20],19:[0,40]},
+      holiday: {}
+    }
+  },
+  // ⑩ ふくおかマリン号（県外特急）：1日8往復（始発6:30〜最終20:50発→22:35着、23:00入庫）
+  "10": {
+    out: {
+      weekday: {6:[30],7:[50],9:[20],11:[0],13:[0],15:[20],17:[40],20:[50]},
+      holiday: {6:[30],7:[50],9:[20],11:[0],13:[0],15:[20],17:[40],20:[50]}
+    },
+    in: {
+      weekday: {6:[30],8:[10],10:[0],12:[0],14:[0],16:[10],18:[20],20:[30]},
+      holiday: {6:[30],8:[10],10:[0],12:[0],14:[0],16:[10],18:[20],20:[30]}
+    }
   }
 };
 
 if (JOINT) {
-  ROUTES.push({id:"joint",badge:"6",cls:"b6",name:JOINT.name,desc:"Pタウン21 〜 有明湊バスターミナル",time:"約65分"});
+  ROUTES.push({id:"joint",badge:"6",cls:"b6",name:JOINT.name,desc:"Pタウン21 〜 有明湊バスターミナル（共同高速・フォレスト号）",time:"約65分"});
   BASE_TT.joint = Object.fromEntries(Object.entries(JOINT.routes).map(([dir,r])=>{
     const hours={};
     for (const trip of r.trips) {
@@ -2851,11 +3108,31 @@ if (JOINT) {
     return [dir,{weekday:hours,holiday:hours}];
   }));
 }
+// 2027年1月1日開業 新4路線（v18：⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）
+ROUTES.push(
+  { id: "7", badge: "7", cls: "b7", name: "キラキラ号（有明ナイトエクスプレス）", desc: "有明湊BT 〜 汐湯温泉 〜 干潟大橋 〜 有明湊空港（夜間急行）", time: "約35分" },
+  { id: "8", badge: "8", cls: "b8", name: "都心循環線（みなと・温泉・アウトレット循環）", desc: "有明湊BT 〜 ポートモール有明 〜 干潟公園 〜 汐湯温泉 〜 有明市場前 〜 有明湊BT", time: "循環 約45分" },
+  { id: "9", badge: "9", cls: "b9", name: "あさなぎ号（通勤・通学ライナー）", desc: "干潟台ニュータウン 〜 工業団地 〜 県立有明高校前 〜 有明大学 〜 有明湊BT（平日朝夕）", time: "約35分" },
+  { id: "10", badge: "10", cls: "b10", name: "ふくおかマリン号（県外特急）", desc: "有明湊BT 〜 有明大橋 〜 佐賀駅バスセンター 〜 博多BT 〜 西鉄天神高速BT", time: "約105分" }
+);
 const TERMINAL_MAP = {
   ...(JOINT ? {
-    "Pタウン21":[{route:"joint",dir:"out",dest:"有明湊バスターミナル 行",plat:"共同運行"}],
-    "有明湊バスターミナル":[{route:"joint",dir:"in",dest:"Pタウン21 行",plat:"共同運行"}],
+    "Pタウン21":[{route:"joint",dir:"out",dest:"有明湊バスターミナル 行（フォレスト号）",plat:"共同運行"}],
   } : {}),
+  "有明湊バスターミナル": [
+    ...(JOINT ? [{route:"joint",dir:"in",dest:"Pタウン21 行（フォレスト号）",plat:"共同運行"}] : []),
+    { route: "7", dir: "out", dest: "有明湊空港 行（キラキラ号）", plat: "夜間急行 のりば" },
+    { route: "8", dir: "out", dest: "都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環）", plat: "観光ループ のりば" },
+    { route: "9", dir: "in", dest: "干潟台ニュータウン 行（あさなぎ号）", plat: "通勤・通学ライナー のりば" },
+    { route: "10", dir: "out", dest: "西鉄天神高速バスターミナル 行（ふくおかマリン号）", plat: "県外特急 のりば" },
+  ],
+  "有明湊空港": [
+    { route: "4", dir: "in", dest: "有明湊駅 行（有明ライナー）", plat: "空港 のりば" },
+    { route: "7", dir: "in", dest: "有明湊バスターミナル 行（キラキラ号）", plat: "夜間急行 のりば" },
+  ],
+  "西鉄天神高速バスターミナル": [
+    { route: "10", dir: "in", dest: "有明湊バスターミナル 行（ふくおかマリン号）", plat: "県外特急 のりば" },
+  ],
   "有明湊駅": [
     { route: "1", dir: "out", dest: "旧港ターミナル 行", plat: "1番のりば" },
     { route: "2", dir: "out", dest: "湯の峰温泉 行", plat: "2番のりば" },
@@ -3008,7 +3285,7 @@ document.querySelectorAll(".tabbar button").forEach(b => {
 // Map stop detail + favorite saved in localStorage
 let currentStop = localStorage.getItem("fav_stop") || "有明湊駅";
 const SD_JOINT_EXTRA = {
-  "干潟橋": '<div class="sd-joint-inner"><span class="pt-tag joint">共同高速 停車</span><span>共同高速「ぺんぎん・有明号」も停車（Pタウン２１ ⇔ 有明湊バスターミナル・2027年1月1日運行開始・全区間 大人1,900円）</span><a class="map-ext-link" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">共同運行案内 ↗</a></div>'
+  "干潟橋": '<div class="sd-joint-inner"><span class="pt-tag joint">共同高速 停車</span><span>共同高速「フォレスト号」も停車（Pタウン２１ ⇔ 有明湊バスターミナル・2027年1月1日運行開始・全区間 大人1,900円）</span><a class="map-ext-link" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">共同運行案内 ↗</a></div>'
 };
 function showStop(name) {
   currentStop = name;
@@ -3055,26 +3332,34 @@ const PEN_LINK = {
   night: n => `${KNL_NIGHT}?routeNumber=${n}`,
   route: k => `${KNL_INTERCITY}?route=${k}`
 };
+// 東西乗り換えハブ構成（Pタウン２１ ⟷ フォレスト号 ⟷ 有明湊バスターミナル）の共通ストリップ
+const HUB_FLOW_HTML = '<div class="hub-flow"><span class="hub-node">Pタウン２１（ペン鉄バス 各線）</span><span class="hub-arrow">⟷</span><span class="hub-node joint">⑥ フォレスト号（共同高速・約65分・1日10往復）</span><span class="hub-arrow">⟷</span><span class="hub-node">有明湊バスターミナル（有明湊バス 各線）</span></div>';
+const ARIAKE_BT_TRANSFER_HTML = '<p class="pt-sec">有明湊バスターミナルでの乗り換え（新4路線・既存路線）</p><div class="jt-list"><div><span class="pb r7">7</span> <strong>キラキラ号（夜間急行・有明湊空港方面）</strong>：21:00・21:35・22:15発・約35分・480〜650円。フォレスト号 20:05着→21:00発（乗継目安55分）。</div><div><span class="pb r8">8</span> <strong>都心循環線（ポートモール有明・干潟公園・汐湯温泉・有明市場前 循環）</strong>：9時台〜20時台 35〜40分間隔・循環約45分・210〜380円。到着後 10〜40分で乗継。</div><div><span class="pb r9">9</span> <strong>あさなぎ号（通勤・通学ライナー・干潟台ニュータウン方面）</strong>：平日夕方 16:20〜19:40発・約35分・250〜420円。フォレスト号 16:05着→16:20発。</div><div><span class="pb r10">10</span> <strong>ふくおかマリン号（県外特急・佐賀駅・博多・天神方面）</strong>：6:30〜20:50発・1日8往復・約1時間45分・全線1,800円（佐賀まで600円）。フォレスト号 10:05着→11:00発。</div><div><span class="pb b4">4</span> <strong>有明ライナー・①湊本線・②湯の峰温泉線・③みかん畑循環線・⑤BRT急行</strong>：有明湊駅（隣接）または有明湊BT 発。</div></div>';
 const PEN_NODES = {
   ptown: {
     name: "Pタウン２１", tag: "ペン鉄バス｜共同高速 起点", tagCls: "pen",
     sub: "ペン鉄バス 本社・乗換ターミナル",
-    desc: "ペン鉄バスの本社を併設する基幹ターミナル。県内特急・快速、空港リムジン、都市間・県外高速・夜行高速、そして有明湊バスと共同運行する高速「ぺんぎん・有明号」が発着します。",
+    desc: "ペン鉄バスの本社を併設する基幹ターミナル。県内特急・快速、空港リムジン、都市間・県外高速・夜行高速、そして有明湊バスと共同運行する高速「フォレスト号」が発着します。",
+    hub: '<p class="pt-sec">東西乗り換えハブ：Pタウン２１ ⟷ フォレスト号 ⟷ 有明湊バスターミナル</p><p class="pt-desc">Pタウン２１側（下のペン鉄バス各線）と有明湊側（⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号・④有明ライナー・①〜③・⑤BRT）は、共同高速「フォレスト号」（約65分・1日10往復）でつながっています。</p>',
     lines: [
+      { group: "ペン鉄バス 県内・都市間・空港（Pタウン２１ 発）" },
       { b: "23", cls: "pen", t: "特急・諫早方面（諫早インター・諫早駅前）", href: PEN_LINK.inc(23) },
       { b: "24", cls: "pen", t: "快速・大村方面（大村駅南・古町ターミナル）", href: PEN_LINK.inc(24) },
       { b: "14", cls: "pen", t: "空港リムジン（出島道路経由・長崎空港）", href: PEN_LINK.inc(14) },
       { b: "22", cls: "pen", t: "空港リムジン（バイパス経由・長崎空港）", href: PEN_LINK.inc(22) },
       { b: "21", cls: "pen", t: "長崎〜佐世保", href: PEN_LINK.inc(21) },
       { b: "25", cls: "pen", t: "長崎〜小浜・雲仙特急", href: PEN_LINK.inc(25) },
+      { group: "ペン鉄バス 県外高速（Pタウン２１ 発）" },
       { b: "18", cls: "hwy", t: "出島号（北九州）", href: PEN_LINK.hwy(18) },
       { b: "19", cls: "hwy", t: "りんどう号（熊本）", href: PEN_LINK.hwy(19) },
       { b: "29", cls: "hwy", t: "サンライト号（大分）", href: PEN_LINK.hwy(29) },
+      { group: "ペン鉄バス 夜行高速（Pタウン２１ 発）" },
       { b: "28", cls: "night", t: "夜行高速（群馬・東京）", href: PEN_LINK.night(28) },
       { b: "36", cls: "night", t: "あじさい号（名古屋）", href: PEN_LINK.night(36) },
       { b: "79", cls: "night", t: "グリーンライナー（岐阜・高山）", href: PEN_LINK.night(79) },
       { b: "96", cls: "night", t: "つばき号（呉・広島）", href: PEN_LINK.night(96) },
-      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」（有明湊バスターミナル方面）", href: KNL_JOINT_URL }
+      { group: "共同高速（ペン鉄バス × 有明湊バス 共同運行）" },
+      { b: "6", cls: "joint", t: "フォレスト号（有明湊バスターミナル方面・約65分）", href: KNL_JOINT_URL }
     ],
     links: [
       { t: "ペン鉄バス シミュレーター", href: KNL_SIM },
@@ -3085,12 +3370,12 @@ const PEN_NODES = {
   },
   "isahaya-ic": {
     name: "諫早インター", tag: "共同高速｜ペン鉄バス", tagCls: "joint",
-    sub: "高速「ぺんぎん・有明号」停車 ／ 23番 特急・22番 空港リムジン接続",
-    desc: "高速「ぺんぎん・有明号」の停車地。23番 特急（諫早方面）が接続し、22番 空港リムジン（バイパス経由・長崎空港行き）も経由します。Pタウン２１から約17分、有明湊バスターミナルから約48分。",
+    sub: "高速「フォレスト号」停車 ／ 23番 特急・22番 空港リムジン接続",
+    desc: "高速「フォレスト号」の停車地。23番 特急（諫早方面）が接続し、22番 空港リムジン（バイパス経由・長崎空港行き）も経由します。Pタウン２１から約17分、有明湊バスターミナルから約48分。",
     lines: [
       { b: "23", cls: "pen", t: "特急・諫早方面（諫早駅前）", href: PEN_LINK.inc(23) },
       { b: "22", cls: "pen", t: "空港リムジン（長崎空港）", href: PEN_LINK.inc(22) },
-      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL }
+      { b: "6", cls: "joint", t: "共同高速「フォレスト号」", href: KNL_JOINT_URL }
     ],
     links: [
       { t: "23番 都市間・特急を開く", href: PEN_LINK.inc(23) },
@@ -3113,10 +3398,10 @@ const PEN_NODES = {
   },
   "omura-ic": {
     name: "大村インター", tag: "共同高速", tagCls: "joint",
-    sub: "高速「ぺんぎん・有明号」停車",
-    desc: "高速「ぺんぎん・有明号」の停車地。Pタウン２１から約31分、有明湊バスターミナルから約34分。諫早・大村と有明湊を結ぶ連絡区間の途中にあります。",
+    sub: "高速「フォレスト号」停車",
+    desc: "高速「フォレスト号」の停車地。Pタウン２１から約31分、有明湊バスターミナルから約34分。諫早・大村と有明湊を結ぶ連絡区間の途中にあります。",
     lines: [
-      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL }
+      { b: "6", cls: "joint", t: "共同高速「フォレスト号」", href: KNL_JOINT_URL }
     ],
     links: [ { t: "共同高速 共同運行案内", href: KNL_JOINT_URL } ],
     jointTt: true
@@ -3220,19 +3505,36 @@ const PEN_NODES = {
     links: [ { t: "96番 つばき号を開く", href: PEN_LINK.night(96) } ]
   },
   "ariake-bridge": {
-    name: "有明大橋", tag: "共同高速", tagCls: "joint",
-    sub: "高速「ぺんぎん・有明号」停車",
-    desc: "高速「ぺんぎん・有明号」の停車地。有明海に架かる有明大橋を渡って有明湊へ入ります。Pタウン２１から約49分、有明湊バスターミナルから約16分。",
-    lines: [ { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」", href: KNL_JOINT_URL } ],
+    name: "有明大橋", tag: "共同高速｜県外特急停車", tagCls: "joint",
+    sub: "共同高速フォレスト号・⑩ふくおかマリン号 停車",
+    desc: "共同高速「フォレスト号」と、⑩ふくおかマリン号（県外特急）の停車地。有明海に架かる有明大橋を渡って有明湊へ入ります。Pタウン２１から約49分、有明湊バスターミナルから約16分。",
+    lines: [
+      { group: "停車系統" },
+      { b: "6", cls: "joint", t: "共同高速「フォレスト号」", href: KNL_JOINT_URL },
+      { b: "10", cls: "r10", t: "ふくおかマリン号（県外特急・佐賀駅・博多・天神方面）" }
+    ],
     links: [ { t: "共同高速 共同運行案内", href: KNL_JOINT_URL } ],
     jointTt: true
   },
   "ariake-bt": {
-    name: "有明湊バスターミナル", tag: "共同高速｜有明湊", tagCls: "joint",
-    sub: "高速「ぺんぎん・有明号」有明湊側 終点",
-    desc: "高速「ぺんぎん・有明号」の有明湊側終点。2027年1月1日運行開始・片道65分・1日10往復（上下計20本）・全区間 大人1,900円（小児950円）。ターミナルの営業は23:00までです。Pタウン２１から約65分。",
+    name: "有明湊バスターミナル", tag: "乗換ハブ｜フォレスト号 有明湊側終点", tagCls: "joint",
+    sub: "共同高速「フォレスト号」有明湊側 終点 ／ 新4路線・一般路線・BRT・空港線の乗換ハブ",
+    desc: "共同高速「フォレスト号」の有明湊側終点で、有明湊駅・本社営業所に隣接する乗換ハブ。2027年1月1日運行開始・片道65分・1日10往復（上下計20本）・全区間 大人1,900円（小児950円）。新4路線（⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）と既存の一般路線・BRT・空港線が乗り換えできます。ターミナルの営業は23:00までです。",
+    hub: ARIAKE_BT_TRANSFER_HTML,
     lines: [
-      { b: "6", cls: "joint", t: "共同高速「ぺんぎん・有明号」（Pタウン２１方面）", href: KNL_JOINT_URL }
+      { group: "有明湊バス 新4路線（2027年1月1日開業）" },
+      { b: "7", cls: "r7", t: "キラキラ号（有明湊空港方面・夜間急行・約35分・480〜650円）" },
+      { b: "8", cls: "r8", t: "都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環・約45分・210〜380円）" },
+      { b: "9", cls: "r9", t: "あさなぎ号（干潟台ニュータウン方面・平日朝夕・約35分・250〜420円）" },
+      { b: "10", cls: "r10", t: "ふくおかマリン号（佐賀駅・博多・天神方面・県外特急・約1時間45分・全線1,800円）" },
+      { group: "有明湊バス 既存路線（有明湊駅 隣接のりば）" },
+      { b: "1", cls: "b1", t: "湊本線（旧港ターミナル方面）" },
+      { b: "2", cls: "b2", t: "湯の峰温泉線（湯の峰温泉方面）" },
+      { b: "3", cls: "b3", t: "みかん畑循環線（左回り）" },
+      { b: "4", cls: "b4", t: "有明ライナー（有明湊空港 直通リムジン・約38分）" },
+      { b: "5", cls: "b5", t: "みなとBRT急行（都市高速・ポートライン）" },
+      { group: "共同高速（ペン鉄バス × 有明湊バス 共同運行）" },
+      { b: "6", cls: "joint", t: "フォレスト号（Pタウン２１方面・約65分・1日10往復）", href: KNL_JOINT_URL }
     ],
     links: [ { t: "共同高速 共同運行案内（ペン鉄側）", href: KNL_JOINT_URL } ],
     jointTt: true
@@ -3255,7 +3557,14 @@ function renderPenNode(id) {
   tag.className = "pt-tag " + (n.tagCls || "pen");
   document.getElementById("pt-sub").textContent = n.sub;
   document.getElementById("pt-desc").textContent = n.desc;
+  const hubEl = document.getElementById("pt-hub");
+  if (hubEl) {
+    const showHub = id === "ptown" || id === "ariake-bt";
+    hubEl.hidden = !showHub;
+    hubEl.innerHTML = showHub ? (HUB_FLOW_HTML + (n.hub || "")) : "";
+  }
   document.getElementById("pt-lines").innerHTML = n.lines.map(l => {
+    if (l.group) return `<div class="map-line-group">${l.group}</div>`;
     const inner = `<span class="pb ${l.cls}">${l.b}</span><span>${l.t}</span>`;
     return l.href
       ? `<a class="map-chip-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${inner}<span class="map-chip-arrow" aria-hidden="true">↗</span></a>`
@@ -3319,6 +3628,25 @@ document.querySelectorAll("[data-dir]").forEach(b => b.addEventListener("click",
 document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => { ttDay = b.dataset.day; syncSegs(); renderTimetable(); }));
 document.getElementById("tt-route").addEventListener("change", renderTimetable);
 
+const ROUTE_VEH = {
+  "1": "204号車（大型ノンステップ）",
+  "2": "312号車（中型ノンステップ）",
+  "3": "401号車（小型ノンステップ）",
+  "4": "801号車（有明ライナー）",
+  "7": "エアロエース（801〜820号車）／ガーラ（911〜930号車）",
+  "8": "エルガミオ（301〜320号車）／エルガ（241〜290号車）",
+  "9": "エアロスター（201〜240号車）／エルガ（241〜290号車）",
+  "10": "セレガ（901〜910号車）／エアロエース（801〜820号車）／ガーラ（911〜930号車）"
+};
+const ROUTE_KIND = { "7": "夜間急行", "8": "都心循環", "9": "通勤・通学ライナー", "10": "県外特急" };
+const NEW_ROUTE_INFO = {
+  "7": "<strong>🌙 ⑦ キラキラ号（有明ナイトエクスプレス・終バス前急行）</strong>：有明湊バスターミナル → 汐湯温泉 → 干潟大橋 → 有明湊空港（約35分）／ 毎夜 21:00・21:35・22:15発（最終 22:50 空港着 → 23:00 入庫）／ 大人480〜650円・小児半額 ／ エアロエース・ガーラ等 ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "8": "<strong>🛍️ ⑧ 都心循環線（みなと・温泉・アウトレット循環）</strong>：有明湊BT → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊BT（循環 約45分）／ 日中 9時台〜20時台・35〜40分間隔 ／ 大人210〜380円・小児半額 ／ エルガミオ・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "9": "<strong>🏫 ⑨ あさなぎ号（通勤・通学ライナー）</strong>：干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊BT（約35分）／ 平日 朝 6:40〜8:10発・夕 16:15〜19:15発（土日祝は運休）／ 大人250〜420円・小児半額 ／ エアロスター・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
+  "10": "<strong>🚄 ⑩ ふくおかマリン号（県外特急）</strong>：有明湊BT → 有明大橋 → 佐賀駅バスセンター → 博多バスターミナル → 西鉄天神高速バスターミナル（約105分＝1時間45分）／ 1日8往復（下り 6:30〜20:50発・最終 22:35 天神着、上り 6:30〜20:30発）／ 全線 大人1,800円（有明湊〜佐賀 600円）・小児半額 ／ セレガ・エアロエース・ガーラ",
+  "joint": "<strong>⑥ フォレスト号（共同高速・ペン鉄バス × 有明湊バス 共同運行）</strong>：Pタウン２１ ⇔ 有明湊バスターミナル（約65分・1日10往復・全区間 大人1,900円）／ 有明湊BTで ⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号・①〜④・⑤BRT に乗換可"
+};
+
 function renderTimetable() {
   const rid = document.getElementById("tt-route").value;
   const joint = rid === "joint";
@@ -3326,6 +3654,12 @@ function renderTimetable() {
   document.getElementById("tt-note").hidden = joint;
   document.getElementById("tt-ops-note").hidden = joint;
   document.getElementById("joint-timetable").hidden = !joint;
+  const infoEl = document.getElementById("tt-route-info");
+  if (infoEl) {
+    const info = NEW_ROUTE_INFO[rid];
+    infoEl.hidden = !info;
+    infoEl.innerHTML = info || "";
+  }
   for (const b of document.querySelectorAll("[data-dir]")) b.textContent = joint
     ? (b.dataset.dir === "out" ? "有明湊行き" : "Pタウン21行き")
     : (b.dataset.dir === "out" ? "下り" : "上り");
@@ -3342,9 +3676,14 @@ function renderTimetable() {
   const tbl = BASE_TT[rid][ttDir][ttDay];
   const r = ROUTES.find(x => x.id === rid);
   const body = document.getElementById("tt-body");
-  body.innerHTML = Object.keys(tbl).sort((a,b) => Number(a)-Number(b)).map(h => {
+  const hours = Object.keys(tbl).sort((a,b) => Number(a)-Number(b));
+  if (!hours.length) {
+    body.innerHTML = `<tr><td style="padding:14px;font-size:13px;color:var(--muted);text-align:left;">${rid === "9" && ttDay === "holiday" ? "土日祝は全便運休です（⑨あさなぎ号は平日 朝・夕のみ運行）。平日に切り替えてご覧ください。" : "この曜日の運行はありません。"}</td></tr>`;
+    return;
+  }
+  body.innerHTML = hours.map(h => {
     const mins = tbl[h].map(m => {
-      const isExp = (rid === "4" || (rid === "1" && (h === "7" || h === "8") && m === 25));
+      const isExp = (rid === "4" || rid === "10" || (rid === "1" && (h === "7" || h === "8") && m === 25));
       const isRetro = (rid === "2" && ttDay === "holiday" && (h === "10" || h === "13" || h === "15"));
       const sup = isExp ? "<sup>特</sup>" : (isRetro ? "<sup>復</sup>" : "");
       return `<button type="button" class="min-btn ${isExp ? "exp" : ""}" data-h="${h}" data-m="${m}" data-exp="${isExp}" data-retro="${isRetro}">${String(m).padStart(2,"0")}${sup}</button>`;
@@ -3357,8 +3696,8 @@ function renderTimetable() {
       body.querySelectorAll(".min-btn").forEach(x => x.classList.remove("active"));
       btn.classList.add("active");
       const mm = String(btn.dataset.m).padStart(2,"0");
-      const veh = btn.dataset.retro === "true" ? "312号車（中型ノンステップ）" : (rid === "4" ? "801号車（有明ライナー）" : (rid === "3" ? "401号車（小型ノンステップ）" : (rid === "2" ? "312号車（中型ノンステップ）" : "204号車（大型ノンステップ）")));
-      const kind = btn.dataset.exp === "true" ? "特急便" : "各停";
+      const veh = btn.dataset.retro === "true" ? "312号車（中型ノンステップ）" : (ROUTE_VEH[rid] || "204号車（大型ノンステップ）");
+      const kind = btn.dataset.exp === "true" ? "特急便" : (ROUTE_KIND[rid] || "各停");
       document.getElementById("tt-note").textContent = `${r.name} ${btn.dataset.h}:${mm}発 · ${kind} · 担当予定：${veh} · ICカード利用可`;
     });
   });
@@ -3375,12 +3714,45 @@ stopNames.forEach(s => {
 fromSel.value = "有明湊駅";
 toSel.value = "湯の峰温泉";
 
+// 新4路線（v18）の運賃・所要時間表（大人運賃・分）
+const SPECIAL_FARE_GROUPS = [
+  { route: "⑦ キラキラ号", names: ["有明湊バスターミナル","汐湯温泉","干潟大橋","有明湊空港"],
+    adult: [[0,480,570,650],[480,0,480,560],[570,480,0,480],[650,560,480,0]],
+    mins: [[0,12,24,35],[12,0,12,23],[24,12,0,11],[35,23,11,0]] },
+  { route: "⑧ 都心循環線", names: ["有明湊バスターミナル","ポートモール有明","干潟公園","汐湯温泉","有明市場前"],
+    adult: [[300,210,260,380,320],[280,0,210,320,300],[250,210,0,260,260],[210,320,260,0,210],[210,300,260,210,0]],
+    mins: [[45,8,15,25,35],[37,0,7,17,27],[30,7,0,10,20],[20,17,10,0,10],[11,27,20,10,0]] },
+  { route: "⑨ あさなぎ号", names: ["干潟台ニュータウン","工業団地","県立有明高校前","有明大学","有明湊バスターミナル"],
+    adult: [[0,250,300,360,420],[250,0,250,310,380],[300,250,0,250,320],[360,310,250,0,250],[420,380,320,250,0]],
+    mins: [[0,7,13,20,28],[7,0,6,13,21],[13,6,0,7,15],[20,13,7,0,8],[28,21,15,8,0]] },
+  { route: "⑩ ふくおかマリン号", names: ["有明湊バスターミナル","有明大橋","佐賀駅バスセンター","博多バスターミナル","西鉄天神高速バスターミナル"],
+    adult: [[0,300,600,1500,1800],[300,0,400,1400,1700],[600,400,0,1100,1300],[1500,1400,1100,0,320],[1800,1700,1300,320,0]],
+    mins: [[0,15,50,90,105],[15,0,35,75,90],[50,35,0,40,55],[90,75,40,0,15],[105,90,55,15,0]] }
+];
+function specialFares(a, b) {
+  const hits = [];
+  for (const g of SPECIAL_FARE_GROUPS) {
+    const i = g.names.indexOf(a), j = g.names.indexOf(b);
+    if (i >= 0 && j >= 0 && i !== j) hits.push({ route: g.route, adult: g.adult[i][j], mins: g.mins[i][j] });
+  }
+  return hits;
+}
+
 function calcFare() {
   const a = fromSel.value;
   const b = toSel.value;
   const el = document.getElementById("fare-result");
   if (a === b) {
     el.innerHTML = `<div class="fare-sub">乗車と降車に別のバス停を選んでください。</div>`;
+    return;
+  }
+  const hits = specialFares(a, b);
+  if (hits.length) {
+    el.innerHTML = `
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">${a} → ${b}</div>
+      ${hits.map(h => { const ch = Math.ceil(h.adult / 20) * 10; return `<div class="fare-price-row"><div class="fare-yen">¥${h.adult.toLocaleString()}</div><div class="fare-sub">${h.route}・大人（小児 ¥${ch.toLocaleString()}）・目安 約${h.mins}分</div></div>`; }).join("")}
+      <div style="margin-top:8px;font-size:13px;">交通系ICカード対応</div>
+    `;
     return;
   }
   const za = STOPS[a].zone;
@@ -3515,18 +3887,18 @@ const PA_TRACKS = [
     dir: "out",
     route: "系統：⑥ 共同高速（有明湊バス担当便・往路・音読さん／音声アシスタント）",
     label: "⑪ 往路 共同高速 有明湊便 🔊",
-    title: "⑪ 往路 共同高速「ぺんぎん・有明号」有明湊バス担当便（Pタウン21 → 有明湊バスターミナル）",
+    title: "⑪ 往路 共同高速「フォレスト号」有明湊バス担当便（Pタウン21 → 有明湊バスターミナル）",
     audio: "audio/11-joint-ariake.mp3",
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、有明湊バスターミナル行き、有明湊バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナル行き、有明湊バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-pentetsu",
     dir: "out",
     route: "系統：⑥ 共同高速（ペン鉄バス担当便・往路・VOICEVOX用）",
     label: "⑫ 往路 共同高速 ペン鉄便（台本）",
-    title: "⑫ 往路 共同高速「ぺんぎん・有明号」ペン鉄バス担当便（有明湊バスターミナル → Pタウン21・VOICEVOX用）",
+    title: "⑫ 往路 共同高速「フォレスト号」ペン鉄バス担当便（有明湊バスターミナル → Pタウン21・VOICEVOX用）",
     audio: null,
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
   },
   {
     id: "joint-final",
@@ -3535,7 +3907,43 @@ const PA_TRACKS = [
     label: "⑬ 往路 共同高速 終バスの終点案内（台本）",
     title: "⑬ 有明湊バスターミナル 22:50着（終バス終点案内・端末音声）",
     audio: null,
-    text: "まもなく終点、ありあけみなとバスターミナルです。ターミナルの営業は、23時で終了いたします。おおりの際は、バスが完全にとまってからお立ちください。お忘れ物のないようご注意ください。本日も、ぺんぎん・有明号をご利用いただき、ありがとうございました。"
+    text: "まもなく終点、ありあけみなとバスターミナルです。ターミナルの営業は、23時で終了いたします。おおりの際は、バスが完全にとまってからお立ちください。お忘れ物のないようご注意ください。本日も、フォレスト号をご利用いただき、ありがとうございました。"
+  },
+  {
+    id: "night",
+    dir: "out",
+    route: "系統：⑦ キラキラ号（往路：有明湊バスターミナル → 汐湯温泉 → 干潟大橋 → 有明湊空港・音読さん／音声アシスタント）",
+    label: "⑭ 往路 ⑦ キラキラ号（夜間急行）🔊",
+    title: "⑭ 往路 キラキラ号（有明ナイトエクスプレス）有明湊バスターミナル → 有明湊空港",
+    audio: "audio/14-kirakira-night.mp3",
+    text: "ご乗車ありがとうございます。このバスは、有明ナイトエクスプレス、キラキラ号、有明湊空港行きです。これより、汐湯温泉、干潟大橋の順に停車し、終点、有明湊空港まで、約35分で運行いたします。有明湊バスターミナルでは、共同高速、フォレスト号にお乗り換えいただけます。夜間の運行ですので、お降りの際は、お足元にご注意ください。お降りの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+  },
+  {
+    id: "loop",
+    dir: "out",
+    route: "系統：⑧ 都心循環線（順回り：有明湊バスターミナル → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊バスターミナル・音読さん／音声アシスタント）",
+    label: "⑮ 往路 ⑧ 都心循環線（みなと・温泉・アウトレット循環）🔊",
+    title: "⑮ 往路 都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環）",
+    audio: "audio/15-toshin-loop.mp3",
+    text: "ご乗車ありがとうございます。このバスは、都心循環線、有明湊バスターミナル発の循環バスです。ポートモール有明、干潟公園、汐湯温泉、有明市場前を経由して、有明湊バスターミナルへ戻ります。所要時間は約45分です。次は、ポートモール有明、ポートモール有明です。お降りの際は、降車ボタンでお知らせください。有明湊バスターミナルでは、共同高速、フォレスト号にお乗り換えいただけます。整理券をお取りのうえ、運賃は前の運賃表示器でお確かめください。"
+  },
+  {
+    id: "asanagi",
+    dir: "out",
+    route: "系統：⑨ あさなぎ号（通勤・通学ライナー：干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊バスターミナル・音読さん／音声アシスタント）",
+    label: "⑯ 往路 ⑨ あさなぎ号（通勤・通学ライナー）🔊",
+    title: "⑯ 往路 通勤・通学ライナー「あさなぎ号」（干潟台ニュータウン → 有明湊バスターミナル）",
+    audio: "audio/16-asanagi.mp3",
+    text: "ご乗車ありがとうございます。このバスは、通勤・通学ライナー、あさなぎ号、有明湊バスターミナル行きです。これより、工業団地、県立有明高校前、有明大学の順に停車し、終点、有明湊バスターミナルまで、約35分で運行いたします。次は、工業団地、工業団地です。お降りの際は、降車ボタンでお知らせください。有明湊バスターミナルで、共同高速、フォレスト号にお乗り換えいただけます。"
+  },
+  {
+    id: "fukuoka",
+    dir: "out",
+    route: "系統：⑩ ふくおかマリン号（県外特急：有明湊バスターミナル → 有明大橋 → 佐賀駅バスセンター → 博多バスターミナル → 西鉄天神高速バスターミナル・音読さん／音声アシスタント）",
+    label: "⑰ 往路 ⑩ ふくおかマリン号（県外特急）🔊",
+    title: "⑰ 往路 県外特急「ふくおかマリン号」（有明湊バスターミナル → 西鉄天神高速バスターミナル）",
+    audio: "audio/17-fukuoka-marine.mp3",
+    text: "ご乗車ありがとうございます。このバスは、県外特急、ふくおかマリン号、西鉄天神高速バスターミナル行きです。これより、有明大橋、佐賀駅バスセンター、博多バスターミナルの順に停車し、終点、西鉄天神高速バスターミナルまで、約1時間45分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。有明湊バスターミナルでは、共同高速、フォレスト号にお乗り換えいただけます。お降りの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
   },
   {
     id: "dep-r",
@@ -3632,18 +4040,18 @@ const PA_TRACKS = [
     dir: "return",
     route: "系統：⑥ 共同高速（有明湊バス担当便・復路・音読さん／音声アシスタント）",
     label: "⑪r 復路 共同高速 有明湊便 🔊",
-    title: "⑪r 復路 共同高速「ぺんぎん・有明号」有明湊バス担当便（有明湊バスターミナル → Pタウン21）",
+    title: "⑪r 復路 共同高速「フォレスト号」有明湊バス担当便（有明湊バスターミナル → Pタウン21）",
     audio: "audio/11r-joint-ariake.mp3",
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、Pタウン21行き、有明湊バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21行き、有明湊バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-pentetsu-return",
     dir: "return",
     route: "系統：⑥ 共同高速（ペン鉄バス担当便・復路・VOICEVOX用）",
     label: "⑫r 復路 共同高速 ペン鉄便（台本）",
-    title: "⑫r 復路 共同高速「ぺんぎん・有明号」ペン鉄バス担当便（Pタウン21 → 有明湊バスターミナル・VOICEVOX用）",
+    title: "⑫r 復路 共同高速「フォレスト号」ペン鉄バス担当便（Pタウン21 → 有明湊バスターミナル・VOICEVOX用）",
     audio: null,
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、ぺんぎん・有明号、有明湊バスターミナル行き、ペン鉄バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナル行き、ペン鉄バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
   }
 ];
 
@@ -3855,7 +4263,7 @@ const LCD_ROUTES = [
       { name: "有明湊駅", kana: "ありあけみなとえき", fares: [0, 0, 0, 0] },
       { name: "干潟橋", kana: "ひがたばし", fares: [320, 260, 0, 0] },
       { name: "みなと大橋", kana: "みなとおおはし", fares: [560, 420, 260, 0] },
-      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [850, 680, 480, 0] }
+      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [850, 680, 480, 0], transfer: [{ b: "7", cls: "r7", t: "キラキラ号（夜間急行・有明湊バスターミナル方面）", d: "毎夜 21:10・21:40・22:10発／約35分" }] }
     ]
   },
   {
@@ -3913,15 +4321,75 @@ const LCD_ROUTES = [
   {
     id: "joint",
     chip: "⑥ 共同高速（Pタウン２１）",
-    title: "⑥ 共同高速「ぺんぎん・有明号」",
+    title: "⑥ 共同高速「フォレスト号」",
     paIndex: 10,
     stops: [
       { name: "Pタウン２１", kana: "ぴーたうんにじゅういち", fares: [0, 0, 0, 0, 0, 0] },
       { name: "諫早インター", kana: "いさはやいんたー", fares: [450, 0, 0, 0, 0, 0] },
       { name: "大村インター", kana: "おおむらいんたー", fares: [850, 480, 0, 0, 0, 0] },
-      { name: "有明大橋", kana: "ありあけおおはし", fares: [1400, 1050, 720, 0, 0, 0] },
+      { name: "有明大橋", kana: "ありあけおおはし", fares: [1400, 1050, 720, 0, 0, 0], transfer: [{ b: "10", cls: "r10", t: "ふくおかマリン号（県外特急）も停車", d: "佐賀駅・博多・天神方面" }] },
       { name: "干潟橋", kana: "ひがたばし", fares: [1680, 1320, 980, 380, 0, 0] },
-      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [1900, 1550, 1200, 560, 320, 0] }
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [1900, 1550, 1200, 560, 320, 0], transfer: [
+        { b: "7", cls: "r7", t: "キラキラ号（夜間急行・有明湊空港方面）", d: "21:00・21:35・22:15発／約35分・480〜650円" },
+        { b: "8", cls: "r8", t: "都心循環線（ポートモール有明・汐湯温泉・有明市場前 循環）", d: "9時台〜20時台 35〜40分間隔／約45分・210〜380円" },
+        { b: "9", cls: "r9", t: "あさなぎ号（通勤・通学ライナー・干潟台ニュータウン方面）", d: "平日夕方16:20〜19:40発／約35分・250〜420円" },
+        { b: "10", cls: "r10", t: "ふくおかマリン号（県外特急・佐賀駅・博多・天神方面）", d: "6:30〜20:50発・1日8往復／約1時間45分・全線1,800円（佐賀まで600円）" },
+        { b: "4", cls: "b4", t: "有明ライナー（有明湊空港 直通）", d: "有明湊駅 発・約38分" },
+        { b: "1", cls: "b1", t: "湊本線・②湯の峰温泉線・③みかん畑循環線", d: "有明湊駅 発（隣接のりば）" },
+        { b: "5", cls: "b5", t: "みなとBRT急行", d: "都市高速・ポートライン方面" }
+      ] }
+    ]
+  },
+  {
+    id: "night",
+    chip: "⑦ キラキラ号",
+    title: "⑦ キラキラ号（有明ナイトエクスプレス）",
+    paIndex: 13,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [480, 0, 0, 0] },
+      { name: "干潟大橋", kana: "ひがたおおはし", fares: [570, 480, 0, 0] },
+      { name: "有明湊空港", kana: "ありあけみなとくうこう", fares: [650, 560, 480, 0] }
+    ]
+  },
+  {
+    id: "loop",
+    chip: "⑧ 都心循環線",
+    title: "⑧ 都心循環線（みなと・温泉・アウトレット循環）",
+    paIndex: 14,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "ポートモール有明", kana: "ぽーともーるありあけ", fares: [210, 0, 0, 0, 0, 0] },
+      { name: "干潟公園", kana: "ひがたこうえん", fares: [260, 210, 0, 0, 0, 0] },
+      { name: "汐湯温泉", kana: "しおゆおんせん", fares: [380, 320, 260, 0, 0, 0] },
+      { name: "有明市場前", kana: "ありあけいちばまえ", fares: [320, 300, 260, 210, 0, 0] },
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [300, 280, 250, 210, 210, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
+    ]
+  },
+  {
+    id: "asanagi",
+    chip: "⑨ あさなぎ号",
+    title: "⑨ 通勤・通学ライナー「あさなぎ号」",
+    paIndex: 15,
+    stops: [
+      { name: "干潟台ニュータウン", kana: "ひがただいにゅーたうん", fares: [0, 0, 0, 0, 0] },
+      { name: "工業団地", kana: "こうぎょうだんち", fares: [250, 0, 0, 0, 0] },
+      { name: "県立有明高校前", kana: "けんりつありあけこうこうまえ", fares: [300, 250, 0, 0, 0] },
+      { name: "有明大学", kana: "ありあけだいがく", fares: [360, 310, 250, 0, 0] },
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [420, 380, 320, 250, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] }
+    ]
+  },
+  {
+    id: "fukuoka",
+    chip: "⑩ ふくおかマリン号",
+    title: "⑩ 県外特急「ふくおかマリン号」",
+    paIndex: 16,
+    stops: [
+      { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
+      { name: "有明大橋", kana: "ありあけおおはし", fares: [300, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）も停車", d: "Pタウン２１ ⇔ 有明湊バスターミナル" }] },
+      { name: "佐賀駅バスセンター", kana: "さがえきばすせんたー", fares: [600, 400, 0, 0, 0], transfer: [{ b: "JR", cls: "b5", t: "JR佐賀駅 乗換", d: "有明湊から約50分・大人600円" }] },
+      { name: "博多バスターミナル", kana: "はかたばすたーみなる", fares: [1500, 1400, 1100, 0, 0] },
+      { name: "西鉄天神高速バスターミナル", kana: "にしてつてんじんこうそくばすたーみなる", fares: [1800, 1700, 1300, 320, 0] }
     ]
   }
 ];
@@ -4014,6 +4482,17 @@ function renderLCD() {
   listEl.innerHTML = r.stops.map((st, i) =>
     `<div class="lcd-next-item ${i === lcdStopIdx ? "cur" : ""}"><span>${i + 1}. ${st.name}（${st.kana}）</span><span>${i === lcdStopIdx ? "つぎは" : (i < lcdStopIdx ? "通過" : "")}</span></div>`
   ).join("");
+
+  // 降車・乗換チップ（v18：新4路線 ⇔ ⑥フォレスト号 乗換案内を含む）
+  const trEl = document.getElementById("lcd-transfer");
+  if (trEl) {
+    let tr = (s.transfer || []).slice();
+    if (s.name === "有明湊駅") tr = tr.concat([{ b: "6", cls: "joint", t: "フォレスト号（共同高速）への乗換", d: "有明湊バスターミナル（有明湊駅 隣接）から Pタウン２１方面・約65分・1日10往復" }]);
+    trEl.hidden = !tr.length;
+    trEl.innerHTML = tr.length
+      ? `<h4>🔁 降車・乗換案内（${s.name}）</h4><div class="lcd-transfer-chips">${tr.map(x => `<span class="lcd-tchip"><span class="pb ${x.cls}">${x.b}</span><span>${x.t}${x.d ? `<br><small>${x.d}</small>` : ""}</span></span>`).join("")}</div>`
+      : "";
+  }
 }
 
 document.getElementById("lcd-prev").addEventListener("click", () => {
@@ -4097,7 +4576,7 @@ renderLCD();
 
   /* 行路 <-> 号車の運用プール割り当て（fleet-data.json の use / useGroup / id から決定論的に導出） */
   const PREFIX_KEY = [
-    ["ぺんぎん・有明号", "PA"],
+    ["フォレスト号", "PA"],
     ["有明エクスプレス", "AE"],
     ["有明ライナー", "AL"],
     ["BRT", "BR"],
