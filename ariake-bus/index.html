@@ -1944,6 +1944,95 @@ body {
 #area-map[data-filter="shop"] [data-cats]:not([data-cats~="shop"]) { opacity: .1; }
 #area-map[data-filter="hwy"] [data-cats]:not([data-cats~="hwy"]) { opacity: .1; }
 #area-map[data-filter="pen"] [data-cats]:not([data-cats~="pen"]) { opacity: .1; }
+
+/* ===== v23 SHIZUKI（指月）運賃表示器・みーたん ===== */
+.shizuki-bezel { background: linear-gradient(180deg, #2E353D 0%, #1B2026 100%); border: 2px solid #3D4751; border-radius: 14px; padding: 8px 8px 5px; box-shadow: 0 8px 22px rgba(0,0,0,.38); }
+.shizuki-screen { display: grid; gap: 8px; background: #000; border: 1px solid #0E1216; border-radius: 3px; padding: 7px; color: #fff; }
+@media (min-width: 760px) { .shizuki-screen { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); } }
+.sz-left { background: #000; border: 1px solid #242424; border-radius: 3px; padding: 4px 5px 5px; min-width: 0; }
+.sz-next-label { font-size: clamp(11px, 2.4vw, 14px); font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: .04em; }
+.sz-stop-box { margin-top: 1px; border: 1.5px solid #3D6FB8; background: #000; min-height: clamp(52px, 12vw, 78px); display: flex; align-items: center; justify-content: center; font-size: clamp(28px, 8.2vw, 54px); font-weight: 800; letter-spacing: .05em; line-height: 1.1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 6px; }
+.sz-stop-box.stopping { border-color: #FF4D4D; box-shadow: inset 0 0 0 2px #FF4D4D; }
+.sz-midbar { display: flex; align-items: stretch; margin-top: 4px; border: 1px solid #6E6E6E; background: #050505; min-height: 24px; font-size: clamp(9px, 2.2vw, 13px); font-weight: 800; }
+.sz-mid-tag { display: flex; flex-direction: column; width: 34px; flex-shrink: 0; font-size: clamp(7px, 1.7vw, 9.5px); line-height: 1.2; text-align: center; }
+.sz-mid-tag i { font-style: normal; display: block; padding: 1px 0; }
+.sz-mid-tag i:first-child { background: #8E1B10; color: #fff; }
+.sz-mid-tag i:last-child { background: #000; color: #FFEB3B; border-top: 1px solid #6E6E6E; }
+.sz-mid-note { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 5px; color: #F2F2F2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sz-mid-ticket { display: flex; align-items: center; padding: 0 7px; color: #fff; border-left: 1px solid #6E6E6E; font-variant-numeric: tabular-nums; }
+.sz-mid-code { display: flex; align-items: center; padding: 0 6px; color: #35E58A; border-left: 1px solid #6E6E6E; letter-spacing: .07em; font-family: "Barlow Condensed", "Arial Narrow", monospace; font-size: clamp(10px, 2.5vw, 14.5px); }
+.sz-fare-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 3px; margin-top: 5px; }
+.sz-cell { display: flex; flex-direction: column; align-items: stretch; padding: 0; border: none; background: #000; cursor: pointer; font-family: inherit; min-width: 0; }
+.sz-num { display: block; background: #8E1B10; color: #fff; font-size: clamp(10px, 2.5vw, 15px); font-weight: 800; line-height: 1.3; border-bottom: 1px solid #000; }
+.sz-amt { display: block; background: #000; color: #FFC21E; font-family: "Arial Black", "Helvetica Neue", "Hiragino Kaku Gothic ProN", sans-serif; font-size: clamp(17px, 5vw, 37px); font-weight: 900; line-height: 1.08; padding: 1px 0 2px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.sz-amt.len4 { font-size: clamp(12px, 3.6vw, 26px); letter-spacing: -0.03em; }
+.sz-cell.empty .sz-amt { color: #2E2E2E; }
+.sz-cell.selected .sz-num { background: #C22A1B; box-shadow: inset 0 0 0 1.5px #FFE27A; }
+.sz-cell.selected .sz-amt { color: #FFF3B0; }
+.sz-detail { margin-top: 5px; padding: 4px 6px; border: 1px solid #3D6FB8; background: #04101F; color: #E8F2FF; font-size: clamp(10px, 2.2vw, 12.5px); line-height: 1.4; display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: space-between; }
+.sz-detail strong { color: #FFC21E; }
+.sz-right { background: #000; border: 1px solid #242424; border-radius: 3px; padding: 4px 5px 5px; display: flex; flex-direction: column; min-width: 0; }
+.sz-right .sl-screen-stage { aspect-ratio: auto; flex: 1 1 auto; min-height: 212px; border-radius: 2px; }
+.sz-right .sl-scr { padding: 6px; }
+.sz-bar-list { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 8px; row-gap: 3px; height: 100%; align-content: stretch; }
+.sz-bar-list::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; border-radius: 10px; background: #FFFFFF; }
+.sz-railcell { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 14px; }
+.sz-badge { writing-mode: vertical-rl; text-orientation: upright; background: #C8251B; color: #fff; font-size: clamp(9px, 2.2vw, 12px); font-weight: 800; border-radius: 999px; padding: 3px 2px; line-height: 1.05; letter-spacing: 1.5px; }
+.sz-dot { width: clamp(13px, 3.4vw, 19px); height: clamp(13px, 3.4vw, 19px); border-radius: 50%; background: #C8251B; }
+.sz-dots3 { display: flex; flex-direction: column; gap: 1.5px; }
+.sz-dots3 i { width: 5px; height: 5px; border-radius: 50%; background: #C8251B; }
+.sz-pill { display: flex; align-items: center; justify-content: center; background: #3D8BFF; color: #fff; border-radius: 999px; font-size: clamp(16px, 4.5vw, 30px); font-weight: 800; letter-spacing: .03em; padding: 2px 10px; min-height: clamp(32px, 8.2vw, 54px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sz-arrow { display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(7px, 1.7vw, 11px); line-height: 1; }
+.sz-arrow.triple { font-size: clamp(6px, 1.5vw, 10px); }
+.sl-tomari { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 4; background: #C8251B; color: #fff; font-size: clamp(11px, 2.8vw, 15px); font-weight: 800; padding: 2px 12px; border-radius: 999px; box-shadow: 0 0 12px rgba(255,70,70,.85); animation: szBlink 1s steps(2, jump-none) infinite; white-space: nowrap; }
+@keyframes szBlink { 50% { opacity: .35; } }
+.sl-depart-caution { position: absolute; inset: 0; z-index: 5; background: rgba(28, 8, 4, .95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 8px; }
+.sl-depart-caution .dc-title { color: #FFD24A; font-size: clamp(13px, 3vw, 18px); font-weight: 800; }
+.sl-depart-caution .dc-text { color: #fff; font-size: clamp(17px, 4.4vw, 28px); font-weight: 800; line-height: 1.3; }
+.shizuki-bezel-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 2px 0; }
+.sz-bezel-brand { font-size: 10.5px; font-weight: 800; color: #C9D6E2; letter-spacing: .06em; white-space: nowrap; }
+.sz-bezel-brand::before { content: ""; display: inline-block; width: 10px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #19C37D 0 45%, #F2C14E 45% 100%); margin-right: 4px; vertical-align: middle; }
+.sz-bezel-note { font-size: 9.5px; color: #8FA0AF; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shizuki-logo { font-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: .18em; color: #E8EEF4; border: 1px solid #7C8B98; border-radius: 3px; padding: 0 5px; line-height: 1.5; opacity: .9; }
+.lcd-desk { margin-top: 10px; padding: 10px; border-radius: 12px; background: linear-gradient(180deg, #1B222A 0%, #10151A 100%); border: 1px solid #2C3A48; }
+.lcd-desk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #DDE8F3; margin-bottom: 6px; }
+.lcd-desk-route { font-size: 11px; color: #8FC4F0; font-weight: 700; text-align: right; }
+.lcd-subtitle { display: flex; gap: 8px; align-items: flex-start; min-height: 44px; padding: 7px 9px; border-radius: 8px; background: #04070A; border: 1px solid #2A5888; margin-bottom: 8px; }
+.lcd-sub-state { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: #0B1117; background: #FFD24A; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.lcd-sub-state.idle { background: #33475A; color: #DCE8F3; }
+.lcd-sub-state.speaking { background: #35E58A; }
+.lcd-sub-text { flex: 1; min-width: 0; font-size: 12px; line-height: 1.5; color: #EAF2FA; font-weight: 600; }
+.lcd-desk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.lcd-desk-grid .lcd-btn { min-height: 48px; font-size: 13px; border-radius: 9px; border: 1px solid #3E5871; background: #172736; color: #fff; }
+.lcd-desk-grid .lcd-btn:active { transform: scale(.98); }
+.lcd-desk-grid .desk-set { background: #12463C; border-color: #2FA88B; }
+.lcd-desk-grid .desk-next { background: #17415F; border-color: #4D9BD6; }
+.lcd-desk-grid .desk-prev { background: #1B2B3A; }
+.lcd-desk-grid .stop-lamp { background: #3E1515; border-color: #9E3434; }
+.lcd-desk-grid .stop-lamp.on { background: #C82E2E; border-color: #FF8A8A; box-shadow: 0 0 10px rgba(220,48,48,.55); }
+.lcd-desk-grid .desk-caution { background: #4A3406; border-color: #C9962B; color: #FFE29A; }
+.lcd-desk-grid .desk-caution.on { background: #B77810; border-color: #FFD870; color: #fff; }
+.lcd-desk-grid .desk-play { background: #0B4F6C; border-color: #8FB2DE; grid-column: 1 / -1; }
+.lcd-desk-grid .desk-sub { background: #1A2733; }
+.lcd-desk-grid .desk-stop-pa { background: #2A1A1A; border-color: #7A4343; }
+.lcd-desk-grid .desk-screen { background: #1B2B3A; }
+/* みーたん（v23） */
+.miitan-corner { margin: 0 0 12px; padding: 12px; border-radius: 14px; border: 1.5px solid #7FC4E8; background: linear-gradient(180deg, #EAF6FF 0%, #F7FBFF 100%); }
+@media (prefers-color-scheme: dark) { .miitan-corner { background: linear-gradient(180deg, #102430 0%, #0D1A22 100%); border-color: #2C6A8A; } }
+.miitan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.miitan-tag { font-size: 10.5px; font-weight: 800; color: #fff; background: #1C7FB8; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.miitan-name { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+.miitan-name small { font-size: 11px; font-weight: 700; color: var(--muted); }
+.miitan-main-wrap { display: flex; align-items: center; gap: 10px; }
+.miitan-main-img { flex: 0 0 auto; width: 124px; height: 124px; border-radius: 16px; background: #fff; border: 1px solid #BFE0F2; object-fit: contain; padding: 2px; }
+.miitan-bubble { position: relative; flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.65; color: var(--ink); background: var(--surface); border: 1px solid #BFE0F2; border-radius: 12px; padding: 9px 11px; }
+.miitan-bubble::before { content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 10px; height: 10px; background: var(--surface); border-left: 1px solid #BFE0F2; border-bottom: 1px solid #BFE0F2; }
+.miitan-sheet { margin: 10px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid #BFE0F2; background: #fff; }
+.miitan-sheet img { display: block; width: 100%; height: auto; }
+.miitan-sheet figcaption { padding: 7px 10px; font-size: 11.5px; font-weight: 700; color: #1B3A4D; background: #EAF6FF; }
+@media (prefers-color-scheme: dark) { .miitan-sheet figcaption { background: #102430; color: #CFE8F2; } }
+.cd-miitan { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; object-fit: contain; background: #F2FAFF; border: 1.5px solid rgba(255,255,255,.7); padding: 2px; position: relative; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,.28); }
+@media (max-width: 370px) { .cd-miitan { width: 44px; height: 44px; } }
 </style>
 </head>
 <body>
@@ -1984,6 +2073,7 @@ body {
         <div class="cd-main" id="cd-main"><span class="cd-pre">開業まであと</span><span class="cd-days">3</span><span class="cd-unit">日</span></div>
         <div class="cd-note" id="cd-note">2027年1月1日（金）00:00 開業 — 始発より全路線運行開始。</div>
       </div>
+      <img class="cd-miitan" src="assets/miitan-main.jpg" alt="ミナカ公式マスコット みーたん" title="公式マスコット みーたん" width="900" height="900">
     </div>
     <div class="led-board">
       <div class="led-head">
@@ -3033,6 +3123,20 @@ body {
         <div class="ic-chips" aria-label="対応する全国相互利用交通系ICカード10種">
           <span class="ic-chip mine">ミナカ（有明湊バス）</span><span class="ic-chip">nimoca</span><span class="ic-chip">SUGOCA</span><span class="ic-chip">はやかけん</span><span class="ic-chip">Suica</span><span class="ic-chip">PASMO</span><span class="ic-chip">ICOCA</span><span class="ic-chip">TOICA</span><span class="ic-chip">manaca</span><span class="ic-chip">Kitaca</span><span class="ic-chip">PiTaPa</span>
         </div>
+        <div class="miitan-corner" id="miitan-corner">
+          <div class="miitan-head">
+            <span class="miitan-tag">公式マスコット</span>
+            <h3 class="miitan-name">みーたん <small>有明海に住むミニイルカちゃん</small></h3>
+          </div>
+          <div class="miitan-main-wrap">
+            <img class="miitan-main-img" src="assets/miitan-main.jpg" alt="ミナカ公式マスコット「みーたん」— 運転士帽と赤いスカーフ姿でminacaカードを持っている" width="900" height="900" loading="lazy" decoding="async">
+            <div class="miitan-bubble">有明海に住むミニイルカちゃん。運転士帽と赤いスカーフ、手には<strong>minacaカード</strong>を持っているよ。有明湊バスとミナカをPRしてくれる公式マスコットです。</div>
+          </div>
+          <figure class="miitan-sheet">
+            <img src="assets/miitan-sheet.jpg" alt="みーたん4ポーズシート（笑顔で立つ・タッチ決済・車内の席に座る・手を振る）" width="1100" height="733" loading="lazy" decoding="async">
+            <figcaption>みーたん 4ポーズ（笑顔／タッチ決済／車内の席／手を振る）</figcaption>
+          </figure>
+        </div>
         <h3 class="fare-sec-title">ミナカ 券面ギャラリー <small>全6種類（通常・開業記念限定・シルバー・ジュニア・クレジット・ライト）</small></h3>
         <div class="minaca-gallery">
           <figure class="minaca-card">
@@ -3186,34 +3290,30 @@ body {
   <!-- LCD (運賃表示器) -->
   <section class="view" id="view-lcd">
     <div class="panel">
-      <h2>🖥️ 車内運賃表示器 <small>昭和バス風・次停案内＆整理券別運賃</small></h2>
+      <h2>🖥️ 車内運賃表示器 <small>SHIZUKI（指月）レイアウト・次停案内＆整理券別運賃</small></h2>
       <div class="lcd-route-tabs" id="lcd-route-tabs" role="group" aria-label="表示系統"></div>
 
-      <div class="showa-lcd" id="showa-lcd">
-        <!-- 左パネル：次は＋赤帯整理券・黄色運賃（2行×4列） -->
-        <div class="sl-left" aria-live="polite">
-          <div class="sl-next-row">
-            <span class="sl-next-word">次は</span>
-            <span class="sl-stop-box" id="lcd-stop-name">干潟橋</span>
+      <div class="shizuki-bezel" id="showa-lcd">
+        <div class="shizuki-screen">
+        <!-- 左パネル：次は＋整理券番号・車両コード＋6列×2段運賃表（SHIZUKI） -->
+        <div class="sz-left" aria-live="polite">
+          <div class="sz-next-label">次は</div>
+          <div class="sz-stop-box" id="lcd-stop-name">大村インター</div>
+          <div class="sz-midbar">
+            <span class="sz-mid-tag" aria-hidden="true"><i>整理券</i><i>運賃</i></span>
+            <span class="sz-mid-note">小児は半額 5円は10円に切り上げ</span>
+            <span class="sz-mid-ticket" id="lcd-ticket-no">12</span>
+            <span class="sz-mid-code" id="lcd-vehicle-code">000602</span>
           </div>
-          <div class="sl-head-row">
-            <span class="sl-head-tag" aria-hidden="true"><i>整理券</i><i>運賃</i></span>
-            <span class="sl-head-note">小児は半額 5円は10円に切り上げ</span>
-          </div>
-          <div class="sl-fare-grid" id="lcd-fare-grid"></div>
-          <div class="sl-pager" id="lcd-pager" hidden>
-            <button type="button" id="lcd-page-prev" aria-label="前の運賃ページ">◀</button>
-            <span id="lcd-page-label">1 / 2</span>
-            <button type="button" id="lcd-page-next" aria-label="次の運賃ページ">▶</button>
-          </div>
-          <div class="sl-detail" id="lcd-fare-detail">整理券番号をタップすると大人・小児運賃を表示します。</div>
+          <div class="sz-fare-grid" id="lcd-fare-grid"></div>
+          <div class="sz-detail" id="lcd-fare-detail">整理券番号をタップすると大人・小児運賃を表示します。</div>
         </div>
 
-        <!-- 右パネル：4画面の自動＆手動ローテーション -->
-        <div class="sl-right">
+        <!-- 右パネル：SHIZUKI 4本水色バー（切替で かな・英語／急停車注意／携帯マナー） -->
+        <div class="sz-right">
           <div class="sl-screen-stage" id="lcd-screen-stage">
-            <div class="sl-scr sl-scr-bar on" data-scr="0" aria-label="路線バー画面">
-              <div class="sl-bar-list" id="lcd-bar-list"></div>
+            <div class="sl-scr sl-scr-bar on" data-scr="0" aria-label="次停バー画面">
+              <div class="sz-bar-list" id="lcd-bar-list"></div>
             </div>
             <div class="sl-scr sl-scr-kana" data-scr="1" aria-label="かな・英語画面">
               <div class="sl-kana-wrap">
@@ -3277,29 +3377,53 @@ body {
                 <div class="sl-manner-ja">携帯電話を車内で<br>おかけにならないよう、<br>ご協力お願いします。</div>
               </div>
             </div>
-            <div class="sl-credit" aria-hidden="true">有明湊バス</div>
+            <div class="sl-tomari" id="lcd-tomari" hidden>次とまります</div>
+            <div class="sl-depart-caution" id="lcd-depart-caution" hidden>
+              <div class="dc-title">⚠️ 発車注意</div>
+              <div class="dc-text">ドアが閉まります。<br>ご注意ください。</div>
+            </div>
           </div>
           <div class="sl-scr-dots" id="lcd-scr-dots" role="group" aria-label="右画面の切替">
-            <button type="button" class="sl-scr-dot on" data-scr="0" aria-label="路線バー画面"></button>
-            <button type="button" class="sl-scr-dot" data-scr="1" aria-label="かな・英語画面"></button>
-            <button type="button" class="sl-scr-dot" data-scr="2" aria-label="急停車注意画面"></button>
-            <button type="button" class="sl-scr-dot" data-scr="3" aria-label="携帯マナー画面"></button>
+            <button type="button" class="sl-scr-dot on" data-scr="0" aria-label="次停バー画面" title="次停バー"></button>
+            <button type="button" class="sl-scr-dot" data-scr="1" aria-label="かな・英語画面" title="かな・英語"></button>
+            <button type="button" class="sl-scr-dot" data-scr="2" aria-label="急停車注意画面" title="急停車注意"></button>
+            <button type="button" class="sl-scr-dot" data-scr="3" aria-label="携帯マナー画面" title="携帯マナー"></button>
           </div>
+        </div>
+        </div>
+        <div class="shizuki-bezel-foot">
+          <span class="sz-bezel-brand">有明湊バス 運賃表示器</span>
+          <span class="sz-bezel-note">小児は半額 5円は10円に切り上げ ／ お忘れ物のないようご注意ください</span>
+          <span class="shizuki-logo" aria-label="SHIZUKI">SHIZUKI</span>
         </div>
       </div>
 
-      <div class="lcd-controls">
-        <button type="button" class="lcd-btn" id="lcd-prev">◀ 前の停留所</button>
-        <button type="button" class="lcd-btn" id="lcd-next">次の停留所 ▶</button>
-        <button type="button" class="lcd-btn" id="lcd-screen-btn">🖥️ 画面切替</button>
-        <button type="button" class="lcd-btn stop-lamp" id="lcd-stop-btn">🔔 降車ボタン</button>
-        <button type="button" class="lcd-btn" id="lcd-pa-stop">■ 放送停止</button>
-        <button type="button" class="lcd-btn play-sync" id="lcd-play-pa">📢 この系統の車内放送を再生</button>
+      <div class="lcd-desk" id="lcd-desk">
+        <div class="lcd-desk-head">
+          <span>🎛️ 運転席 放送操作盤</span>
+          <span class="lcd-desk-route" id="lcd-desk-route">⑥ 共同高速（Pタウン２１）</span>
+        </div>
+        <div class="lcd-subtitle" aria-live="polite">
+          <span class="lcd-sub-state idle" id="lcd-sub-state">待機中</span>
+          <span class="lcd-sub-text" id="lcd-sub-text">ボタンを押すと、今流れる放送の字幕がここに出ます。</span>
+        </div>
+        <div class="lcd-desk-grid">
+          <button type="button" class="lcd-btn desk-set" id="lcd-set-route">系統セット</button>
+          <button type="button" class="lcd-btn desk-prev" id="lcd-prev">◀ 戻し</button>
+          <button type="button" class="lcd-btn desk-next" id="lcd-next">▶ 送り</button>
+          <button type="button" class="lcd-btn stop-lamp desk-stop" id="lcd-stop-btn">🔔 降車ボタン</button>
+          <button type="button" class="lcd-btn desk-caution" id="lcd-depart-caution-btn">⚠️ 発車注意</button>
+          <button type="button" class="lcd-btn desk-play play-sync" id="lcd-play-pa">📢 この系統の放送を再生</button>
+          <button type="button" class="lcd-btn desk-sub" id="lcd-ticket-guide">🎫 整理券案内</button>
+          <button type="button" class="lcd-btn desk-sub" id="lcd-ic-guide">💳 IC案内</button>
+          <button type="button" class="lcd-btn desk-stop-pa" id="lcd-pa-stop">■ 放送停止</button>
+          <button type="button" class="lcd-btn desk-screen" id="lcd-screen-btn">🖥️ 画面切替</button>
+        </div>
       </div>
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス風レイアウトを参考にした有明湊バスオリジナル表示器です（社名ロゴは「有明湊バス」）。右画面は「路線バー／かな・英語／急停車注意／携帯マナー」の4画面を約8秒ごとに自動切替、ボタンで手動切替もできます。運賃表は2行×4列（最大8区分）でページ切替対応。降車ボタンはピンポン音が鳴り「とまります」表示になります。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。</p>
     </div>
   </section>
 
@@ -5650,14 +5774,21 @@ const LCD_ROUTES = [
   }
 ];
 
-let lcdRouteIdx = 0;
-let lcdStopIdx = 1;
+let lcdRouteIdx = 5;   // v23: 初期表示は⑥共同高速（大村インター）＝SHIZUKI 4本水色バー＋6×2運賃表が映える系統
+let lcdStopIdx = 2;
 let lcdStopLamp = false;
-let lcdTicketNo = 0;
+let lcdTicketNo = 11;
 let lcdPage = 0;
 let lcdScreen = 0;
 let lcdScreenTimer = null;
+let lcdDepartCaution = false;
 const LCD_SCREEN_COUNT = 4;
+
+/* v23: 系統番号＋車両No.の6桁コード（緑文字） */
+const LCD_CODES = { liner: "000402", city: "000102", onsen: "000202", island: "000302", brt: "000502", joint: "000602", night: "000702", loop: "000802", asanagi: "000902", fukuoka: "001002", mirai: "001102", sakura: "001202", wakaba: "001302", shopping: "001402", nagasaki: "001502", kumamoto: "001602", sasebo: "001702", oita: "001802", event: "001902" };
+LCD_ROUTES.forEach(r => { r.code = LCD_CODES[r.id] || "000002"; });
+
+const escLcd = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function playStopChime() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -5680,38 +5811,62 @@ function playStopChime() {
   } catch (e) {}
 }
 
-/* 右パネル：路線バー画面（白い縦帯＋赤丸＋青カプセル） */
+/* v23: SHIZUKI 6列×2段の運賃表（整理券1〜12番）。
+   系統の運賃段階（高い順）を両端のアンカーとして12段に展開し、間を10円単位で補間する。 */
+function lcdFareLadder(fares) {
+  const P = (fares || []).filter(v => v > 0).slice().sort((a, b) => b - a);
+  if (!P.length) return [];
+  if (P.length >= 12) return P.slice(0, 12);
+  if (P.length === 1) return new Array(12).fill(P[0]);
+  const out = new Array(12).fill(0);
+  const anchors = [];
+  P.forEach((v, j) => {
+    const slot = Math.round(j * 11 / (P.length - 1));
+    anchors.push([slot, v]);
+    out[slot] = v;
+  });
+  for (let k = 0; k < anchors.length - 1; k++) {
+    const s1 = anchors[k][0], v1 = anchors[k][1], s2 = anchors[k + 1][0], v2 = anchors[k + 1][1];
+    for (let st = s1 + 1; st < s2; st++) {
+      const t = (st - s1) / (s2 - s1);
+      out[st] = Math.round((v1 + (v2 - v1) * t) / 10) * 10;
+    }
+  }
+  return out.map(v => Math.max(10, v));
+}
+
+/* v23: 右パネル SHIZUKI 4本水色バー（白縦ライン＋次は/●/●/⋮/終点、間は▼・▼▼▼） */
 function renderLCDBar() {
   const r = LCD_ROUTES[lcdRouteIdx];
   const s = r.stops[lcdStopIdx];
   const n = r.stops.length;
-  const rows = [];
+  const pills = [];
   if (lcdStopIdx >= n - 1) {
-    rows.push({ mark: "end", name: s.name });
+    pills.push({ name: s.name, mark: "end", more: false });
   } else {
-    rows.push({ mark: "now", name: s.name });
+    pills.push({ name: s.name, mark: "now", more: false });
     for (let k = 1; k <= 2; k++) {
       const i = lcdStopIdx + k;
-      if (i < n - 1) rows.push({ mark: "dot", name: r.stops[i].name });
+      if (i < n - 1) pills.push({ name: r.stops[i].name, mark: "dot", more: false });
     }
-    let skipped = false;
-    for (let i = lcdStopIdx + 3; i < n - 1; i++) skipped = true;
-    if (skipped) rows.push({ mark: "more", name: "" });
-    rows.push({ mark: "end", name: r.stops[n - 1].name });
+    const hasMore = (lcdStopIdx + 3) <= (n - 2);
+    pills.push({ name: r.stops[n - 1].name, mark: "end", more: hasMore });
   }
   const barEl = document.getElementById("lcd-bar-list");
   if (!barEl) return;
-  barEl.innerHTML = rows.map(row => {
-    let mark = "";
-    if (row.mark === "now") mark = '<span class="sl-mark-badge">次は</span>';
-    else if (row.mark === "end") mark = '<span class="sl-mark-badge">終点</span>';
-    else if (row.mark === "dot") mark = '<span class="sl-mark-dot"></span>';
-    else mark = '<span class="sl-mark-more"><i></i><i></i><i></i></span>';
-    const cap = row.mark === "more"
-      ? '<span class="sl-cap-more"></span>'
-      : '<span class="sl-cap">' + row.name + '</span>';
-    return '<div class="sl-bar-row"><span class="sl-bar-mark">' + mark + '</span>' + cap + '</div>';
-  }).join("");
+  let html = "";
+  pills.forEach((p, idx) => {
+    if (idx > 0) {
+      const more = p.more === true;
+      html += `<span class="sz-railcell">${more ? '<span class="sz-dots3"><i></i><i></i><i></i></span>' : ""}</span>`;
+      html += `<span class="sz-arrow${more ? " triple" : ""}" aria-hidden="true">${more ? "▼▼▼" : "▼"}</span>`;
+    }
+    const mark = p.mark === "now" ? '<span class="sz-badge">次は</span>'
+      : p.mark === "end" ? '<span class="sz-badge">終点</span>'
+      : '<span class="sz-dot"></span>';
+    html += `<span class="sz-railcell">${mark}</span><span class="sz-pill">${escLcd(p.name)}</span>`;
+  });
+  barEl.innerHTML = html;
 }
 
 function renderLCDScreens() {
@@ -5735,11 +5890,70 @@ function setLcdScreen(i) {
 }
 
 function restartLcdScreenTimer() {
-  if (lcdScreenTimer) clearInterval(lcdScreenTimer);
-  lcdScreenTimer = setInterval(() => {
-    const v = document.getElementById("view-lcd");
-    if (v && v.classList.contains("active")) setLcdScreen(lcdScreen + 1);
-  }, 8000);
+  // v23: 忠実なSHIZUKI次停バー画面をデフォルトに保つため自動ローテーションは停止（画面切替ボタン・ドットで手動切替）
+  if (lcdScreenTimer) { clearInterval(lcdScreenTimer); lcdScreenTimer = null; }
+}
+
+/* ===== v23 放送字幕・読み上げ（Web Speechフォールバック） ===== */
+function setLcdSubtitle(label, text, tone) {
+  const st = document.getElementById("lcd-sub-state");
+  const tx = document.getElementById("lcd-sub-text");
+  if (st) { st.textContent = label; st.classList.remove("idle", "speaking"); if (tone) st.classList.add(tone); }
+  if (tx) tx.textContent = text;
+}
+function stopLcdSpeech() {
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+function lcdSpeak(text) {
+  if (!("speechSynthesis" in window)) return false;
+  try {
+    stopLcdSpeech();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ja-JP";
+    u.rate = 0.98;
+    u.onstart = () => {
+      const st = document.getElementById("lcd-sub-state");
+      if (st) st.textContent = "読み上げ中";
+    };
+    u.onend = () => {
+      const st = document.getElementById("lcd-sub-state");
+      if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
+    };
+    u.onerror = () => {
+      const st = document.getElementById("lcd-sub-state");
+      if (st) st.textContent = "字幕のみ";
+    };
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+function lcdAnnounce(label, text, opts) {
+  opts = opts || {};
+  setLcdSubtitle(label, text, "speaking");
+  if (opts.chime) { try { playStopChime(); } catch (e) {} }
+  if (opts.speak === false) return;
+  const ok = lcdSpeak(text);
+  if (!ok) {
+    const st = document.getElementById("lcd-sub-state");
+    if (st) { st.textContent = label + "（字幕のみ）"; st.classList.remove("speaking"); st.classList.add("idle"); }
+  }
+}
+function lcdIsFacilityStop(name) {
+  return /駅|病院|医療センター|大学|空港|ターミナル|温泉|アウトレット|スタジアム|イオンモール|市場|市役所/.test(name);
+}
+function lcdArrivalText(idx) {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const st = r.stops[idx];
+  if (idx >= r.stops.length - 1) return `次は終点、${st.name}です。お降りの際は、車内にお忘れ物がございませんようご注意ください。`;
+  if (lcdIsFacilityStop(st.name)) return `次は、${st.name}です。${st.name}へお越しの方は、ここでお降りください。`;
+  return `次は、${st.name}です。${st.name}、お降りの方はお知らせください。`;
+}
+function lcdViaLabel(r) {
+  const mids = r.stops.slice(1, -1).map(s => s.name);
+  if (!mids.length) return "";
+  return mids.length <= 2 ? mids.join("・") : mids.slice(0, 2).join("・") + "ほか";
 }
 
 function renderLCD() {
@@ -5753,11 +5967,15 @@ function renderLCD() {
   tabsEl.querySelectorAll("button").forEach(b => {
     b.addEventListener("click", () => {
       lcdRouteIdx = Number(b.dataset.lcdr);
-      lcdStopIdx = Math.min(1, LCD_ROUTES[lcdRouteIdx].stops.length - 1);
+      const n = LCD_ROUTES[lcdRouteIdx].stops.length;
+      lcdStopIdx = Math.max(0, Math.min(2, n - 2));
       lcdStopLamp = false;
-      lcdTicketNo = 0;
+      lcdDepartCaution = false;
+      lcdTicketNo = 11;
       lcdPage = 0;
+      stopLcdSpeech();
       renderLCD();
+      setLcdSubtitle("系統切替", `${LCD_ROUTES[lcdRouteIdx].chip} を選択しました。「系統セット」で始発の放車案内から始められます。`, "idle");
     });
   });
 
@@ -5769,23 +5987,25 @@ function renderLCD() {
   lampBtn.classList.toggle("on", lcdStopLamp);
   lampBtn.textContent = lcdStopLamp ? "🔔 とまります点灯中" : "🔔 降車ボタン";
 
-  // 2行×4列（最大8区分）の運賃表＋ページ切替
-  const fares = s.fares || [];
-  const pages = Math.max(1, Math.ceil(fares.length / 8));
-  if (lcdPage >= pages) lcdPage = pages - 1;
-  if (lcdPage < 0) lcdPage = 0;
-  const start = lcdPage * 8;
+  const tomari = document.getElementById("lcd-tomari");
+  if (tomari) tomari.hidden = !lcdStopLamp;
+  const cautionEl = document.getElementById("lcd-depart-caution");
+  if (cautionEl) cautionEl.hidden = !lcdDepartCaution;
+  const cautionBtn = document.getElementById("lcd-depart-caution-btn");
+  if (cautionBtn) cautionBtn.classList.toggle("on", lcdDepartCaution);
+
+  // SHIZUKI 6列×2段（整理券1〜6番が上段、7〜12番が下段）
+  const ladder = lcdFareLadder(s.fares);
+  if (lcdTicketNo < 0 || lcdTicketNo > 11) lcdTicketNo = 11;
   const grid = document.getElementById("lcd-fare-grid");
   let cells = "";
-  for (let k = 0; k < 8; k++) {
-    const i = start + k;
-    const inRange = i < fares.length;
-    const amt = inRange ? fares[i] : 0;
-    const hasAmt = inRange && amt > 0;
-    const sel = inRange && i === lcdTicketNo;
-    cells += `<button type="button" class="sl-cell${hasAmt ? "" : " empty"}${sel ? " selected" : ""}" data-tno="${i}" ${inRange ? "" : "disabled"}>
-      <span class="sl-ticket">${inRange ? i + 1 : ""}</span>
-      <span class="sl-amt">${hasAmt ? amt : ""}</span>
+  for (let i = 0; i < 12; i++) {
+    const amt = ladder[i] || 0;
+    const sel = i === lcdTicketNo;
+    const txt = amt > 0 ? String(amt) : "—";
+    cells += `<button type="button" class="sz-cell${amt > 0 ? "" : " empty"}${sel ? " selected" : ""}" data-tno="${i}" aria-label="整理券${i + 1}番 ${amt > 0 ? amt + "円" : "対象外"}">
+      <span class="sz-num">${i + 1}</span>
+      <span class="sz-amt${txt.length >= 4 ? " len4" : ""}">${txt}</span>
     </button>`;
   }
   grid.innerHTML = cells;
@@ -5796,19 +6016,20 @@ function renderLCD() {
     });
   });
 
-  const pager = document.getElementById("lcd-pager");
-  pager.hidden = pages <= 1;
-  document.getElementById("lcd-page-label").textContent = `${lcdPage + 1} / ${pages}`;
-  document.getElementById("lcd-page-prev").disabled = lcdPage <= 0;
-  document.getElementById("lcd-page-next").disabled = lcdPage >= pages - 1;
+  const ticketEl = document.getElementById("lcd-ticket-no");
+  if (ticketEl) ticketEl.textContent = String(lcdTicketNo + 1);
+  const codeEl = document.getElementById("lcd-vehicle-code");
+  if (codeEl) codeEl.textContent = r.code;
+  const deskRoute = document.getElementById("lcd-desk-route");
+  if (deskRoute) deskRoute.textContent = r.chip;
 
-  const selFare = fares[lcdTicketNo] || 0;
+  const selFare = ladder[lcdTicketNo] || 0;
   const detail = document.getElementById("lcd-fare-detail");
   if (selFare > 0) {
     const child = Math.ceil((selFare / 2) / 10) * 10;
-    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong>（${s.name}まで）</span><span>大人 <strong>${selFare}円</strong> ／ 小児 <strong>${child}円</strong></span>`;
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong>（${escLcd(s.name)}まで）</span><span>大人 <strong>${selFare}円</strong> ／ 小児 <strong>${child}円</strong></span>`;
   } else {
-    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong></span><span>発車前または対象外の区間です（${r.title}）</span>`;
+    detail.innerHTML = `<span>整理券 <strong>${lcdTicketNo + 1}番</strong></span><span>この整理券番号は対象外です（${escLcd(r.title)}）</span>`;
   }
 
   document.getElementById("lcd-prev").disabled = lcdStopIdx <= 0;
@@ -5817,7 +6038,7 @@ function renderLCD() {
   const playBtn = document.getElementById("lcd-play-pa");
   if (typeof r.paIndex === "number" && r.paIndex >= 0) {
     playBtn.disabled = false;
-    playBtn.textContent = "📢 この系統の車内放送を再生";
+    playBtn.textContent = "📢 この系統の放送を再生";
   } else {
     playBtn.disabled = true;
     playBtn.textContent = "📢 車内放送（この系統は準備中）";
@@ -5842,21 +6063,78 @@ function renderLCD() {
   }
 }
 
+/* ===== v23 運転席操作盤（昭和バス風の放送リズム） ===== */
+document.getElementById("lcd-set-route").addEventListener("click", () => {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  lcdStopIdx = Math.min(1, r.stops.length - 1);
+  lcdStopLamp = false;
+  lcdDepartCaution = false;
+  lcdTicketNo = 11;
+  renderLCD();
+  const nextName = r.stops[lcdStopIdx].name;
+  const term = r.stops[r.stops.length - 1].name;
+  const via = lcdViaLabel(r);
+  const text = `ご乗車ありがとうございます。${via ? via + "経由、" : ""}${term}行き、発車いたします。次は、${nextName}です。進行中の急ブレーキにご注意ください。`;
+  lcdAnnounce("系統セット・発車案内", text);
+});
+
 document.getElementById("lcd-prev").addEventListener("click", () => {
   if (lcdStopIdx > 0) {
     lcdStopIdx--;
     lcdStopLamp = false;
+    lcdDepartCaution = false;
     renderLCD();
+    lcdAnnounce("次停案内", lcdArrivalText(lcdStopIdx));
   }
 });
+
 document.getElementById("lcd-next").addEventListener("click", () => {
   const r = LCD_ROUTES[lcdRouteIdx];
   if (lcdStopIdx < r.stops.length - 1) {
     lcdStopIdx++;
     lcdStopLamp = false;
+    lcdDepartCaution = false;
     renderLCD();
+    lcdAnnounce(lcdStopIdx >= r.stops.length - 1 ? "終点案内" : "次停案内", lcdArrivalText(lcdStopIdx));
   }
 });
+
+document.getElementById("lcd-stop-btn").addEventListener("click", () => {
+  lcdStopLamp = !lcdStopLamp;
+  renderLCD();
+  if (lcdStopLamp) {
+    lcdAnnounce("🔔 降車ボタン", "次とまります。車内事故防止のため、車が止まるまで席を離れないでください。", { chime: true });
+  } else {
+    stopLcdSpeech();
+    setLcdSubtitle("降車ボタン解除", "「次とまります」の点灯を消しました。", "idle");
+  }
+});
+
+document.getElementById("lcd-depart-caution-btn").addEventListener("click", () => {
+  lcdDepartCaution = !lcdDepartCaution;
+  renderLCD();
+  if (lcdDepartCaution) {
+    lcdAnnounce("発車注意", "ドアが閉まります。ご注意ください。");
+  } else {
+    stopLcdSpeech();
+    setLcdSubtitle("発車注意解除", "ドア閉注意の表示を消しました。", "idle");
+  }
+});
+
+document.getElementById("lcd-ticket-guide").addEventListener("click", () => {
+  lcdAnnounce("整理券案内", "整理券は折り曲げないでください。");
+});
+
+document.getElementById("lcd-ic-guide").addEventListener("click", () => {
+  lcdAnnounce("IC案内", "有明湊バスでは、ミナカ、ニモカ、スゴカ、はやかけんなどの各種ICカードが運賃のお支払いにご利用いただけます。また、バス車内でもカード内へ入金できます。どうぞご利用ください。");
+});
+
+document.getElementById("lcd-pa-stop").addEventListener("click", () => {
+  stopPA();
+  stopLcdSpeech();
+  setLcdSubtitle("放送停止", "車内放送を停止しました。", "idle");
+});
+
 document.getElementById("lcd-screen-btn").addEventListener("click", () => {
   setLcdScreen(lcdScreen + 1);
   restartLcdScreenTimer();
@@ -5867,25 +6145,14 @@ document.querySelectorAll(".sl-scr-dot").forEach(d => {
     restartLcdScreenTimer();
   });
 });
-document.getElementById("lcd-page-prev").addEventListener("click", () => {
-  if (lcdPage > 0) { lcdPage--; renderLCD(); }
-});
-document.getElementById("lcd-page-next").addEventListener("click", () => {
-  const pages = Math.max(1, Math.ceil((LCD_ROUTES[lcdRouteIdx].stops[lcdStopIdx].fares || []).length / 8));
-  if (lcdPage < pages - 1) { lcdPage++; renderLCD(); }
-});
-document.getElementById("lcd-stop-btn").addEventListener("click", () => {
-  lcdStopLamp = !lcdStopLamp;
-  if (lcdStopLamp) playStopChime();
-  renderLCD();
-});
-document.getElementById("lcd-pa-stop").addEventListener("click", stopPA);
 document.getElementById("lcd-play-pa").addEventListener("click", () => {
   const r = LCD_ROUTES[lcdRouteIdx];
   if (typeof r.paIndex !== "number" || r.paIndex < 0) return;
+  stopLcdSpeech();
   paIndex = r.paIndex;
   renderPA();
   document.getElementById("pa-play").click();
+  setLcdSubtitle("系統放送（音読さんMP3）", "この系統の車内放送（チャイム＋MP3）を再生しています。", "speaking");
 });
 setLcdScreen(0);
 restartLcdScreenTimer();
@@ -5894,10 +6161,13 @@ function openJointLcd() {
   const idx = LCD_ROUTES.findIndex(r => r.id === "joint");
   if (idx < 0) return;
   lcdRouteIdx = idx;
-  lcdStopIdx = Math.min(1, LCD_ROUTES[idx].stops.length - 1);
+  const n = LCD_ROUTES[idx].stops.length;
+  lcdStopIdx = Math.max(0, Math.min(2, n - 2));
   lcdStopLamp = false;
-  lcdTicketNo = 0;
+  lcdDepartCaution = false;
+  lcdTicketNo = 11;
   lcdPage = 0;
+  stopLcdSpeech();
   renderLCD();
   switchTab("lcd");
 }
