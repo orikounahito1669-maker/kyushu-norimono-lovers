@@ -2059,6 +2059,12 @@ body {
 .lcd-door-btns .lcd-btn.all-close { background: #3B3215; border-color: #C9962B; color: #FFE29A; }
 @media (max-width: 360px) { .lcd-door-btns .lcd-btn { font-size: 11px; } }
 .lcd-desk-grid .desk-dest { background: #233A58; border-color: #7FA8D9; color: #EAF3FF; }
+/* ===== v24 追加: 高速車（前扉のみ）表示 ===== */
+.lcd-door-panel.single .lcd-door-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lcd-door-panel.single #lcd-door-mid-btn { display: none; }
+.lcd-door-item.single-note { background: #111A22; border-style: dashed; border-color: #C9962B; }
+.lcd-door-item.single-note .lcd-door-name { font-size: 11.5px; color: #FFE29A; white-space: normal; line-height: 1.25; }
+.lcd-door-panel.single #lcd-door-front-item .door-svg { width: 54px; height: 68px; }
 </style>
 </head>
 <body>
@@ -3248,7 +3254,7 @@ body {
   <section class="view" id="view-pa">
     <div class="pa-box">
       <h2 style="margin:0 0 4px;font-size:17px;">📢 車内自動放送装置（全19系統・往路／復路）</h2>
-      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・⑭〜㉖・復路①r〜⑪rは音読さんリアルMP3音声内蔵（④有明ライナー＝ななみ(案内)、⑪・⑪r共同高速フォレスト号と一般路線・BRT・新4路線⑭〜⑰・v19新6系統⑱〜㉖＝音声アシスタント）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全38トラック：MP3 35本＋台本 3本・読み修正用テキストつき）。</p>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">ふくふく号＋九州の路線バス風！<strong>往路①〜⑪・⑭〜㉖・復路①r〜⑪rは音読さんリアルMP3音声内蔵（全トラック音読さん「音声アシスタント（統一）」＝④有明ライナー往復・⑪・⑪r共同高速フォレスト号・一般路線・BRT・新4路線⑭〜⑰・v19新6系統⑱〜㉖）／ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声</strong>で再生します（全38トラック：MP3 35本＋台本 3本・読み修正用テキストつき）。</p>
       <div class="pa-lcd">
         <div class="pa-lcd-top"><span id="pa-route">系統：④ 有明ライナー（往路）</span><span id="pa-state">待機中</span></div>
         <div class="pa-lcd-title" id="pa-title">① 往路 有明湊駅 発車案内（有明ライナー）</div>
@@ -3264,7 +3270,7 @@ body {
         <button type="button" class="pa-btn play" id="pa-play">▶ チャイム＋放送再生</button>
         <button type="button" class="pa-btn stop" id="pa-stop">■ 停止</button>
       </div>
-      <p class="small-note">音声：音読さん（④有明ライナー＝ななみ(案内) / ⑪・⑪r共同高速フォレスト号・新4路線⑭〜⑰・v19新6系統⑱〜㉖・一般路線・BRT＝音声アシスタント） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
+      <p class="small-note">音声：音読さん「音声アシスタント（統一）」（④有明ライナー往復・⑪・⑪r共同高速フォレスト号・新4路線⑭〜⑰・v19新6系統⑱〜㉖・一般路線・BRT） / ペン鉄バス担当便（往路⑫・復路⑫r）と終バス終点案内⑬はVOICEVOX音声差替用の台本・端末音声で再生されます。放送台本は長押しでコピーして別ボイスへの差し替えもできます。</p>
     </div>
 
     <div class="pt-panel" id="joint-pa-panel">
@@ -3457,7 +3463,7 @@ body {
               </svg>
               <div class="lcd-door-info">
                 <span class="lcd-door-name" id="lcd-door-front-label">前扉 閉</span>
-                <span class="lcd-door-sub">乗車扉（整理券）</span>
+                <span class="lcd-door-sub" id="lcd-door-front-sub">乗車扉（整理券）</span>
               </div>
             </div>
             <div class="lcd-door-item" id="lcd-door-mid-item">
@@ -3478,7 +3484,7 @@ body {
               </svg>
               <div class="lcd-door-info">
                 <span class="lcd-door-name" id="lcd-door-mid-label">中扉 閉</span>
-                <span class="lcd-door-sub">降車扉（降車ボタン）</span>
+                <span class="lcd-door-sub" id="lcd-door-mid-sub">降車扉（降車ボタン）</span>
               </div>
             </div>
           </div>
@@ -3506,7 +3512,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は開扉で「次とまります」ランプを自動リセットし、全扉が閉まると「発車します、ご注意ください。」のドア閉・発車注意アナウンスが自動で流れます（ワンマンバス仕様）。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、ドアを開けると「次とまります」ランプを自動リセットしてその系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生し、全扉が閉まると音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）を自動再生します（ワンマンバス仕様）。高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は前扉のみ（乗降兼用）仕様で、中扉インジケーターに「高速車：前扉のみ（乗降兼用）」と表示し中扉スイッチを非表示にします。降車ボタン・整理券案内・IC案内も音読さん「音声アシスタント（統一）」のリアルMP3（sys-stop-bell／sys-ticket／sys-ic）で再生します。</p>
     </div>
   </section>
 
@@ -5071,7 +5077,7 @@ const PA_TRACKS = [
   {
     id: "dep",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "① 往路 有明湊駅 発車 🔊",
     title: "① 往路 有明湊駅 発車案内（有明ライナー）",
     audio: "audio/01-dep.mp3",
@@ -5080,7 +5086,7 @@ const PA_TRACKS = [
   {
     id: "manner",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "② 往路 車内マナー・安全 🔊",
     title: "② 往路 走行中のお願い",
     audio: "audio/02-manner.mp3",
@@ -5089,7 +5095,7 @@ const PA_TRACKS = [
   {
     id: "pay",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "③ 往路 IC・タッチ決済 🔊",
     title: "③ 往路 キャッシュレスお支払い案内",
     audio: "audio/03-pay.mp3",
@@ -5098,7 +5104,7 @@ const PA_TRACKS = [
   {
     id: "next1",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "④ 往路 次は 干潟橋 🔊",
     title: "④ 往路 次停案内：干潟橋 → みなと大橋",
     audio: "audio/04-next1.mp3",
@@ -5107,7 +5113,7 @@ const PA_TRACKS = [
   {
     id: "next2",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "⑤ 往路 次は みなと大橋 🔊",
     title: "⑤ 往路 次停案内：みなと大橋 → 空港",
     audio: "audio/05-next2.mp3",
@@ -5116,7 +5122,7 @@ const PA_TRACKS = [
   {
     id: "arr",
     dir: "out",
-    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港）",
+    route: "系統：④ 有明ライナー（往路：有明湊駅 → 有明湊空港・音読さん／音声アシスタント（統一））",
     label: "⑥ 往路 まもなく終点 空港 🔊",
     title: "⑥ 往路 終点到着前：有明湊空港",
     audio: "audio/06-arr.mp3",
@@ -5305,7 +5311,7 @@ const PA_TRACKS = [
   {
     id: "dep-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "①r 復路 有明湊空港 発車 🔊",
     title: "①r 復路 有明湊空港 発車案内（有明ライナー）",
     audio: "audio/01r-liner-dep.mp3",
@@ -5314,7 +5320,7 @@ const PA_TRACKS = [
   {
     id: "manner-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "②r 復路 車内マナー・安全 🔊",
     title: "②r 復路 走行中のお願い",
     audio: "audio/02r-liner-manner.mp3",
@@ -5323,7 +5329,7 @@ const PA_TRACKS = [
   {
     id: "pay-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "③r 復路 IC・タッチ決済 🔊",
     title: "③r 復路 キャッシュレスお支払い案内",
     audio: "audio/03r-liner-pay.mp3",
@@ -5332,7 +5338,7 @@ const PA_TRACKS = [
   {
     id: "next1-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "④r 復路 次は みなと大橋 🔊",
     title: "④r 復路 次停案内：みなと大橋 → 干潟橋",
     audio: "audio/04r-liner-next1.mp3",
@@ -5341,7 +5347,7 @@ const PA_TRACKS = [
   {
     id: "next2-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "⑤r 復路 次は 干潟橋 🔊",
     title: "⑤r 復路 次停案内：干潟橋 → 有明湊駅",
     audio: "audio/05r-liner-next2.mp3",
@@ -5350,7 +5356,7 @@ const PA_TRACKS = [
   {
     id: "arr-r",
     dir: "return",
-    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅）",
+    route: "系統：④ 有明ライナー（復路：有明湊空港 → 有明湊駅・音読さん／音声アシスタント（統一））",
     label: "⑥r 復路 まもなく終点 有明湊駅 🔊",
     title: "⑥r 復路 終点到着前：有明湊駅",
     audio: "audio/06r-liner-arr.mp3",
@@ -5616,6 +5622,7 @@ const LCD_ROUTES = [
     chip: "④ 有明ライナー",
     title: "④ 高速リムジン「有明ライナー」",
     paIndex: 3,
+    singleDoor: true,
     stops: [
       { name: "有明湊駅", kana: "ありあけみなとえき", en: "Ariake-Minato Sta.", fares: [0, 0, 0, 0] },
       { name: "干潟橋", kana: "ひがたばし", en: "Higata Bridge", fares: [320, 260, 0, 0] },
@@ -5680,6 +5687,7 @@ const LCD_ROUTES = [
     chip: "⑥ 共同高速（Pタウン２１）",
     title: "⑥ 共同高速「フォレスト号」",
     paIndex: 10,
+    singleDoor: true,
     stops: [
       { name: "Pタウン２１", kana: "ぴーたうんにじゅういち", en: "P-Town 21", fares: [0, 0, 0, 0, 0, 0] },
       { name: "諫早インター", kana: "いさはやいんたー", en: "Isahaya IC", fares: [450, 0, 0, 0, 0, 0] },
@@ -5708,6 +5716,7 @@ const LCD_ROUTES = [
     chip: "⑦ キラキラ号",
     title: "⑦ キラキラ号（有明ナイトエクスプレス）",
     paIndex: 13,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "汐湯温泉", kana: "しおゆおんせん", en: "Shioyu Onsen", fares: [480, 0, 0, 0] },
@@ -5747,6 +5756,7 @@ const LCD_ROUTES = [
     chip: "⑩ ふくおかマリン号",
     title: "⑩ 県外特急「ふくおかマリン号」",
     paIndex: 16,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "有明大橋", kana: "ありあけおおはし", en: "Ariake Ohashi Bridge", fares: [300, 0, 0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）も停車", d: "Pタウン２１ ⇔ 有明湊バスターミナル" }] },
@@ -5807,6 +5817,7 @@ const LCD_ROUTES = [
     chip: "⑮ ながさきオーシャン号",
     title: "⑮ 長崎特急「ながさきオーシャン号」",
     paIndex: 21,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "長崎駅前", kana: "ながさきえきまえ", en: "Nagasaki Sta.", fares: [2400, 0] }
@@ -5817,6 +5828,7 @@ const LCD_ROUTES = [
     chip: "⑮ くまもと火の国リンク",
     title: "⑮ 熊本特急「くまもと火の国リンク」",
     paIndex: 22,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "熊本桜町BT", kana: "くまもとさくらまちばすたーみなる", en: "Kumamoto Sakuramachi BT", fares: [2800, 0] }
@@ -5827,6 +5839,7 @@ const LCD_ROUTES = [
     chip: "⑮ させぼパール号",
     title: "⑮ 佐世保特急「させぼパール号」",
     paIndex: 23,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "佐世保駅", kana: "させぼえき", en: "Sasebo Sta.", fares: [2200, 0] }
@@ -5837,6 +5850,7 @@ const LCD_ROUTES = [
     chip: "⑮ おおいた湯けむり号",
     title: "⑮ 大分・別府特急「おおいた湯けむり号」",
     paIndex: 24,
+    singleDoor: true,
     stops: [
       { name: "有明湊バスターミナル", kana: "ありあけみなとばすたーみなる", en: "Ariake-Minato BT", fares: [0, 0, 0], transfer: [{ b: "6", cls: "joint", t: "フォレスト号（共同高速）", d: "Pタウン２１方面・約65分・1日10往復" }] },
       { name: "大分駅", kana: "おおいたえき", en: "Oita Sta.", fares: [3200, 0, 0] },
@@ -5992,6 +6006,7 @@ function stopLcdSpeech() {
   if ("speechSynthesis" in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
+  stopLcdSysAudio();
 }
 function lcdSpeak(text) {
   if (!("speechSynthesis" in window)) return false;
@@ -6024,12 +6039,13 @@ function lcdAnnounce(label, text, opts) {
   opts = opts || {};
   setLcdSubtitle(label, text, "speaking");
   if (opts.chime) { try { playStopChime(); } catch (e) {} }
-  if (opts.speak === false) return;
+  if (opts.speak === false) return true;
   const ok = lcdSpeak(text);
   if (!ok) {
     const st = document.getElementById("lcd-sub-state");
     if (st) { st.textContent = label + "（字幕のみ）"; st.classList.remove("speaking"); st.classList.add("idle"); }
   }
+  return ok;
 }
 function lcdIsFacilityStop(name) {
   return /駅|病院|医療センター|大学|空港|ターミナル|温泉|アウトレット|スタジアム|イオンモール|市場|市役所/.test(name);
@@ -6065,6 +6081,7 @@ function renderLCD() {
       lcdTicketNo = 11;
       lcdPage = 0;
       stopLcdSpeech();
+      if (LCD_ROUTES[lcdRouteIdx].singleDoor) lcdDoorMid = false;
       renderLCD();
       setLcdSubtitle("系統切替", `${LCD_ROUTES[lcdRouteIdx].chip} を選択しました。「系統セット」で始発の放車案内から始められます。`, "idle");
     });
@@ -6152,49 +6169,148 @@ function renderLCD() {
       ? `<h4>🔁 降車・乗換案内（${s.name}）</h4><div class="lcd-transfer-chips">${tr.map(x => `<span class="lcd-tchip"><span class="pb ${x.cls}">${x.b}</span><span>${x.t}${x.d ? `<br><small>${x.d}</small>` : ""}</span></span>`).join("")}</div>`
       : "";
   }
+  renderLcdDoors();
 }
 
-/* ===== v23 追加: ドア開閉（ワンマンバス）連動 ===== */
+/* ===== v23 追加: ドア開閉（ワンマンバス）連動 ＝ v24: 高速車は前扉のみ／ドア開で行先放送自動・全扉閉で発車注意MP3 ===== */
+function lcdIsSingleDoor() {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  return !!(r && r.singleDoor);
+}
+
 function renderLcdDoors() {
+  const single = lcdIsSingleDoor();
+  if (single) lcdDoorMid = false;
+  const panel = document.getElementById("lcd-door-panel");
+  if (panel) panel.classList.toggle("single", single);
   const items = [["front", lcdDoorFront], ["mid", lcdDoorMid]];
   items.forEach(([k, open]) => {
     const item = document.getElementById("lcd-door-" + k + "-item");
     const svg = document.getElementById("lcd-door-" + k + "-svg");
+    const lamp = document.getElementById("lcd-door-" + k + "-lamp");
     const label = document.getElementById("lcd-door-" + k + "-label");
+    const sub = document.getElementById("lcd-door-" + k + "-sub");
     const btn = document.getElementById("lcd-door-" + k + "-btn");
-    if (item) item.classList.toggle("open", open);
-    if (svg) svg.classList.toggle("open", open);
+    if (k === "mid" && single) {
+      // 高速・特急・空港リムジン：中扉なし → 中扉インジケーターに「高速車：前扉のみ（乗降兼用）」を表示し、中扉ボタンは非表示
+      if (item) { item.classList.add("single-note"); item.classList.remove("open"); }
+      if (svg) svg.style.display = "none";
+      if (lamp) lamp.style.display = "none";
+      if (label) label.textContent = "高速車：前扉のみ（乗降兼用）";
+      if (sub) sub.textContent = "中扉なし（前扉で乗降）";
+      if (btn) { btn.hidden = true; btn.disabled = true; btn.classList.remove("on"); }
+      return;
+    }
+    if (item) { item.classList.remove("single-note"); item.classList.toggle("open", open); }
+    if (svg) { svg.style.display = ""; svg.classList.toggle("open", open); }
+    if (lamp) lamp.style.display = "";
     if (label) label.textContent = (k === "front" ? "前扉 " : "中扉 ") + (open ? "開" : "閉");
-    if (btn) btn.classList.toggle("on", open);
+    if (sub) sub.textContent = k === "front" ? (single ? "乗降兼用扉（前扉のみ）" : "乗車扉（整理券）") : "降車扉（降車ボタン）";
+    if (btn) { btn.hidden = false; btn.disabled = false; btn.classList.toggle("on", open); }
   });
   const status = document.getElementById("lcd-door-status");
   if (status) {
-    const anyOpen = lcdDoorFront || lcdDoorMid;
-    status.textContent = anyOpen
-      ? (lcdDoorFront && lcdDoorMid ? "前扉・中扉 開 — 乗降中" : (lcdDoorFront ? "前扉 開 — 乗車中" : "中扉 開 — 降車中"))
-      : "全扉 閉 — 発車可能";
+    const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
+    let txt;
+    if (single) {
+      txt = lcdDoorFront ? "前扉 開 — 乗降中" : "前扉 閉 — 発車可能";
+    } else if (anyOpen) {
+      txt = (lcdDoorFront && lcdDoorMid) ? "前扉・中扉 開 — 乗降中" : (lcdDoorFront ? "前扉 開 — 乗車中" : "中扉 開 — 降車中");
+    } else {
+      txt = "全扉 閉 — 発車可能";
+    }
+    status.textContent = txt;
     status.classList.toggle("open", anyOpen);
   }
 }
 
+/* ===== v24: 共通システム音声（音読さん「音声アシスタント（統一）」のリアルMP3） ===== */
+const LCD_SYS_AUDIO = {
+  doorClose: "audio/sys-door-close.mp3",
+  stopBell: "audio/sys-stop-bell.mp3",
+  ticket: "audio/sys-ticket.mp3",
+  ic: "audio/sys-ic.mp3"
+};
+let lcdSysAudio = null;
+let lcdSysSeq = 0;
+function stopLcdSysAudio() {
+  lcdSysSeq++;
+  if (lcdSysAudio) {
+    try { lcdSysAudio.pause(); lcdSysAudio.currentTime = 0; } catch (e) {}
+    lcdSysAudio = null;
+  }
+}
+function lcdPlaySys(key, label, text, opts) {
+  opts = opts || {};
+  stopLcdSpeech();
+  const seq = ++lcdSysSeq;
+  setLcdSubtitle(label, text, "speaking");
+  if (opts.chime) { try { playStopChime(); } catch (e) {} }
+  const src = LCD_SYS_AUDIO[key];
+  const st = document.getElementById("lcd-sub-state");
+  const start = () => {
+    if (seq !== lcdSysSeq) return;
+    if (!src) { lcdSpeak(text); return; }
+    const a = new Audio(src);
+    a.preload = "auto";
+    lcdSysAudio = a;
+    a.addEventListener("playing", () => { if (st) st.textContent = label + "（音声アシスタント）"; });
+    a.addEventListener("ended", () => {
+      if (lcdSysAudio === a) lcdSysAudio = null;
+      if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
+    });
+    a.addEventListener("error", () => {
+      if (lcdSysAudio === a) lcdSysAudio = null;
+      lcdSpeak(text);
+    });
+    a.play().catch(() => { lcdSpeak(text); });
+  };
+  if (opts.chime) setTimeout(start, 520); else start();
+}
+
+/* ===== v24: 行先放送（📣ボタン／ドア開時の自動連動で共通） ===== */
+function lcdDestText(r) {
+  const term = r.stops[r.stops.length - 1].name;
+  const via = lcdViaLabel(r);
+  return `このバスは、${via ? via + "経由、" : ""}${term}行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。`;
+}
+function lcdDestinationAnnounce(auto) {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  const text = lcdDestText(r);
+  const hasPa = typeof r.paIndex === "number" && r.paIndex >= 0;
+  // 既存のpaIndex（車内放送タブの音読さんMP3）と連携
+  if (hasPa) { paIndex = r.paIndex; renderPA(); }
+  stopLcdSysAudio();
+  const ok = lcdAnnounce(auto ? "ドア開・行先放送（自動）" : "📣 行先放送", text, { chime: !!auto });
+  if (!ok && hasPa) {
+    // 端末音声（Web Speech）が使えない環境では、この系統の音読さんMP3を自動再生
+    document.getElementById("pa-play").click();
+    setLcdSubtitle("系統放送（音読さんMP3）", text, "speaking");
+  }
+}
+
 function lcdSetDoor(which, open) {
+  const single = lcdIsSingleDoor();
+  if (single && which === "mid") return; // 高速車は前扉のみ（中扉なし）
   const label = which === "front" ? "前扉" : which === "mid" ? "中扉" : "全扉";
-  const hadLamp = lcdStopLamp;
   if (which === "front" || which === "all") lcdDoorFront = open;
-  if (which === "mid" || which === "all") lcdDoorMid = open;
+  if ((which === "mid" || which === "all") && !single) lcdDoorMid = open;
+  if (single) lcdDoorMid = false;
   renderLcdDoors();
+  const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
   if (open) {
-    // ドア開：降車ボタンの「次とまります」ランプを自動リセット
+    // ドア開：降車ボタンの「次とまります」ランプを自動リセット＋その系統の行先放送を自動再生
     lcdStopLamp = false;
     renderLCD();
     stopLcdSpeech();
-    setLcdSubtitle("ドア開", label + "が開きました。" + (hadLamp ? "降車ボタンの「次とまります」ランプを自動リセットしました。" : "乗降が済んだら「全扉 閉」で閉扉してください。"), "idle");
+    stopPA();
+    lcdDestinationAnnounce(true);
     return;
   }
   renderLCD();
-  if (!lcdDoorFront && !lcdDoorMid) {
-    // 全扉が閉まったらドア閉・発車注意アナウンスを自動連動
-    lcdAnnounce("ドア閉・発車注意", "発車します、ご注意ください。", { chime: true });
+  if (!anyOpen) {
+    // 全扉（前扉のみ車は前扉）が閉まったら「発車します、ご注意ください。」を自動再生
+    lcdPlaySys("doorClose", "ドア閉・発車注意", "発車します、ご注意ください。", { chime: true });
   } else {
     stopLcdSpeech();
     setLcdSubtitle("ドア閉", label + "を閉めました。まだ開いている扉があります。", "idle");
@@ -6207,11 +6323,7 @@ document.getElementById("lcd-door-all-open").addEventListener("click", () => lcd
 document.getElementById("lcd-door-all-close").addEventListener("click", () => lcdSetDoor("all", false));
 
 document.getElementById("lcd-dest-announce").addEventListener("click", () => {
-  const r = LCD_ROUTES[lcdRouteIdx];
-  const term = r.stops[r.stops.length - 1].name;
-  const via = lcdViaLabel(r);
-  const text = `このバスは、${via ? via + "経由、" : ""}${term}行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。`;
-  lcdAnnounce("📣 行先放送", text);
+  lcdDestinationAnnounce(false);
 });
 
 /* ===== v23 運転席操作盤（昭和バス風の放送リズム） ===== */
@@ -6254,7 +6366,7 @@ document.getElementById("lcd-stop-btn").addEventListener("click", () => {
   lcdStopLamp = !lcdStopLamp;
   renderLCD();
   if (lcdStopLamp) {
-    lcdAnnounce("🔔 降車ボタン", "次とまります。車内事故防止のため、車が止まるまで席を離れないでください。", { chime: true });
+    lcdPlaySys("stopBell", "🔔 降車ボタン", "次とまります。車内事故防止のため、車が止まるまで席を離れないでください。", { chime: true });
   } else {
     stopLcdSpeech();
     setLcdSubtitle("降車ボタン解除", "「次とまります」の点灯を消しました。", "idle");
@@ -6265,7 +6377,7 @@ document.getElementById("lcd-depart-caution-btn").addEventListener("click", () =
   lcdDepartCaution = !lcdDepartCaution;
   renderLCD();
   if (lcdDepartCaution) {
-    lcdAnnounce("発車注意", "ドアが閉まります。ご注意ください。");
+    lcdPlaySys("doorClose", "発車注意", "発車します、ご注意ください。");
   } else {
     stopLcdSpeech();
     setLcdSubtitle("発車注意解除", "ドア閉注意の表示を消しました。", "idle");
@@ -6273,11 +6385,11 @@ document.getElementById("lcd-depart-caution-btn").addEventListener("click", () =
 });
 
 document.getElementById("lcd-ticket-guide").addEventListener("click", () => {
-  lcdAnnounce("整理券案内", "整理券は折り曲げないでください。");
+  lcdPlaySys("ticket", "整理券案内", "整理券は折り曲げないでください。");
 });
 
 document.getElementById("lcd-ic-guide").addEventListener("click", () => {
-  lcdAnnounce("IC案内", "有明湊バスでは、ミナカ、ニモカ、スゴカ、はやかけんなどの各種ICカードが運賃のお支払いにご利用いただけます。また、バス車内でもカード内へ入金できます。どうぞご利用ください。");
+  lcdPlaySys("ic", "IC案内", "有明湊バスでは、ミナカ、ニモカ、スゴカ、はやかけんなどの各種ICカードが運賃のお支払いにご利用いただけます。また、バス車内でもカード内へ入金できます。どうぞご利用ください。");
 });
 
 document.getElementById("lcd-pa-stop").addEventListener("click", () => {
@@ -6320,6 +6432,7 @@ function openJointLcd() {
   lcdTicketNo = 11;
   lcdPage = 0;
   stopLcdSpeech();
+  if (LCD_ROUTES[lcdRouteIdx].singleDoor) lcdDoorMid = false;
   renderLCD();
   switchTab("lcd");
 }
