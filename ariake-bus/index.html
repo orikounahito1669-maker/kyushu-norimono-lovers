@@ -2065,38 +2065,65 @@ body {
 .lcd-door-item.single-note { background: #111A22; border-style: dashed; border-color: #C9962B; }
 .lcd-door-item.single-note .lcd-door-name { font-size: 11.5px; color: #FFE29A; white-space: normal; line-height: 1.25; }
 .lcd-door-panel.single #lcd-door-front-item .door-svg { width: 66px; height: 82px; }
-/* ===== v25 追加: 3ドアタイプ自動切替（一般路線：折戸＋引戸／コミュニティ：コンパクト折戸／高速：スイング） ===== */
+/* ===== v25: 3ドアタイプ自動切替（一般路線：折戸＋引戸／コミュニティ：コンパクト折戸／高速：スイング） ===== */
+/* ===== v26: ドア開閉アニメーション大幅強化（大型SVG・黄色ステップ・ガラス映り込み・オレンジ手すり・ブザー赤ランプ点滅） ===== */
 .lcd-door-typespec { font-size: 10px; font-weight: 800; color: #9FC6E6; background: #0A1622; border: 1px dashed #34587A; border-radius: 6px; padding: 3px 7px; margin-bottom: 6px; }
 .lcd-door-panel.dt-highway .lcd-door-typespec { border-color: #C9962B; color: #FFE29A; }
 .lcd-door-panel.dt-community .lcd-door-typespec { border-color: #2FA88B; color: #9BE1B4; }
+.lcd-door-head { flex-wrap: wrap; row-gap: 3px; }
+.lcd-door-buzzbadge { display: none; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px; background: #FFD84A; color: #3A1400; border: 1px solid #FFE89A; white-space: nowrap; }
+.lcd-door-buzzbadge.on { display: inline-block; animation: buzzBadge .3s steps(2) infinite; }
+@keyframes buzzBadge { 0% { background: #FFE36A; color: #3A1400; box-shadow: 0 0 12px rgba(255,214,60,.95); } 100% { background: #8E2413; color: #FFD0C4; box-shadow: 0 0 2px rgba(255,90,40,.4); } }
+.lcd-door-status.moving { color: #FFE27A; animation: buzzTxt .35s steps(2) infinite; }
+@keyframes buzzTxt { 0% { opacity: 1; } 100% { opacity: .45; } }
+.lcd-door-item { padding: 7px 7px; }
+.lcd-door-item.moving { border-color: #FFC93C; box-shadow: 0 0 12px rgba(255,200,60,.32) inset, 0 0 6px rgba(255,200,60,.25); }
+.door-svg { width: 84px; height: 104px; flex: 0 0 auto; }
+.lcd-door-panel.single #lcd-door-front-item .door-svg { width: 100px; height: 124px; }
+.lcd-door-panel.single .lcd-door-visual { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .door-svg .dv-local, .door-svg .dv-community, .door-svg .dv-highway { display: none; }
-.lcd-door-panel.dt-local #lcd-door-front-svg .dv-local { display: block; }
-.lcd-door-panel.dt-community #lcd-door-front-svg .dv-community { display: block; }
-.lcd-door-panel.dt-highway #lcd-door-front-svg .dv-highway { display: block; }
-.door-svg .door-leaf { transition: transform var(--door-dur, .9s) cubic-bezier(.4,.05,.2,1); }
-/* 一般路線：前扉 折戸（両開き・2枚折れ） */
-#lcd-door-front-svg .fold-left { transform-box: view-box; transform-origin: 7px 40px; }
-#lcd-door-front-svg .fold-right { transform-box: view-box; transform-origin: 57px 40px; }
-.dt-local #lcd-door-front-svg.open .fold-left,
-.dt-local #lcd-door-front-svg.open .fold-right { transform: scaleX(.2) skewY(-2deg); }
-/* コミュニティ：コンパクト前扉 折戸（片開き） */
-#lcd-door-front-svg .comm-a { transform-box: view-box; transform-origin: 12px 40px; }
-#lcd-door-front-svg .comm-b { transform-box: view-box; transform-origin: 32px 40px; }
-.dt-community #lcd-door-front-svg.open .comm-a { transform: scaleX(.42) skewY(-2deg); }
-.dt-community #lcd-door-front-svg.open .comm-b { transform: translateX(-20px) scaleX(.12); }
-/* 高速・特急・リムジン：スイングドア（大扉1枚が外へ開く） */
-#lcd-door-front-svg .swing-leaf { transform-box: view-box; transform-origin: 8px 40px; }
-.dt-highway #lcd-door-front-svg.open .swing-leaf { transform: translateX(-7px) scaleX(.24) skewY(-4deg); }
+.lcd-door-panel.dt-local #lcd-door-front-svg .dv-local { display: inline; }
+.lcd-door-panel.dt-community #lcd-door-front-svg .dv-community { display: inline; }
+.lcd-door-panel.dt-highway #lcd-door-front-svg .dv-highway { display: inline; }
+.door-svg .door-leaf { transition: transform var(--door-dur, .9s) cubic-bezier(.4,.05,.25,1); }
+.door-svg .door-leaf.in { transition: transform var(--door-dur, .9s) cubic-bezier(.55,.06,.25,1); }
+.door-svg .buzz-lamp { fill: #3A1313; stroke: #6A2A2A; stroke-width: .8; }
+.door-svg.moving .buzz-lamp, .lcd-door-item.moving .buzz-lamp { fill: #FF3B1F; stroke: #FFD0C4; animation: buzzLamp .22s steps(2) infinite; }
+@keyframes buzzLamp { 0% { fill: #FF6242; filter: drop-shadow(0 0 5px #FF4A2A); } 100% { fill: #4A120C; filter: none; } }
+.door-svg .step-yellow { fill: #E9B44C; transition: fill .3s; }
+.door-svg.open .step-yellow, .door-svg.moving .step-yellow { fill: #FFE470; filter: drop-shadow(0 0 4px rgba(255,220,90,.9)); }
+.door-svg .step-glow { opacity: 0; transition: opacity .3s; }
+.door-svg.open .step-glow, .door-svg.moving .step-glow { opacity: .5; }
+.door-svg .glass-shine { fill: #FFFFFF; opacity: .22; }
+.door-svg .swing-shadow { opacity: 0; transition: opacity var(--door-dur, .9s); }
+.door-svg.open .swing-shadow { opacity: .45; }
+/* 一般路線：前扉 折戸（両開き・中央から折れ曲がる4枚折戸） */
+#lcd-door-front-svg .fold-left, #lcd-door-front-svg .fold-left-inner { transform-box: view-box; transform-origin: 16px 50px; }
+#lcd-door-front-svg .fold-right, #lcd-door-front-svg .fold-right-inner { transform-box: view-box; transform-origin: 80px 50px; }
+.dt-local #lcd-door-front-svg.open .fold-left { transform: translateX(-2px) scaleX(.52) skewY(-2.5deg); }
+.dt-local #lcd-door-front-svg.open .fold-left-inner { transform: translateX(1px) scaleX(.14) skewY(3deg); }
+.dt-local #lcd-door-front-svg.open .fold-right { transform: translateX(2px) scaleX(.52) skewY(2.5deg); }
+.dt-local #lcd-door-front-svg.open .fold-right-inner { transform: translateX(-1px) scaleX(.14) skewY(-3deg); }
+/* コミュニティ：コンパクト前扉 折戸（片側へ折れ曲がる） */
+#lcd-door-front-svg .comm-a, #lcd-door-front-svg .comm-b { transform-box: view-box; transform-origin: 22px 50px; }
+.dt-community #lcd-door-front-svg.open .comm-a { transform: translateX(-2px) scaleX(.54) skewY(-2deg); }
+.dt-community #lcd-door-front-svg.open .comm-b { transform: translateX(1px) scaleX(.13) skewY(3deg); }
+/* 高速・特急・リムジン：スイングドア（大扉1枚が手前へ大きくせり出して開く） */
+#lcd-door-front-svg .swing-leaf { transform-box: view-box; transform-origin: 16px 50px; }
+.dt-highway #lcd-door-front-svg.open .swing-leaf { transform: translateX(-10px) scaleX(.16) skewY(-4.5deg); }
 /* 高速・特急（折戸仕様のハイデッカー／越後交通エアロエース折戸仕様風） */
 .lcd-door-panel.dt-highway.hs-fold #lcd-door-front-svg .dv-highway { display: none; }
-.lcd-door-panel.dt-highway.hs-fold #lcd-door-front-svg .dv-local { display: block; }
-.dt-highway.hs-fold #lcd-door-front-svg.open .fold-left,
-.dt-highway.hs-fold #lcd-door-front-svg.open .fold-right { transform: scaleX(.24) skewY(-2deg); }
-/* 中扉：引戸（両引き） */
-#lcd-door-mid-svg .slide-l { transform-box: view-box; transform-origin: 7px 40px; }
-#lcd-door-mid-svg .slide-r { transform-box: view-box; transform-origin: 57px 40px; }
-#lcd-door-mid-svg.open .slide-l { transform: translateX(-19px); }
-#lcd-door-mid-svg.open .slide-r { transform: translateX(19px); }
+.lcd-door-panel.dt-highway.hs-fold #lcd-door-front-svg .dv-local { display: inline; }
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-left { transform: translateX(-2px) scaleX(.5) skewY(-2deg); }
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-left-inner { transform: translateX(1px) scaleX(.13) skewY(3deg); }
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-right { transform: translateX(2px) scaleX(.5) skewY(2deg); }
+.dt-highway.hs-fold #lcd-door-front-svg.open .fold-right-inner { transform: translateX(-1px) scaleX(.13) skewY(-3deg); }
+/* 中扉：引戸（両引きスライド） */
+#lcd-door-mid-svg .slide-l { transform-box: view-box; transform-origin: 24px 52px; }
+#lcd-door-mid-svg .slide-r { transform-box: view-box; transform-origin: 72px 52px; }
+#lcd-door-mid-svg.open .slide-l { transform: translateX(-30px); }
+#lcd-door-mid-svg.open .slide-r { transform: translateX(30px); }
+.lcd-door-btns .lcd-btn.buzz-test { grid-column: 1 / -1; background: #3A2350; border-color: #9A6CE0; color: #F0E2FF; }
 </style>
 </head>
 <body>
@@ -3474,54 +3501,113 @@ body {
         <div class="lcd-door-panel" id="lcd-door-panel">
           <div class="lcd-door-head">
             <span>🚪 ドア開閉（ワンマンバス）</span>
+            <span class="lcd-door-buzzbadge" id="lcd-door-buzz-badge">🔊 開閉中… ブザー鳴動中</span>
             <span class="lcd-door-status" id="lcd-door-status">全扉 閉 — 発車可能</span>
           </div>
           <div class="lcd-door-typespec" id="lcd-door-typespec">🚌 一般路線｜前扉：折戸 ＋ 中扉：引戸（2扉）</div>
           <div class="lcd-door-visual">
             <div class="lcd-door-item" id="lcd-door-front-item">
               <span class="door-lamp" id="lcd-door-front-lamp" aria-hidden="true"></span>
-              <svg class="door-svg" id="lcd-door-front-svg" viewBox="0 0 64 80" aria-hidden="true">
+              <svg class="door-svg" id="lcd-door-front-svg" viewBox="0 0 96 104" aria-hidden="true">
                 <defs>
                   <linearGradient id="lcdGlassFront" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#4A86B4"/>
-                    <stop offset="1" stop-color="#1B3348"/>
+                    <stop offset="0" stop-color="#67A6D6"/>
+                    <stop offset=".5" stop-color="#356488"/>
+                    <stop offset="1" stop-color="#162C40"/>
                   </linearGradient>
-                  <clipPath id="lcdCommClip"><rect x="12" y="7" width="40" height="66" rx="2"/></clipPath>
+                  <linearGradient id="lcdFrameGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#14222F"/>
+                    <stop offset="1" stop-color="#070C12"/>
+                  </linearGradient>
+                  <clipPath id="lcdFrontClip"><rect x="16" y="12" width="64" height="78" rx="1"/></clipPath>
+                  <clipPath id="lcdCommClip"><rect x="22" y="12" width="52" height="78" rx="1"/></clipPath>
                 </defs>
-                <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
-                <rect x="7" y="7" width="50" height="66" rx="2" fill="#0D1721"/>
-                <rect x="10" y="11" width="44" height="20" rx="2" fill="#1C2C3A"/>
-                <path d="M7 60 H57 M7 66 H57 M7 72 H57" stroke="#3D5163" stroke-width="2.2"/>
-                <g class="dv dv-local">
+                <rect x="2" y="2" width="92" height="100" rx="5" fill="url(#lcdFrameGrad)" stroke="#45617C" stroke-width="2"/>
+                <!-- outside view through the doorway -->
+                <rect x="16" y="12" width="64" height="78" fill="#0E1B28"/>
+                <rect x="16" y="12" width="64" height="24" fill="#274B66" opacity=".9"/>
+                <rect x="16" y="36" width="64" height="26" fill="#192E3E"/>
+                <rect x="20" y="18" width="20" height="14" rx="1.5" fill="#3B6E8E" opacity=".55"/>
+                <rect x="52" y="22" width="24" height="12" rx="1.5" fill="#3B6E8E" opacity=".4"/>
+                <!-- step & yellow warning line -->
+                <rect x="16" y="82" width="64" height="8" fill="#667077"/>
+                <rect x="16" y="80" width="64" height="3.6" class="step-yellow"/>
+                <rect x="18" y="76" width="60" height="10" class="step-glow" fill="#FFE47A"/>
+                <!-- buzzer lamp above the door -->
+                <rect x="36" y="4" width="24" height="6.5" rx="2.5" fill="#16222E" stroke="#4C6780" stroke-width="1"/>
+                <circle class="buzz-lamp" cx="48" cy="7.3" r="2.7"/>
+                <!-- orange handrails -->
+                <rect x="8" y="8" width="3.4" height="88" rx="1.7" fill="#E86A24"/>
+                <rect x="84.6" y="8" width="3.4" height="88" rx="1.7" fill="#E86A24"/>
+                <!-- ===== 一般路線：両開き2枚折戸（中央で折れ曲がる4パネル） ===== -->
+                <g class="dv dv-local" clip-path="url(#lcdFrontClip)">
                   <g class="door-leaf fold-left">
-                    <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="11" y="12" width="17" height="30" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
-                    <rect x="24" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                    <rect x="16" y="12" width="16" height="78" fill="#21405C" stroke="#6CA0CC" stroke-width="1.3"/>
+                    <rect x="18.4" y="16" width="11.2" height="30" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="18.6,44 29.4,18 29.4,24 18.6,50" class="glass-shine"/>
+                    <rect x="18.4" y="50" width="11.2" height="22" rx="1.2" fill="#2C5273"/>
+                    <rect x="18.4" y="74" width="11.2" height="9" rx="1.2" fill="#36628A"/>
+                    <rect x="29.8" y="44" width="1.6" height="12" rx=".8" fill="#B9D6EC"/>
+                  </g>
+                  <g class="door-leaf in fold-left-inner">
+                    <rect x="32" y="12" width="16" height="78" fill="#1B374F" stroke="#6CA0CC" stroke-width="1.3"/>
+                    <rect x="34.4" y="16" width="11.2" height="30" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="34.6,44 45.4,18 45.4,24 34.6,50" class="glass-shine"/>
+                    <rect x="34.4" y="50" width="11.2" height="22" rx="1.2" fill="#274A68"/>
+                    <rect x="34.4" y="74" width="11.2" height="9" rx="1.2" fill="#315A7F"/>
+                    <rect x="32.6" y="44" width="1.6" height="12" rx=".8" fill="#B9D6EC"/>
+                    <rect x="40" y="74" width="5.4" height="3" rx="1" fill="#E9B44C" opacity=".85"/>
+                  </g>
+                  <g class="door-leaf in fold-right-inner">
+                    <rect x="48" y="12" width="16" height="78" fill="#1B374F" stroke="#6CA0CC" stroke-width="1.3"/>
+                    <rect x="50.4" y="16" width="11.2" height="30" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="50.6,44 61.4,18 61.4,24 50.6,50" class="glass-shine"/>
+                    <rect x="50.4" y="50" width="11.2" height="22" rx="1.2" fill="#274A68"/>
+                    <rect x="50.4" y="74" width="11.2" height="9" rx="1.2" fill="#315A7F"/>
+                    <rect x="61.8" y="44" width="1.6" height="12" rx=".8" fill="#B9D6EC"/>
+                    <rect x="50.6" y="74" width="5.4" height="3" rx="1" fill="#E9B44C" opacity=".85"/>
                   </g>
                   <g class="door-leaf fold-right">
-                    <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="36" y="12" width="17" height="30" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
-                    <rect x="34" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                    <rect x="64" y="12" width="16" height="78" fill="#21405C" stroke="#6CA0CC" stroke-width="1.3"/>
+                    <rect x="66.4" y="16" width="11.2" height="30" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="66.6,44 77.4,18 77.4,24 66.6,50" class="glass-shine"/>
+                    <rect x="66.4" y="50" width="11.2" height="22" rx="1.2" fill="#2C5273"/>
+                    <rect x="66.4" y="74" width="11.2" height="9" rx="1.2" fill="#36628A"/>
+                    <rect x="64.6" y="44" width="1.6" height="12" rx=".8" fill="#B9D6EC"/>
                   </g>
                 </g>
+                <!-- ===== コミュニティ：コンパクト片開き折戸 ===== -->
                 <g class="dv dv-community" clip-path="url(#lcdCommClip)">
                   <g class="door-leaf comm-a">
-                    <rect x="12" y="7" width="20" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="15" y="12" width="14" height="28" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
-                    <rect x="29" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                    <rect x="22" y="12" width="26" height="78" fill="#21405C" stroke="#6CA0CC" stroke-width="1.4"/>
+                    <rect x="25" y="16" width="20" height="31" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="25.4,46 44.6,18 44.6,25 25.4,53" class="glass-shine"/>
+                    <rect x="25" y="51" width="20" height="22" rx="1.2" fill="#2C5273"/>
+                    <rect x="25" y="75" width="20" height="9" rx="1.2" fill="#36628A"/>
+                    <rect x="42.6" y="46" width="2" height="13" rx="1" fill="#B9D6EC"/>
                   </g>
-                  <g class="door-leaf comm-b">
-                    <rect x="32" y="7" width="20" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="35" y="12" width="14" height="28" rx="1.5" fill="url(#lcdGlassFront)" opacity=".9"/>
-                    <rect x="33" y="36" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                  <g class="door-leaf in comm-b">
+                    <rect x="48" y="12" width="26" height="78" fill="#1B374F" stroke="#6CA0CC" stroke-width="1.4"/>
+                    <rect x="51" y="16" width="20" height="31" rx="1.2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="51.4,46 70.6,18 70.6,25 51.4,53" class="glass-shine"/>
+                    <rect x="51" y="51" width="20" height="22" rx="1.2" fill="#274A68"/>
+                    <rect x="51" y="75" width="20" height="9" rx="1.2" fill="#315A7F"/>
+                    <rect x="50.4" y="46" width="2" height="13" rx="1" fill="#B9D6EC"/>
+                    <rect x="58" y="75" width="7" height="3.2" rx="1" fill="#E9B44C" opacity=".85"/>
                   </g>
                 </g>
-                <g class="dv dv-highway">
+                <!-- ===== 高速・特急・リムジン：大型スイングドア ===== -->
+                <g class="dv dv-highway" clip-path="url(#lcdFrontClip)">
+                  <rect x="16" y="12" width="64" height="78" class="swing-shadow" fill="#000"/>
                   <g class="door-leaf swing-leaf">
-                    <rect x="8" y="7" width="48" height="66" rx="3" fill="#1E3A52" stroke="#6C9CC6" stroke-width="1.8"/>
-                    <rect x="13" y="12" width="38" height="32" rx="2" fill="url(#lcdGlassFront)" opacity=".92"/>
-                    <rect x="30" y="38" width="2" height="12" rx="1" fill="#9FC0DA"/>
-                    <rect x="12" y="58" width="40" height="3" rx="1.5" fill="#E9B44C" opacity=".75"/>
+                    <rect x="16" y="12" width="64" height="78" fill="#1E3D5A" stroke="#7FB3DE" stroke-width="1.8"/>
+                    <rect x="21" y="16" width="54" height="41" rx="2" fill="url(#lcdGlassFront)"/>
+                    <polygon points="21.6,57 75,18 75,29 21.6,68" class="glass-shine"/>
+                    <line x1="48" y1="16" x2="48" y2="57" stroke="#9FC6E6" stroke-width="1" opacity=".5"/>
+                    <rect x="16" y="61" width="64" height="5" fill="#0B4F6C"/>
+                    <rect x="16" y="66" width="64" height="2.6" fill="#E9B44C"/>
+                    <rect x="71" y="46" width="2.4" height="15" rx="1.2" fill="#B9D6EC"/>
+                    <rect x="22" y="70" width="36" height="16" rx="1.5" fill="#2C5273" opacity=".8"/>
                   </g>
                 </g>
               </svg>
@@ -3532,27 +3618,45 @@ body {
             </div>
             <div class="lcd-door-item" id="lcd-door-mid-item">
               <span class="door-lamp" id="lcd-door-mid-lamp" aria-hidden="true"></span>
-              <svg class="door-svg" id="lcd-door-mid-svg" viewBox="0 0 64 80" aria-hidden="true">
+              <svg class="door-svg" id="lcd-door-mid-svg" viewBox="0 0 96 104" aria-hidden="true">
                 <defs>
                   <linearGradient id="lcdGlassMid" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#4A86B4"/>
-                    <stop offset="1" stop-color="#1B3348"/>
+                    <stop offset="0" stop-color="#67A6D6"/>
+                    <stop offset=".5" stop-color="#356488"/>
+                    <stop offset="1" stop-color="#162C40"/>
                   </linearGradient>
-                  <clipPath id="lcdMidClip"><rect x="7" y="7" width="50" height="66" rx="2"/></clipPath>
+                  <clipPath id="lcdMidClip"><rect x="20" y="12" width="56" height="78" rx="1"/></clipPath>
                 </defs>
-                <rect x="2" y="2" width="60" height="76" rx="4" fill="#0A1118" stroke="#3E5871" stroke-width="2"/>
-                <rect x="7" y="7" width="50" height="66" rx="2" fill="#0D1721"/>
-                <path d="M7 60 H57 M7 66 H57 M7 72 H57" stroke="#3D5163" stroke-width="2.2"/>
+                <rect x="2" y="2" width="92" height="100" rx="5" fill="url(#lcdFrameGrad)" stroke="#45617C" stroke-width="2"/>
+                <rect x="20" y="12" width="56" height="78" fill="#0E1B28"/>
+                <rect x="20" y="12" width="56" height="24" fill="#274B66" opacity=".9"/>
+                <rect x="20" y="36" width="56" height="26" fill="#192E3E"/>
+                <rect x="24" y="18" width="18" height="14" rx="1.5" fill="#3B6E8E" opacity=".55"/>
+                <rect x="52" y="21" width="20" height="12" rx="1.5" fill="#3B6E8E" opacity=".4"/>
+                <rect x="20" y="82" width="56" height="8" fill="#667077"/>
+                <rect x="20" y="80" width="56" height="3.6" class="step-yellow"/>
+                <rect x="22" y="76" width="52" height="10" class="step-glow" fill="#FFE47A"/>
+                <rect x="36" y="4" width="24" height="6.5" rx="2.5" fill="#16222E" stroke="#4C6780" stroke-width="1"/>
+                <circle class="buzz-lamp" cx="48" cy="7.3" r="2.7"/>
+                <rect x="10" y="8" width="3.4" height="88" rx="1.7" fill="#E86A24"/>
+                <rect x="82.6" y="8" width="3.4" height="88" rx="1.7" fill="#E86A24"/>
                 <g clip-path="url(#lcdMidClip)">
                   <g class="door-leaf slide-l">
-                    <rect x="7" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="11" y="12" width="17" height="32" rx="1.5" fill="url(#lcdGlassMid)" opacity=".9"/>
-                    <rect x="28" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                    <rect x="20" y="12" width="28" height="78" fill="#21405C" stroke="#6CA0CC" stroke-width="1.4"/>
+                    <rect x="23.4" y="16" width="21.2" height="31" rx="1.2" fill="url(#lcdGlassMid)"/>
+                    <polygon points="23.8,46 44.2,18 44.2,25 23.8,53" class="glass-shine"/>
+                    <rect x="23.4" y="51" width="21.2" height="22" rx="1.2" fill="#2C5273"/>
+                    <rect x="23.4" y="75" width="21.2" height="9" rx="1.2" fill="#36628A"/>
+                    <rect x="45.4" y="46" width="2" height="13" rx="1" fill="#B9D6EC"/>
                   </g>
                   <g class="door-leaf slide-r">
-                    <rect x="32" y="7" width="25" height="66" rx="2" fill="#1E3A52" stroke="#5C8DB8" stroke-width="1.5"/>
-                    <rect x="36" y="12" width="17" height="32" rx="1.5" fill="url(#lcdGlassMid)" opacity=".9"/>
-                    <rect x="34" y="38" width="2" height="10" rx="1" fill="#9FC0DA"/>
+                    <rect x="48" y="12" width="28" height="78" fill="#1B374F" stroke="#6CA0CC" stroke-width="1.4"/>
+                    <rect x="51.4" y="16" width="21.2" height="31" rx="1.2" fill="url(#lcdGlassMid)"/>
+                    <polygon points="51.8,46 72.2,18 72.2,25 51.8,53" class="glass-shine"/>
+                    <rect x="51.4" y="51" width="21.2" height="22" rx="1.2" fill="#274A68"/>
+                    <rect x="51.4" y="75" width="21.2" height="9" rx="1.2" fill="#315A7F"/>
+                    <rect x="48.6" y="46" width="2" height="13" rx="1" fill="#B9D6EC"/>
+                    <rect x="58" y="75" width="7" height="3.2" rx="1" fill="#E9B44C" opacity=".85"/>
                   </g>
                 </g>
               </svg>
@@ -3567,6 +3671,7 @@ body {
             <button type="button" class="lcd-btn" id="lcd-door-mid-btn">中扉 開/閉</button>
             <button type="button" class="lcd-btn all-open" id="lcd-door-all-open">全扉 開</button>
             <button type="button" class="lcd-btn all-close" id="lcd-door-all-close">全扉 閉</button>
+            <button type="button" class="lcd-btn buzz-test" id="lcd-door-buzz-test">🔊 ドアブザー テスト（実測600Hz前後）</button>
           </div>
         </div>
         <div class="lcd-desk-grid">
@@ -5573,9 +5678,6 @@ function stopPA() {
     try { paAudio.pause(); paAudio.currentTime = 0; } catch (e) {}
     paAudio = null;
   }
-  if ("speechSynthesis" in window) {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-  }
   document.getElementById("pa-state").textContent = "待機中";
 }
 
@@ -5598,19 +5700,9 @@ document.getElementById("pa-play").addEventListener("click", () => {
         audio.play().catch(() => { state.textContent = "タップで再試行"; });
       }
     }, 520);
-  } else if ("speechSynthesis" in window) {
-    paTimer = setTimeout(() => {
-      paTimer = null;
-      const u = new SpeechSynthesisUtterance(track.text);
-      u.lang = "ja-JP";
-      u.rate = 0.96;
-      u.onstart = () => { state.textContent = "仮音声再生中"; };
-      u.onend = () => { state.textContent = "再生完了"; };
-      u.onerror = () => { state.textContent = "台本のみ表示"; };
-      try { window.speechSynthesis.speak(u); } catch (e) { state.textContent = "台本のみ表示"; }
-    }, 520);
   } else {
-    state.textContent = "台本のみ表示";
+    // v26: Web Speech は完全廃止（音読さん「音声アシスタント」MP3のみ）。ペン鉄担当の台本のみトラックは字幕テキストを表示
+    state.textContent = "台本のみ表示（ペン鉄バス担当・音声は別途）";
   }
 });
 
@@ -5622,25 +5714,125 @@ renderPA();
 let doorType = "slide";
 let doorOpen = false;
 let doorSound = true;
+let doorSimMoving = false;
+let doorSimDur = 900;
+let doorSimTimer = null;
+
+/* ===== v26: 添付動画10本の音声を実測解析した本物そっくりのドアブザー（Web Audio API） =====
+   実測値（ffprobe→FFT解析／22.05kHzモノラル）:
+   - 一般路線ドアブザー：連続「ブーーー」 約600〜640Hz（v2=641.4Hz・0.86秒／v3=601.4Hz・0.86秒×2回）、2倍音≈1.2〜1.3kHz
+   - 閉まり際の「ドン」：低域 65〜200Hz・0.15〜0.2秒（v3=65Hz・最大RMS0.42／v2=200Hz）
+   - エアー開放「プシュー」：広帯域ノイズ（0.5〜0.9秒）
+   - コミュニティ車：軽快な2音チャイム（1046/1318Hz）＋やわらかいエアー
+   - 高速・特急：重厚なエアリリース＋低めの大型ブザー（560Hz）＋「ガチャン」（低域打撃＋金属ノイズ） */
+let doorAudioCtx = null;
+function getDoorAudioCtx() {
+  if (!doorAudioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { doorAudioCtx = new AC(); } catch (e) { return null; }
+  }
+  if (doorAudioCtx.state === "suspended") { try { doorAudioCtx.resume(); } catch (e) {} }
+  return doorAudioCtx;
+}
+function dgNoise(ctx, dest, t, len, f0, f1, peak, q, type) {
+  const nb = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * len)), ctx.sampleRate);
+  const d = nb.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource(); src.buffer = nb;
+  const flt = ctx.createBiquadFilter(); flt.type = type || "bandpass"; flt.Q.value = q || 1.0;
+  flt.frequency.setValueAtTime(f0, t);
+  flt.frequency.exponentialRampToValueAtTime(Math.max(60, f1), t + len);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.001, peak), t + Math.min(0.06, len * 0.25));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  src.connect(flt); flt.connect(g); g.connect(dest);
+  src.start(t); src.stop(t + len + 0.02);
+}
+function dgBuzz(ctx, dest, t, freq, dur, peak, opts) {
+  opts = opts || {};
+  const osc = ctx.createOscillator(); osc.type = opts.wave || "square";
+  osc.frequency.setValueAtTime(freq, t);
+  const osc2 = ctx.createOscillator(); osc2.type = "triangle";
+  osc2.frequency.setValueAtTime(freq * 2, t);
+  const flt = ctx.createBiquadFilter(); flt.type = "lowpass";
+  flt.frequency.setValueAtTime(Math.min(5200, freq * 4.2), t); flt.Q.value = 0.7;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.001, peak), t + 0.02);
+  g.gain.setValueAtTime(Math.max(0.001, peak), t + Math.max(0.05, dur - 0.04));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  const g2 = ctx.createGain(); g2.gain.value = 0.22;
+  const tr = opts.trem === 0 ? 0 : (opts.trem || 7);
+  let lfo = null, lg = null;
+  if (tr > 0) {
+    lfo = ctx.createOscillator(); lfo.type = "sine"; lfo.frequency.value = tr;
+    lg = ctx.createGain(); lg.gain.value = peak * 0.16;
+    lfo.connect(lg); lg.connect(g.gain);
+  }
+  osc.connect(flt); osc2.connect(g2); g2.connect(flt); flt.connect(g); g.connect(dest);
+  osc.start(t); osc.stop(t + dur + 0.02);
+  osc2.start(t); osc2.stop(t + dur + 0.02);
+  if (lfo) { lfo.start(t); lfo.stop(t + dur + 0.02); }
+}
+function dgThud(ctx, dest, t, heavy) {
+  const o = ctx.createOscillator(); o.type = "sine";
+  o.frequency.setValueAtTime(heavy ? 120 : 150, t);
+  o.frequency.exponentialRampToValueAtTime(heavy ? 48 : 62, t + 0.17);
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(heavy ? 0.55 : 0.42, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.22);
+  dgNoise(ctx, dest, t, 0.14, 380, 90, heavy ? 0.24 : 0.16, 0.8, "lowpass");
+}
+function playDoorBuzzerSound(kind, opening, opts) {
+  opts = opts || {};
+  const ctx = getDoorAudioCtx(); if (!ctx) return;
+  const t0 = ctx.currentTime + 0.02;
+  const master = ctx.createGain(); master.gain.value = 1.0; master.connect(ctx.destination);
+  const dur = Math.max(0.5, Math.min(2.0, opts.dur || 0.9));
+  if (kind === "community") {
+    // 軽快なチャイム＋ブザー（1046/1318Hzの2音×2）＋やわらかいエアー
+    dgNoise(ctx, master, t0, opening ? 0.42 : 0.34, 3000, 900, opening ? 0.22 : 0.16, 1.0);
+    const seq = opening ? [1046.5, 1318.5, 1046.5, 1318.5] : [1318.5, 1046.5, 1318.5, 1046.5];
+    const step = Math.max(0.16, (dur - 0.08) / seq.length);
+    seq.forEach((fq, i) => dgBuzz(ctx, master, t0 + 0.03 + i * step, fq, Math.min(0.16, step * 0.78), 0.34, { wave: "triangle", trem: 0 }));
+    if (!opening) dgThud(ctx, master, t0 + dur - 0.08, false);
+    return;
+  }
+  const hw = (kind === "highway" || kind === "highwayFold");
+  const freq = hw ? 560 : 640; // 実測: 601〜641Hz（一般路線）
+  const buzzDur = Math.max(0.5, dur * 0.94);
+  // 1) エアー開放「プシュー」
+  if (hw) {
+    dgNoise(ctx, master, t0, opening ? 0.95 : 0.72, opening ? 2400 : 1800, 320, opening ? 0.4 : 0.28, 0.8);
+    dgNoise(ctx, master, t0 + 0.02, 0.5, 900, 250, 0.22, 0.7, "lowpass");
+  } else {
+    dgNoise(ctx, master, t0, opening ? 0.62 : 0.5, opening ? 2600 : 1900, 520, opening ? 0.28 : 0.2, 0.9);
+  }
+  // 2) 本物の連続ドアブザー「ブーーー」
+  dgBuzz(ctx, master, t0 + 0.02, freq, buzzDur, hw ? 0.44 : 0.38, { wave: "square", trem: hw ? 5 : 7 });
+  // 3) 閉まり際「ドン」／高速は「ガチャン」
+  if (!opening) {
+    if (hw) {
+      dgThud(ctx, master, t0 + buzzDur - 0.06, true);
+      dgNoise(ctx, master, t0 + buzzDur - 0.05, 0.24, 1600, 300, 0.28, 1.4);
+      dgBuzz(ctx, master, t0 + buzzDur - 0.05, 180, 0.16, 0.2, { wave: "square", trem: 0 });
+    } else {
+      dgThud(ctx, master, t0 + buzzDur - 0.05, false);
+    }
+  }
+}
 
 function playDoorBuzzer(opening) {
   if (!doorSound) return;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return;
-  try {
-    const ctx = new AC();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = opening ? "triangle" : "sawtooth";
-    osc.frequency.setValueAtTime(opening ? 660 : 280, ctx.currentTime);
-    if (opening) osc.frequency.setValueAtTime(523, ctx.currentTime + 0.14);
-    gain.gain.setValueAtTime(0.06, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.36);
-  } catch (e) {}
+  const kind = doorType === "swing" ? "highway" : "local";
+  const dur = doorType === "swing" ? 1.4 : doorType === "fold4" ? 1.0 : 0.9;
+  playDoorBuzzerSound(kind, opening, { dur });
+  doorSimMoving = true;
+  doorSimDur = dur * 1000;
 }
 
 function applyDoorState() {
@@ -5653,6 +5845,7 @@ function applyDoorState() {
   const foldR = document.getElementById("fold-r");
   const swingPanel = document.getElementById("swing-panel");
   const lamp = document.getElementById("step-lamp");
+  const svg = document.getElementById("door-svg");
   const btn = document.getElementById("door-toggle-btn");
 
   slidePanel.style.transform = doorOpen ? "translateX(-124px)" : "translateX(0px)";
@@ -5660,7 +5853,14 @@ function applyDoorState() {
   foldR.style.transform = doorOpen ? "scaleX(0.18)" : "scaleX(1)";
   swingPanel.style.transform = doorOpen ? "translateX(124px) scaleX(0.16)" : "translateX(0px) scaleX(1)";
   lamp.setAttribute("fill", doorOpen ? "#FFEB7A" : "#6F7A80");
-  btn.textContent = doorOpen ? "ドアを閉じる（ブザー）" : "ドアを開く（チャイム）";
+  if (svg) {
+    svg.classList.toggle("moving", !!doorSimMoving);
+    if (doorSimMoving) {
+      clearTimeout(doorSimTimer);
+      doorSimTimer = setTimeout(() => { doorSimMoving = false; svg.classList.remove("moving"); }, doorSimDur);
+    }
+  }
+  btn.textContent = doorOpen ? "ドアを閉じる（ブザー）" : "ドアを開く（ブザー）";
   btn.classList.toggle("open", doorOpen);
 }
 
@@ -6074,7 +6274,7 @@ function restartLcdScreenTimer() {
   if (lcdScreenTimer) { clearInterval(lcdScreenTimer); lcdScreenTimer = null; }
 }
 
-/* ===== v23 放送字幕・読み上げ（Web Speechフォールバック） ===== */
+/* ===== v23 放送字幕・読み上げ ＝ v26: Web Speech完全廃止（音読さん「音声アシスタント」MP3のみ） ===== */
 function setLcdSubtitle(label, text, tone) {
   const st = document.getElementById("lcd-sub-state");
   const tx = document.getElementById("lcd-sub-text");
@@ -6084,49 +6284,21 @@ function setLcdSubtitle(label, text, tone) {
 let lcdSpeechSeq = 0;
 function stopLcdSpeech() {
   lcdSpeechSeq++;
-  if ("speechSynthesis" in window) {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-  }
   stopLcdSysAudio();
 }
-function lcdSpeak(text) {
-  if (!("speechSynthesis" in window)) return false;
-  try {
-    const seq = ++lcdSpeechSeq;
-    try { window.speechSynthesis.cancel(); } catch (e) {}
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.98;
-    u.onstart = () => {
-      if (seq !== lcdSpeechSeq) return;
-      const st = document.getElementById("lcd-sub-state");
-      if (st) st.textContent = "読み上げ中";
-    };
-    u.onend = () => {
-      if (seq !== lcdSpeechSeq) return;
-      const st = document.getElementById("lcd-sub-state");
-      if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
-    };
-    u.onerror = () => {
-      if (seq !== lcdSpeechSeq) return;
-      const st = document.getElementById("lcd-sub-state");
-      if (st) st.textContent = "字幕のみ";
-    };
-    window.speechSynthesis.speak(u);
-    return true;
-  } catch (e) { return false; }
-}
 function lcdAnnounce(label, text, opts) {
+  // v26: 端末音声（Web Speech API）は使わず字幕のみ（音声は音読さんMP3を lcdPlayAudioUrl で再生）
   opts = opts || {};
   setLcdSubtitle(label, text, "speaking");
   if (opts.chime) { try { playStopChime(); } catch (e) {} }
-  if (opts.speak === false) return true;
-  const ok = lcdSpeak(text);
-  if (!ok) {
-    const st = document.getElementById("lcd-sub-state");
-    if (st) { st.textContent = label + "（字幕のみ）"; st.classList.remove("speaking"); st.classList.add("idle"); }
-  }
-  return ok;
+  if (opts.after) { const fn = opts.after; opts.after = null; try { fn(); } catch (e) {} }
+  return true;
+}
+function lcdAnnounceSubtitle(label, text) {
+  setLcdSubtitle(label, text, "idle");
+  try { playStopChime(); } catch (e) {}
+  const st = document.getElementById("lcd-sub-state");
+  if (st) { st.textContent = label + "（字幕）"; st.classList.remove("speaking"); st.classList.add("idle"); }
 }
 function lcdIsFacilityStop(name) {
   return /駅|病院|医療センター|大学|空港|ターミナル|温泉|アウトレット|スタジアム|イオンモール|市場|市役所/.test(name);
@@ -6342,10 +6514,12 @@ function renderLcdDoors() {
       if (btn) { btn.hidden = true; btn.disabled = true; btn.classList.remove("on"); }
       return;
     }
-    if (item) { item.classList.remove("single-note"); item.classList.toggle("open", open); }
+    const moving = k === "front" ? lcdDoorMoveFront : lcdDoorMoveMid;
+    if (item) { item.classList.remove("single-note"); item.classList.toggle("open", open); item.classList.toggle("moving", !!moving); }
     if (svg) {
       svg.style.display = "";
       svg.classList.toggle("open", open);
+      svg.classList.toggle("moving", !!moving);
       if (dur) svg.style.setProperty("--door-dur", (dur / 1000) + "s");
     }
     if (lamp) lamp.style.display = "";
@@ -6354,6 +6528,9 @@ function renderLcdDoors() {
     if (btn) { btn.hidden = false; btn.disabled = false; btn.classList.toggle("on", open); }
   });
   const status = document.getElementById("lcd-door-status");
+  const badge = document.getElementById("lcd-door-buzz-badge");
+  const moving = single ? lcdDoorMoveFront : (lcdDoorMoveFront || lcdDoorMoveMid);
+  if (badge) badge.classList.toggle("on", !!moving);
   if (status) {
     const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
     let txt;
@@ -6364,77 +6541,27 @@ function renderLcdDoors() {
     } else {
       txt = "全扉 閉 — 発車可能";
     }
+    if (moving) {
+      const mv = [];
+      if (lcdDoorMoveFront) mv.push("前扉");
+      if (!single && lcdDoorMoveMid) mv.push("中扉");
+      txt = mv.join("・") + " 開閉中… 🔊 ブザー鳴動中";
+    }
     status.textContent = txt;
-    status.classList.toggle("open", anyOpen);
+    status.classList.toggle("open", anyOpen || !!moving);
+    status.classList.toggle("moving", !!moving);
   }
 }
 
-/* v25: ドア開閉の空圧・モーター・閉まり際の音を Web Audio で再現（動画のタイミングに合わせる） */
-let lcdSoundCtxRef = null;
-function lcdSoundCtx() {
-  if (!lcdSoundCtxRef) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    try { lcdSoundCtxRef = new AC(); } catch (e) { return null; }
-  }
-  return lcdSoundCtxRef;
-}
+/* v26: ドア開閉音＝実測解析した本物そっくりのドアブザー（Web Audio API）に差し替え */
 function playLcdDoorSound(type, role, opening) {
-  const ctx = lcdSoundCtx();
-  if (!ctx) return;
-  try { if (ctx.state === "suspended") ctx.resume(); } catch (e) {}
   const spec = (typeof type === "object" && type) ? type : (LCD_DOOR_SPECS[type] || LCD_DOOR_SPECS.local);
-  const dur = (role === "mid" ? spec.durMid : spec.durFront) / 1000;
-  if (!dur) return;
-  try {
-    const t0 = ctx.currentTime + 0.02;
-    // 1) エア音（「シューッ」）
-    const noiseLen = Math.min(dur, 0.62);
-    const nb = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * noiseLen)), ctx.sampleRate);
-    const nd = nb.getChannelData(0);
-    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-    const ns = ctx.createBufferSource(); ns.buffer = nb;
-    const nf = ctx.createBiquadFilter(); nf.type = "bandpass"; nf.Q.value = 1.1;
-    nf.frequency.setValueAtTime(opening ? 2600 : 1800, t0);
-    nf.frequency.exponentialRampToValueAtTime(opening ? 720 : 520, t0 + noiseLen);
-    const ng = ctx.createGain();
-    ng.gain.setValueAtTime(0.0001, t0);
-    ng.gain.exponentialRampToValueAtTime(opening ? 0.15 : 0.11, t0 + 0.05);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t0 + noiseLen);
-    ns.connect(nf); nf.connect(ng); ng.connect(ctx.destination);
-    ns.start(t0); ns.stop(t0 + noiseLen);
-    // 2) モーター唸り
-    const mo = ctx.createOscillator(); mo.type = "sawtooth";
-    const mf = ctx.createBiquadFilter(); mf.type = "lowpass"; mf.frequency.value = 380;
-    const mg = ctx.createGain();
-    mo.frequency.setValueAtTime(opening ? 72 : 108, t0);
-    mo.frequency.linearRampToValueAtTime(opening ? 108 : 72, t0 + Math.max(0.2, dur - 0.15));
-    mg.gain.setValueAtTime(0.0001, t0);
-    mg.gain.linearRampToValueAtTime(0.035, t0 + 0.08);
-    mg.gain.setValueAtTime(0.035, t0 + Math.max(0.1, dur - 0.18));
-    mg.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    mo.connect(mf); mf.connect(mg); mg.connect(ctx.destination);
-    mo.start(t0); mo.stop(t0 + dur + 0.02);
-    // 3) 開き際の「カチッ」／閉まり際の「ドン」
-    const hit = ctx.createOscillator(); hit.type = "sine";
-    const hg = ctx.createGain();
-    const th = t0 + (opening ? 0.16 : Math.max(0.1, dur - 0.12));
-    if (opening) {
-      hit.frequency.setValueAtTime(180, th);
-      hit.frequency.exponentialRampToValueAtTime(90, th + 0.09);
-      hg.gain.setValueAtTime(0.0001, th);
-      hg.gain.exponentialRampToValueAtTime(0.07, th + 0.015);
-      hg.gain.exponentialRampToValueAtTime(0.0001, th + 0.1);
-    } else {
-      hit.frequency.setValueAtTime(120, th);
-      hit.frequency.exponentialRampToValueAtTime(52, th + 0.16);
-      hg.gain.setValueAtTime(0.0001, th);
-      hg.gain.exponentialRampToValueAtTime(0.2, th + 0.02);
-      hg.gain.exponentialRampToValueAtTime(0.0001, th + 0.2);
-    }
-    hit.connect(hg); hg.connect(ctx.destination);
-    hit.start(th); hit.stop(th + 0.22);
-  } catch (e) {}
+  const durMs = role === "mid" ? spec.durMid : spec.durFront;
+  if (!durMs) return;
+  const dt = lcdDoorType();
+  let kind = dt;
+  if (spec === LCD_DOOR_SPECS.highwayFold) kind = "highwayFold";
+  playDoorBuzzerSound(kind, opening, { dur: durMs / 1000 });
 }
 
 /* ===== v24: 共通システム音声（音読さん「音声アシスタント（統一）」のリアルMP3） ===== */
@@ -6453,51 +6580,110 @@ function stopLcdSysAudio() {
     lcdSysAudio = null;
   }
 }
-function lcdPlaySys(key, label, text, opts) {
+function lcdPlayAudioUrl(src, label, text, opts) {
   opts = opts || {};
   stopLcdSpeech();
   const seq = ++lcdSysSeq;
   setLcdSubtitle(label, text, "speaking");
   if (opts.chime) { try { playStopChime(); } catch (e) {} }
-  const src = LCD_SYS_AUDIO[key];
   const st = document.getElementById("lcd-sub-state");
   let done = false;
+  let segTimer = null;
   const finish = () => {
     if (done || seq !== lcdSysSeq) return;
     done = true;
+    if (segTimer) { clearTimeout(segTimer); segTimer = null; }
     if (st) { st.textContent = "完了"; st.classList.remove("speaking"); st.classList.add("idle"); }
     if (opts.after) { const fn = opts.after; opts.after = null; try { fn(); } catch (e) {} }
   };
   const start = () => {
     if (seq !== lcdSysSeq) return;
-    if (!src) { lcdSpeak(text); finish(); return; }
+    if (!src) { finish(); return; }
     const a = new Audio(src);
     a.preload = "auto";
     lcdSysAudio = a;
-    a.addEventListener("playing", () => { if (st) st.textContent = label + "（音声アシスタント）"; });
+    const s0 = Math.max(0, Number(opts.start) || 0);
+    const e0 = Number(opts.end) || 0;
+    const armSegment = () => {
+      if (!(e0 > 0)) return;
+      if (segTimer) clearTimeout(segTimer);
+      const ms = Math.max(250, (e0 - s0) * 1000 + 30);
+      segTimer = setTimeout(() => {
+        segTimer = null;
+        try { a.pause(); } catch (err) {}
+        if (lcdSysAudio === a) lcdSysAudio = null;
+        finish();
+      }, ms);
+    };
+    a.addEventListener("loadedmetadata", () => {
+      try { if (s0 > 0.02) a.currentTime = s0; } catch (err) {}
+    });
+    a.addEventListener("playing", () => {
+      if (st) st.textContent = label + "（音声アシスタント）";
+      armSegment();
+    });
+    a.addEventListener("timeupdate", () => {
+      if (e0 > 0 && a.currentTime >= e0 - 0.04 && !a.paused) {
+        try { a.pause(); } catch (err) {}
+        if (lcdSysAudio === a) lcdSysAudio = null;
+        finish();
+      }
+    });
     a.addEventListener("ended", () => {
       if (lcdSysAudio === a) lcdSysAudio = null;
       finish();
     });
     a.addEventListener("error", () => {
       if (lcdSysAudio === a) lcdSysAudio = null;
-      if (!opts.after) lcdSpeak(text);
       finish();
     });
     a.play().catch(() => {
       if (lcdSysAudio === a) lcdSysAudio = null;
-      if (!opts.after) lcdSpeak(text);
       finish();
     });
   };
   if (opts.chime) setTimeout(start, 520); else start();
 }
+function lcdPlaySys(key, label, text, opts) {
+  return lcdPlayAudioUrl(LCD_SYS_AUDIO[key], label, text, opts);
+}
 
-/* ===== v24: 行先放送（📣ボタン／ドア開時の自動連動で共通） ===== */
+/* ===== v24: 行先放送（📣ボタン／ドア開時の自動連動で共通） ＝ v26: 音読さんMP3専用 ===== */
 function lcdDestText(r) {
   const term = r.stops[r.stops.length - 1].name;
   const via = lcdViaLabel(r);
   return `このバスは、${via ? via + "経由、" : ""}${term}行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。`;
+}
+/* v26: 音読さんMP3は系統ごとに「行先放送＋0.65秒間隔＋発車放送」を1本にまとめた audio/lcd-{id}.mp3（19本）。
+   ミニアプリの80ファイル上限内に収めるため、再生は区間指定（dest=先頭／dep=後半）で行う。 */
+const LCD_VOICE_SEGS = {
+  "liner": { dest: [0, 14.16], dep: [14.81, 28.826] },
+  "city": { dest: [0, 14.568], dep: [15.218, 29.858] },
+  "onsen": { dest: [0, 14.76], dep: [15.41, 30.266] },
+  "island": { dest: [0, 14.352], dep: [15.002, 29.642] },
+  "brt": { dest: [0, 14.952], dep: [15.602, 30.986] },
+  "joint": { dest: [0, 15.168], dep: [15.818, 31.178] },
+  "night": { dest: [0, 14.4], dep: [15.05, 29.546] },
+  "loop": { dest: [0, 15.36], dep: [16.01, 31.706] },
+  "asanagi": { dest: [0, 15.816], dep: [16.466, 32.33] },
+  "fukuoka": { dest: [0, 16.008], dep: [16.658, 32.906] },
+  "mirai": { dest: [0, 14.328], dep: [14.978, 29.45] },
+  "sakura": { dest: [0, 13.992], dep: [14.642, 29.186] },
+  "wakaba": { dest: [0, 13.992], dep: [14.642, 28.466] },
+  "shopping": { dest: [0, 15.288], dep: [15.938, 32.066] },
+  "nagasaki": { dest: [0, 11.232], dep: [11.882, 23.45] },
+  "kumamoto": { dest: [0, 12.048], dep: [12.698, 26.042] },
+  "sasebo": { dest: [0, 10.8], dep: [11.45, 22.13] },
+  "oita": { dest: [0, 12.792], dep: [13.442, 26.234] },
+  "event": { dest: [0, 15.048], dep: [15.698, 31.082] }
+};
+function lcdVoiceUrl(r) { return "audio/lcd-" + r.id + ".mp3"; }
+function lcdPlayLcdPart(r, kind, label, text, opts) {
+  opts = opts || {};
+  const sg = LCD_VOICE_SEGS[r.id] && LCD_VOICE_SEGS[r.id][kind];
+  const o = Object.assign({}, opts);
+  if (sg) { o.start = sg[0]; o.end = sg[1]; }
+  lcdPlayAudioUrl(lcdVoiceUrl(r), label, text, o);
 }
 function lcdDestinationAnnounce(auto) {
   const r = LCD_ROUTES[lcdRouteIdx];
@@ -6506,33 +6692,31 @@ function lcdDestinationAnnounce(auto) {
   // 既存のpaIndex（車内放送タブの音読さんMP3）と連携
   if (hasPa) { paIndex = r.paIndex; renderPA(); }
   stopLcdSysAudio();
-  const ok = lcdAnnounce(auto ? "ドア開・行先放送（自動）" : "📣 行先放送", text, { chime: !!auto });
-  if (!ok && hasPa) {
-    // 端末音声（Web Speech）が使えない環境では、この系統の音読さんMP3を自動再生
-    document.getElementById("pa-play").click();
-    setLcdSubtitle("系統放送（音読さんMP3）", text, "speaking");
-  }
+  lcdPlayLcdPart(r, "dest", auto ? "ドア開・行先放送（自動）" : "📣 行先放送", text, { chime: !!auto });
 }
 
-/* v25: 昭和バス風 発車放送（全扉閉で自動連動） */
+/* v25: 昭和バス風 発車放送（全扉閉で自動連動） ＝ v26: 「○○行きです。発車いたします。」の語順＋音読さんMP3 */
 function lcdDepartureText(r) {
   const term = r.stops[r.stops.length - 1].name;
   const via = lcdViaLabel(r);
-  const nextName = r.stops[lcdStopIdx].name;
-  return `ご乗車ありがとうございます。${via ? via + "経由、" : ""}${term}行き、発車いたします。次は、${nextName}です。進行中の急ブレーキにご注意ください。`;
+  const nextName = (r.stops[1] || r.stops[r.stops.length - 1]).name;
+  return `ご乗車ありがとうございます。${via ? via + "経由、" : ""}${term}行きです。発車いたします。次は、${nextName}です。進行中の急ブレーキにご注意ください。`;
 }
 function lcdDepartureAnnounce(auto) {
   const r = LCD_ROUTES[lcdRouteIdx];
   const text = lcdDepartureText(r);
   // 1) チャイム → 音読さん「発車します、ご注意ください。」（sys-door-close.mp3）
-  // 2) 続けて昭和バス風の発車放送（字幕＋読み上げ）
+  // 2) 続けて昭和バス風の発車放送（音読さん「音声アシスタント」MP3 lcd-dep-{id}.mp3）
   lcdPlaySys("doorClose", auto ? "ドア閉・発車注意（自動）" : "発車注意", "発車します、ご注意ください。", {
     chime: true,
-    after: () => lcdAnnounce(auto ? "ドア閉・発車放送（自動）" : "発車放送", text)
+    after: () => lcdPlayLcdPart(r, "dep", auto ? "ドア閉・発車放送（自動）" : "発車放送", text)
   });
 }
 
 let lcdDoorTimer = null;
+let lcdDoorMoveFront = false;
+let lcdDoorMoveMid = false;
+const lcdDoorMoveTimers = { front: null, mid: null };
 function clearLcdDoorTimer() {
   if (lcdDoorTimer) { clearTimeout(lcdDoorTimer); lcdDoorTimer = null; }
 }
@@ -6548,10 +6732,22 @@ function lcdSetDoor(which, open) {
   if (which === "front" || which === "all") lcdDoorFront = open;
   if ((which === "mid" || which === "all") && !single) lcdDoorMid = open;
   if (single) lcdDoorMid = false;
+  // v26: 開閉中（ブザー鳴動中）アニメーション状態＋ランプ点滅
+  const startMove = (k, dur) => {
+    if (lcdDoorMoveTimers[k]) clearTimeout(lcdDoorMoveTimers[k]);
+    if (k === "front") lcdDoorMoveFront = true; else lcdDoorMoveMid = true;
+    lcdDoorMoveTimers[k] = setTimeout(() => {
+      lcdDoorMoveTimers[k] = null;
+      if (k === "front") lcdDoorMoveFront = false; else lcdDoorMoveMid = false;
+      renderLcdDoors();
+    }, dur + 80);
+  };
+  if (which === "front" || which === "all") startMove("front", spec.durFront);
+  if ((which === "mid" || which === "all") && !single) startMove("mid", spec.durMid);
   renderLcdDoors();
   const anyOpen = single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid);
   if (open) {
-    // ドア開：空圧音 → 降車ボタンの「次とまります」自動リセット → 行先放送（昭和バス風）を自動再生
+    // ドア開：実測再現のドアブザー＋空圧音 → 降車ボタン自動リセット → 行先放送（音読さんMP3）自動再生
     playLcdDoorSound(spec, role, true);
     if (which === "all" && !single) setTimeout(() => playLcdDoorSound(spec, "mid", true), 180);
     lcdStopLamp = false;
@@ -6561,13 +6757,13 @@ function lcdSetDoor(which, open) {
     lcdDestinationAnnounce(true);
     return;
   }
-  // ドア閉：閉まり際の音
+  // ドア閉：ブザー＋閉まり際「ドン」
   playLcdDoorSound(spec, role, false);
   if (which === "all" && !single) setTimeout(() => playLcdDoorSound(spec, "mid", false), 120);
   renderLCD();
   if (!anyOpen) {
-    // 全扉（前扉のみ車は前扉）が閉まったら、閉まり切るタイミングで発車放送を自動連動
-    const waitMs = Math.round((role === "mid" ? spec.durMid : spec.durFront) * 0.9);
+    // 全扉（前扉のみ車は前扉）が閉まり切ったら、音読さんMP3の発車放送を自動連動
+    const waitMs = (role === "mid" ? spec.durMid : spec.durFront) + 80;
     setLcdSubtitle("ドア閉・発車放送（自動）", lcdDepartureText(LCD_ROUTES[lcdRouteIdx]), "speaking");
     lcdDoorTimer = setTimeout(() => {
       lcdDoorTimer = null;
@@ -6584,6 +6780,25 @@ document.getElementById("lcd-door-mid-btn").addEventListener("click", () => lcdS
 document.getElementById("lcd-door-all-open").addEventListener("click", () => lcdSetDoor("all", true));
 document.getElementById("lcd-door-all-close").addEventListener("click", () => lcdSetDoor("all", false));
 
+/* v26: ドアブザー テストボタン（実測600Hz前後の本物ブザー＋ランプ点滅を試聴） */
+const lcdBuzzTestBtn = document.getElementById("lcd-door-buzz-test");
+if (lcdBuzzTestBtn) lcdBuzzTestBtn.addEventListener("click", () => {
+  const spec = lcdDoorSpec();
+  const dt = lcdDoorType();
+  const kind = spec === LCD_DOOR_SPECS.highwayFold ? "highwayFold" : dt;
+  const durMs = Math.max(900, spec.durFront);
+  playDoorBuzzerSound(kind, false, { dur: durMs / 1000 });
+  if (lcdDoorMoveTimers.front) clearTimeout(lcdDoorMoveTimers.front);
+  lcdDoorMoveFront = true;
+  renderLcdDoors();
+  setLcdSubtitle("🔊 ドアブザー テスト", "実測解析（600〜640Hz・連続0.86秒・2倍音1.2kHz・エアー＋閉まり際のドン）を再現中…", "speaking");
+  lcdDoorMoveTimers.front = setTimeout(() => {
+    lcdDoorMoveTimers.front = null;
+    lcdDoorMoveFront = false;
+    renderLcdDoors();
+  }, durMs + 80);
+});
+
 document.getElementById("lcd-dest-announce").addEventListener("click", () => {
   lcdDestinationAnnounce(false);
 });
@@ -6596,11 +6811,8 @@ document.getElementById("lcd-set-route").addEventListener("click", () => {
   lcdDepartCaution = false;
   lcdTicketNo = 11;
   renderLCD();
-  const nextName = r.stops[lcdStopIdx].name;
-  const term = r.stops[r.stops.length - 1].name;
-  const via = lcdViaLabel(r);
-  const text = `ご乗車ありがとうございます。${via ? via + "経由、" : ""}${term}行き、発車いたします。次は、${nextName}です。進行中の急ブレーキにご注意ください。`;
-  lcdAnnounce("系統セット・発車案内", text);
+  // v26: 系統セット＝音読さん「音声アシスタント」の系統別発車放送MP3（lcd-dep-{id}.mp3）
+  lcdPlayLcdPart(r, "dep", "系統セット・発車放送", lcdDepartureText(r));
 });
 
 document.getElementById("lcd-prev").addEventListener("click", () => {
@@ -6609,7 +6821,7 @@ document.getElementById("lcd-prev").addEventListener("click", () => {
     lcdStopLamp = false;
     lcdDepartCaution = false;
     renderLCD();
-    lcdAnnounce("次停案内", lcdArrivalText(lcdStopIdx));
+    lcdAnnounceSubtitle("次停案内", lcdArrivalText(lcdStopIdx));
   }
 });
 
@@ -6620,7 +6832,7 @@ document.getElementById("lcd-next").addEventListener("click", () => {
     lcdStopLamp = false;
     lcdDepartCaution = false;
     renderLCD();
-    lcdAnnounce(lcdStopIdx >= r.stops.length - 1 ? "終点案内" : "次停案内", lcdArrivalText(lcdStopIdx));
+    lcdAnnounceSubtitle(lcdStopIdx >= r.stops.length - 1 ? "終点案内" : "次停案内", lcdArrivalText(lcdStopIdx));
   }
 });
 
