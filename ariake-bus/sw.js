@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v29";
+const CACHE_NAME = "ariake-bus-v30";
 const ASSETS = [
   "./",
   "./index.html",
@@ -45,6 +45,10 @@ const ASSETS = [
   "./audio/24-sasebo-pearl.mp3",
   "./audio/25-oita-yukemuri.mp3",
   "./audio/26-event-direct.mp3",
+  "./audio/27-fukuoka-toshin-150.mp3",
+  "./audio/28-highway-nakatani.mp3",
+  "./audio/29-kitakyushu-local.mp3",
+  "./audio/30-highway-itouzu-up.mp3",
   "./audio/sys-door-close.mp3",
   "./audio/sys-stop-bell.mp3",
   "./audio/sys-ticket.mp3",
