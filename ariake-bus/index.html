@@ -3558,7 +3558,7 @@ body {
         <p class="tt-note" id="joint-ops-note">この下の案内と上の表は通常ダイヤです。2027年1月1日〜3日は上記の特別時刻表をご確認ください。各方向10便・1日10往復（上下計20本、有明湊バス・ペン鉄バス各10本）。有明湊バスターミナルは23:00営業終了。運賃は全区間 大人1,900円／小児950円。</p>
         <div class="joint-actions">
           <button type="button" class="joint-btn" data-joint-pa="joint">有明湊担当の始発放送</button>
-          <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">ペン鉄担当の始発放送</button>
+          <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">ペン鉄担当の始発放送（台本）</button>
           <button type="button" class="joint-btn" data-joint-pa="joint-final">終バスの終点放送</button>
           <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の共同運行案内 ↗</a>
         </div>
@@ -5829,9 +5829,9 @@ const PA_TRACKS = [
     dir: "out",
     route: "系統：⑥ 共同高速（ペン鉄バス担当便・往路・VOICEVOX用）",
     label: "⑫ 往路 共同高速 ペン鉄便（台本）",
-    title: "⑫ 往路 共同高速「フォレスト号」ペン鉄バス担当便（有明湊バスターミナル → Pタウン21・VOICEVOX用）",
+    title: "⑫ 往路 共同高速「フォレスト号」ペン鉄バス担当便（Pタウン21 → 有明湊バスターミナル・VOICEVOX用）",
     audio: null,
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナル行き、ペン鉄バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。現金でお支払いのかたは、ご乗車の際に整理券をお取りください。お降りの際は、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   },
   {
     id: "joint-final",
@@ -6063,9 +6063,9 @@ const PA_TRACKS = [
     dir: "return",
     route: "系統：⑥ 共同高速（ペン鉄バス担当便・復路・VOICEVOX用）",
     label: "⑫r 復路 共同高速 ペン鉄便（台本）",
-    title: "⑫r 復路 共同高速「フォレスト号」ペン鉄バス担当便（Pタウン21 → 有明湊バスターミナル・VOICEVOX用）",
+    title: "⑫r 復路 共同高速「フォレスト号」ペン鉄バス担当便（有明湊バスターミナル → Pタウン21・VOICEVOX用）",
     audio: null,
-    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、有明湊バスターミナル行き、ペン鉄バス担当便です。これより、諫早インター、大村インター、有明大橋、干潟橋の順に停車し、終点、有明湊バスターミナルまで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。おおりの際は、整理券をお取りのうえ、前の運賃表示器で運賃をお確かめください。"
+    text: "ご乗車ありがとうございます。このバスは、ペン鉄バスと有明湊バスが共同運行する連絡高速バス、フォレスト号、Pタウン21行き、ペン鉄バス担当便です。これより、干潟橋、有明大橋、大村インター、諫早インターの順に停車し、終点、Pタウン21まで、約65分で運行いたします。高速道路を走行いたしますので、走行中はシートベルトをしっかりとお締めください。現金でお支払いのかたは、ご乗車の際に整理券をお取りください。お降りの際は、前の運賃表示器で運賃をお確かめください。それでは、どうぞごゆっくりおくつろぎください。"
   }
 ];
 
@@ -7596,7 +7596,9 @@ function openJointTimetable(dir="out") {
 }
 document.getElementById("joint-open-tt").addEventListener("click",()=>openJointTimetable());
 document.querySelectorAll("[data-joint-pa]").forEach(btn=>btn.addEventListener("click",()=>{
-  const ix=PA_TRACKS.findIndex(track=>track.id===btn.dataset.jointPa);
+  const key=btn.dataset.jointPa;
+  const id=ttDir==="return"?(key==="joint-pentetsu"?"joint-pentetsu-return":key==="joint"?"joint-r":key):key;
+  const ix=PA_TRACKS.findIndex(track=>track.id===id);
   if (ix<0) return;
   stopPA(); paIndex=ix; renderPA(); switchTab("pa");
 }));
