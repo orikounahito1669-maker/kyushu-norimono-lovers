@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>年末年始特別ダイヤ｜ペン鉄バス</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9de;color:#32290b;font:1rem/1.55 system-ui,sans-serif}main{max-width:70rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.16;margin:.4rem 0}h2{overflow-wrap:anywhere;font-size:1.25rem}p{margin:.5rem 0}a{color:#14546a}.panel{background:#fff2ac;border:1px solid #a3843c;border-radius:12px;padding:1rem;margin:1rem 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem}label{font-weight:650;min-width:0}select,input,button{font:inherit;color:inherit;background:#fffbea;border:1px solid #947128;border-radius:8px;min-height:44px;padding:.35rem .55rem}select,input{display:block;width:100%;max-width:100%}button{margin-right:.4rem}button:disabled{opacity:.5}:focus-visible{outline:3px solid #16446d;outline-offset:2px}.tableScroll{overflow:auto;max-width:100%;background:#fff1a0;border:1px solid #9f8132}table{border-spacing:0;min-width:100%;color:#145638;font-variant-numeric:tabular-nums}table.red{color:#8c1727}th,td{padding:.38rem .55rem;border-bottom:1px solid #b89b56;border-right:1px solid #b89b56;white-space:nowrap;text-align:center}thead th{background:#ffe081}th:first-child{position:sticky;left:0;background:#ffeb96;z-index:1;text-align:left}tbody th{white-space:normal;min-width:7rem;max-width:13rem}tbody tr:nth-child(even){background:#fff4b8}caption{text-align:left;padding:.5rem;font-weight:750}.redText{color:#8c1727}.greenText{color:#145638}small{display:block}.note{font-size:.9rem}
+</style><main><nav><a href="./">バスシミュレーターへ戻る</a></nav>
+<header><p>ペン鉄バスシミュレーター｜一般公開版</p><h1>年末年始特別ダイヤ</h1><p><strong>2026年12月30日〜2027年1月3日（日本時間）</strong></p><p>架空の運行時刻表です。実在するバスのご利用には使えません。</p></header>
+<section class="panel" aria-label="運行案内"><p>期間中は全車22:00までに入庫する設定です。夜行高速は運休です。</p><p>共同高速「フォレスト号」は1月1日から10往復。特別ダイヤの最終は両方向とも20:45発、21:50着です。</p><p>1月4日以降の通常ダイヤ、1月8日からの新設路線はこのページの対象外です。</p><p><strong class="redText">赤字：元日（1/1）</strong> ／ <strong class="greenText">緑字：12/30・31、1/2・3</strong></p></section>
+<section class="panel controls" aria-label="時刻表を選ぶ"><label>運行日<select id="date"></select></label><label>バスの種類<select id="kind"><option value="">すべて</option></select></label><label>路線名・停留所<input id="q" type="search" placeholder="例：フォレスト号、長崎駅"></label><label>路線・方面<select id="route"></select></label></section>
+<p id="status" role="status">時刻表を読み込み中…</p><noscript><p>時刻表の表示にはJavaScriptが必要です。</p></noscript>
+<section id="schedule" class="panel" aria-labelledby="title" hidden><h2 id="title"></h2><p id="result"></p><div><button type="button" id="prev">前の便へ</button><button type="button" id="next">次の便へ</button><span id="page" role="status"></span></div><div class="tableScroll" id="scroll" tabindex="0" role="region" aria-label="停留所別時刻表、横にスクロールできます"><table id="times"></table></div><p class="note">横にスクロールできます。「—」は停留所時刻の表示なし。</p></section>
+<footer class="note"><p>時刻の参考資料：<a href="https://www.keneibus.jp/local/OpenData/">長崎県交通局 GTFS-JP VER_20270105（CC BY 4.0）</a>、<a href="https://www.shimatetsu.co.jp/bus/search">島原鉄道</a>、<a href="https://www.bus.saihigroup.co.jp/scheduled-bus/43753.html">西肥バス</a>。シミュレーター用に編集したもので、事業者の公式の年末年始ダイヤではありません。</p></footer>
+</main><script>
+(function(){'use strict';
+ const days={'2026-12-30':'12月30日（水）','2026-12-31':'12月31日（木）','2027-01-01':'1月1日（金・元日）','2027-01-02':'1月2日（土）','2027-01-03':'1月3日（日）'},names={general:'一般路線',community:'コミュニティ',intercity:'都市間・特急・高速',night:'夜行高速',hiace:'ハイエース・ペンギン号',rapid:'快速シャトル'};
+ const e=id=>document.getElementById(id),day=e('date'),kind=e('kind'),query=e('q'),route=e('route'),par=new URLSearchParams(location.search),newYear='2027-01-01',first='2026-12-30',last='2027-01-03';
+ let data=[],list=[],page=0;
+ const n=(t,v)=>{const x=document.createElement(t);if(v!==undefined)x.textContent=v;return x;};
+ const th=(v,scope)=>{const x=n('th',v);x.scope=scope;return x;};
+ const norm=v=>String(v||'').normalize('NFKC').toLowerCase().trim();
+ const joint=r=>/^ariake-(out|return)$/.test(r.id);
+ const today=new Date(Date.now()+32400000).toISOString().slice(0,10);
+ for(const d of Object.keys(days))day.add(new Option(days[d],d));
+ day.value=Object.prototype.hasOwnProperty.call(days,par.get('date'))?par.get('date'):(today<first?first:today>last?last:today);query.value=par.get('q')||'';
+ function draw(){
+  const r=route.disabled?null:list[Number(route.value)];e('schedule').hidden=!r;if(!r)return;
+  const offset=page*8,trips=r.trips.slice(offset,offset+8),table=e('times');
+  e('title').textContent=r.label;e('result').textContent=r.company+' ／ '+days[day.value];
+  e('prev').disabled=!page;e('next').disabled=offset+8>=r.trips.length;
+  e('page').textContent=trips.length?(offset+1)+'〜'+(offset+trips.length)+'便目／'+r.trips.length+'便':'年末年始は運休';
+  table.replaceChildren();table.classList.toggle('red',day.value===newYear);e('scroll').scrollLeft=0;
+  table.append(n('caption',days[day.value]+'　停留所別時刻'));
+  if(!trips.length)return;
+  const head=table.createTHead().insertRow();head.append(th('停留所','col'));
+  trips.forEach((t,i)=>{const cell=th((t.times[0]||((offset+i+1)+'便目'))+(offset+i===r.trips.length-1?' 最終':''),'col');if(t.operator)cell.append(n('small',t.operator));head.append(cell);});
+  const body=table.createTBody();r.stops.forEach((stop,i)=>{const row=body.insertRow();row.append(th(stop,'row'));trips.forEach(t=>row.append(n('td',t.times[i]||'—')));});
+ }
+ function filter(){
+  const q=norm(query.value),before=day.value<newYear,previous=list[Number(route.value)]?.id;
+  list=data.filter(r=>(!kind.value||r.kind===kind.value)&&(!before||!joint(r))&&(!q||q.split(/\s+/).every(p=>r.search.includes(p))));
+  route.replaceChildren(...list.map((r,i)=>new Option(r.label,String(i))));
+  const keep=list.findIndex(r=>r.id===previous);if(keep>=0)route.value=String(keep);
+  route.disabled=!list.length;page=0;
+  e('status').textContent=list.length?list.length+'件の路線・方面を表示':before&&q.includes('フォレスト')?'フォレスト号は1月1日から運行します。':'該当する路線・方面がありません。';
+  draw();
+ }
+ day.onchange=kind.onchange=query.oninput=filter;route.onchange=()=>{page=0;draw();};e('prev').onclick=()=>{if(page){page--;draw();}};e('next').onclick=()=>{if(!e('next').disabled){page++;draw();}};
+ fetch('./year-end-data.json?v=20261229').then(r=>{if(!r.ok)throw Error('load');return r.json();}).then(obj=>{
+  data=obj.routes.map(r=>({...r,search:[r.label,r.company,...r.stops].map(norm).join(' ')}));
+  for(const k of [...new Set(data.map(r=>r.kind))])kind.add(new Option(names[k]||k,k));
+  if([...kind.options].some(x=>x.value===par.get('kind')))kind.value=par.get('kind');filter();
+ }).catch(()=>{e('status').textContent='時刻表を読み込めませんでした。通信を確認して再読み込みしてください。';route.disabled=true;});
+})();</script></html>
