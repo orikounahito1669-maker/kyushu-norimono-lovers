@@ -801,6 +801,9 @@ body {
 .ln-r8 { stroke: var(--map-r8); stroke-width: 4.5; stroke-dasharray: 8 5; }
 .ln-r9 { stroke: var(--map-r9); stroke-width: 4.5; }
 .ln-r10 { stroke: var(--map-r10); stroke-width: 4.5; stroke-dasharray: 14 5; }
+.ln-future { stroke: var(--map-ariake-stroke); stroke-width: 4.5; fill: none; stroke-dasharray: 12 7; }
+.ariake-future { fill: var(--map-ariake); stroke: var(--map-ariake-stroke); stroke-width: 3; stroke-dasharray: 11 7; }
+.lg-future { height: 8px; border-radius: 4px; border: 2px dashed var(--map-ariake-stroke); background: var(--map-ariake); }
 .ln-pen { stroke: #d42c39; stroke-width: 6; }
 .ln-joint-case { fill: none; stroke: var(--map-joint); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
 .ln-joint-dash { fill: none; stroke: var(--map-gold); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 11; }
@@ -1852,10 +1855,15 @@ body {
 .area-rule.r-pen { background: #FDECEC; border-color: #d42c39; }
 .area-rule.r-ariake { background: #E8F1FA; border-color: #0B4F6C; }
 .area-rule.r-joint { background: #FBF3D9; border-color: #C9A227; }
+.area-rule.r-future { background: #EAF4F8; border-color: #0B4F6C; border-style: dashed; }
+.rule-phase { display: grid; gap: 5px; margin: 2px 0 4px; }
+.rule-phase .rp { padding: 6px 9px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; line-height: 1.55; }
+.rule-phase .rp b { font-weight: 800; color: var(--ink); }
 @media (prefers-color-scheme: dark) {
   .area-rule.r-pen { background: #2A1416; }
   .area-rule.r-ariake { background: #12242E; }
   .area-rule.r-joint { background: #2A2410; }
+  .area-rule.r-future { background: #0D2027; }
 }
 
 /* --- v19 新6系統マップ --- */
@@ -2272,20 +2280,30 @@ body {
 
     <div class="panel" id="company-profile">
       <h2>会社概要 <small>架空の路線バス会社</small></h2>
-      <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 2027年1月1日運行開始</p>
+      <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 【第1期】2027年1月1日（金・祝）全線開通 ／ 【第2期】2027年4月 福岡エリア運用開始</p>
       <div class="area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
-        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（最終確定）</h3>
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡エリア拡大）</h3>
+        <div class="rule-phase">
+          <div class="rp"><b>🗓 第1期：2027年1月1日（金・祝）全線開通</b> — 今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域（佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前）・共同高速⑥フォレスト号・県外特急⑮ 等）を全線開通します。</div>
+          <div class="rp"><b>🗓 第2期：2027年4月〜 福岡エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用します。</div>
+        </div>
         <div class="area-rule r-ariake">
-          <strong>🟦 有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
+          <strong>🟦【第1期 2027年1月1日（金・祝）全線開通】有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
           有明湊エリア → <strong>佐賀駅バスセンター</strong> → 小城・多久・厳木・相知 → <strong>唐津大手口</strong> ／ 多久 → <strong>伊万里駅前</strong>（一般路線はペン鉄バス乗入不可）。<br>
           <strong>主要バスターミナル：</strong>佐賀駅バスセンター・唐津大手口・伊万里駅前（タップで乗換案内を表示）。<br>
           <small>※ 実際の昭和バス区域の路線をモデルにした架空の設定です（有明湊市内・海沿い・有明湊空港・湯の峰・病院3線・お買い物バス・あさなぎ号・都心循環線・キラキラ号を含む）。</small>
+        </div>
+        <div class="area-rule r-future">
+          <strong>🟦【第2期】2027年4月〜 福岡エリア拡大（有明湊バス運用開始）</strong>
+          <strong>福岡エリアの昭和バス区間：すべて有明湊バスが運用開始</strong>（例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等の福岡側昭和バス区間）。<br>
+          <strong>福岡エリアの西鉄バス区間：福岡の西鉄バスエリアすべて有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外など福岡全域）。<br>
+          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
         </div>
         <div class="area-rule r-pen">
           <strong>🟥 ペン鉄バス 専属区域（親会社）｜モデル区域：祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>
           長崎・諫早・大村・Pタウン２１ ＋ <strong>祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>。<br>
           例：佐賀市街・南部/西部（佐賀市営・祐徳モデル：鹿島・嬉野・武雄・江北方面）／佐賀東部（西鉄バス佐賀モデル：鳥栖・神埼・吉野ヶ里・久留米方面）／ジョイックス交通区間。<br>
-          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへは一般路線として乗り入れません）。</small>
+          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへは一般路線として乗り入れません）。福岡エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
         </div>
         <div class="area-rule r-joint">
           <strong>🟨 境界・共同運行ハブ（例外）</strong>
@@ -2392,6 +2410,10 @@ body {
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
       <div class="news-item">
+        <div class="news-meta"><span class="tag event">2027年4月予告</span><span>2026/12/29</span></div>
+        <strong>🆕【2027年4月予告】福岡エリア（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）有明湊バス運用開始！</strong>有明湊バスは2段階で路線を展開します。<strong>【第1期】2027年1月1日（金・祝）全線開通</strong>：今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域〜有明湊・共同高速⑥フォレスト号・県外特急 等）がすべて開通します。<strong>【第2期】2027年4月〜</strong>：福岡エリアの<strong>昭和バス区間すべて</strong>（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋<strong>福岡の西鉄バスエリアすべて</strong>（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用開始します。佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）・長崎側はこれまで通りです（架空の設定）。
+      </div>
+      <div class="news-item">
         <div class="news-meta"><span class="tag event">開業</span><span>2026/12/28</span></div>
         <strong>🆕 v19 新6系統と開業増備・特別車両を追加しました！</strong>病院3線（⑪みらいライナー・⑫さくらライン・⑬わかばライナー／バリアフリー低床車）、⑭有明お買い物バス、九州各地の県外特急（⑮ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）、⑯イベントダイレクト。運賃表示器は昭和バス風レイアウトに刷新（社名は有明湊バス）。あわせてマイクロバス・小型ノンステ・小型EVバス・連節バス・レトロ車・特急ハイデッカーを増備しました。
       </div>
@@ -2487,9 +2509,9 @@ body {
         <button type="button" class="map-chip" data-map-filter="pen" aria-pressed="false">ペン鉄区域</button>
       </div>
       <div class="map-wrap" id="area-map-wrap" data-filter="all">
-        <svg id="area-map" viewBox="0 0 1160 1320" data-filter="all" role="group" aria-label="ペン鉄バスエリア・有明湊エリア・新6系統・郊外延伸を1枚に統合したエリアマップ">
+        <svg id="area-map" viewBox="0 0 1160 1610" data-filter="all" role="group" aria-label="ペン鉄バスエリア・有明湊エリア・新6系統・郊外延伸・2027年4月福岡エリア拡大を1枚に統合したエリアマップ">
           <!-- paper -->
-          <rect x="0" y="0" width="1160" height="1320" class="map-paper"/>
+          <rect x="0" y="0" width="1160" height="1610" class="map-paper"/>
 
           <!-- ===== ペン鉄バスエリア（西） ===== -->
           <rect x="10" y="10" width="538" height="720" rx="22" class="pen-area"/>
@@ -2518,12 +2540,14 @@ body {
           <text x="1138" y="88" text-anchor="end" font-size="12" font-weight="700" class="map-hill-label">湯の峰山地</text>
           <path d="M 763 672 Q 860 652 950 676 T 1147 668 L 1147 708 Q 1147 730 1125 730 L 785 730 Q 763 730 763 708 Z" class="map-sea"/>
           <text x="1010" y="716" text-anchor="middle" font-size="14" font-weight="700" class="map-sea-label">有明海（架空）</text>
-          <rect x="774" y="24" width="255" height="76" rx="12" fill="#0B4F6C"/>
+          <rect x="774" y="24" width="255" height="94" rx="12" fill="#0B4F6C"/>
           <text x="786" y="44" font-size="15" font-weight="800" fill="#FFFFFF">🟦 有明湊バス専属区域（子会社）</text>
-          <text x="786" y="59" font-size="9.2" font-weight="700" fill="#FFE38A">モデル区域：昭和バス 区域｜ペン鉄バス乗入不可</text>
-          <text x="786" y="73" font-size="8.4" font-weight="600" fill="#CFE8F2">有明湊〜佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口</text>
-          <text x="786" y="85" font-size="8.4" font-weight="600" fill="#CFE8F2">／多久〜伊万里駅前｜空港・湯の峰・病院3線・お買い物</text>
-          <text x="786" y="96" font-size="7.0" font-weight="600" fill="#CFE8F2">※ 祐徳・佐賀市営・西鉄バス佐賀・久留米・ジョイックス交通は🟥ペン鉄</text>
+          <text x="786" y="57" font-size="8.2" font-weight="700" fill="#FFE38A">【第1期】2027年1月1日（金・祝）全線開通</text>
+          <text x="786" y="68" font-size="7.8" font-weight="600" fill="#CFE8F2">モデル区域：昭和バス 区域｜ペン鉄バス乗入不可</text>
+          <text x="786" y="79" font-size="8.2" font-weight="600" fill="#CFE8F2">有明湊〜佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口</text>
+          <text x="786" y="90" font-size="8.2" font-weight="600" fill="#CFE8F2">／多久〜伊万里駅前｜空港・湯の峰・病院3線・お買い物</text>
+          <text x="786" y="102" font-size="7.0" font-weight="700" fill="#FFE38A">【第2期】2027年4月〜 福岡エリア拡大（昭和バス全線＋西鉄福岡全線）</text>
+          <text x="786" y="112" font-size="6.6" font-weight="600" fill="#CFE8F2">※ 祐徳・佐賀市営・西鉄バス佐賀・久留米は🟥ペン鉄｜詳細は下段</text>
 
           <!-- ===== 中央：共同高速「フォレスト号」バナー ===== -->
           <g aria-hidden="true">
@@ -3019,6 +3043,59 @@ body {
           <text x="556" y="1220" font-size="9.6" font-weight="700" class="map-t">・開業記念1日券：2027/1/1〜1/31限定 大人500円（ミナカ提示でポイント2倍）</text>
           <text x="556" y="1242" font-size="8.4" font-weight="600" class="map-t-muted">※ くわしくは「運賃」タブの「きっぷ・定期」へ。金額は税込・架空の設定です。</text>
           <text x="556" y="1260" font-size="8.4" font-weight="600" class="map-t-muted">※ 有明湊バス専属区域（子会社）｜モデル区域：昭和バス 区域（架空延伸・一般路線はペン鉄バス乗入不可）</text>
+
+          <!-- ================= v28 下段：第2期 2027年4月〜 福岡エリア運用開始（有明湊バス拡大） ================= -->
+          <rect x="10" y="1325" width="1140" height="275" rx="22" class="ariake-future"/>
+          <text x="28" y="1352" font-size="14.5" font-weight="800" class="map-t">🟦【第2期】2027年4月〜 福岡エリア運用開始（有明湊バス拡大）</text>
+          <text x="28" y="1368" font-size="9.2" font-weight="700" class="map-t-muted">福岡エリアの昭和バス区間 すべて ＋ 福岡エリアの西鉄バス区間 すべてを有明湊バスが運用｜佐賀側ペン鉄バス区域・長崎側は変更なし</text>
+          <text x="28" y="1398" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 昭和バス区間（全線）｜例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等</text>
+          <text x="1140" y="1398" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">⑩ふくおかマリン号・佐賀駅BC／有明湊BT から接続</text>
+          <line class="ln-future" data-cats="general" x1="30" y1="1440" x2="1100" y2="1440"/>
+          <path class="ln-future" data-cats="general" d="M 1100 1440 L 1100 1540"/>
+          <text x="28" y="1502" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 西鉄バス区間（全線）｜博多・天神・福岡空港・福岡市内〜郊外</text>
+          <text x="1140" y="1502" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">⑩ふくおかマリン号（第1期 2027年1月1日全線開通）</text>
+          <line class="ln-future" data-cats="general" x1="30" y1="1540" x2="1100" y2="1540"/>
+          <g class="stop-node" data-stop="芥屋" data-cats="general" transform="translate(180,1440)" role="button" tabindex="0" aria-label="芥屋（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">芥屋</text>
+          </g>
+          <g class="stop-node" data-stop="西の浦" data-cats="general" transform="translate(360,1440)" role="button" tabindex="0" aria-label="西の浦（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">西の浦</text>
+          </g>
+          <g class="stop-node" data-stop="糸島（前原）" data-cats="general" transform="translate(540,1440)" role="button" tabindex="0" aria-label="糸島（前原）（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-62" y="-22" width="124" height="66" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">糸島（前原）</text>
+          </g>
+          <g class="stop-node" data-stop="九大学研都市" data-cats="general" transform="translate(730,1440)" role="button" tabindex="0" aria-label="九大学研都市（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-66" y="-22" width="132" height="66" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">九大学研都市</text>
+          </g>
+          <g class="stop-node" data-stop="今宿" data-cats="general" transform="translate(950,1440)" role="button" tabindex="0" aria-label="今宿（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">今宿</text>
+          </g>
+          <g class="stop-node" data-stop="博多バスターミナル" data-cats="general" transform="translate(300,1540)" role="button" tabindex="0" aria-label="博多バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-70" y="-22" width="140" height="66" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">博多バスターミナル</text>
+          </g>
+          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(650,1540)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-90" y="-22" width="180" height="66" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">西鉄天神高速バスターミナル</text>
+          </g>
+          <g class="stop-node" data-stop="福岡空港" data-cats="general" transform="translate(960,1540)" role="button" tabindex="0" aria-label="福岡空港（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">福岡空港</text>
+          </g>
+          <text x="28" y="1590" font-size="8.2" font-weight="600" class="map-t-muted">※【第1期】2027年1月1日（金・祝）全線開通：今開発中の現行路線（全19系統・佐賀の昭和バス区域〜有明湊・⑥フォレスト号・県外特急 等）。【第2期】2027年4月〜 福岡エリア拡大。実際の各社路線・営業区域をモデルにした架空の設定です。</text>
         </svg>
       </div>
       <p class="map-hint">上部のフィルタ（すべて／一般路線／病院3線／お買い物／高速・特急／ペン鉄区域）で路線を絞り込めます。地図内のノード・停留所をタップすると下に詳細を表示します。画面が狭いときは地図を横にスワイプして全体を見られます。</p>
@@ -3045,8 +3122,12 @@ body {
           <span class="lg-text"><strong>佐賀駅BC〜唐津大手口・伊万里駅前 延伸</strong>小城・多久・厳木・相知経由（昭和バス区域モデル・有明湊バス専属）</span>
         </li>
         <li class="lg-item">
+          <span class="lg-swatch lg-future" aria-hidden="true"></span>
+          <span class="lg-text"><strong>【第2期】2027年4月〜 福岡エリア運用開始（有明湊バス拡大）</strong>福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡の西鉄バスエリアすべて（博多・天神・福岡空港・福岡市内〜郊外）</span>
+        </li>
+        <li class="lg-item">
           <span class="lg-swatch lg-joint" aria-hidden="true"></span>
-          <span class="lg-text"><strong>共同高速「フォレスト号」</strong><span class="lg-nw">Pタウン２１</span> ⇔ 有明湊バスターミナル（2027年1月1日運行開始・片道65分・1日10往復（上下計20本）・全区間 大人1,900円）</span>
+          <span class="lg-text"><strong>共同高速「フォレスト号」</strong><span class="lg-nw">Pタウン２１</span> ⇔ 有明湊バスターミナル（第1期 2027年1月1日（金・祝）全線開通・片道65分・1日10往復（上下計20本）・全区間 大人1,900円）</span>
         </li>
         <li class="lg-item">
           <span class="lg-swatch lg-pen" aria-hidden="true"></span>
@@ -3058,7 +3139,7 @@ body {
         </li>
         <li class="lg-item">
           <span class="lg-swatch" aria-hidden="true"><i style="flex:1 1 0;height:6px;border-radius:3px;background:#0B4F6C"></i></span>
-          <span class="lg-text"><strong>🟦 有明湊バス専属区域（子会社）</strong>モデル区域：<strong>昭和バス</strong> 区域（有明湊〜佐賀駅バスセンター〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前・一般路線はペン鉄バス乗入不可）</span>
+          <span class="lg-text"><strong>🟦 有明湊バス専属区域（子会社）</strong>【第1期 2027年1月1日（金・祝）全線開通】モデル区域：<strong>昭和バス</strong> 区域（有明湊〜佐賀駅バスセンター〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前・一般路線はペン鉄バス乗入不可）／【第2期 2027年4月〜】福岡エリア（昭和バス区間全線＋西鉄バス福岡エリア全線）へ拡大</span>
         </li>
         <li class="lg-item">
           <span class="lg-swatch" aria-hidden="true"><i style="flex:1 1 0;height:6px;border-radius:3px;background:#d42c39"></i></span>
@@ -3072,18 +3153,28 @@ body {
       <p class="map-note">※ 実際の各バス会社の路線・営業区域をモデルにした架空の設定です（実在の運行ではありません）。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バスグループ（有明湊バスは子会社）</p>
 
       <div class="area-rules" id="map-area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
-        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（最終確定）</h3>
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡エリア拡大）</h3>
+        <div class="rule-phase">
+          <div class="rp"><b>🗓 第1期：2027年1月1日（金・祝）全線開通</b> — 今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域（佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前）・共同高速⑥フォレスト号・県外特急⑮ 等）を全線開通します。</div>
+          <div class="rp"><b>🗓 第2期：2027年4月〜 福岡エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用します（地図下段の点線エリア）。</div>
+        </div>
         <div class="area-rule r-ariake">
-          <strong>🟦 有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
+          <strong>🟦【第1期 2027年1月1日（金・祝）全線開通】有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
           有明湊エリア → <strong>佐賀駅バスセンター</strong> → 小城・多久・厳木・相知 → <strong>唐津大手口</strong> ／ 多久 → <strong>伊万里駅前</strong>（一般路線はペン鉄バス乗入不可）。<br>
           <strong>主要バスターミナル：</strong><strong>佐賀駅バスセンター</strong>・<strong>唐津大手口</strong>・<strong>伊万里駅前</strong>（地図の太枠ノードをタップすると説明を表示）。
           <small>※ 実際の昭和バス区域の路線をモデルにした架空の設定です（有明湊市内・海沿い・空港・湯の峰・病院3線・有明お買い物バス・あさなぎ号・都心循環線・キラキラ号を含む）。</small>
+        </div>
+        <div class="area-rule r-future">
+          <strong>🟦【第2期】2027年4月〜 福岡エリア拡大（有明湊バス運用開始）</strong>
+          <strong>福岡エリアの昭和バス区間：すべて有明湊バスが運用開始</strong>（例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等の福岡側昭和バス区間）。<br>
+          <strong>福岡エリアの西鉄バス区間：福岡の西鉄バスエリアすべて有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外など福岡全域）。<br>
+          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
         </div>
         <div class="area-rule r-pen">
           <strong>🟥 ペン鉄バス 専属区域（親会社）｜モデル区域：祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>
           長崎・諫早・大村・Pタウン２１ ＋ <strong>祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>。<br>
           <strong>例示エリア：</strong>佐賀市街・南部/西部（佐賀市営・祐徳モデル：鹿島・嬉野・武雄・江北方面）／佐賀東部（西鉄バス佐賀モデル：鳥栖・神埼・吉野ヶ里・久留米方面）／ジョイックス交通区間。
-          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへ一般路線として乗り入れません）。</small>
+          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへ一般路線として乗り入れません）。福岡エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
         </div>
         <div class="area-rule r-joint">
           <strong>🟨 境界・共同運行ハブ（例外）</strong>
@@ -3691,7 +3782,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。営業区域ルール・エリアマップ・お知らせには、第1期 2027年1月1日（金・祝）全線開通と、第2期 2027年4月〜 福岡エリア運用開始（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）を反映しています（v28）。</p>
     </div>
   </section>
 
@@ -4256,8 +4347,8 @@ const STOPS = {
   "有明大学": { zone: 2, desc: "有明大学キャンパス前。⑨あさなぎ号・⑬わかばライナー・⑯イベントダイレクトが停車します。", routes: ["9","13","16"] },
   "有明大橋": { zone: 4, desc: "有明海に架かる有明大橋。共同高速「フォレスト号」と⑩ふくおかマリン号（県外特急）が停車します。", routes: ["10"] },
   "佐賀駅バスセンター": { zone: 6, desc: "🚌 主要バスターミナル。JR佐賀駅直結のバスセンターで、⑩ふくおかマリン号が停車します（有明湊から約50分・大人600円）。有明湊バス専属区域（モデル区域：昭和バス 区域）の佐賀地区拠点で、ここから唐津大手口方面（小城・多久・厳木・相知経由）・伊万里駅前方面（多久経由）へ延伸します（昭和バス区域をモデルにした架空延伸区間）。🟨 ペン鉄バス（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間）との接続ハブでもあります。", routes: ["10"] },
-  "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。", routes: ["10"] },
-  "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。", routes: ["10"] },
+  "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。2027年4月〜（第2期）福岡エリア拡大で、福岡の西鉄バスエリアすべてが有明湊バスの運用となります（架空）。", routes: ["10"] },
+  "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。2027年4月〜（第2期）福岡エリア拡大で、福岡の西鉄バスエリアすべてが有明湊バスの運用となります（架空）。", routes: ["10"] },
   // --- v19 新6系統（病院3線・お買い物バス・県外特急・イベントダイレクト・佐賀〜伊万里・唐津延伸） ---
   "有明医療センター湊光館": { zone: 3, desc: "有明湊市の総合医療センター。「みらいライナー（⑪）」の終点で、バリアフリー低床車が乗り入れます。", routes: ["11"] },
   "干潟大橋南": { zone: 3, desc: "有明大橋の南詰。「さくらライン（⑫）」が停車します。", routes: ["12"] },
@@ -4279,6 +4370,13 @@ const STOPS = {
   "相知": { zone: 6, desc: "唐津大手口手前の延伸区間。有明湊バス専属区域（昭和バス区域モデル・架空延伸区間）です。", routes: [] },
   "唐津大手口": { zone: 7, desc: "🚌 主要バスターミナル。唐津方面の終点で、佐賀駅バスセンターから小城・多久・厳木・相知経由で結ばれます（昭和バス区域をモデルにした架空延伸区間・有明湊バス専属区域）。", routes: [] },
   "伊万里駅前": { zone: 7, desc: "🚌 主要バスターミナル。伊万里方面の終点で、佐賀駅バスセンターから多久経由で結ばれます（昭和バス区域をモデルにした架空延伸区間・有明湊バス専属区域）。", routes: [] },
+  // --- v28 第2期 2027年4月〜 福岡エリア運用開始（福岡の昭和バス区間すべて＋福岡の西鉄バスエリアすべて） ---
+  "芥屋": { zone: 9, desc: "福岡エリア（糸島）の昭和バス区間モデル。2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
+  "西の浦": { zone: 9, desc: "福岡エリア（糸島）の昭和バス区間モデル。2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
+  "糸島（前原）": { zone: 9, desc: "糸島・前原の拠点。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
+  "九大学研都市": { zone: 9, desc: "九大学研都市。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
+  "今宿": { zone: 9, desc: "今宿。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
+  "福岡空港": { zone: 10, desc: "福岡空港。2027年4月〜（第2期）福岡の西鉄バスエリアすべてが有明湊バスの運用となり、福岡エリア拡大の対象です（架空）。", routes: [] },
 };
 
 // Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
