@@ -802,6 +802,34 @@ body {
 .ln-r9 { stroke: var(--map-r9); stroke-width: 4.5; }
 .ln-r10 { stroke: var(--map-r10); stroke-width: 4.5; stroke-dasharray: 14 5; }
 .ln-future { stroke: var(--map-ariake-stroke); stroke-width: 4.5; fill: none; stroke-dasharray: 12 7; }
+/* ===== v29: 第2期 博多〜北九州 高速3ルート＋福岡都心150円ゾーン ===== */
+.map-rt-nakata { stroke: #D9622B; stroke-width: 4.5; fill: none; }
+.map-rt-hikino { stroke: #2E7FD0; stroke-width: 4.5; fill: none; }
+.map-rt-itoizu { stroke: #2E9E6B; stroke-width: 4.5; fill: none; }
+.map-rt-conn { stroke: #8AA0B4; stroke-width: 2; fill: none; stroke-dasharray: 4 4; }
+.map-zone-150 { fill: rgba(255,212,74,.13); stroke: #D9A62E; stroke-width: 2; stroke-dasharray: 8 5; }
+@media (prefers-color-scheme: dark) { .map-zone-150 { fill: rgba(255,212,74,.10); } }
+/* v29: 第2期 運賃基準・高速3ルート 比較表カード */
+.fare-v29-card { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.fare-v29-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.fare-v29-card .fv29-lead { margin: 0 0 8px; font-size: 11.5px; line-height: 1.55; color: var(--muted); font-weight: 600; }
+.fv29-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; border: 1px solid var(--line); }
+.fv29-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 11.5px; line-height: 1.45; color: var(--ink); }
+.fv29-table th, .fv29-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.fv29-table thead th { background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.fv29-table tbody th { font-weight: 800; white-space: nowrap; background: rgba(11,79,108,.06); }
+.fv29-table td strong { color: var(--primary); font-weight: 900; white-space: nowrap; }
+.fv29-table tr:last-child th, .fv29-table tr:last-child td { border-bottom: none; }
+.fv29-sub { margin: 9px 0 6px; font-size: 12px; font-weight: 800; color: var(--ink); }
+.fv29-routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fv29-routes li { padding: 7px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 11.5px; line-height: 1.5; color: var(--ink); }
+.fv29-routes .fv29-rt-name { display: inline-block; font-weight: 900; margin-right: 6px; padding: 1px 7px; border-radius: 999px; color: #fff; font-size: 11px; }
+.fv29-routes .rt-nakata { background: #D9622B; }
+.fv29-routes .rt-hikino { background: #2E7FD0; }
+.fv29-routes .rt-itoizu { background: #2E9E6B; }
+.fv29-routes .fv29-rt-stops { color: var(--muted); font-weight: 600; }
+.fv29-ic { margin: 8px 0 0; padding: 7px 9px; border-radius: 8px; background: rgba(11,79,108,.08); border: 1px dashed var(--primary); font-size: 11.5px; line-height: 1.5; color: var(--ink); font-weight: 700; }
+.fv29-note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); font-weight: 600; }
 .ariake-future { fill: var(--map-ariake); stroke: var(--map-ariake-stroke); stroke-width: 3; stroke-dasharray: 11 7; }
 .lg-future { height: 8px; border-radius: 4px; border: 2px dashed var(--map-ariake-stroke); background: var(--map-ariake); }
 .ln-pen { stroke: #d42c39; stroke-width: 6; }
@@ -2132,6 +2160,59 @@ body {
 #lcd-door-mid-svg.open .slide-l { transform: translateX(-30px); }
 #lcd-door-mid-svg.open .slide-r { transform: translateX(30px); }
 .lcd-door-btns .lcd-btn.buzz-test { grid-column: 1 / -1; background: #3A2350; border-color: #9A6CE0; color: #F0E2FF; }
+/* ===== v29: ICカード／タッチ決済 読み取り機パネル（タッチ決済リーダー） ===== */
+.ic-reader-panel { margin: 0 0 8px; padding: 9px 9px 10px; border-radius: 10px; background: linear-gradient(180deg, #0A1A30 0%, #060E1A 100%); border: 1px solid #2C4A6A; --ic-led: #3FB8FF; --ic-glow: rgba(63,184,255,.55); --ic-led-soft: rgba(63,184,255,.22); }
+.ic-reader-panel.st-board, .ic-reader-panel.st-pay { --ic-led: #35E58A; --ic-glow: rgba(53,229,138,.6); --ic-led-soft: rgba(53,229,138,.24); }
+.ic-reader-panel.st-credit { --ic-led: #35F0DE; --ic-glow: rgba(53,240,222,.6); --ic-led-soft: rgba(53,240,222,.24); }
+.ic-reader-panel.st-error { --ic-led: #FF4B3E; --ic-glow: rgba(255,75,62,.65); --ic-led-soft: rgba(255,75,62,.26); }
+.ic-reader-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; font-weight: 800; color: #CFE0F0; margin-bottom: 7px; }
+.ic-reader-brand { font-size: 10px; font-weight: 800; color: #7FD3FF; letter-spacing: .02em; background: #0A2742; border: 1px solid #2B6EA0; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ic-reader-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 8px; align-items: stretch; }
+.ic-reader-device { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 124px; padding: 10px; border-radius: 13px; border: 2px solid #B8C7D6; background: linear-gradient(180deg, #1D3A5E 0%, #122A47 55%, #0B1B30 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 2px 8px rgba(0,0,0,.45); color: #EAF4FF; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+.ic-reader-device:active { transform: scale(.985); }
+.ic-tapface { position: relative; flex: 0 0 auto; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #274B76 0%, #10253E 70%); border: 5px solid var(--ic-led); box-shadow: 0 0 14px var(--ic-glow), inset 0 0 10px var(--ic-led-soft); transition: border-color .18s, box-shadow .18s; }
+.ic-tapface svg { width: 46px; height: 46px; display: block; }
+.ic-tapface .ic-wave { stroke: var(--ic-led); }
+.ic-reader-panel.st-error .ic-tapface { animation: icBlink .32s steps(2) infinite; }
+.ic-reader-panel.door-open.st-idle .ic-tapface { animation: icPulse 1.5s ease-in-out infinite; }
+@keyframes icBlink { 0%, 100% { border-color: var(--ic-led); box-shadow: 0 0 16px var(--ic-glow), inset 0 0 10px var(--ic-led-soft); } 50% { border-color: #5A1510; box-shadow: 0 0 2px rgba(255,75,62,.2); } }
+@keyframes icPulse { 0%, 100% { box-shadow: 0 0 8px var(--ic-glow), inset 0 0 6px var(--ic-led-soft); } 50% { box-shadow: 0 0 22px var(--ic-glow), inset 0 0 14px var(--ic-led-soft); } }
+.ic-ripple { position: absolute; left: 10px; top: 50%; width: 78px; height: 78px; margin-top: -39px; border-radius: 50%; border: 2px solid var(--ic-led); opacity: 0; pointer-events: none; }
+.ic-ripple.on { animation: icRipple .55s ease-out; }
+@keyframes icRipple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+.ic-device-col { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.ic-reader-lcd { display: block; padding: 6px 8px; border-radius: 7px; background: #03111D; border: 1px solid #1F4E72; box-shadow: inset 0 0 8px rgba(0,0,0,.65); min-width: 0; }
+.ic-lcd-main { display: block; font-size: 14px; font-weight: 900; line-height: 1.25; color: var(--ic-led); text-shadow: 0 0 8px var(--ic-glow); word-break: break-word; }
+.ic-lcd-sub { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; line-height: 1.3; color: #9FC8E6; word-break: break-word; }
+.ic-reader-taphint { display: block; font-size: 9.5px; font-weight: 800; color: #8FB4D2; letter-spacing: .02em; }
+.ic-reader-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ic-balance-box, .ic-fare-box { flex: 1; padding: 6px 8px; border-radius: 8px; background: #0B1C2E; border: 1px solid #2B4A66; min-width: 0; }
+.ic-balance-label, .ic-fare-label { display: block; font-size: 9.5px; font-weight: 800; color: #8FB4D2; }
+.ic-balance-val { display: block; font-size: 19px; font-weight: 900; color: #7FF0B4; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ic-fare-val { display: block; font-size: 17px; font-weight: 900; color: #FFE08A; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.ic-charge-btn { margin-top: 5px; width: 100%; min-height: 36px; border-radius: 7px; border: 1px solid #2FA88B; background: #12463C; color: #D8FFF0; font-size: 11px; font-weight: 800; cursor: pointer; }
+.ic-charge-btn:active { transform: scale(.98); }
+.ic-card-switch { display: flex; gap: 4px; margin-bottom: 5px; }
+.ic-card-chip { flex: 1; min-height: 40px; border-radius: 7px; border: 1px solid #3E5871; background: #13202E; color: #B9CFE2; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.ic-card-chip.on { background: #0B4F6C; border-color: #7FD3FF; color: #EAF6FF; box-shadow: 0 0 8px rgba(63,184,255,.45); }
+.ic-card-chip:active { transform: scale(.98); }
+.ic-reader-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ic-btn { min-height: 44px; padding: 4px 6px; border-radius: 8px; font-size: 11.5px; font-weight: 800; color: #fff; border: 1px solid #3E5871; background: #172736; cursor: pointer; line-height: 1.25; }
+.ic-btn:active { transform: scale(.98); }
+.ic-btn-board { background: #123E58; border-color: #3FA9E0; }
+.ic-btn-pay { background: #12463C; border-color: #35E58A; }
+.ic-btn-credit { background: #0F3F4A; border-color: #35E0E0; }
+.ic-btn-error { background: #4A1A16; border-color: #E0665A; color: #FFD9D4; }
+@media (max-width: 420px) {
+  .ic-reader-body { grid-template-columns: minmax(0, 1fr); }
+  .ic-reader-side { flex-direction: row; }
+  .ic-balance-box, .ic-fare-box { flex: 1; }
+}
+@media (max-width: 360px) {
+  .ic-tapface { width: 66px; height: 66px; }
+  .ic-ripple { width: 66px; height: 66px; margin-top: -33px; }
+  .ic-btn { font-size: 10.5px; }
+}
 </style>
 </head>
 <body>
@@ -2280,12 +2361,12 @@ body {
 
     <div class="panel" id="company-profile">
       <h2>会社概要 <small>架空の路線バス会社</small></h2>
-      <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 【第1期】2027年1月1日（金・祝）全線開通 ／ 【第2期】2027年4月 福岡エリア運用開始</p>
+      <p class="company-lead"><strong>有明湊バスは、ペン鉄バスグループの子会社です。</strong><br>親会社：ペン鉄バス ／ 運営：九州の乗り物LOVERS（架空バスグループ） ／ 【第1期】2027年1月1日（金・祝）全線開通 ／ 【第2期】2027年4月 福岡・北九州エリア運用開始</p>
       <div class="area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
-        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡エリア拡大）</h3>
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡・北九州エリア拡大）</h3>
         <div class="rule-phase">
           <div class="rp"><b>📅 第1期：2027年1月1日（金・祝）全線開通</b> — 今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域（佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前）・共同高速⑥フォレスト号・県外特急⑮ 等）を全線開通します。</div>
-          <div class="rp"><b>📅 第2期：2027年4月〜 福岡エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用します。</div>
+          <div class="rp"><b>📅 第2期：2027年4月〜 福岡・北九州エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）＋博多〜北九州エリア（西鉄バスエリア全域：黒崎・八幡・小倉駅BC・門司港 等）を有明湊バスが運用します。</div>
         </div>
         <div class="area-rule r-ariake">
           <strong>🟦【第1期 2027年1月1日（金・祝）全線開通】有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
@@ -2294,21 +2375,21 @@ body {
           <small>※ 実際の昭和バス区域の路線をモデルにした架空の設定です（有明湊市内・海沿い・有明湊空港・湯の峰・病院3線・お買い物バス・あさなぎ号・都心循環線・キラキラ号を含む）。</small>
         </div>
         <div class="area-rule r-future">
-          <strong>🟦【第2期】2027年4月〜 福岡エリア拡大（有明湊バス運用開始）</strong>
+          <strong>🟦【第2期】2027年4月〜 福岡・北九州エリア拡大（有明湊バス運用開始）</strong>
           <strong>福岡エリアの昭和バス区間：すべて有明湊バスが運用開始</strong>（例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等の福岡側昭和バス区間）。<br>
-          <strong>福岡エリアの西鉄バス区間：福岡の西鉄バスエリアすべて有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外など福岡全域）。<br>
-          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
+          <strong>福岡・北九州エリアの西鉄バス区間：福岡の西鉄バスエリアすべて＋博多〜北九州エリア（西鉄バス北九州相当まで）を有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外〜黒崎・八幡・小倉駅BC・門司港 等の西鉄バスエリア全域）。<br>
+          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。福岡・北九州エリアでは「ミナカ」「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。</small>
         </div>
         <div class="area-rule r-pen">
           <strong>🟥 ペン鉄バス 専属区域（親会社）｜モデル区域：祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>
           長崎・諫早・大村・Pタウン２１ ＋ <strong>祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>。<br>
           例：佐賀市街・南部/西部（佐賀市営・祐徳モデル：鹿島・嬉野・武雄・江北方面）／佐賀東部（西鉄バス佐賀モデル：鳥栖・神埼・吉野ヶ里・久留米方面）／ジョイックス交通区間。<br>
-          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへは一般路線として乗り入れません）。福岡エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
+          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへは一般路線として乗り入れません）。福岡・北九州エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
         </div>
         <div class="area-rule r-joint">
           <strong>🟨 境界・共同運行ハブ（例外）</strong>
           <strong>佐賀駅バスセンター</strong>（接続）・<strong>⑥ フォレスト号</strong>（Pタウン２１ ⇄ 有明湊BT）・九州各地への<strong>県外特急</strong>（⑮ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）のみ境界通過可。<br>
-          <small>※ 共同運行・直通特急のみ境界通過可。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
+          <small>※ 共同運行・直通特急のみ境界通過可。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。福岡・北九州エリアでは「ミナカ」「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。</small>
         </div>
       </div>
     </div>
@@ -2411,7 +2492,7 @@ body {
       <h2>お知らせ <small>2026年12月</small></h2>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">2027年4月予告</span><span>2026/12/29</span></div>
-        <strong>🆕【2027年4月予告】福岡エリア（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）有明湊バス運用開始！</strong>有明湊バスは2段階で路線を展開します。<strong>【第1期】2027年1月1日（金・祝）全線開通</strong>：今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域〜有明湊・共同高速⑥フォレスト号・県外特急 等）がすべて開通します。<strong>【第2期】2027年4月〜</strong>：福岡エリアの<strong>昭和バス区間すべて</strong>（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋<strong>福岡の西鉄バスエリアすべて</strong>（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用開始します。佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）・長崎側はこれまで通りです（架空の設定）。
+        <strong>🆕【2027年4月予告】福岡・北九州エリア（昭和バス区間すべて＋西鉄バスエリア全域：博多〜北九州まで）有明湊バス運用開始！</strong>有明湊バスは2段階で路線を展開します。<strong>【第1期】2027年1月1日（金・祝）全線開通</strong>：今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域〜有明湊・共同高速⑥フォレスト号・県外特急 等）がすべて開通します。<strong>【第2期】2027年4月〜</strong>：福岡エリアの<strong>昭和バス区間すべて</strong>（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋<strong>福岡の西鉄バスエリアすべて</strong>（博多・天神・福岡空港・福岡市内〜郊外）＋<strong>博多〜北九州エリア（西鉄バスエリア全域）</strong>（黒崎・八幡・小倉駅BC・門司港 等、西鉄バス北九州相当まで）を有明湊バスが運用開始します。福岡・北九州エリアの路線でも、有明湊バスオリジナルIC「ミナカ」と西鉄の「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）です。佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）・長崎側はこれまで通りです（架空の設定）。
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">開業</span><span>2026/12/28</span></div>
@@ -2509,9 +2590,9 @@ body {
         <button type="button" class="map-chip" data-map-filter="pen" aria-pressed="false">ペン鉄区域</button>
       </div>
       <div class="map-wrap" id="area-map-wrap" data-filter="all">
-        <svg id="area-map" viewBox="0 0 1160 1610" data-filter="all" role="group" aria-label="ペン鉄バスエリア・有明湊エリア・新6系統・郊外延伸・2027年4月福岡エリア拡大を1枚に統合したエリアマップ">
+        <svg id="area-map" viewBox="0 0 1160 2070" data-filter="all" role="group" aria-label="ペン鉄バスエリア・有明湊エリア・新6系統・郊外延伸・2027年4月福岡・北九州エリア拡大を1枚に統合したエリアマップ">
           <!-- paper -->
-          <rect x="0" y="0" width="1160" height="1610" class="map-paper"/>
+          <rect x="0" y="0" width="1160" height="2070" class="map-paper"/>
 
           <!-- ===== ペン鉄バスエリア（西） ===== -->
           <rect x="10" y="10" width="538" height="720" rx="22" class="pen-area"/>
@@ -2546,7 +2627,7 @@ body {
           <text x="786" y="68" font-size="7.8" font-weight="600" fill="#CFE8F2">モデル区域：昭和バス 区域｜ペン鉄バス乗入不可</text>
           <text x="786" y="79" font-size="8.2" font-weight="600" fill="#CFE8F2">有明湊〜佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口</text>
           <text x="786" y="90" font-size="8.2" font-weight="600" fill="#CFE8F2">／多久〜伊万里駅前｜空港・湯の峰・病院3線・お買い物</text>
-          <text x="786" y="102" font-size="7.0" font-weight="700" fill="#FFE38A">【第2期】2027年4月〜 福岡エリア拡大（昭和バス全線＋西鉄福岡全線）</text>
+          <text x="786" y="102" font-size="7.0" font-weight="700" fill="#FFE38A">【第2期】2027年4月〜 福岡・北九州エリア拡大（昭和バス全線＋西鉄福岡〜北九州全線）</text>
           <text x="786" y="112" font-size="6.6" font-weight="600" fill="#CFE8F2">※ 祐徳・佐賀市営・西鉄バス佐賀・久留米は🟥ペン鉄｜詳細は下段</text>
 
           <!-- ===== 中央：共同高速「フォレスト号」バナー ===== -->
@@ -3044,58 +3125,249 @@ body {
           <text x="556" y="1242" font-size="8.4" font-weight="600" class="map-t-muted">※ くわしくは「運賃」タブの「きっぷ・定期」へ。金額は税込・架空の設定です。</text>
           <text x="556" y="1260" font-size="8.4" font-weight="600" class="map-t-muted">※ 有明湊バス専属区域（子会社）｜モデル区域：昭和バス 区域（架空延伸・一般路線はペン鉄バス乗入不可）</text>
 
-          <!-- ================= v28 下段：第2期 2027年4月〜 福岡エリア運用開始（有明湊バス拡大） ================= -->
-          <rect x="10" y="1325" width="1140" height="275" rx="22" class="ariake-future"/>
-          <text x="28" y="1352" font-size="14.5" font-weight="800" class="map-t">🟦【第2期】2027年4月〜 福岡エリア運用開始（有明湊バス拡大）</text>
-          <text x="28" y="1368" font-size="9.2" font-weight="700" class="map-t-muted">福岡エリアの昭和バス区間 すべて ＋ 福岡エリアの西鉄バス区間 すべてを有明湊バスが運用｜佐賀側ペン鉄バス区域・長崎側は変更なし</text>
-          <text x="28" y="1398" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 昭和バス区間（全線）｜例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等</text>
-          <text x="1140" y="1398" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">⑩ふくおかマリン号・佐賀駅BC／有明湊BT から接続</text>
-          <line class="ln-future" data-cats="general" x1="30" y1="1440" x2="1100" y2="1440"/>
-          <path class="ln-future" data-cats="general" d="M 1100 1440 L 1100 1540"/>
-          <text x="28" y="1502" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 西鉄バス区間（全線）｜博多・天神・福岡空港・福岡市内〜郊外</text>
-          <text x="1140" y="1502" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">⑩ふくおかマリン号（第1期 2027年1月1日全線開通）</text>
-          <line class="ln-future" data-cats="general" x1="30" y1="1540" x2="1100" y2="1540"/>
-          <g class="stop-node" data-stop="芥屋" data-cats="general" transform="translate(180,1440)" role="button" tabindex="0" aria-label="芥屋（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+          <!-- ================= v28 下段：第2期 2027年4月〜 福岡エリア運用開始（有明湊バス拡大） ＝ v29: 博多〜北九州エリア拡大 ＋ 西鉄運賃基準・高速3ルート ================= -->
+          <rect x="10" y="1325" width="1140" height="735" rx="22" class="ariake-future"/>
+          <text x="28" y="1352" font-size="14.5" font-weight="800" class="map-t">🟦【第2期】2027年4月〜 福岡・北九州エリア運用開始（有明湊バス拡大）</text>
+          <text x="28" y="1368" font-size="9.2" font-weight="700" class="map-t-muted">福岡エリアの昭和バス区間 すべて ＋ 福岡エリアの西鉄バス区間 すべて ＋ 博多〜北九州エリア（西鉄バスエリア全域）を有明湊バスが運用｜ミナカ・nimoca どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）</text>
+          <text x="28" y="1384" font-size="8.4" font-weight="700" class="map-t-muted">※西鉄バス路線・運賃基準を参考にした第2期（2027年4月〜）の拡大予定（架空）｜佐賀側ペン鉄バス区域・長崎側は変更なし</text>
+          <text x="28" y="1410" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 昭和バス区間（全線）｜例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等</text>
+          <text x="1140" y="1410" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">⑩ふくおかマリン号・佐賀駅BC／有明湊BT から接続</text>
+          <line class="ln-future" data-cats="general" x1="30" y1="1448" x2="1100" y2="1448"/>
+          <path class="ln-future" data-cats="general" d="M 1100 1448 L 1100 1558"/>
+          <g class="stop-node" data-stop="芥屋" data-cats="general" transform="translate(180,1448)" role="button" tabindex="0" aria-label="芥屋（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
             <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
             <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">芥屋</text>
           </g>
-          <g class="stop-node" data-stop="西の浦" data-cats="general" transform="translate(360,1440)" role="button" tabindex="0" aria-label="西の浦（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+          <g class="stop-node" data-stop="西の浦" data-cats="general" transform="translate(360,1448)" role="button" tabindex="0" aria-label="西の浦（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
             <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
             <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">西の浦</text>
           </g>
-          <g class="stop-node" data-stop="糸島（前原）" data-cats="general" transform="translate(540,1440)" role="button" tabindex="0" aria-label="糸島（前原）（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+          <g class="stop-node" data-stop="糸島（前原）" data-cats="general" transform="translate(540,1448)" role="button" tabindex="0" aria-label="糸島（前原）（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
             <rect class="hit" x="-62" y="-22" width="124" height="66" rx="10"/>
             <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">糸島（前原）</text>
           </g>
-          <g class="stop-node" data-stop="九大学研都市" data-cats="general" transform="translate(730,1440)" role="button" tabindex="0" aria-label="九大学研都市（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+          <g class="stop-node" data-stop="九大学研都市" data-cats="general" transform="translate(730,1448)" role="button" tabindex="0" aria-label="九大学研都市（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
             <rect class="hit" x="-66" y="-22" width="132" height="66" rx="10"/>
             <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">九大学研都市</text>
           </g>
-          <g class="stop-node" data-stop="今宿" data-cats="general" transform="translate(950,1440)" role="button" tabindex="0" aria-label="今宿（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
+          <g class="stop-node" data-stop="今宿" data-cats="general" transform="translate(950,1448)" role="button" tabindex="0" aria-label="今宿（福岡エリア 昭和バス区間・2027年4月〜有明湊バス）">
             <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
             <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">今宿</text>
           </g>
-          <g class="stop-node" data-stop="博多バスターミナル" data-cats="general" transform="translate(300,1540)" role="button" tabindex="0" aria-label="博多バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
-            <rect class="hit" x="-70" y="-22" width="140" height="66" rx="10"/>
+          <text x="28" y="1504" font-size="10.5" font-weight="800" class="map-t">🟦 福岡エリア 西鉄バス区間（全線）｜博多・天神・福岡空港・福岡市内〜郊外</text>
+          <text x="1140" y="1504" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">福岡市内：特殊区間制 1区210円／2区260円・対キロ区間制 初乗り210円</text>
+          <rect class="map-zone-150" x="206" y="1516" width="556" height="94" rx="12" data-cats="general"/>
+          <text x="218" y="1531" font-size="8.6" font-weight="800" class="map-t">🟨 福岡都心均一 150円（小児・障がい者80円）｜駅から・駅まで150円均一（博多・天神・薬院・藤崎 等 約1km圏）</text>
+          <line class="ln-future" data-cats="general" x1="30" y1="1560" x2="1100" y2="1560"/>
+          <g class="stop-node" data-stop="博多バスターミナル" data-cats="general" transform="translate(300,1560)" role="button" tabindex="0" aria-label="博多バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-70" y="-22" width="140" height="68" rx="10"/>
             <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">博多バスターミナル</text>
           </g>
-          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(650,1540)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
-            <rect class="hit" x="-90" y="-22" width="180" height="66" rx="10"/>
+          <g class="stop-node" data-stop="蔵本" data-cats="general" transform="translate(425,1560)" role="button" tabindex="0" aria-label="蔵本（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-45" y="-22" width="90" height="68" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">蔵本</text>
+          </g>
+          <g class="stop-node" data-stop="薬院駅前" data-cats="general" transform="translate(545,1560)" role="button" tabindex="0" aria-label="薬院駅前（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-52" y="-22" width="104" height="68" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">薬院駅前</text>
+          </g>
+          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(665,1560)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-90" y="-22" width="180" height="68" rx="10"/>
             <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">西鉄天神高速バスターミナル</text>
           </g>
-          <g class="stop-node" data-stop="福岡空港" data-cats="general" transform="translate(960,1540)" role="button" tabindex="0" aria-label="福岡空港（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
-            <rect class="hit" x="-55" y="-22" width="110" height="66" rx="10"/>
+          <g class="stop-node" data-stop="福岡空港" data-cats="general" transform="translate(940,1560)" role="button" tabindex="0" aria-label="福岡空港（福岡エリア 西鉄バス区間・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
             <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
             <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">福岡空港</text>
           </g>
-          <text x="28" y="1590" font-size="8.2" font-weight="600" class="map-t-muted">※【第1期】2027年1月1日（金・祝）全線開通：今開発中の現行路線（全19系統・佐賀の昭和バス区域〜有明湊・⑥フォレスト号・県外特急 等）。【第2期】2027年4月〜 福岡エリア拡大。実際の各社路線・営業区域をモデルにした架空の設定です。</text>
+          <text x="28" y="1636" font-size="10.5" font-weight="800" class="map-t">🟦 博多〜北九州（小倉）高速バス 3ルート｜片道 大人1,350円・所要 約1時間35分・IC／タッチ決済対応</text>
+          <text x="1140" y="1636" text-anchor="end" font-size="8.6" font-weight="700" class="map-t-muted">※西鉄バス路線を参考にした第2期（2027年4月〜）拡大予定（架空）</text>
+          <path class="map-rt-conn" data-cats="general" d="M 665 1572 L 665 1652 L 110 1652 L 110 1888"/>
+          <line class="map-rt-nakata" data-cats="general" x1="110" y1="1696" x2="1100" y2="1696"/>
+          <line class="map-rt-hikino" data-cats="general" x1="110" y1="1796" x2="1100" y2="1796"/>
+          <line class="map-rt-itoizu" data-cats="general" x1="110" y1="1896" x2="1100" y2="1896"/>
+          <text x="24" y="1700" font-size="10.5" font-weight="900" fill="#D9622B">なかたに号</text>
+          <text x="24" y="1800" font-size="10.5" font-weight="900" fill="#2E7FD0">ひきの号</text>
+          <text x="24" y="1900" font-size="10.5" font-weight="900" fill="#2E9E6B">いとうづ号</text>
+          <line class="map-rt-conn" data-cats="general" x1="290" y1="1696" x2="290" y2="1796"/>
+          <line class="map-rt-conn" data-cats="general" x1="400" y1="1696" x2="400" y2="1796"/>
+          <line class="map-rt-conn" data-cats="general" x1="872" y1="1696" x2="872" y2="1796"/>
+          <line class="map-rt-conn" data-cats="general" x1="540" y1="1796" x2="540" y2="1896"/>
+          <line class="map-rt-conn" data-cats="general" x1="690" y1="1796" x2="690" y2="1896"/>
+          <line class="map-rt-conn" data-cats="general" x1="1015" y1="1696" x2="1015" y2="1896"/>
+          <line class="map-rt-conn" data-cats="general" x1="1095" y1="1696" x2="1095" y2="1896"/>
+          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(110,1696)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（高速3ルート起点・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-18" width="60" height="36" rx="8"/>
+            <circle r="9" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(110,1796)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（高速3ルート起点・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-18" width="60" height="36" rx="8"/>
+            <circle r="9" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="西鉄天神高速バスターミナル" data-cats="general" transform="translate(110,1896)" role="button" tabindex="0" aria-label="西鉄天神高速バスターミナル（高速3ルート起点・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-18" width="60" height="36" rx="8"/>
+            <circle r="9" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="中洲・蔵本" data-cats="general" transform="translate(190,1696)" role="button" tabindex="0" aria-label="中洲・蔵本（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="17" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">中洲・蔵本</text>
+          </g>
+          <g class="stop-node" data-stop="若宮IC" data-cats="general" transform="translate(290,1696)" role="button" tabindex="0" aria-label="若宮IC（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">若宮IC</text>
+          </g>
+          <g class="stop-node" data-stop="直方PA" data-cats="general" transform="translate(400,1696)" role="button" tabindex="0" aria-label="直方PA（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">直方PA</text>
+          </g>
+          <g class="stop-node" data-stop="中谷" data-cats="general" transform="translate(500,1696)" role="button" tabindex="0" aria-label="中谷（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="17" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">中谷</text>
+          </g>
+          <g class="stop-node" data-stop="徳力嵐山口" data-cats="general" transform="translate(600,1696)" role="button" tabindex="0" aria-label="徳力嵐山口（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="17" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">徳力嵐山口</text>
+          </g>
+          <g class="stop-node" data-stop="守恒" data-cats="general" transform="translate(692,1696)" role="button" tabindex="0" aria-label="守恒（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">守恒</text>
+          </g>
+          <g class="stop-node" data-stop="北方" data-cats="general" transform="translate(782,1696)" role="button" tabindex="0" aria-label="北方（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">北方</text>
+          </g>
+          <g class="stop-node" data-stop="三萩野" data-cats="general" transform="translate(872,1696)" role="button" tabindex="0" aria-label="三萩野（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">三萩野</text>
+          </g>
+          <g class="stop-node" data-stop="小倉駅前" data-cats="general" transform="translate(1015,1696)" role="button" tabindex="0" aria-label="小倉駅前（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-38" y="-20" width="76" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="22" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">小倉駅前</text>
+          </g>
+          <g class="stop-node" data-stop="砂津" data-cats="general" transform="translate(1095,1696)" role="button" tabindex="0" aria-label="砂津（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="22" text-anchor="middle" font-size="11" font-weight="800" class="map-t map-halo">砂津</text>
+          </g>
+          <g class="stop-node" data-stop="若宮IC" data-cats="general" transform="translate(290,1796)" role="button" tabindex="0" aria-label="若宮IC（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="直方PA" data-cats="general" transform="translate(400,1796)" role="button" tabindex="0" aria-label="直方PA（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="高速千代NT" data-cats="general" transform="translate(540,1796)" role="button" tabindex="0" aria-label="高速千代NT（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-38" y="-20" width="76" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">高速千代NT</text>
+          </g>
+          <g class="stop-node" data-stop="黒崎IC引野口" data-cats="general" transform="translate(690,1796)" role="button" tabindex="0" aria-label="黒崎IC引野口（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-45" y="-20" width="90" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="9" font-weight="800" class="map-t map-halo">黒崎IC引野口</text>
+          </g>
+          <g class="stop-node" data-stop="三萩野" data-cats="general" transform="translate(872,1796)" role="button" tabindex="0" aria-label="三萩野（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="小倉駅前" data-cats="general" transform="translate(1015,1796)" role="button" tabindex="0" aria-label="小倉駅前（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-38" y="-20" width="76" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="砂津" data-cats="general" transform="translate(1095,1796)" role="button" tabindex="0" aria-label="砂津（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="高速千代NT" data-cats="general" transform="translate(540,1896)" role="button" tabindex="0" aria-label="高速千代NT（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="黒崎IC引野口" data-cats="general" transform="translate(690,1896)" role="button" tabindex="0" aria-label="黒崎IC引野口（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="44" rx="8"/>
+            <circle r="7.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="高速皿倉山ケーブル" data-cats="general" transform="translate(760,1896)" role="button" tabindex="0" aria-label="高速皿倉山ケーブル（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-48" y="-20" width="96" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="8.5" font-weight="800" class="map-t map-halo">高速皿倉山ケーブル</text>
+          </g>
+          <g class="stop-node" data-stop="八幡東・中央二丁目・大蔵" data-cats="general" transform="translate(840,1896)" role="button" tabindex="0" aria-label="八幡東・中央二丁目・大蔵（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-41" y="-20" width="82" height="44" rx="8"/>
+            <circle r="6" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="17" text-anchor="middle" font-size="8" font-weight="800" class="map-t map-halo">八幡東・中央二丁目</text>
+            <text x="0" y="27" text-anchor="middle" font-size="8" font-weight="800" class="map-t map-halo">・大蔵</text>
+          </g>
+          <g class="stop-node" data-stop="到津の森公園" data-cats="general" transform="translate(928,1896)" role="button" tabindex="0" aria-label="到津の森公園（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-36" y="-20" width="72" height="44" rx="8"/>
+            <circle r="6" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="-11" text-anchor="middle" font-size="8.5" font-weight="800" class="map-t map-halo">到津の森公園</text>
+          </g>
+          <g class="stop-node" data-stop="西小倉" data-cats="general" transform="translate(975,1896)" role="button" tabindex="0" aria-label="西小倉（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-27" y="-20" width="54" height="44" rx="8"/>
+            <circle r="5.5" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+            <text x="0" y="17" text-anchor="middle" font-size="8.5" font-weight="800" class="map-t map-halo">西小倉</text>
+          </g>
+          <g class="stop-node" data-stop="小倉駅前" data-cats="general" transform="translate(1015,1896)" role="button" tabindex="0" aria-label="小倉駅前（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-38" y="-20" width="76" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <g class="stop-node" data-stop="砂津" data-cats="general" transform="translate(1095,1896)" role="button" tabindex="0" aria-label="砂津（博多〜北九州 高速バス・2027年4月〜有明湊バス）">
+            <rect class="hit" x="-30" y="-20" width="60" height="52" rx="8"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="3.5"/>
+          </g>
+          <text x="28" y="1940" font-size="10.5" font-weight="800" class="map-t">🟦 北九州エリア（西鉄バス北九州基準）｜特殊区間制 半区230円／1区270円／2区300円（通勤1ヶ月定期 1区12,150円）・駅から駅まで均一200円（小倉・黒崎・折尾 約1km圏）・対キロ初乗り210円</text>
+          <line class="ln-future" data-cats="general" x1="30" y1="1976" x2="1100" y2="1976"/>
+          <g class="stop-node" data-stop="折尾" data-cats="general" transform="translate(170,1976)" role="button" tabindex="0" aria-label="折尾（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">折尾</text>
+          </g>
+          <g class="stop-node" data-stop="黒崎" data-cats="general" transform="translate(350,1976)" role="button" tabindex="0" aria-label="黒崎（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">黒崎</text>
+          </g>
+          <g class="stop-node" data-stop="八幡" data-cats="general" transform="translate(530,1976)" role="button" tabindex="0" aria-label="八幡（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">八幡</text>
+          </g>
+          <g class="stop-node" data-stop="小倉駅前" data-cats="general" transform="translate(720,1976)" role="button" tabindex="0" aria-label="小倉駅前（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">小倉駅前</text>
+          </g>
+          <g class="stop-node" data-stop="砂津" data-cats="general" transform="translate(900,1976)" role="button" tabindex="0" aria-label="砂津（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="11" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="32" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">砂津</text>
+          </g>
+          <g class="stop-node" data-stop="門司港" data-cats="general" transform="translate(1080,1976)" role="button" tabindex="0" aria-label="門司港（北九州エリア 2027年4月〜有明湊バス）">
+            <rect class="hit" x="-55" y="-22" width="110" height="68" rx="10"/>
+            <circle r="10" fill="var(--map-node)" stroke="var(--map-ariake-stroke)" stroke-width="4.5"/>
+            <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="800" class="map-t map-halo">門司港</text>
+          </g>
+          <text x="28" y="2030" font-size="8.4" font-weight="600" class="map-t-muted">※ 博多〜北九州エリア（西鉄バスエリア全域）は2027年4月〜（第2期）有明湊バス運用開始予定。代表ノードをタップすると運賃基準・停車系統の詳細を表示します。ミナカ・nimoca どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。</text>
+          <text x="28" y="2050" font-size="8.2" font-weight="600" class="map-t-muted">※【第1期】2027年1月1日（金・祝）全線開通：今開発中の現行路線（全19系統・佐賀の昭和バス区域〜有明湊・⑥フォレスト号・県外特急 等）。【第2期】2027年4月〜 福岡・北九州エリア拡大。実際の各社路線・営業区域をモデルにした架空の設定です。</text>
         </svg>
       </div>
       <p class="map-hint">上部のフィルタ（すべて／一般路線／病院3線／お買い物／高速・特急／ペン鉄区域）で路線を絞り込めます。地図内のノード・停留所をタップすると下に詳細を表示します。画面が狭いときは地図を横にスワイプして全体を見られます。</p>
@@ -3123,7 +3395,7 @@ body {
         </li>
         <li class="lg-item">
           <span class="lg-swatch lg-future" aria-hidden="true"></span>
-          <span class="lg-text"><strong>【第2期】2027年4月〜 福岡エリア運用開始（有明湊バス拡大）</strong>福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡の西鉄バスエリアすべて（博多・天神・福岡空港・福岡市内〜郊外）</span>
+          <span class="lg-text"><strong>【第2期】2027年4月〜 福岡・北九州エリア運用開始（有明湊バス拡大）</strong>福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡の西鉄バスエリアすべて（博多・天神・福岡空港・福岡市内〜郊外）＋博多〜北九州エリア（西鉄バスエリア全域：黒崎・八幡・小倉駅BC・門司港 等）＋福岡〜北九州 高速3ルート・西鉄運賃基準（ミナカ・nimoca どちらも対応）</span>
         </li>
         <li class="lg-item">
           <span class="lg-swatch lg-joint" aria-hidden="true"></span>
@@ -3139,7 +3411,7 @@ body {
         </li>
         <li class="lg-item">
           <span class="lg-swatch" aria-hidden="true"><i style="flex:1 1 0;height:6px;border-radius:3px;background:#0B4F6C"></i></span>
-          <span class="lg-text"><strong>🟦 有明湊バス専属区域（子会社）</strong>【第1期 2027年1月1日（金・祝）全線開通】モデル区域：<strong>昭和バス</strong> 区域（有明湊〜佐賀駅バスセンター〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前・一般路線はペン鉄バス乗入不可）／【第2期 2027年4月〜】福岡エリア（昭和バス区間全線＋西鉄バス福岡エリア全線）へ拡大</span>
+          <span class="lg-text"><strong>🟦 有明湊バス専属区域（子会社）</strong>【第1期 2027年1月1日（金・祝）全線開通】モデル区域：<strong>昭和バス</strong> 区域（有明湊〜佐賀駅バスセンター〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前・一般路線はペン鉄バス乗入不可）／【第2期 2027年4月〜】福岡・北九州エリア（昭和バス区間全線＋西鉄バス福岡〜北九州エリア全線＝博多〜北九州まで）へ拡大</span>
         </li>
         <li class="lg-item">
           <span class="lg-swatch" aria-hidden="true"><i style="flex:1 1 0;height:6px;border-radius:3px;background:#d42c39"></i></span>
@@ -3150,13 +3422,41 @@ body {
           <span class="lg-text"><strong>🟨 境界・共同運行ハブ（例外）</strong>佐賀駅バスセンター（接続）・⑥ フォレスト号（Pタウン２１ ⇄ 有明湊BT）・九州各地への県外特急のみ境界通過可</span>
         </li>
       </ul>
+      <!-- ===== v29: 第2期（2027年4月〜）福岡・北九州 運賃基準＆高速3ルート 比較表カード ===== -->
+      <div class="fare-v29-card" id="v29-fare-rules">
+        <h3>🟦 第2期（2027年4月〜）福岡・北九州 運賃基準＆高速3ルート（有明湊バス拡大）</h3>
+        <p class="fv29-lead">有明湊バスが2027年4月〜（第2期）に運用を拡大する福岡・北九州エリアの運賃は、西鉄グループ公式運賃基準（nishitetsu.jp「23_061.pdf」等）を参考に設定しています。</p>
+        <div class="fv29-table-wrap">
+          <table class="fv29-table">
+            <thead><tr><th scope="col">地区</th><th scope="col">運賃基準・区間</th><th scope="col">運賃（大人）</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" rowspan="4">福岡地区<br><small>（2027年4月〜）</small></th><td>福岡都心均一区間（博多駅・蔵本・天神・薬院駅前）</td><td><strong>150円</strong><br><small>小児・障がい者 80円</small></td></tr>
+              <tr><td>駅から・駅まで150円均一（天神・薬院・平尾・高宮・大橋・春日原・下大利・朝倉街道・博多・藤崎 約1km圏）</td><td><strong>150円</strong></td></tr>
+              <tr><td>対キロ区間制 初乗り</td><td><strong>210円</strong></td></tr>
+              <tr><td>特殊区間制（福岡市内）1区／2区</td><td><strong>1区 210円 ／ 2区 260円</strong><br><small>通勤1ヶ月定期 1区 9,450円</small></td></tr>
+              <tr><th scope="row" rowspan="3">北九州地区<br><small>（2027年4月〜）</small></th><td>駅から・駅まで均一（小倉・黒崎・折尾 約1km圏）</td><td><strong>200円</strong><br><small>小児・障がい者 100円</small></td></tr>
+              <tr><td>対キロ区間制 初乗り</td><td><strong>210円</strong></td></tr>
+              <tr><td>特殊区間制（北九州市内）半区／1区／2区</td><td><strong>半区 230円 ／ 1区 270円 ／ 2区 300円</strong><br><small>通勤1ヶ月定期 1区 12,150円</small></td></tr>
+              <tr><th scope="row">福岡〜北九州<br><small>（小倉）高速バス</small></th><td>高速バス3系統（なかたに号・ひきの号・いとうづ号）片道・所要 約1時間35分・IC／タッチ決済対応</td><td><strong>1,350円</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fv29-sub">🚌 福岡〜北九州（小倉）高速バス 3系統ルート（片道 大人1,350円）</div>
+        <ul class="fv29-routes">
+          <li><span class="fv29-rt-name rt-nakata">なかたに号</span><span class="fv29-rt-stops">西鉄天神高速BT〜中洲・蔵本〜若宮IC〜直方PA〜中谷〜徳力嵐山口〜守恒〜北方〜三萩野〜小倉駅前〜砂津</span></li>
+          <li><span class="fv29-rt-name rt-hikino">ひきの号</span><span class="fv29-rt-stops">西鉄天神高速BT〜若宮IC〜直方PA〜高速千代NT〜黒崎IC引野口〜三萩野〜小倉駅前〜砂津</span></li>
+          <li><span class="fv29-rt-name rt-itoizu">いとうづ号</span><span class="fv29-rt-stops">西鉄天神高速BT〜高速千代NT〜黒崎IC引野口〜高速皿倉山ケーブル〜八幡東・中央二丁目・大蔵〜到津の森公園〜西小倉〜小倉駅前〜砂津</span></li>
+        </ul>
+        <p class="fv29-ic">💳 IC・タッチ決済：有明湊バスオリジナルIC「ミナカ」と西鉄の「nimoca」どちらも対応（＋全国相互利用10カード：nimoca・SUGOCA・はやかけん・Suica・PASMO・ICOCA・TOICA・manaca・Kitaca・PiTaPa、クレジット等のタッチ決済）。</p>
+        <p class="fv29-note">※西鉄バス路線・運賃基準を参考にした第2期（2027年4月〜）の拡大予定（架空）。実在の路線名は社名変更せずモデルとして紹介しています。マップ内の「なかたに号・ひきの号・いとうづ号」各ノードや北九州エリアの主要ターミナル（折尾・黒崎・八幡・小倉駅前・砂津・門司港 等）をタップすると詳細を表示します。</p>
+      </div>
       <p class="map-note">※ 実際の各バス会社の路線・営業区域をモデルにした架空の設定です（実在の運行ではありません）。運営：九州の乗り物LOVERS（架空バスグループ）｜ペン鉄バスグループ（有明湊バスは子会社）</p>
 
       <div class="area-rules" id="map-area-rules" aria-label="ペン鉄バスグループ 営業区域・運行棲み分けルール">
-        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡エリア拡大）</h3>
+        <h3>🟥🟦🟨 グループ内 営業区域・運行棲み分けルール（第1期 2027年1月開業 → 第2期 2027年4月 福岡・北九州エリア拡大）</h3>
         <div class="rule-phase">
           <div class="rp"><b>📅 第1期：2027年1月1日（金・祝）全線開通</b> — 今開発中の現行路線（全19系統：有明湊・佐賀の昭和バス区域（佐賀駅BC〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前）・共同高速⑥フォレスト号・県外特急⑮ 等）を全線開通します。</div>
-          <div class="rp"><b>📅 第2期：2027年4月〜 福岡エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）を有明湊バスが運用します（地図下段の点線エリア）。</div>
+          <div class="rp"><b>📅 第2期：2027年4月〜 福岡・北九州エリア運用開始</b> — 福岡エリアの昭和バス区間すべて（糸島・前原・九大学研都市・今宿・西の浦・芥屋 等）＋福岡エリアの西鉄バス区間すべて（博多・天神・福岡空港・福岡市内〜郊外）＋博多〜北九州エリア（西鉄バスエリア全域：黒崎・八幡・小倉駅BC・門司港 等）を有明湊バスが運用します（地図下段の点線エリア）。</div>
         </div>
         <div class="area-rule r-ariake">
           <strong>🟦【第1期 2027年1月1日（金・祝）全線開通】有明湊バス 専属区域（子会社）｜モデル区域：昭和バス 区域</strong>
@@ -3165,21 +3465,21 @@ body {
           <small>※ 実際の昭和バス区域の路線をモデルにした架空の設定です（有明湊市内・海沿い・空港・湯の峰・病院3線・有明お買い物バス・あさなぎ号・都心循環線・キラキラ号を含む）。</small>
         </div>
         <div class="area-rule r-future">
-          <strong>🟦【第2期】2027年4月〜 福岡エリア拡大（有明湊バス運用開始）</strong>
+          <strong>🟦【第2期】2027年4月〜 福岡・北九州エリア拡大（有明湊バス運用開始）</strong>
           <strong>福岡エリアの昭和バス区間：すべて有明湊バスが運用開始</strong>（例：糸島・前原・九大学研都市・今宿・西の浦・芥屋 等の福岡側昭和バス区間）。<br>
-          <strong>福岡エリアの西鉄バス区間：福岡の西鉄バスエリアすべて有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外など福岡全域）。<br>
-          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
+          <strong>福岡・北九州エリアの西鉄バス区間：福岡の西鉄バスエリアすべて＋博多〜北九州エリア（西鉄バス北九州相当まで）を有明湊バスが運用</strong>（博多・天神・福岡空港・福岡市内〜郊外〜黒崎・八幡・小倉駅BC・門司港 等の西鉄バスエリア全域）。<br>
+          <small>※ 佐賀側のペン鉄バス区域（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通）と長崎側は変更ありません。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。福岡・北九州エリアでは「ミナカ」「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。</small>
         </div>
         <div class="area-rule r-pen">
           <strong>🟥 ペン鉄バス 専属区域（親会社）｜モデル区域：祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>
           長崎・諫早・大村・Pタウン２１ ＋ <strong>祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間</strong>。<br>
           <strong>例示エリア：</strong>佐賀市街・南部/西部（佐賀市営・祐徳モデル：鹿島・嬉野・武雄・江北方面）／佐賀東部（西鉄バス佐賀モデル：鳥栖・神埼・吉野ヶ里・久留米方面）／ジョイックス交通区間。
-          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへ一般路線として乗り入れません）。福岡エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
+          <small>※ 一般路線は有明湊バス乗入不可（有明湊・佐賀駅BC・伊万里・唐津エリアへ一般路線として乗り入れません）。福岡・北九州エリア（2027年4月〜）は🟦有明湊バスの運用です。</small>
         </div>
         <div class="area-rule r-joint">
           <strong>🟨 境界・共同運行ハブ（例外）</strong>
           <strong>佐賀駅バスセンター</strong>（接続）・<strong>⑥ フォレスト号</strong>（Pタウン２１ ⇄ 有明湊BT）・九州各地への<strong>県外特急</strong>のみ境界通過可。<br>
-          <small>※ 共同運行・直通特急のみ境界通過可。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。</small>
+          <small>※ 共同運行・直通特急のみ境界通過可。実際の各バス会社の路線・営業区域をモデルにした架空の設定です。福岡・北九州エリアでは「ミナカ」「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。</small>
         </div>
         <div class="area-rule r-joint">
           <strong>🚌 主要バスターミナル（タップで乗換案内）</strong>
@@ -3765,6 +4065,56 @@ body {
             <button type="button" class="lcd-btn buzz-test" id="lcd-door-buzz-test">🔊 ドアブザー テスト（実測600Hz前後）</button>
           </div>
         </div>
+        <!-- ===== v29: ICカード／タッチ決済 読み取り機パネル（タッチ決済リーダー） ===== -->
+        <div class="ic-reader-panel st-idle" id="ic-reader-panel" aria-label="ICカード読み取り機（タッチ決済リーダー）">
+          <div class="ic-reader-head">
+            <span>💳 ICカード読み取り機（タッチ決済リーダー）</span>
+            <span class="ic-reader-brand">ミナカ・nimoca・全国IC・タッチ決済</span>
+          </div>
+          <div class="ic-reader-body">
+            <button type="button" class="ic-reader-device" id="ic-reader-device" aria-label="カードをタッチ（乗車タッチ・降車決済を切替）">
+              <span class="ic-tapface" aria-hidden="true">
+                <svg viewBox="0 0 48 48">
+                  <rect x="5" y="14" width="26" height="20" rx="3.5" fill="#E8F4FF" stroke="#9CC7E8" stroke-width="1.5"/>
+                  <rect x="5" y="19" width="26" height="4.5" fill="#2C6EA8"/>
+                  <rect x="10" y="26.5" width="7" height="3" rx="1" fill="#7FD3FF"/>
+                  <path class="ic-wave" d="M33 18 a9 9 0 0 1 0 12" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+                  <path class="ic-wave" d="M37 14.5 a14 14 0 0 1 0 19" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+                  <path class="ic-wave" d="M41 11 a19 19 0 0 1 0 26" fill="none" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+                </svg>
+              </span>
+              <span class="ic-ripple" id="ic-reader-ripple" aria-hidden="true"></span>
+              <span class="ic-device-col">
+                <span class="ic-reader-lcd" aria-live="polite">
+                  <span class="ic-lcd-main" id="ic-lcd-main">カードをタッチしてください</span>
+                  <span class="ic-lcd-sub" id="ic-lcd-sub">ミナカ・nimoca・全国IC・タッチ決済</span>
+                </span>
+                <span class="ic-reader-taphint">👆 タップでタッチ（乗車 → 降車 の順に切替）</span>
+              </span>
+            </button>
+            <div class="ic-reader-side">
+              <div class="ic-balance-box">
+                <div class="ic-card-switch" role="group" aria-label="デモカードの切替（ミナカ／nimoca）">
+                  <button type="button" class="ic-card-chip on" data-iccard="minaca" aria-pressed="true">ミナカ</button>
+                  <button type="button" class="ic-card-chip" data-iccard="nimoca" aria-pressed="false">nimoca</button>
+                </div>
+                <span class="ic-balance-label" id="ic-reader-balance-label">ミナカ残高（デモ）</span>
+                <span class="ic-balance-val" id="ic-reader-balance">¥3,000</span>
+                <button type="button" class="ic-charge-btn" id="ic-reader-charge">＋チャージ（¥1,000）</button>
+              </div>
+              <div class="ic-fare-box">
+                <span class="ic-fare-label">現在の運賃（選択中の整理券）</span>
+                <span class="ic-fare-val" id="ic-reader-fare">¥0</span>
+              </div>
+            </div>
+          </div>
+          <div class="ic-reader-btns">
+            <button type="button" class="ic-btn ic-btn-board" id="ic-test-board">💳 乗車タッチ（ピッ）</button>
+            <button type="button" class="ic-btn ic-btn-pay" id="ic-test-pay">💴 降車決済（ピピッ）</button>
+            <button type="button" class="ic-btn ic-btn-credit" id="ic-test-credit">📱 タッチ決済（ピロリン）</button>
+            <button type="button" class="ic-btn ic-btn-error" id="ic-test-error">⚠️ 残高不足（ププッ）</button>
+          </div>
+        </div>
         <div class="lcd-desk-grid">
           <button type="button" class="lcd-btn desk-set" id="lcd-set-route">系統セット</button>
           <button type="button" class="lcd-btn desk-prev" id="lcd-prev">◀ 戻し</button>
@@ -3782,7 +4132,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。営業区域ルール・エリアマップ・お知らせには、第1期 2027年1月1日（金・祝）全線開通と、第2期 2027年4月〜 福岡エリア運用開始（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）を反映しています（v28）。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。営業区域ルール・エリアマップ・お知らせには、第1期 2027年1月1日（金・祝）全線開通と、第2期 2027年4月〜 福岡エリア運用開始（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）を反映しています（v28）。運転席操作盤のドア開閉パネルの下に、実車風の「ICカード／タッチ決済 読み取り機（タッチ決済リーダー）」を追加しました（v29）。有明湊バスオリジナルIC「ミナカ」と西鉄の「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）し、カード切替チップでミナカ／nimocaを選んでタッチできます。タッチ面タップ（乗車→降車の順に切替）または操作盤の試聴ボタンで、乗車タッチ「ピッ」（1320→1760Hz）、降車決済「ピピッ！」（1175→1568Hz）、タッチ決済「ピロリン♪」（880→1175→1568Hzの上昇3音）、残高不足「ププッ」（310→260Hzの低音2連）の4種の決済音が鳴ります。決済音はすべてWeb Audio APIによる自前合成（既存のドアブザーと同じAudioContextを再利用）で、LEDリング・小さな液晶表示・操作ログ・カード残高（ミナカ／nimoca 各デモ初期値¥3,000、降車決済で減算、＋チャージ¥1,000と残高不足の再現対応）と連動します。前扉または中扉が開いている間は待機LEDがほんのりパルスします。</p>
     </div>
   </section>
 
@@ -4347,8 +4697,8 @@ const STOPS = {
   "有明大学": { zone: 2, desc: "有明大学キャンパス前。⑨あさなぎ号・⑬わかばライナー・⑯イベントダイレクトが停車します。", routes: ["9","13","16"] },
   "有明大橋": { zone: 4, desc: "有明海に架かる有明大橋。共同高速「フォレスト号」と⑩ふくおかマリン号（県外特急）が停車します。", routes: ["10"] },
   "佐賀駅バスセンター": { zone: 6, desc: "🚌 主要バスターミナル。JR佐賀駅直結のバスセンターで、⑩ふくおかマリン号が停車します（有明湊から約50分・大人600円）。有明湊バス専属区域（モデル区域：昭和バス 区域）の佐賀地区拠点で、ここから唐津大手口方面（小城・多久・厳木・相知経由）・伊万里駅前方面（多久経由）へ延伸します（昭和バス区域をモデルにした架空延伸区間）。🟨 ペン鉄バス（祐徳バス・佐賀市営バス・西鉄バス佐賀・久留米方面・ジョイックス交通 区間）との接続ハブでもあります。", routes: ["10"] },
-  "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。2027年4月〜（第2期）福岡エリア拡大で、福岡の西鉄バスエリアすべてが有明湊バスの運用となります（架空）。", routes: ["10"] },
-  "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。2027年4月〜（第2期）福岡エリア拡大で、福岡の西鉄バスエリアすべてが有明湊バスの運用となります（架空）。", routes: ["10"] },
+  "博多バスターミナル": { zone: 7, desc: "福岡市博多区の交通拠点。⑩ふくおかマリン号が停車します（有明湊から約1時間30分）。2027年4月〜（第2期）福岡・北九州エリア拡大で、福岡の西鉄バスエリアすべて（博多〜北九州まで）が有明湊バスの運用となります（架空）。", routes: ["10"] },
+  "西鉄天神高速バスターミナル": { zone: 8, desc: "福岡・天神の高速バス拠点。⑩ふくおかマリン号の終点です（有明湊から約1時間45分・大人1,800円）。2027年4月〜（第2期）福岡・北九州エリア拡大で、福岡の西鉄バスエリアすべて（博多〜北九州まで）が有明湊バスの運用となります（架空）。", routes: ["10"] },
   // --- v19 新6系統（病院3線・お買い物バス・県外特急・イベントダイレクト・佐賀〜伊万里・唐津延伸） ---
   "有明医療センター湊光館": { zone: 3, desc: "有明湊市の総合医療センター。「みらいライナー（⑪）」の終点で、バリアフリー低床車が乗り入れます。", routes: ["11"] },
   "干潟大橋南": { zone: 3, desc: "有明大橋の南詰。「さくらライン（⑫）」が停車します。", routes: ["12"] },
@@ -4376,7 +4726,30 @@ const STOPS = {
   "糸島（前原）": { zone: 9, desc: "糸島・前原の拠点。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
   "九大学研都市": { zone: 9, desc: "九大学研都市。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
   "今宿": { zone: 9, desc: "今宿。福岡エリアの昭和バス区間モデルで、2027年4月〜（第2期）有明湊バスが運用開始予定です（架空）。", routes: [] },
-  "福岡空港": { zone: 10, desc: "福岡空港。2027年4月〜（第2期）福岡の西鉄バスエリアすべてが有明湊バスの運用となり、福岡エリア拡大の対象です（架空）。", routes: [] },
+  "福岡空港": { zone: 10, desc: "福岡空港。2027年4月〜（第2期）福岡の西鉄バスエリアすべて（博多〜北九州まで）が有明湊バスの運用となり、福岡・北九州エリア拡大の対象です（架空）。", routes: [] },
+  // --- v29 第2期 2027年4月〜 博多〜北九州エリア（西鉄バスエリア全域）まで有明湊バス拡大（西鉄路線図・運賃基準を参考にした拡大予定・架空） ---
+  "折尾": { zone: 11, desc: "北九州エリア（折尾）の拠点。駅から・駅まで均一 200円（小倉・黒崎・折尾 約1km圏・小児・障がい者100円）／特殊区間制（北九州市内）半区230円・1区270円・2区300円（通勤1ヶ月定期 1区12,150円）の対象です。2027年4月〜（第2期）有明湊バスが運用開始予定（西鉄バス北九州の路線・運賃基準を参考にした架空の拡大）。ミナカ・nimoca どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）。", routes: [] },
+  "黒崎": { zone: 11, desc: "北九州エリア（黒崎）の拠点。駅から・駅まで均一 200円（小倉・黒崎・折尾 約1km圏）／特殊区間制（北九州市内）半区230円・1区270円・2区300円。福岡〜北九州 高速バス「ひきの号」「いとうづ号」は黒崎IC引野口に停車します（片道 大人1,350円・約1時間35分）。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。ミナカ・nimoca どちらも対応。", routes: [] },
+  "八幡": { zone: 11, desc: "北九州エリア（八幡）の拠点。特殊区間制（北九州市内）半区230円・1区270円・2区300円／対キロ区間制 初乗り210円。高速「いとうづ号」は八幡東・中央二丁目・大蔵 経由で八幡を走ります。2027年4月〜（第2期）有明湊バス運用開始予定（西鉄バス路線・運賃基準を参考にした架空の拡大）。", routes: [] },
+  "到津の森公園": { zone: 12, desc: "北九州エリアの公園。福岡〜北九州 高速バス「いとうづ号」停車（西鉄天神高速BT〜高速千代NT〜黒崎IC引野口〜高速皿倉山ケーブル〜八幡東・中央二丁目・大蔵〜到津の森公園〜西小倉〜小倉駅前〜砂津）。片道 大人1,350円・約1時間35分。北九州特殊区間制 半区230円・1区270円・2区300円。", routes: [] },
+  "小倉駅前": { zone: 12, desc: "🚌 北九州の中心拠点（小倉駅前）。福岡〜北九州 高速バス3系統（なかたに号・ひきの号・いとうづ号）が停車し、片道 大人1,350円・所要 約1時間35分・IC／タッチ決済対応。市内は駅から・駅まで均一 200円（小倉・黒崎・折尾 約1km圏）／特殊区間制 半区230円・1区270円・2区300円。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "砂津": { zone: 12, desc: "北九州エリア（砂津）のバスターミナル。福岡〜北九州 高速バス3系統（なかたに号・ひきの号・いとうづ号）の終点です（片道 大人1,350円・約1時間35分）。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。ミナカ・nimoca どちらも対応。", routes: [] },
+  "門司港": { zone: 12, desc: "北九州エリア（門司港）の拠点。特殊区間制（北九州市内）半区230円・1区270円・2区300円。2027年4月〜（第2期）博多〜北九州エリア（西鉄バスエリア全域）まで有明湊バスの運用が拡大する予定です（架空）。", routes: [] },
+  "蔵本": { zone: 10, desc: "福岡都心均一区間（博多駅・蔵本・天神・薬院駅前）150円（小児・障がい者80円）。福岡〜北九州 高速バス「なかたに号」は中洲・蔵本に停車します。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "薬院駅前": { zone: 10, desc: "福岡都心均一区間 150円（小児・障がい者80円）／駅から・駅まで150円均一（薬院 約1km圏）。福岡市内は特殊区間制 1区210円・2区260円（通勤1ヶ月定期 1区9,450円）。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "中洲・蔵本": { zone: 10, desc: "福岡〜北九州 高速バス「なかたに号」停車（西鉄天神高速BT〜中洲・蔵本〜若宮IC〜直方PA〜中谷〜徳力嵐山口〜守恒〜北方〜三萩野〜小倉駅前〜砂津）。福岡都心均一区間 150円。", routes: [] },
+  "若宮IC": { zone: 10, desc: "福岡〜北九州 高速バス「なかたに号」「ひきの号」が経由する若宮インター。片道 大人1,350円・約1時間35分・IC／タッチ決済対応（ミナカ・nimoca どちらも対応）。", routes: [] },
+  "直方PA": { zone: 10, desc: "福岡〜北九州 高速バス「なかたに号」「ひきの号」が経由する直方パーキングエリア。片道 大人1,350円・約1時間35分。", routes: [] },
+  "中谷": { zone: 10, desc: "高速バス「なかたに号」停車（中谷）。福岡〜北九州 片道 大人1,350円・約1時間35分。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "徳力嵐山口": { zone: 10, desc: "高速バス「なかたに号」停車（徳力嵐山口）。北九州エリア（北九州市内）特殊区間制 半区230円・1区270円・2区300円。", routes: [] },
+  "守恒": { zone: 10, desc: "高速バス「なかたに号」停車（守恒）。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "北方": { zone: 10, desc: "高速バス「なかたに号」停車（北方）。", routes: [] },
+  "三萩野": { zone: 10, desc: "福岡〜北九州 高速バス「なかたに号」「ひきの号」停車（三萩野）。片道 大人1,350円・約1時間35分。", routes: [] },
+  "高速千代NT": { zone: 10, desc: "福岡〜北九州 高速バス「ひきの号」「いとうづ号」が経由する高速千代ニュータウン。片道 大人1,350円・約1時間35分。", routes: [] },
+  "黒崎IC引野口": { zone: 11, desc: "福岡〜北九州 高速バス「ひきの号」「いとうづ号」が停車する黒崎IC引野口。北九州エリア（黒崎・八幡）への玄関口です。片道 大人1,350円・約1時間35分・IC／タッチ決済対応。", routes: [] },
+  "高速皿倉山ケーブル": { zone: 11, desc: "高速バス「いとうづ号」経由（高速皿倉山ケーブル）。皿倉山ケーブルカー方面。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
+  "八幡東・中央二丁目・大蔵": { zone: 11, desc: "高速バス「いとうづ号」停車（八幡東・中央二丁目・大蔵）。北九州エリア（八幡東区）特殊区間制 半区230円・1区270円・2区300円。", routes: [] },
+  "西小倉": { zone: 12, desc: "高速バス「いとうづ号」停車（西小倉）。小倉駅前の一つ手前です。2027年4月〜（第2期）有明湊バス運用開始予定（架空）。", routes: [] },
 };
 
 // Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
@@ -5012,7 +5385,7 @@ const PEN_NODES = {
     jointTt: true
   }
 };
-const MAP_VIEWS = { all: "0 0 1160 1320", general: "0 0 1160 1320", hospital: "10 750 500 350", shop: "10 750 500 350", hwy: "0 0 1160 1320", pen: "0 0 560 740" };
+const MAP_VIEWS = { all: "0 0 1160 2070", general: "0 0 1160 2070", hospital: "10 750 500 350", shop: "10 750 500 350", hwy: "0 0 1160 2070", pen: "0 0 560 740" };
 const areaWrapEl = document.getElementById("area-map-wrap");
 const areaSvgEl = document.getElementById("area-map");
 const ptDetailEl = document.getElementById("pt-detail");
@@ -6522,6 +6895,7 @@ function renderLCD() {
       : "";
   }
   renderLcdDoors();
+  if (typeof renderIcReaderFare === "function") renderIcReaderFare();
 }
 
 /* ===== v23 追加: ドア開閉（ワンマンバス）連動 ＝ v24: 高速車は前扉のみ ＝ v25: 3ドアタイプ自動切替 ===== */
@@ -6650,6 +7024,9 @@ function renderLcdDoors() {
     status.classList.toggle("open", anyOpen || !!moving);
     status.classList.toggle("moving", !!moving);
   }
+  // v29: 扉が開いている間、ICリーダー待機LEDをほんのりパルスさせる
+  const icPanel = document.getElementById("ic-reader-panel");
+  if (icPanel) icPanel.classList.toggle("door-open", !!(single ? lcdDoorFront : (lcdDoorFront || lcdDoorMid)));
 }
 
 /* v26: ドア開閉音＝実測解析した本物そっくりのドアブザー（Web Audio API）に差し替え */
@@ -6993,6 +7370,206 @@ document.getElementById("lcd-play-pa").addEventListener("click", () => {
 setLcdScreen(0);
 restartLcdScreenTimer();
 renderLcdDoors();
+
+/* ===== v29: ICカード／タッチ決済 読み取り機（決済音はすべてWeb Audio API自前合成・4種） ===== */
+const IC_CARD_LABEL = { minaca: "ミナカ", nimoca: "nimoca" };
+const icReaderBalances = { minaca: 3000, nimoca: 3000 };
+let icReaderCard = "minaca";
+let icReaderPhase = "board"; // board: 次は乗車タッチ / pay: 次は降車決済
+let icReaderTimer = null;
+let icReaderAudioLast = 0;
+let icReaderState = "idle";
+
+function icCurrentFare() {
+  const r = LCD_ROUTES[lcdRouteIdx];
+  if (!r) return 0;
+  const s = r.stops[lcdStopIdx];
+  const ladder = lcdFareLadder(s.fares);
+  const f = ladder[lcdTicketNo] || 0;
+  return f > 0 ? f : (ladder.find(v => v > 0) || 0);
+}
+function renderIcReaderFare() {
+  const el = document.getElementById("ic-reader-fare");
+  if (el) el.textContent = "¥" + icCurrentFare().toLocaleString("ja-JP");
+}
+function renderIcReaderBalance() {
+  const el = document.getElementById("ic-reader-balance");
+  if (el) el.textContent = "¥" + icReaderBalances[icReaderCard].toLocaleString("ja-JP");
+  const lb = document.getElementById("ic-reader-balance-label");
+  if (lb) lb.textContent = IC_CARD_LABEL[icReaderCard] + "残高（デモ）";
+}
+
+/* 1音を鳴らす（ゲイン控えめ・ピーク0.26以下で歪まない） */
+function icTone(ctx, dest, t, freq, dur, peak, wave, opts) {
+  opts = opts || {};
+  const osc = ctx.createOscillator();
+  osc.type = wave || "sine";
+  osc.frequency.setValueAtTime(freq, t);
+  if (opts.slideTo) osc.frequency.exponentialRampToValueAtTime(opts.slideTo, t + dur);
+  const g = ctx.createGain();
+  const atk = opts.attack || 0.005;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0005, peak), t + atk);
+  if (opts.hold) g.gain.setValueAtTime(Math.max(0.0005, peak), t + Math.min(opts.hold, dur - 0.01));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  let node = osc;
+  if (opts.lp) {
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass"; f.frequency.value = opts.lp; f.Q.value = 0.7;
+    node.connect(f); node = f;
+  }
+  node.connect(g); g.connect(dest);
+  osc.start(t); osc.stop(t + dur + 0.03);
+}
+
+/* 4種の決済音（既存ドアブザーと同じ AudioContext を再利用し、音源はすべて自前合成）
+   1) board  乗車タッチ「ピッ」       : 1320Hz 60ms → 1760Hz 70ms（約155ms）
+   2) pay    降車決済「ピピッ！」      : 1175Hz 70ms → 1568Hz 130ms（約225ms）
+   3) credit タッチ決済「ピロリン♪」  : 880Hz → 1175Hz → 1568Hz の上昇3音（約0.51秒・余韻あり）
+   4) error  残高不足「ププッ」        : 310Hz 130ms → 260Hz 180ms の低音矩形波2連（約0.36秒） */
+function icPlaySound(kind) {
+  const ctx = getDoorAudioCtx();
+  if (!ctx) return;
+  const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  if (now - icReaderAudioLast < 80) return; // 連打デバウンス
+  icReaderAudioLast = now;
+  try {
+  const t = ctx.currentTime + 0.012;
+  const master = ctx.createGain();
+  master.gain.value = 0.9;
+  master.connect(ctx.destination);
+  if (kind === "board") {
+    icTone(ctx, master, t, 1320, 0.06, 0.24, "sine", { attack: 0.004, hold: 0.035 });
+    icTone(ctx, master, t + 0.085, 1760, 0.07, 0.26, "sine", { attack: 0.004, hold: 0.04 });
+  } else if (kind === "pay") {
+    icTone(ctx, master, t, 1175, 0.07, 0.24, "triangle", { attack: 0.004, hold: 0.042, lp: 6200 });
+    icTone(ctx, master, t + 0.095, 1568, 0.13, 0.26, "triangle", { attack: 0.004, hold: 0.072, lp: 6800 });
+  } else if (kind === "credit") {
+    icTone(ctx, master, t, 880, 0.11, 0.22, "sine", { attack: 0.006, hold: 0.06 });
+    icTone(ctx, master, t + 0.085, 1175, 0.11, 0.22, "sine", { attack: 0.006, hold: 0.06 });
+    icTone(ctx, master, t + 0.17, 1568, 0.34, 0.24, "sine", { attack: 0.006, hold: 0.1 });
+    icTone(ctx, master, t + 0.17, 784, 0.3, 0.06, "triangle", { attack: 0.006, hold: 0.08 });
+  } else if (kind === "error") {
+    icTone(ctx, master, t, 310, 0.13, 0.14, "square", { attack: 0.005, hold: 0.095, lp: 1400 });
+    icTone(ctx, master, t + 0.17, 260, 0.18, 0.15, "square", { attack: 0.005, hold: 0.135, lp: 1200 });
+    icTone(ctx, master, t, 310, 0.13, 0.08, "triangle", { attack: 0.005, hold: 0.095 });
+    icTone(ctx, master, t + 0.17, 260, 0.18, 0.08, "triangle", { attack: 0.005, hold: 0.135 });
+  }
+  } catch (e) {}
+}
+
+function icReaderSetState(state, main, sub) {
+  icReaderState = state;
+  const panel = document.getElementById("ic-reader-panel");
+  if (panel) {
+    panel.classList.remove("st-idle", "st-board", "st-pay", "st-credit", "st-error");
+    panel.classList.add("st-" + state);
+  }
+  const m = document.getElementById("ic-lcd-main");
+  const s = document.getElementById("ic-lcd-sub");
+  if (m) m.textContent = main;
+  if (s) s.textContent = sub;
+}
+function icReaderRipple() {
+  const rp = document.getElementById("ic-reader-ripple");
+  if (!rp) return;
+  rp.classList.remove("on");
+  void rp.offsetWidth; // アニメーション再始動
+  rp.classList.add("on");
+}
+function icReaderIdleLater(ms) {
+  if (icReaderTimer) clearTimeout(icReaderTimer);
+  icReaderTimer = setTimeout(() => {
+    icReaderTimer = null;
+    icReaderSetState("idle", "カードをタッチしてください", "ミナカ・nimoca・全国IC・タッチ決済");
+  }, ms);
+}
+function icReaderLog(text, ok) {
+  setLcdSubtitle("💳 ICリーダー", "[IC] " + text, ok ? "speaking" : "idle");
+}
+function icDoBoard() {
+  const label = IC_CARD_LABEL[icReaderCard];
+  icPlaySound("board");
+  icReaderRipple();
+  icReaderSetState("board", "乗車 OK", "乗車記録完了（" + label + "・ピッ）");
+  icReaderLog("乗車 OK（" + label + "・ピッ）", true);
+  icReaderPhase = "pay";
+  icReaderIdleLater(2400);
+}
+function icDoPay() {
+  const label = IC_CARD_LABEL[icReaderCard];
+  const fare = icCurrentFare();
+  const bal = icReaderBalances[icReaderCard];
+  if (bal < fare) {
+    icReaderRipple();
+    icPlaySound("error");
+    icReaderSetState("error", "残高不足 / 再タッチ", "もう一度タッチしてください（" + label + " 残高 ¥" + bal.toLocaleString("ja-JP") + "）");
+    icReaderLog("残高不足 ¥" + fare + "（" + label + " 残高 ¥" + bal + "）", false);
+    icReaderIdleLater(2600);
+    return;
+  }
+  icReaderBalances[icReaderCard] = bal - fare;
+  renderIcReaderBalance();
+  icPlaySound("pay");
+  icReaderRipple();
+  icReaderSetState("pay", "¥" + fare.toLocaleString("ja-JP") + " 決済完了", label + " 決済完了（残高 ¥" + icReaderBalances[icReaderCard].toLocaleString("ja-JP") + "）");
+  icReaderLog("降車 ¥" + fare + " " + label + "決済完了（残高 ¥" + icReaderBalances[icReaderCard] + "／ピピッ）", true);
+  icReaderPhase = "board";
+  icReaderIdleLater(2600);
+}
+function icDoCredit() {
+  const fare = icCurrentFare();
+  icPlaySound("credit");
+  icReaderRipple();
+  icReaderSetState("credit", "¥" + fare.toLocaleString("ja-JP") + " クレジット決済OK", "タッチ決済 完了（ピロリン♪）");
+  icReaderLog("タッチ決済 ¥" + fare + " クレジット決済OK（ピロリン）", true);
+  icReaderPhase = "board";
+  icReaderIdleLater(2800);
+}
+function icDoError() {
+  const label = IC_CARD_LABEL[icReaderCard];
+  icPlaySound("error");
+  icReaderRipple();
+  icReaderSetState("error", "残高不足 / 再タッチ", "もう一度タッチしてください（" + label + "・ププッ）");
+  icReaderLog("残高不足（" + label + "・ププッ）", false);
+  icReaderIdleLater(2600);
+}
+function icDoCharge() {
+  const label = IC_CARD_LABEL[icReaderCard];
+  icReaderBalances[icReaderCard] += 1000;
+  renderIcReaderBalance();
+  if (icReaderTimer) { clearTimeout(icReaderTimer); icReaderTimer = null; }
+  icReaderSetState("idle", "チャージ ¥1,000 完了", label + "残高 ¥" + icReaderBalances[icReaderCard].toLocaleString("ja-JP"));
+  icReaderLog("チャージ ¥1,000（" + label + "残高 ¥" + icReaderBalances[icReaderCard] + "）", true);
+  icReaderIdleLater(2200);
+}
+
+document.getElementById("ic-reader-device").addEventListener("click", () => {
+  if (icReaderPhase === "pay") icDoPay(); else icDoBoard();
+});
+document.getElementById("ic-test-board").addEventListener("click", icDoBoard);
+document.getElementById("ic-test-pay").addEventListener("click", icDoPay);
+document.getElementById("ic-test-credit").addEventListener("click", icDoCredit);
+document.getElementById("ic-test-error").addEventListener("click", icDoError);
+document.getElementById("ic-reader-charge").addEventListener("click", icDoCharge);
+document.querySelectorAll(".ic-card-chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    icReaderCard = ch.dataset.iccard === "nimoca" ? "nimoca" : "minaca";
+    document.querySelectorAll(".ic-card-chip").forEach(x => {
+      const on = x === ch;
+      x.classList.toggle("on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderIcReaderBalance();
+    if (icReaderTimer) { clearTimeout(icReaderTimer); icReaderTimer = null; }
+    icReaderSetState("idle", IC_CARD_LABEL[icReaderCard] + "をタッチしてください", "ミナカ・nimoca・全国IC・タッチ決済");
+    icReaderLog("カード切替：" + IC_CARD_LABEL[icReaderCard], true);
+    icReaderIdleLater(2200);
+  });
+});
+renderIcReaderBalance();
+renderIcReaderFare();
+icReaderSetState("idle", "カードをタッチしてください", "ミナカ・nimoca・全国IC・タッチ決済");
 
 function openJointLcd() {
   const idx = LCD_ROUTES.findIndex(r => r.id === "joint");
