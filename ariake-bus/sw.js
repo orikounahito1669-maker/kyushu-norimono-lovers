@@ -92,7 +92,8 @@ const ASSETS = [
   "./assets/wrap-space.jpg",
   "./assets/wrap-bluesky.jpg",
   "./assets/wrap-minaca.jpg",
-  "./assets/wrap-minaca-credit.jpg"
+  "./assets/wrap-minaca-credit.jpg",
+  "./assets/press-release-2027.jpg"
 ];
 
 self.addEventListener("install", e => {

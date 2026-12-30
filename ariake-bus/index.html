@@ -2296,6 +2296,43 @@ body {
 .wrap-lb-fig { margin: 0; width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .wrap-lb-fig img { display: block; width: 100%; height: auto; max-height: 74vh; object-fit: contain; border-radius: 12px; background: #0E1518; }
 .wrap-lb-fig figcaption { color: #EDF2F4; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center; padding: 0 4px env(safe-area-inset-bottom, 0px); }
+
+/* ===== v32: 2027年1月1日 開業記念プレスリリース ===== */
+.pr-lead { margin: 0 0 10px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.pr-lead strong { color: var(--ink); }
+.pr-top { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
+@media (min-width: 720px) { .pr-top { grid-template-columns: 250px 1fr; } }
+.press-thumb { position: relative; display: block; width: 100%; max-width: 232px; margin: 0 auto; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; font-family: inherit; -webkit-appearance: none; appearance: none; box-shadow: var(--shadow); }
+.press-thumb img { display: block; width: 100%; height: auto; }
+.press-thumb:active img { filter: brightness(0.94); }
+.pr-points { min-width: 0; }
+.pr-h { margin: 0 0 6px; font-size: 13px; font-weight: 900; color: var(--ink); }
+.pr-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.pr-list li { padding: 7px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; line-height: 1.55; color: var(--muted); }
+.pr-list li strong { color: var(--ink); }
+.pr-details { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.pr-details > summary { min-height: 48px; display: flex; align-items: center; padding: 10px 14px; font-size: 13px; font-weight: 800; color: var(--primary); cursor: pointer; list-style: none; }
+.pr-details > summary::-webkit-details-marker { display: none; }
+.pr-details > summary::after { content: "＋"; margin-left: auto; padding-left: 8px; font-weight: 900; }
+.pr-details[open] > summary::after { content: "－"; }
+.pr-details[open] > summary { border-bottom: 1px solid var(--line); }
+.pr-full { padding: 12px 14px 14px; background: var(--surface); font-size: 12.5px; line-height: 1.7; color: var(--ink); overflow-wrap: anywhere; }
+.pr-full h3 { margin: 4px 0 6px; font-size: 15px; }
+.pr-full h4 { margin: 14px 0 6px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--primary); }
+.pr-full p { margin: 0 0 8px; }
+.pr-full strong { font-weight: 800; }
+.pr-full ul { margin: 0 0 8px; padding-left: 1.2em; }
+.pr-full li { margin: 0 0 3px; }
+.pr-full a { color: var(--primary); font-weight: 700; }
+.pr-org { font-weight: 800; }
+.pr-meta { color: var(--muted); font-size: 12px; }
+.pr-note { color: var(--muted); font-size: 11.5px; }
+.pr-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 8px; }
+.pr-table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 12px; }
+.pr-table th, .pr-table td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.pr-table th { background: var(--surface-2); font-weight: 800; white-space: nowrap; }
+.pr-table td:nth-child(1) { white-space: nowrap; }
+.pr-table td:nth-child(2) { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -2571,8 +2608,109 @@ body {
       </div>
     </div>
 
+    <div class="panel" id="press-release" style="margin-top:14px;">
+      <h2>📰 2027年1月1日 開業記念プレスリリース <small>2026/12/30 配信</small></h2>
+      <p class="pr-lead">有明湊バスは <strong>2027年1月1日（金・祝）0:00</strong>、有明湊エリアと佐賀の昭和バス区間を結ぶ <strong>全19系統</strong> で全線開業します。その開業記念プレスリリース（配信日：2026年12月30日／同時発表資料）を掲載しています。ポスター画像はタップで大きく拡大できます。</p>
+      <div class="pr-top">
+        <button type="button" class="press-thumb" data-cap="📰 2027年1月1日 開業記念プレスリリース（2026/12/30 配信）" aria-label="開業記念プレスリリースのポスター画像を拡大表示">
+          <img src="assets/press-release-2027.jpg" alt="有明湊バス 2027年1月1日 全19系統 全線開業のプレスリリースポスター（みーたんとミナカカード・開業の概要・全19系統一覧・開業記念1日券など）" width="1240" height="1754" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="pr-points">
+          <p class="pr-h">📌 ポイント（要約）</p>
+          <ul class="pr-list">
+            <li><strong>開業日時</strong>：2027年1月1日（金・祝）0時00分 ｜ 全19系統 全線開通（第1期）</li>
+            <li><strong>主な路線</strong>：空港直通リムジン「有明ライナー」・共同高速「フォレスト号」・県外特急4系統（ながさきオーシャン号／くまもと火の国リンク／させぼパール号／おおいた湯けむり号）など全19系統</li>
+            <li><strong>在籍車両</strong>：160台・4営業所（本社70／空港20／汐湯25／干潟45）・75行路 ＋ 開業増備の特別車両6種</li>
+            <li><strong>ICカード「ミナカ」</strong>：全6券面（通常／開業記念限定／シルバー／ジュニア／クレジット／ライト）＋全国相互利用10カード・タッチ決済</li>
+            <li><strong>みーたん ラッピングバス</strong>：6デザイン×計24台（各デザイン エアロスター2台＋エルガ2台）</li>
+            <li><strong>開業記念1日券</strong>：大人500円（2027/1/1〜1/31限定・ミナカ提示でポイント2倍）</li>
+            <li><strong>第2期 2027年4月〜</strong>：福岡・北九州エリアへ拡大予定</li>
+          </ul>
+        </div>
+      </div>
+      <details class="pr-details">
+        <summary>📄 プレスリリース全文を読む</summary>
+        <div class="pr-full">
+          <p class="pr-org">【プレスリリース】有明湊バス、2027年1月1日（金・祝）0:00 全19系統で全線開業</p>
+          <p class="pr-meta">配信日：2026年12月30日（水） ｜ 同時発表資料 ｜ 開業まで、あと2日<br>配信元：有明湊バス（ペン鉄バスグループ／運営：九州の乗り物LOVERS）</p>
+          <h3>有明海と佐賀をむすぶ、あたらしい毎日の足に。</h3>
+          <p>有明湊バスは、2027年1月1日（金・祝）0時00分、有明湊エリアと佐賀の昭和バス区間を結ぶ<strong>全19系統</strong>で全線開業いたします。空港直通リムジン「有明ライナー」、共同高速「フォレスト号」、県外特急4系統などをそろえ、オリジナルICカード「ミナカ」と公式マスコット「みーたん」が開業を彩ります。</p>
+          <h4>01｜開業の概要</h4>
+          <ul>
+            <li><strong>開業日時</strong>：2027年1月1日（金・祝）0時00分 ｜ 全19系統 全線開通（第1期）</li>
+            <li><strong>営業区域</strong>：有明湊エリア／佐賀駅バスセンター〜小城・多久・厳木・相知〜唐津大手口／多久〜伊万里駅前（モデル区域：昭和バス）</li>
+            <li><strong>営業時間</strong>：始発6時台〜終バス22時台（23:00 全車車庫入庫）</li>
+            <li><strong>在籍車両</strong>：160台・4営業所（本社70／空港20／汐湯25／干潟45）・75行路 ｜ 開業増備の特別車両6種（小型EVバス・連節バス・観光レトロ車 等）も追加</li>
+          </ul>
+          <h4>02｜主な路線（全19系統）</h4>
+          <div class="pr-table-wrap">
+            <table class="pr-table">
+              <thead><tr><th>系統</th><th>路線名</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td>①</td><td>湊本線</td><td>有明湊駅〜旧港ターミナル（約24分）</td></tr>
+                <tr><td>②</td><td>湯の峰温泉線</td><td>有明湊駅〜湯の峰温泉（約32分）</td></tr>
+                <tr><td>③</td><td>みかん畑循環線</td><td>みかんの丘まわり（約28分）</td></tr>
+                <tr><td>④</td><td>空港直通リムジン「有明ライナー」</td><td>有明湊駅〜有明湊空港（約38分）</td></tr>
+                <tr><td>⑤</td><td>みなとBRT急行</td><td>都市高速・ポートライン</td></tr>
+                <tr><td>⑥</td><td>共同高速「フォレスト号」</td><td>Pタウン21⇔有明湊BT（1日10往復・約65分）</td></tr>
+                <tr><td>⑦</td><td>キラキラ号（有明ナイトエクスプレス）</td><td>夜間急行（約35分）</td></tr>
+                <tr><td>⑧</td><td>都心循環線</td><td>みなと・温泉・アウトレット循環（約45分）</td></tr>
+                <tr><td>⑨</td><td>あさなぎ号</td><td>通勤・通学ライナー（平日朝夕）</td></tr>
+                <tr><td>⑩</td><td>ふくおかマリン号</td><td>有明湊BT〜佐賀駅BC〜博多BT〜西鉄天神高速BT（約105分）</td></tr>
+                <tr><td>⑪</td><td>みらいライナー</td><td>有明医療センター湊光館 線（バリアフリー低床車）</td></tr>
+                <tr><td>⑫</td><td>さくらライン</td><td>国立有明病院 線（バリアフリー低床車）</td></tr>
+                <tr><td>⑬</td><td>わかばライナー</td><td>有明大学附属病院 線（バリアフリー低床車）</td></tr>
+                <tr><td>⑭</td><td>有明お買い物バス</td><td>日中100〜150円均一・週末増便</td></tr>
+                <tr><td>⑮</td><td>県外特急4系統</td><td>ながさきオーシャン号（長崎駅前）／くまもと火の国リンク（熊本桜町BT）／させぼパール号（佐世保駅）／おおいた湯けむり号（大分駅・別府北浜）</td></tr>
+                <tr><td>⑯</td><td>イベントダイレクト</td><td>臨時・増便シャトル</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pr-note">※ 全路線 始発6時台〜終バス22時台。④有明ライナーは有明湊空港発着。</p>
+          <h4>03｜ICカード「ミナカ」全6券面</h4>
+          <p><strong>全6券面</strong>：通常／開業記念限定（2027.1.1）／シルバー（高齢者用）／ジュニア（小児用）／クレジット機能付き／ライト（障害者割引）</p>
+          <p>全国相互利用10カード（nimoca・SUGOCA・はやかけん・Suica 等）と、クレジットカード等のタッチ決済に対応します。</p>
+          <h4>04｜公式マスコット「みーたん」ラッピングバス 6デザイン×計24台</h4>
+          <ul>
+            <li><strong>6デザイン</strong>：虹／ハート／宇宙／青空／ミナカ／ミナカクレジット</li>
+            <li>各デザイン <strong>エアロスター2台＋エルガ2台＝計24台</strong> が登場。公式マスコット「みーたん」が有明海の新しい日常をPRします。</li>
+          </ul>
+          <h4>05｜運賃・きっぷ（開業記念）</h4>
+          <ul>
+            <li><strong>1日フリー乗車券（市内）</strong>：大人800円／小児400円（①〜⑤・⑧・⑪〜⑭が乗り放題）</li>
+            <li><strong>ワイド1日フリー券</strong>：大人1,800円／小児900円（佐賀駅BC・小城・多久・唐津大手口・伊万里）まで乗り放題</li>
+            <li><strong>開業記念1日券</strong>（2027/1/1〜1/31限定）：大人500円 ※ミナカ提示でポイント2倍</li>
+            <li><strong>定期券</strong>：1・3・6か月 ／ <strong>高速回数券（⑥フォレスト号）</strong>：4枚つづり 6,800円</li>
+          </ul>
+          <h4>06｜第2期 2027年4月〜 福岡・北九州エリアへ拡大予定</h4>
+          <ul>
+            <li>福岡の昭和バス区間すべて＋西鉄バスエリアすべて、博多〜北九州まで有明湊バスが運用開始予定。</li>
+            <li>福岡〜北九州 高速3系統（なかたに号・ひきの号・いとうづ号）片道大人1,350円・約1時間35分</li>
+            <li>福岡都心150円均一／北九州 駅から・駅まで均一200円。ミナカ・nimoca どちらも対応。</li>
+          </ul>
+          <h4>お問い合わせ</h4>
+          <ul>
+            <li>公式Instagram：<a href="https://www.instagram.com/ariake_minato_bus/" target="_blank" rel="noopener noreferrer">@ariake_minato_bus</a></li>
+            <li>YouTube：<a href="https://www.youtube.com/@AriakeMinatoBus" target="_blank" rel="noopener noreferrer">@AriakeMinatoBus</a>（有明湊バス【架空路線バス】）</li>
+            <li>公式PWA：https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/ariake-bus/</li>
+          </ul>
+          <p class="pr-note">※ 本資料は架空の路線バス会社「有明湊バス」による創作・フィクションです。実在の事業者・路線・団体・車両とは関係ありません。</p>
+          <h4>SNS投稿用（短縮版）</h4>
+          <p>2027年1月1日（金・祝）0:00、有明湊バスが全19系統で全線開業！🚌</p>
+          <p>空港リムジン「有明ライナー」、共同高速「フォレスト号」、県外特急4系統、ICカード「ミナカ」全6券面、公式マスコット「みーたん」のラッピングバス6デザイン×計24台も登場します✨</p>
+          <p>開業記念1日券（1/1〜1/31・大人500円）も発売。2027年4月からは福岡・北九州エリアへ拡大予定です。</p>
+          <p>#有明湊バス #架空路線バス #みーたん #minaca #ミナカ #有明海 #九州の乗り物LOVERS</p>
+        </div>
+      </details>
+    </div>
+
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag event">プレスリリース</span><span>2026/12/30</span></div>
+        <strong>📰 2027年1月1日 開業記念プレスリリースを配信しました！</strong>「有明湊バス、2027年1月1日（金・祝）0:00 全19系統で全線開業」— 開業概要・全19系統・ミナカ全6券面・みーたんラッピングバス6デザイン×24台・開業記念1日券（大人500円）・第2期福岡・北九州拡大予定をまとめています。上の「📰 2027年1月1日 開業記念プレスリリース」から、ポスター画像（タップで拡大）と全文を読めます。
+      </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">v32 更新</span><span>2026/12/30</span></div>
         <strong>🎨【v32】みーたん＆ミナカ ラッピングバス 全6デザイン・24台がデビュー！</strong>①虹のデザイン・②ハートデコレーション・③宇宙・④青空・⑤ミナカ通常・⑥ミナカクレジットの6デザインで、1デザインにつき三菱ふそう エアロスター（MP38系）2台＋いすゞ エルガ（LV290系）2台＝計4台、全24台（エアロスター12台・エルガ12台）を配置します。車両タブの「みーたん＆ミナカ ラッピングバス」セクションで、写真をタップして大きく拡大しながら見られます。
@@ -4929,7 +5067,7 @@ body {
   <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
 </nav>
 
-<div class="wrap-lightbox" id="wrap-lightbox" role="dialog" aria-modal="true" aria-label="ラッピングバス拡大表示" hidden>
+<div class="wrap-lightbox" id="wrap-lightbox" role="dialog" aria-modal="true" aria-label="画像の拡大表示" hidden>
   <button type="button" class="wrap-lb-close" id="wrap-lb-close" aria-label="拡大表示を閉じる">✕ 閉じる</button>
   <figure class="wrap-lb-fig">
     <img id="wrap-lb-img" alt="">
@@ -8242,7 +8380,7 @@ renderLCD();
     lastFocus = thumb;
     lbImg.src = srcImg.getAttribute("src") || "";
     lbImg.alt = srcImg.alt || "";
-    let cap = "";
+    let cap = thumb.dataset.cap || "";
     if (card) {
       const no = card.querySelector(".wrap-no");
       const h3 = card.querySelector("h3");
@@ -8260,7 +8398,7 @@ renderLCD();
     document.body.style.overflow = "";
     if (lastFocus) { try { lastFocus.focus(); } catch (e) {} }
   }
-  document.querySelectorAll(".wrap-thumb").forEach(btn => btn.addEventListener("click", () => openWrap(btn)));
+  document.querySelectorAll(".wrap-thumb, .press-thumb").forEach(btn => btn.addEventListener("click", () => openWrap(btn)));
   closeBtn.addEventListener("click", closeWrap);
   lb.addEventListener("click", e => {
     if (e.target === lb || e.target.classList.contains("wrap-lb-fig") || e.target === lbImg) closeWrap();
