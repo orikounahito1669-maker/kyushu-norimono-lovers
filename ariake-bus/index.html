@@ -2377,14 +2377,14 @@ body {
       <div class="cd-body">
         <div class="cd-label">有明湊バス 運行開始カウントダウン</div>
         <div class="cd-main" id="cd-main"><span class="cd-pre">開業まであと</span><span class="cd-days">3</span><span class="cd-unit">日</span></div>
-        <div class="cd-note" id="cd-note">2027年1月1日（金・祝）00:00 第1期開業 — 始発より全路線運行開始＋ペン鉄エリア代替輸送を増設（2027/1/1〜）。</div>
+        <div class="cd-note" id="cd-note">2027年1月1日（金・祝）00:00 第1期開業 — 始発より第1期運行開始。ペン鉄エリア代替輸送は個別時刻・配車を順次照合（2027/1/1〜）。</div>
       </div>
       <img class="cd-miitan" src="assets/miitan-main.jpg" alt="ミナカ公式マスコット みーたん" title="公式マスコット みーたん" width="900" height="900">
     </div>
     <div class="led-board">
       <div class="led-head">
         <div>
-          <div class="led-title">次の発車案内（現在時刻から自動表示）</div>
+          <div class="led-title">次の発車予定（日本時間・架空ダイヤ）</div>
         </div>
         <select class="terminal-select" id="home-terminal" aria-label="停留所を選択">
           <option value="有明湊駅">有明湊駅 発</option>
@@ -2419,7 +2419,7 @@ body {
 
     <div class="panel" id="new-routes-v18">
       <h2>🆕 2027年1月1日開業 新路線4系統追加！ <small>有明湊バス 新4路線</small></h2>
-      <p class="small-note" style="margin-top:0;">おまかせでバランスよく増やした新4路線です。既存4営業所・在籍160台（予備車・予備運行枠を活用）の範囲で運行し、有明湊バスターミナルで共同高速「フォレスト号」と乗り換えできます。</p>
+      <p class="small-note" style="margin-top:0;">通常時の新4路線案です。年始1/1〜3は22時入庫の特別ダイヤを優先します。既存4営業所・在籍160台（予備車・予備運行枠を活用）の範囲で運行し、有明湊バスターミナルで共同高速「フォレスト号」と乗り換えできます。</p>
       <div class="new-route-list">
         <div class="new-route-item">
           <span class="badge b7">7</span>
@@ -2455,7 +2455,7 @@ body {
 
     <div class="panel" id="new-routes-v19">
       <h2>🆕 v19 新6系統追加！ <small>病院3線・お買い物バス・県外特急・イベントダイレクト</small></h2>
-      <p class="small-note" style="margin-top:0;">病院3線（バリアフリー低床車）・有明お買い物バス・九州各地の県外特急4系統・臨時シャトルを追加しました。全便 始発6時台〜終バス22時台、23:00に全車庫入庫します。有明湊バスターミナル発着です。</p>
+      <p class="small-note" style="margin-top:0;">病院3線（バリアフリー低床車）・有明お買い物バス・九州各地の県外特急4系統・臨時シャトルを追加しました。以下は通常ダイヤの概要です（年始1/1〜3の時刻は特別ダイヤを参照）。全便 始発6時台〜終バス22時台、23:00に全車庫入庫します。有明湊バスターミナル発着です。</p>
       <div class="new-route-list">
         <div class="new-route-item">
           <span class="badge b11">11</span>
@@ -6073,13 +6073,15 @@ const TERMINAL_MAP = {
 const GARAGE_DISPATCH_MINUTE = 5*60+30;
 const OPEN_FROM_HOUR = 6;
 const GARAGE_HOUR = 23;
+function japanClock(now=new Date()){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);return {hour:Number(parts.find(x=>x.type==="hour").value),minute:Number(parts.find(x=>x.type==="minute").value),weekday:new Date(japanDay(now)+"T00:00:00Z").getUTCDay()};}
 function isClosedHours(now) {
-  const h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",hourCycle:"h23"}).format(now));
+  const h=japanClock(now).hour;
   const garage=(japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03")?22:GARAGE_HOUR;return h>=garage||h<OPEN_FROM_HOUR;
 }
 
 function updateStatusStrip() {
   const now = new Date();
+  const h=japanClock(now).hour;
   const pill = document.getElementById("status-pill");
   const text = document.getElementById("status-text");
   if (!pill || !text) return;
@@ -6088,29 +6090,31 @@ function updateStatusStrip() {
     pill.textContent = "営業終了";
     pill.classList.remove("warn");
     pill.classList.add("closed");
-    text.innerHTML = (japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03") ? "特別ダイヤ期間：全車22:00入庫。営業時間外です。" : now.getHours() >= GARAGE_HOUR
-      ? "本日の営業は終了しました。<strong>23:00 全車庫入庫済み</strong>。始発は6:00です。"
-      : "営業時間前です。<strong>始発は6:00</strong>、前日23:00に全車庫入庫済みです。";
+    text.innerHTML = (japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03") ? "特別ダイヤ期間：全車22:00入庫。営業時間外です。" : h >= GARAGE_HOUR
+      ? "本日の営業は終了しました。<strong>23:00 全車庫入庫予定</strong>。始発は6時台です。"
+      : "営業時間前です。<strong>始発は6時台</strong>、5:30出庫予定です。";
   } else {
-    pill.textContent = "一部遅れ";
-    pill.classList.remove("closed");
-    pill.classList.add("warn");
-    text.innerHTML = "湊線・みかん畑線・空港直通は平常運行。<strong>湯の峰線</strong>は海霧のため約5分遅れの見込みです。";
+    pill.textContent = "ダイヤ案内";
+    pill.classList.remove("closed","warn");
+    text.textContent = japanDay(now)<="2027-01-03" ? "年始特別ダイヤ（企画）：22:00入庫。実際の運行・遅延情報ではありません。" : "通常ダイヤ（企画）：23:00入庫。実際の運行・遅延情報ではありません。";
   }
 }
 
 function updateClock() {
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
+  const jst=japanClock(now);
+  const hh = String(jst.hour).padStart(2, "0");
+  const mm = String(jst.minute).padStart(2, "0");
   document.getElementById("clock").textContent = `${hh}:${mm}`;
   updateStatusStrip();
 }
 
 function getNextDepartures(terminal) {
   const now = new Date();
-  const isHol = (now.getDay() === 0 || now.getDay() === 6) ? "holiday" : "weekday";
-  const curMin = now.getHours() * 60 + now.getMinutes();
+  const jst=japanClock(now);
+  if(japanDay(now)<"2027-01-01"||isClosedHours(now))return [];
+  const isHol = (jst.weekday === 0 || jst.weekday === 6 || japanDay(now)==="2027-01-11") ? "holiday" : "weekday";
+  const curMin = jst.hour * 60 + jst.minute;
   const items = [];
   for (const cfg of TERMINAL_MAP[terminal] || []) {
     if (cfg.route === "joint" && now.getTime() < Date.parse(JOINT.startsOn + "T00:00:00+09:00")) continue;
@@ -6143,11 +6147,12 @@ function renderLED() {
   const el = document.getElementById("led-list");
   const now = new Date();
   if (!list.length) {
-    if (JOINT && TERMINAL_MAP[term]?.[0]?.route === "joint" && now.getTime() < Date.parse(JOINT.startsOn + "T00:00:00+09:00")) {
+    if (japanDay(now)<"2027-01-01") {
       el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">2027年1月1日 運行開始</div><div class="led-time">--:--</div></div>`;
       return;
     }
-    const closedMsg = now.getHours() >= GARAGE_HOUR ? "本日の運行は終了しました（23:00 全車庫入庫済み）" : "本日の運行は終了しました";
+    const h=japanClock(now).hour, garage=japanDay(now)<="2027-01-03"?22:23;
+    const closedMsg = h<6?"始発は6時台（5:30出庫予定）":h>=garage?`営業時間外（${garage}:00 入庫予定）`:"本日の発車予定は終了しました";
     el.innerHTML = `<div class="led-row"><div></div><div class="led-dest">${closedMsg}</div><div class="led-time">--:--</div></div>`;
     return;
   }
@@ -6586,7 +6591,7 @@ document.querySelectorAll(".pt-node, .stop-node").forEach(g => {
 
 // Timetable
 let ttDir = "out";
-let ttDay=isYearEndPreview()?(japanDay()>="2027-01-02"?"newyear-other":"newyear"):((new Date().getDay()===0||new Date().getDay()===6)?"holiday":"weekday");
+let ttDay=isYearEndPreview()?(japanDay()>="2027-01-02"?"newyear-other":"newyear"):([0,6].includes(japanClock().weekday)||japanDay()==="2027-01-11"?"holiday":"weekday");
 
 function syncSegs() {
   document.querySelectorAll("[data-dir]").forEach(b => b.classList.toggle("active", b.dataset.dir === ttDir));
