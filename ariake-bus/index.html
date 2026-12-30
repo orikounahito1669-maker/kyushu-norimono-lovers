@@ -3860,7 +3860,7 @@ body {
           <option value="1">① 湊本線（有明湊駅〜旧港）</option>
           <option value="2">② 湯の峰温泉線（有明湊駅〜湯の峰）</option>
           <option value="3">③ みかん畑循環線（左回り）</option>
-          <option value="4">④ 空港直通リムジン（駅〜空港・有明ライナー）</option>
+          <option value="4">④ 空港直通リムジン（駅〜空港・有明ライナー）</option><option value="5">⑤ みなとBRT急行（有明湊駅〜有明ポートターミナル）</option>
           <option value="7">⑦ キラキラ号（有明ナイトエクスプレス）</option>
           <option value="8">⑧ 都心循環線（みなと・温泉・アウトレット循環）</option>
           <option value="9">⑨ あさなぎ号（通勤・通学ライナー）</option>
@@ -5181,6 +5181,7 @@ const JOINT = window.AriakeJointService;
 const NY_FOREST_STARTS={out:["06:30","07:00","09:00","11:00","13:00","15:00","17:00","18:30","19:35","20:45"],in:["06:30","07:30","09:30","11:30","13:30","15:30","17:30","19:00","20:00","20:45"]};
 function japanDay(now=new Date()){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);}
 function isYearEndPreview(now=new Date()){const d=japanDay(now);return d>="2026-12-30"&&d<="2027-01-03";}
+function forestWeekendRoute(dir){ const original=JOINT.routes[dir]; return {stops:original.stops,trips:original.trips.map((t,i,a)=>{const replacement=i===0?"06:30":i===a.length-1?"21:00":null;if(!replacement)return t;const old=t.times[0].split(":").map(Number),now=replacement.split(":").map(Number),delta=now[0]*60+now[1]-old[0]*60-old[1];return {...t,times:t.times.map(s=>{const [h,m]=s.split(":").map(Number),n=h*60+m+delta;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");})};})};}
 function forestHolidayRoute(dir){
  const offsets=dir==="out"?[0,17,31,49,58,65]:[0,7,16,34,48,65];
  return {stops:JOINT.routes[dir].stops,trips:NY_FOREST_STARTS[dir].map((s,i,a)=>{
@@ -5201,6 +5202,7 @@ function seasonalDepartureTable(rid,dir){
  }return result;
 }
 const ROUTES = [
+  {id:"5",badge:"5",cls:"b5",name:"みなとBRT急行",desc:"有明湊駅 〜 有明ポートターミナル",time:"約22分"},
   { id: "1", badge: "1", cls: "b1", name: "湊本線", desc: "有明湊駅 〜 市役所前 〜 潮風公園 〜 旧港ターミナル", time: "約24分" },
   { id: "2", badge: "2", cls: "b2", name: "湯の峰温泉線", desc: "有明湊駅 〜 市役所前 〜 湊高校前 〜 湯の峰温泉", time: "約32分" },
   { id: "3", badge: "3", cls: "b3", name: "みかん畑循環線", desc: "有明湊駅 〜 みかんの丘 〜 湊高校前 〜 市役所前", time: "約28分" },
@@ -5293,6 +5295,7 @@ const STOPS = {
 
 // Timetable data: [minute, flags] (flags: "E"=特急, "R"=復刻車, "L"=ノンステップ)
 const BASE_TT = {
+ "5":{out:{weekday:{"6":[30],"8":[0],"9":[30],"11":[0],"12":[30],"14":[0],"15":[30],"17":[0],"18":[30],"20":[0],"21":[30]},holiday:{"6":[30],"8":[0],"9":[30],"11":[0],"12":[30],"14":[0],"15":[30],"17":[0],"18":[30],"20":[0],"21":[30]}},in:{weekday:{"7":[0],"8":[30],"10":[0],"11":[30],"13":[0],"14":[30],"16":[0],"17":[30],"19":[0],"20":[30],"22":[0]},holiday:{"7":[0],"8":[30],"10":[0],"11":[30],"13":[0],"14":[30],"16":[0],"17":[30],"19":[0],"20":[30],"22":[0]}}},
   "1": {
     out: {
       weekday: {6:[10,40],7:[5,25,45],8:[10,30,50],9:[15,45],10:[15,45],11:[15,45],12:[15,45],13:[15,45],14:[15,45],15:[10,35,55],16:[20,45],17:[10,30,50],18:[15,40],19:[10,40],20:[15,50],21:[30],22:[25]},
@@ -5387,7 +5390,7 @@ if (JOINT) {
       const [h,m]=trip.times[0].split(":").map(Number);
       (hours[h] ||= []).push(m);
     }
-    return [dir,{weekday:hours,holiday:hours}];
+    const hol={};for(const trip of forestWeekendRoute(dir).trips){const [h,m]=trip.times[0].split(":").map(Number);(hol[h]||=[]).push(m);}return [dir,{weekday:hours,holiday:hol}];
   }));
 }
 // 2027年1月1日開業 新4路線（v18：⑦キラキラ号・⑧都心循環線・⑨あさなぎ号・⑩ふくおかマリン号）
@@ -5493,6 +5496,7 @@ Object.assign(BASE_TT, {
   }
 });
 const TERMINAL_MAP = {
+ "有明ポートターミナル":[{route:"5",dir:"in",dest:"有明湊駅 行（みなとBRT急行）",plat:"BRTのりば"}],
   ...(JOINT ? {
     "Pタウン21":[{route:"joint",dir:"out",dest:"有明湊バスターミナル 行（フォレスト号）",plat:"共同運行"}],
   } : {}),
@@ -5520,6 +5524,7 @@ const TERMINAL_MAP = {
     { route: "10", dir: "in", dest: "有明湊バスターミナル 行（ふくおかマリン号）", plat: "県外特急 のりば" },
   ],
   "有明湊駅": [
+    {route:"5",dir:"out",dest:"有明ポートターミナル 行（みなとBRT急行）",plat:"BRTのりば"},
     { route: "1", dir: "out", dest: "旧港ターミナル 行", plat: "1番のりば" },
     { route: "2", dir: "out", dest: "湯の峰温泉 行", plat: "2番のりば" },
     { route: "3", dir: "out", dest: "みかん畑循環（左回り）", plat: "3番のりば" },
@@ -6072,6 +6077,7 @@ document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click",
 document.getElementById("tt-route").addEventListener("change", renderTimetable);
 
 const ROUTE_VEH = {
+ "5":"BRT行路 BR-01〜06（車号は配置表参照）",
   "1": "204号車（大型ノンステップ）",
   "2": "312号車（中型ノンステップ）",
   "3": "401号車（小型ノンステップ）",
@@ -6094,6 +6100,7 @@ const ROUTE_VEH = {
 };
 const ROUTE_KIND = { "7": "夜間急行", "8": "都心循環", "9": "通勤・通学ライナー", "10": "県外特急", "11": "病院線（バリアフリー低床）", "12": "病院線（バリアフリー低床）", "13": "病院線（バリアフリー低床）", "14": "お買い物バス", "15a": "県外特急", "15b": "県外特急", "15c": "県外特急", "15d": "県外特急", "16": "臨時・増便シャトル", "17": "お買い物バス（ゆめタウン線）", "18": "お買い物バス（イオン線）" };
 const NEW_ROUTE_INFO = {
+ "5":"⑤ みなとBRT急行：有明湊駅 ⇄ 有明ポートターミナル、約22分。平日22便は既存の行路台帳BR-01〜06から復元。土日祝は平日便を基にした暫定案です。",
   "7": "<strong>🌙 ⑦ キラキラ号（有明ナイトエクスプレス・終バス前急行）</strong>：有明湊バスターミナル → 汐湯温泉 → 干潟大橋 → 有明湊空港（約35分）／ 毎夜 21:00・21:35・22:15発（最終 22:50 空港着 → 23:00 入庫）／ 大人480〜650円・小児半額 ／ エアロエース・ガーラ等 ／ 有明湊BTで⑥フォレスト号に乗換可",
   "8": "<strong>🛍️ ⑧ 都心循環線（みなと・温泉・アウトレット循環）</strong>：有明湊BT → ポートモール有明 → 干潟公園 → 汐湯温泉 → 有明市場前 → 有明湊BT（循環 約45分）／ 日中 9時台〜20時台・35〜40分間隔 ／ 大人210〜380円・小児半額 ／ エルガミオ・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
   "9": "<strong>🏫 ⑨ あさなぎ号（通勤・通学ライナー）</strong>：干潟台ニュータウン → 工業団地 → 県立有明高校前 → 有明大学 → 有明湊BT（約35分）／ 平日 朝 6:40〜8:10発・夕 16:15〜19:15発（土日祝は運休）／ 大人250〜420円・小児半額 ／ エアロスター・エルガ ／ 有明湊BTで⑥フォレスト号に乗換可",
@@ -6133,11 +6140,11 @@ function renderTimetable() {
  const note=document.getElementById("seasonal-tt-note");note.hidden=!seasonal;
  note.textContent=joint?"2027年1月1〜3日：特別ダイヤ。全20便は有明湊バス単体運用、22:00入庫。":"2027年1月1〜3日：特別ダイヤ試算（既存土日祝便から所要時間＋回送余裕10分で22:00入庫を目標に抽出）。個別配車・回送は確認中。";
  for(const el of [document.getElementById("regular-timetable"),document.getElementById("joint-grid")]){el.classList.toggle("ny-red",ttDay==="newyear");el.classList.toggle("ny-green",ttDay==="newyear-other");el.classList.toggle("tt-blue",ttDay==="weekday");el.classList.toggle("tt-pink",ttDay==="holiday");}
- if(seasonal){infoEl.hidden=true;document.getElementById("tt-ops-note").hidden=true;}
+ if(seasonal){infoEl.hidden=true;document.getElementById("tt-ops-note").hidden=true;}if(rid==="5"&&seasonal)note.textContent+=" BRTは平日行路台帳の時刻から試算。";
   if (joint) {
     const grid=document.getElementById("joint-grid");
     if (!JOINT) { document.getElementById("joint-direction").textContent="共同運行ダイヤを読み込めませんでした。再読み込みしてください。"; grid.textContent=""; return; }
-    const r=seasonal?forestHolidayRoute(ttDir):JOINT.routes[ttDir];
+    const r=seasonal?forestHolidayRoute(ttDir):ttDay==="holiday"?forestWeekendRoute(ttDir):JOINT.routes[ttDir];
     document.getElementById("joint-direction").textContent=r.stops[0]+" → "+r.stops.at(-1)+"（片道"+JOINT.duration+"分）";
     const col=t=>t.last?' data-final=""':'';
     grid.innerHTML='<thead><tr><th scope="col">停留所</th>'+r.trips.map(t=>'<th scope="col"'+col(t)+'>'+t.times[0]+'発'+(t.last?' 終バス':'')+'</th>').join('')+'</tr></thead><tbody><tr><th scope="row">担当会社</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.operator+'</td>').join('')+'</tr>'+r.stops.map((n,i)=>'<tr><th scope="row">'+n+'</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.times[i]+'</td>').join('')+'</tr>').join('')+'</tbody>';
