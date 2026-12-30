@@ -1,7 +1,8 @@
-const CACHE_NAME = "ariake-bus-v64";
+const CACHE_NAME = "ariake-bus-v65";
 const ASSETS = [
   "./",
   "./index.html",
+  "./replacement-service.html",
   "./joint-service.js",
   "./joint-service.js?v=3",
   "./temporary-dispatch.js",
