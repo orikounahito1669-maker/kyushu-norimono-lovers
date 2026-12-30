@@ -5,11 +5,11 @@ window.KNLVoiceOndokuMeta={"voice":"音声アシスタント","speed":"x1","pitc
    ・現在は代替輸送・協議中につき、収録済み音声は音読さん「音声アシスタント」で統一。
      ペン鉄バス運用が正式決定した際は VOICEVOX へ切替予定（下の PREFER_ONDOKU を false にする）。
    ・window.KNLVoiceBank（ローカル1,490キー）は、先に読み込まれた外部 bank.js（4,241キー）へ
-     Object.assign で上書き合流する（外部にのみ存在する約2,742キーはそのまま残す）。
+     Object.assign で上書き合流する（外部にのみ存在する約2,750キー（4,241−1,490）はそのまま残す）。
    ・再生URL解決:
        1) window.KNLVoiceOndoku にあるハッシュ（全1,264／1,264ユニット・2026-12-30 バッチ1〜15完了）
           → ./voice-ondoku/<先頭hex>/<hash>.mp3（音読さん「音声アシスタント」速度×1／高低0）を最優先
-       2) 外部 bank.js にのみ存在する残り約2,742キー（＋停止ボタン定句 stop-request-oshirase-a/b.mp3・
+       2) 外部 bank.js にのみ存在する残り約2,750キー（4,241−1,490）（＋停止ボタン定句 stop-request-oshirase-a/b.mp3・
           api.tts.quest のオンライン生成）→ 従来の VOICEVOX 外部URL（https://pentetsu-erga-rosen.tidymap64.chatgpt.site/voice-v2/）へ自動フォールバック
    ・プレイヤー本体は従来の player.js（20261221-v6-erga-pa：KNLVoiceParts・車内スピーカー風PF・
      タイムアウト再試行・1文スキップ）のロジックをそのまま継承。端末の音声読み上げ（speechSynthesis）は使いません。 */
