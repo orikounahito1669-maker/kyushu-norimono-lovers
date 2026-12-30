@@ -8341,6 +8341,7 @@ renderLCD();
   if (!FLEET) return;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const VEH = FLEET.vehicles || [];
+  const newNoByOld=Object.fromEntries((window.ARIAKE_TEMP_DISPATCH?.roster||[]).map(x=>[x.old,x.id]));
   const OPS = (FLEET.operations && FLEET.operations.all) || [];
   const depots = FLEET.depots || [];
   const models = FLEET.models || [];
@@ -8450,7 +8451,7 @@ renderLCD();
     else if (v.useGroup === "予備運用枠") opText = key ? `${key}（予備運用枠・専用）` : "—";
     else opText = "—";
     const opTitles = (opsByKey[key] || []).map(o => o.id + " " + (o.alias || "") + " " + (o.routeLabel || "")).join(" ");
-    const hay = [v.fleetNo, v.label, v.depot, depotShort[v.depotId], v.maker, v.model, v.modelFull, v.spec, v.categoryLabel, v.useGroup, v.use, opText, opTitles, v.notes].join(" ").toLowerCase();
+    const hay = [newNoByOld[v.fleetNo], v.fleetNo, v.label, v.depot, depotShort[v.depotId], v.maker, v.model, v.modelFull, v.spec, v.categoryLabel, v.useGroup, v.use, opText, opTitles, v.notes].join(" ").toLowerCase();
     return { v, opText, hay };
   });
   function renderRoster() {
@@ -8463,7 +8464,7 @@ renderLCD();
       const v = r.v;
       return `<div class="fl-card${v.categoryId === "highway" ? " hw" : ""}">
         <div class="fl-top">
-          <span class="fl-no">${esc(v.fleetNo)}<small>号車</small></span>
+          <span class="fl-no">${esc(newNoByOld[v.fleetNo]||v.fleetNo)}<small>号車・旧${esc(v.fleetNo)}</small></span>
           <span class="fl-chip depot">${esc(depotShort[v.depotId] || v.depot)}</span>
           <span class="fl-chip">${esc(v.categoryLabel)}</span>
           <span class="fl-chip">${esc(v.useGroup)}</span>
@@ -8619,9 +8620,12 @@ document.getElementById("unified-loans").innerHTML='<thead><tr><th>地区</th><t
 const ns="http://www.w3.org/2000/svg";
 for(const svg of document.querySelectorAll("#view-fleet .fleet-card svg")){
  const loan=!!svg.closest("#loan-fleet");
+ const body=svg.querySelector('rect[fill="#F7F5EE"]')||svg.querySelector('rect[fill="#1C2730"]');
+ const bx=body?Number(body.getAttribute("x")||0):28,bw=body?Number(body.getAttribute("width")||260):260;
+ const markX=Math.min(bx+bw-22,280);
  const label=document.createElementNS(ns,"text");label.setAttribute("x","16");label.setAttribute("y","13");label.setAttribute("font-size","8");label.setAttribute("font-weight","bold");label.setAttribute("fill","#0B4F6C");label.textContent=loan?"ペンギンマーク（貸出）":"みーたんマーク（自社）";svg.append(label);
- if(loan){const g=document.createElementNS(ns,"g");g.setAttribute("transform","translate(285 66) scale(.75)");g.innerHTML='<ellipse cx="0" cy="0" rx="9" ry="12" fill="#172631"/><ellipse cx="0" cy="3" rx="5.5" ry="7" fill="#fff"/><circle cx="-2" cy="-5" r="1.2" fill="#fff"/><circle cx="2" cy="-5" r="1.2" fill="#fff"/><path d="M-3 -2 L3 -2 L0 1Z" fill="#E9B44C"/>';svg.append(g);}
- else{const image=document.createElementNS(ns,"image");image.setAttribute("href","assets/miitan-main.jpg");image.setAttribute("x","265");image.setAttribute("y","48");image.setAttribute("width","26");image.setAttribute("height","26");image.setAttribute("preserveAspectRatio","xMidYMid meet");svg.append(image);}
+ if(loan){const g=document.createElementNS(ns,"g");g.setAttribute("transform","translate("+markX+" 72) scale(.75)");g.innerHTML='<ellipse cx="0" cy="0" rx="9" ry="12" fill="#172631"/><ellipse cx="0" cy="3" rx="5.5" ry="7" fill="#fff"/><circle cx="-2" cy="-5" r="1.2" fill="#fff"/><circle cx="2" cy="-5" r="1.2" fill="#fff"/><path d="M-3 -2 L3 -2 L0 1Z" fill="#E9B44C"/>';svg.append(g);}
+ else{const image=document.createElementNS(ns,"image");image.setAttribute("href","assets/miitan-main.jpg");image.setAttribute("x",String(markX-12));image.setAttribute("y","60");image.setAttribute("width","26");image.setAttribute("height","26");image.setAttribute("preserveAspectRatio","xMidYMid meet");svg.append(image);}
 }
 })();
 const linkedRoute=new URLSearchParams(location.search);
