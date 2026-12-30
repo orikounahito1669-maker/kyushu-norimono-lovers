@@ -6192,7 +6192,7 @@ function specialFares(a, b) {
   const hits = [];
   for (const g of SPECIAL_FARE_GROUPS) {
     const i = g.names.indexOf(a), j = g.names.indexOf(b);
-    if (i >= 0 && j >= 0 && i !== j) hits.push({ route: g.route, adult: g.adult[i][j], mins: g.mins[i][j] });
+    if (i >= 0 && j >= 0 && i !== j) hits.push({ route: g.route, adult: g.adult[i][j], mins: g.mins[i][j], basis: g.basis });
   }
   return hits;
 }
