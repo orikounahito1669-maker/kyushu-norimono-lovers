@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v31";
+const CACHE_NAME = "ariake-bus-v32";
 const ASSETS = [
   "./",
   "./index.html",
@@ -86,7 +86,13 @@ const ASSETS = [
   "./assets/minaca-card-credit.jpg",
   "./assets/minaca-card-light.jpg",
   "./assets/miitan-main.jpg",
-  "./assets/miitan-sheet.jpg"
+  "./assets/miitan-sheet.jpg",
+  "./assets/wrap-rainbow.jpg",
+  "./assets/wrap-heart.jpg",
+  "./assets/wrap-space.jpg",
+  "./assets/wrap-bluesky.jpg",
+  "./assets/wrap-minaca.jpg",
+  "./assets/wrap-minaca-credit.jpg"
 ];
 
 self.addEventListener("install", e => {

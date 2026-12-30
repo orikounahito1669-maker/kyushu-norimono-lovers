@@ -2245,6 +2245,57 @@ body {
   .ic-ripple { width: 66px; height: 66px; margin-top: -33px; }
   .ic-btn { font-size: 10.5px; }
 }
+
+/* ===== v32: みーたん＆ミナカ ラッピングバス（全6デザイン・24台配置） ===== */
+.wrap-lead { margin: 0 0 10px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.wrap-lead strong { color: var(--ink); }
+.wrap-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
+.ws-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px 4px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); text-align: center; }
+.ws-num { font-size: 22px; font-weight: 900; line-height: 1.1; color: var(--primary); font-variant-numeric: tabular-nums; }
+.ws-lab { font-size: 11px; font-weight: 800; color: var(--muted); line-height: 1.2; }
+.wrap-sum-text { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--ink); }
+.wrap-note { margin: 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+.wrap-note strong { color: var(--ink); }
+.wrap-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+@media (min-width: 720px) { .wrap-grid { grid-template-columns: repeat(2, 1fr); } }
+.wrap-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.wrap-thumb { position: relative; display: block; width: 100%; min-height: 44px; padding: 0; margin: 0; border: 0; background: var(--surface-2); cursor: zoom-in; font-family: inherit; -webkit-appearance: none; appearance: none; }
+.wrap-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.wrap-thumb:active img { filter: brightness(0.94); }
+.wrap-zoom { position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: 999px; background: rgba(18, 26, 31, 0.8); color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
+.wrap-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.wrap-title { display: flex; align-items: center; gap: 8px; }
+.wrap-no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-ink); font-size: 13px; font-weight: 900; flex: none; }
+.wrap-title h3 { margin: 0; font-size: 16px; line-height: 1.3; }
+.wrap-concept { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.wrap-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.wb { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.5; border: 1px solid transparent; }
+.wb.ws-aero { background: #E3EEF4; color: #0B4F6C; border-color: #B9D6E4; }
+.wb.ws-erga { background: #FBEBE6; color: #9C3B22; border-color: #EBC7BC; }
+.wb.ws-total { background: var(--primary); color: var(--primary-ink); }
+@media (prefers-color-scheme: dark) {
+  .wb.ws-aero { background: #10303D; color: #9AD3EA; border-color: #1F5368; }
+  .wb.ws-erga { background: #3A211A; color: #F3B8A4; border-color: #6B3A2C; }
+}
+.wrap-cars { display: grid; gap: 4px; }
+.wrap-car { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+.wrap-car b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: 0.02em; }
+.wrap-car::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.wrap-car.aero::before { background: #0B4F6C; }
+.wrap-car.erga::before { background: #C84B31; }
+.wrap-car.aero b { color: #0B4F6C; }
+.wrap-car.erga b { color: #C84B31; }
+@media (prefers-color-scheme: dark) {
+  .wrap-car.aero b { color: #7FCBE8; }
+  .wrap-car.erga b { color: #F09A84; }
+}
+.wrap-lightbox { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; background: rgba(9, 14, 17, 0.93); }
+.wrap-lightbox[hidden] { display: none !important; }
+.wrap-lb-close { align-self: flex-end; min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.14); color: #FFFFFF; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.wrap-lb-close:active { transform: scale(0.97); }
+.wrap-lb-fig { margin: 0; width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.wrap-lb-fig img { display: block; width: 100%; height: auto; max-height: 74vh; object-fit: contain; border-radius: 12px; background: #0E1518; }
+.wrap-lb-fig figcaption { color: #EDF2F4; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center; padding: 0 4px env(safe-area-inset-bottom, 0px); }
 </style>
 </head>
 <body>
@@ -2522,6 +2573,10 @@ body {
 
     <div class="panel">
       <h2>お知らせ <small>2026年12月</small></h2>
+      <div class="news-item">
+        <div class="news-meta"><span class="tag event">v32 更新</span><span>2026/12/30</span></div>
+        <strong>🎨【v32】みーたん＆ミナカ ラッピングバス 全6デザイン・24台がデビュー！</strong>①虹のデザイン・②ハートデコレーション・③宇宙・④青空・⑤ミナカ通常・⑥ミナカクレジットの6デザインで、1デザインにつき三菱ふそう エアロスター（MP38系）2台＋いすゞ エルガ（LV290系）2台＝計4台、全24台（エアロスター12台・エルガ12台）を配置します。車両タブの「みーたん＆ミナカ ラッピングバス」セクションで、写真をタップして大きく拡大しながら見られます。
+      </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">v31 更新</span><span>2026/12/30</span></div>
         <strong>🆕【v31】㉙北九州市内一般の声を「ななみ（通常）+4.0」（実測289.4Hz）に差し替え、🚌 ジョイックス交通（神埼地区・ペン鉄バス担当エリア）の車内放送7本を追加しました！</strong>㉛三瀬・神埼線（三瀬支所〜広滝〜神埼駅前〜神埼市役所前〜横武）・㉜脊振町通学バス（脊振山麓線・鳥羽院線・倉谷線）・㉝神埼〜千代田線（JR神埼駅〜千代田支所）・㉞北部エリア巡回バス（西／東コース＋NORARU）・㉟中部エリア巡回バス（西／東コース＋NORARU）・㊱南部エリア巡回バス（西／東コース＋NORARU）・㊲脊振町内 ふれあいタクシー案内。声はすべて音読さん「音声アシスタント 0」（標準）。営業区域ルール上、ジョイックス交通区間はペン鉄バス担当エリアです。車内放送タブの「🚌 ジョイックス交通（神埼地区）」フィルタから7本まとめて再生・切替できます。
@@ -4211,7 +4266,7 @@ body {
 
       <div class="lcd-next-list" id="lcd-next-list"></div>
       <div class="lcd-transfer" id="lcd-transfer" hidden></div>
-      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。営業区域ルール・エリアマップ・お知らせには、第1期 2027年1月1日（金・祝）全線開通と、第2期 2027年4月〜 福岡エリア運用開始（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）を反映しています（v28）。運転席操作盤のドア開閉パネルの下に、実車風の「ICカード／タッチ決済 読み取り機（タッチ決済リーダー）」を追加しました（v29）。有明湊バスオリジナルIC「ミナカ」と西鉄の「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）し、カード切替チップでミナカ／nimocaを選んでタッチできます。タッチ面タップ（乗車→降車の順に切替）または操作盤の試聴ボタンで、乗車タッチ「ピッ」（1320→1760Hz）、降車決済「ピピッ！」（1175→1568Hz）、タッチ決済「ピロリン♪」（880→1175→1568Hzの上昇3音）、残高不足「ププッ」（310→260Hzの低音2連）の4種の決済音が鳴ります。決済音はすべてWeb Audio APIによる自前合成（既存のドアブザーと同じAudioContextを再利用）で、LEDリング・小さな液晶表示・操作ログ・カード残高（ミナカ／nimoca 各デモ初期値¥3,000、降車決済で減算、＋チャージ¥1,000と残高不足の再現対応）と連動します。前扉または中扉が開いている間は待機LEDがほんのりパルスします。v30では、第2期（2027年4月〜）福岡・北九州エリアの先行車内放送アーカイブ4本（㉗福岡都心150円均一・㉘高速「なかたに号」・㉙北九州市内一般・㉚高速「いとうづ号」上り＝音読さん「音声アシスタント」高低 +3.6）を追加し、v31で㉙北九州市内一般の声を「ななみ（通常）+4.0」（実測289.4Hz）に差し替えました。さらにv31では、営業区域ルール上ペン鉄バス担当の🚌 ジョイックス交通（神埼地区）の車内放送7本（㉛三瀬・神埼線・㉜脊振町通学バス・㉝神埼〜千代田線・㉞北部エリア巡回バス・㉟中部エリア巡回バス・㊱南部エリア巡回バス・㊲脊振町内ふれあいタクシー案内＝音読さん「音声アシスタント 0」）を追加しました。車内放送タブの「🆕 第2期（2027年4月〜）福岡・北九州 先行放送」／「🚌 ジョイックス交通（神埼地区）」フィルタや第2期案内カードの「▶ 第2期の車内放送を聴く」から再生できます。</p>
+      <p class="small-note">※ 昭和バス（SHIZUKI・指月）風の車内運賃表示器を参考にした有明湊バスオリジナル表示器です（社名は「有明湊バス」、ベゼル右下にSHIZUKIロゴ風表記）。左パネルは「次は＋停留所名」「整理券／運賃・小児半額案内・整理券番号・系統/車両コード（緑）」「整理券1〜12番の6列×2段運賃表」、右パネルは水色4本バー（次停・次々停・その次・終点）＋白い縦ラインの「次は／●／●／⋮／終点」マーカーです。運賃表は各系統の運賃段階を整理券1〜12番の12段に展開して表示します（主要停留所以外の中間段は補間）。右画面は「次停バー／かな・英語／急停車注意／携帯マナー」をボタンで切替できます。下の運転席操作盤は「系統セット・行先放送・戻し・送り・降車ボタン・発車注意・この系統の放送を再生・整理券案内・IC案内」に対応し、今流れる放送の字幕が操作ログとして表示されます。ドア開閉スイッチ（前扉・中扉・全扉）は、系統に応じて3つのドアタイプへ自動で切り替わります（v26）。①一般路線バス（湊本線・湯の峰温泉線・みかん畑循環線・BRT・都心循環線・あさなぎ号・⑬わかばライナー・イベントダイレクト）は「前扉：折戸（両開き・約1.4秒）＋中扉：引戸（両引き・約0.9秒）」の2扉、②コミュニティバス（⑪みらいライナー・⑫さくらライン・⑭有明お買い物バス＝小型ノンステップ・マイクロ相当）は「コンパクト前扉：折戸・1扉」、③高速バス・特急・空港リムジン（④有明ライナー・⑥共同高速フォレスト号・⑦キラキラ号・⑩ふくおかマリン号・⑮県外特急4系統）は「前扉のみ（乗降兼用）」で、④⑥⑦⑩はスイングドア、⑮県外特急4系統は折戸仕様のハイデッカーで、②③は中扉インジケーターに注記を表示し中扉スイッチを非表示にします。ドアを開けると空圧音とともに「次とまります」ランプを自動リセットし、その系統の行先放送（「このバスは、○○経由、△△行きです。ご乗車の際は整理券をお取りください。ミナカなどのICカードの方は読み取り機にタッチしてください。」）を字幕＋音声で自動再生します。全扉が閉まると、チャイム→音読さん「音声アシスタント（統一）」のリアルMP3「発車します、ご注意ください。」（audio/sys-door-close.mp3）→昭和バス風の発車放送（「ご乗車ありがとうございます。○○経由、△△行きです。発車いたします。次は、□□です。進行中の急ブレーキにご注意ください。」）の順で自動連動します。ドア開閉音は、添付の実車動画10本を音声解析して実測した本物そっくりのドアブザー（連続「ブーーー」約600〜640Hz・2倍音1.2〜1.3kHz・長さ約0.86秒）＋空圧「プシュー」＋閉まり際の「ドン」（65〜200Hz）をWeb Audio APIで再現しています（コミュニティ車は軽快な2音チャイム、高速車は重厚なエアリリース＋大型ブザー＋「ガチャン」）。開閉中はブザー赤ランプが点滅し「🔊 開閉中… ブザー鳴動中」バッジが光ります。ドアSVGには黄色いステップ警戒ライン・ガラスの映り込み・オレンジの手すりも描き込み、「🔊 ドアブザー テスト」ボタンでいつでも試聴できます（v26）。行先放送・発車放送・系統セット・発車注意・降車ボタン・整理券案内・IC案内は、すべて音読さん「音声アシスタント」のリアルMP3（全19系統：audio/lcd-{id}.mp3＝行先放送＋発車放送、sys-*.mp3）で再生し、端末音声（Web Speech API）は使用しません（v26）。行先放送・発車放送の経由地は途中で省略せず、起終点を除いた実際の経由地をすべて読み上げ・字幕表示します（v27）。営業区域ルール・エリアマップ・お知らせには、第1期 2027年1月1日（金・祝）全線開通と、第2期 2027年4月〜 福岡エリア運用開始（昭和バス区間すべて＋福岡の西鉄バスエリアすべて）を反映しています（v28）。運転席操作盤のドア開閉パネルの下に、実車風の「ICカード／タッチ決済 読み取り機（タッチ決済リーダー）」を追加しました（v29）。有明湊バスオリジナルIC「ミナカ」と西鉄の「nimoca」どちらも対応（＋全国相互利用10カード・クレジット等のタッチ決済）し、カード切替チップでミナカ／nimocaを選んでタッチできます。タッチ面タップ（乗車→降車の順に切替）または操作盤の試聴ボタンで、乗車タッチ「ピッ」（1320→1760Hz）、降車決済「ピピッ！」（1175→1568Hz）、タッチ決済「ピロリン♪」（880→1175→1568Hzの上昇3音）、残高不足「ププッ」（310→260Hzの低音2連）の4種の決済音が鳴ります。決済音はすべてWeb Audio APIによる自前合成（既存のドアブザーと同じAudioContextを再利用）で、LEDリング・小さな液晶表示・操作ログ・カード残高（ミナカ／nimoca 各デモ初期値¥3,000、降車決済で減算、＋チャージ¥1,000と残高不足の再現対応）と連動します。前扉または中扉が開いている間は待機LEDがほんのりパルスします。v30では、第2期（2027年4月〜）福岡・北九州エリアの先行車内放送アーカイブ4本（㉗福岡都心150円均一・㉘高速「なかたに号」・㉙北九州市内一般・㉚高速「いとうづ号」上り＝音読さん「音声アシスタント」高低 +3.6）を追加し、v31で㉙北九州市内一般の声を「ななみ（通常）+4.0」（実測289.4Hz）に差し替えました。さらにv31では、営業区域ルール上ペン鉄バス担当の🚌 ジョイックス交通（神埼地区）の車内放送7本（㉛三瀬・神埼線・㉜脊振町通学バス・㉝神埼〜千代田線・㉞北部エリア巡回バス・㉟中部エリア巡回バス・㊱南部エリア巡回バス・㊲脊振町内ふれあいタクシー案内＝音読さん「音声アシスタント 0」）を追加しました。車内放送タブの「🆕 第2期（2027年4月〜）福岡・北九州 先行放送」／「🚌 ジョイックス交通（神埼地区）」フィルタや第2期案内カードの「▶ 第2期の車内放送を聴く」から再生できます。v32では、車両タブに「みーたん＆ミナカ ラッピングバス」セクションを追加しました。虹・ハート・宇宙・青空・ミナカ通常・ミナカクレジットの全6デザインを、1デザインにつき三菱ふそう エアロスター（MP38系）2台＋いすゞ エルガ（LV290系）2台＝計4台、全24台（エアロスター12台・エルガ12台）配置しています（写真はタップで拡大）。</p>
     </div>
   </section>
 
@@ -4489,6 +4544,140 @@ body {
       </div>
     </div>
 
+    <div class="panel" id="fleet-wrap-head" style="margin-top:14px;">
+      <h2>🎨 みーたん＆ミナカ ラッピングバス <small>全6デザイン・24台配置</small></h2>
+      <p class="wrap-lead">有明湊バスの公式マスコット「みーたん」と、オリジナルICカード「ミナカ」の世界観を車体いっぱいに描いたラッピングバスが <strong>全6デザイン・計24台</strong> デビュー！1デザインにつき <strong>三菱ふそう エアロスター（MP38系）2台 ＋ いすゞ エルガ（LV290系）2台 ＝ 計4台</strong> ずつ配置しています。</p>
+      <div class="wrap-summary" role="group" aria-label="ラッピングバス合計：全6デザイン・24台配置（エアロスター12台・エルガ12台）">
+        <div class="ws-item"><span class="ws-num">6</span><span class="ws-lab">デザイン</span></div>
+        <div class="ws-item"><span class="ws-num">24</span><span class="ws-lab">台配置</span></div>
+        <div class="ws-item"><span class="ws-num">12</span><span class="ws-lab">エアロスター</span></div>
+        <div class="ws-item"><span class="ws-num">12</span><span class="ws-lab">エルガ</span></div>
+      </div>
+      <p class="wrap-sum-text">合計：<strong>全6デザイン・24台配置（エアロスター12台・エルガ12台）</strong></p>
+      <p class="wrap-note">車番は既存の社番ルール（百の位＝車種クラス：<strong>2</strong>＝大型路線）にならい、車種コード<strong>F</strong>（三菱ふそう エアロスター＝Fuso）／<strong>I</strong>（いすゞ エルガ＝Isuzu）＋<strong>2</strong>＋連番で付番しています（F-201〜F-212 ／ I-201〜I-212）。在籍160台の201〜290号車とは重複しない、ラッピング専用車番です。写真はタップすると大きく拡大できます。</p>
+    </div>
+    <div class="wrap-grid" id="fleet-wrap-grid">
+      <article class="wrap-card" data-wrap="rainbow">
+        <button type="button" class="wrap-thumb" aria-label="① 虹のデザインのラッピングバスを拡大表示">
+          <img src="assets/wrap-rainbow.jpg" alt="白い車体に大きな虹のアーチと、運転士帽のみーたん3体が描かれた有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">①</span><h3>虹のデザイン</h3></div>
+          <p class="wrap-concept">白い車体に大きな虹のアーチ。晴れた有明海が似合う、みーたん3体がにこやかに並ぶ1台。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-201</b>・<b>F-202</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-201</b>・<b>I-202</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap-card" data-wrap="heart">
+        <button type="button" class="wrap-thumb" aria-label="② ハートデコレーションのラッピングバスを拡大表示">
+          <img src="assets/wrap-heart.jpg" alt="パステルピンクとクリームの車体にハート・リボンとみーたんが描かれた有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">②</span><h3>ハートデコレーション</h3></div>
+          <p class="wrap-concept">パステルピンク×クリームにハート・リボン・キラキラをいっぱい散りばめた、みーたん満載のキュートな1台。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-203</b>・<b>F-204</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-203</b>・<b>I-204</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap-card" data-wrap="space">
+        <button type="button" class="wrap-thumb" aria-label="③ 宇宙のラッピングバスを拡大表示">
+          <img src="assets/wrap-space.jpg" alt="紺と紫の星空・銀河・土星を描き、宇宙服のみーたんが浮かぶ有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">③</span><h3>宇宙</h3></div>
+          <p class="wrap-concept">紺×紫の星空と銀河に土星・流れ星がきらめく夜空の1台。宇宙服姿のみーたんが星々に浮かびます。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-205</b>・<b>F-206</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-205</b>・<b>I-206</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap-card" data-wrap="bluesky">
+        <button type="button" class="wrap-thumb" aria-label="④ 青空のラッピングバスを拡大表示">
+          <img src="assets/wrap-bluesky.jpg" alt="快晴の青空・入道雲・水色の海を背景に、波しぶきで跳ねるみーたんが描かれた有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">④</span><h3>青空</h3></div>
+          <p class="wrap-concept">快晴の青空・入道雲・有明海の水色グラデーション。波しぶきを上げて跳ねるみーたんが元気いっぱいの1台。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-207</b>・<b>F-208</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-207</b>・<b>I-208</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap-card" data-wrap="minaca">
+        <button type="button" class="wrap-thumb" aria-label="⑤ ミナカ通常のラッピングバスを拡大表示">
+          <img src="assets/wrap-minaca.jpg" alt="ミナカ通常券面の銀白・濃紺・赤の斜めストライプと青海波を再現し、minacaロゴとみーたんが描かれた有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">⑤</span><h3>ミナカ通常</h3></div>
+          <p class="wrap-concept">ミナカ通常券面（銀白×濃紺×赤斜線×金の青海波）を車体に大胆に再現。minacaロゴとみーたんが主役のICカードPR車。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-209</b>・<b>F-210</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-209</b>・<b>I-210</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wrap-card" data-wrap="minaca-credit">
+        <button type="button" class="wrap-thumb" aria-label="⑥ ミナカクレジットのラッピングバスを拡大表示">
+          <img src="assets/wrap-minaca-credit.jpg" alt="ミッドナイトネイビーと金の青海波に minaca CREDIT ロゴとみーたんが描かれた有明湊バスのラッピングバス" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="wrap-zoom" aria-hidden="true">🔍 タップで拡大</span>
+        </button>
+        <div class="wrap-body">
+          <div class="wrap-title"><span class="wrap-no">⑥</span><h3>ミナカクレジット</h3></div>
+          <p class="wrap-concept">ミナカクレジット券面のミッドナイトネイビー×金で仕上げた重厚な1台。金の青海波と「minaca CREDIT」ロゴが輝きます。</p>
+          <div class="wrap-badges" aria-label="配置内訳">
+            <span class="wb ws-aero">エアロスター 2台</span>
+            <span class="wb ws-erga">エルガ 2台</span>
+            <span class="wb ws-total">計4台</span>
+          </div>
+          <div class="wrap-cars">
+            <span class="wrap-car aero">エアロスター（MP38系）<b>F-211</b>・<b>F-212</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>I-211</b>・<b>I-212</b></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
     <div class="panel" id="fleet-v19-head" style="margin-top:14px;">
       <h2>🆕 2027年1月 開業増備・特別車両 <small>既存160台はそのまま・v19増備</small></h2>
       <p style="margin:0;font-size:13px;color:var(--muted);">既存160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）の内訳は保持したまま、v19の新6系統と増便に対応する特別車両を追加します。実在事業者の写真・ロゴは使わず、すべて有明湊バス統一カラーのオリジナルSVGデザインです（小型EVバスは参考イメージの丸目ライト×スカイブルー×黒×黄色アクセントを独自デザインで再構成）。</p>
@@ -4739,6 +4928,14 @@ body {
   <button type="button" data-tab="lcd"><span class="ico">🖥️</span><span>運賃表示</span></button>
   <button type="button" data-tab="fleet"><span class="ico">🚌</span><span>車両</span></button>
 </nav>
+
+<div class="wrap-lightbox" id="wrap-lightbox" role="dialog" aria-modal="true" aria-label="ラッピングバス拡大表示" hidden>
+  <button type="button" class="wrap-lb-close" id="wrap-lb-close" aria-label="拡大表示を閉じる">✕ 閉じる</button>
+  <figure class="wrap-lb-fig">
+    <img id="wrap-lb-img" alt="">
+    <figcaption id="wrap-lb-cap"></figcaption>
+  </figure>
+</div>
 
 <script src="./joint-service.js?v=3"></script>
 <script src="./fleet-data.js?v=1"></script>
@@ -8028,6 +8225,49 @@ renderLCD();
     document.getElementById("fl-ops-count").innerHTML = `表示 <strong>${list.length}行路</strong> ／ 全${sum.total || OPS.length}行路（固定${sum.scheduled || 64}・増発予備${sum.standby || 11}）／ 出庫 最速${esc(sum.dispatchEarliest || "06:00")}・入庫 最遅${esc(sum.returnLatest || "22:58")}（全件 ${esc(sum.maxReturnAllowed || "23:00")} 以前）`;
   }
   renderOps();
+})();
+
+/* ===== v32: みーたん＆ミナカ ラッピングバス 拡大プレビュー ===== */
+(function initWrapLightbox(){
+  const lb = document.getElementById("wrap-lightbox");
+  if (!lb) return;
+  const lbImg = document.getElementById("wrap-lb-img");
+  const lbCap = document.getElementById("wrap-lb-cap");
+  const closeBtn = document.getElementById("wrap-lb-close");
+  let lastFocus = null;
+  function openWrap(thumb) {
+    const card = thumb.closest(".wrap-card");
+    const srcImg = thumb.querySelector("img");
+    if (!srcImg) return;
+    lastFocus = thumb;
+    lbImg.src = srcImg.getAttribute("src") || "";
+    lbImg.alt = srcImg.alt || "";
+    let cap = "";
+    if (card) {
+      const no = card.querySelector(".wrap-no");
+      const h3 = card.querySelector("h3");
+      const cars = Array.from(card.querySelectorAll(".wrap-car")).map(el => el.textContent.replace(/\s+/g, " ").trim()).join(" ／ ");
+      cap = [no ? no.textContent : "", h3 ? h3.textContent : ""].join(" ").trim() + (cars ? " ｜ " + cars : "");
+    }
+    lbCap.textContent = cap;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    try { closeBtn.focus(); } catch (e) {}
+  }
+  function closeWrap() {
+    lb.hidden = true;
+    lbImg.removeAttribute("src");
+    document.body.style.overflow = "";
+    if (lastFocus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  document.querySelectorAll(".wrap-thumb").forEach(btn => btn.addEventListener("click", () => openWrap(btn)));
+  closeBtn.addEventListener("click", closeWrap);
+  lb.addEventListener("click", e => {
+    if (e.target === lb || e.target.classList.contains("wrap-lb-fig") || e.target === lbImg) closeWrap();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !lb.hidden) closeWrap();
+  });
 })();
 
 // Init
