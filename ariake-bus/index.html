@@ -2333,6 +2333,9 @@ body {
 .pr-table th { background: var(--surface-2); font-weight: 800; white-space: nowrap; }
 .pr-table td:nth-child(1) { white-space: nowrap; }
 .pr-table td:nth-child(2) { white-space: nowrap; }
+#regular-timetable.ny-red,#joint-grid.ny-red,#regular-timetable.ny-green,#joint-grid.ny-green,#regular-timetable.ny-red :is(td,th,button),#joint-grid.ny-red :is(td,th),#regular-timetable.ny-green :is(td,th,button),#joint-grid.ny-green :is(td,th){background:#fff4a3!important}
+#regular-timetable.ny-red :is(td,th,button),#joint-grid.ny-red :is(td,th){color:#a51a27!important}
+#regular-timetable.ny-green :is(td,th,button),#joint-grid.ny-green :is(td,th){color:#14552e!important}
 </style>
 </head>
 <body>
@@ -3879,20 +3882,20 @@ body {
         </div>
         <div class="seg" role="group" aria-label="曜日">
           <button type="button" data-day="weekday" class="active">平日</button>
-          <button type="button" data-day="holiday">土日祝</button>
+          <button type="button" data-day="holiday">土日祝</button><button type="button" data-day="newyear">元日</button><button type="button" data-day="newyear-other">1/2・3</button>
         </div>
       </div>
-      <table class="tt-table" id="regular-timetable">
+      <p id="seasonal-tt-note" class="tt-note" hidden></p><table class="tt-table" id="regular-timetable">
         <tbody id="tt-body"></tbody>
       </table>
       <section id="joint-timetable" hidden aria-label="共同高速バスの停留所別試験時刻表">
         <p id="joint-direction"></p>
         <div tabindex="0" role="region" aria-label="停留所別の時刻" class="joint-scroll"><table id="joint-grid"></table></div>
-        <p class="tt-note" id="joint-year-end-notice"><strong>1月1日〜3日の特別ダイヤ：</strong>フォレスト号は1日10往復。両方向とも20:45最終発・21:50着です。<a href="../bus-simulator/year-end.html?date=2027-01-01&amp;q=%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%83%88%E5%8F%B7">フォレスト号の停留所別・特別時刻表</a>をご覧ください。</p>
-        <p class="tt-note" id="joint-ops-note">この下の案内と上の表は通常ダイヤです。2027年1月1日〜3日は上記の特別時刻表をご確認ください。各方向10便・1日10往復（上下計20本）。⑥フォレスト号は本部との運用協議に伴い、当面は有明湊バスが単体で運行します（有明湊バス（当面単体運用）／旧・ペン鉄バス共同便）。本部との運用協議が完了し、新体制が整い次第、路線の見直しを行います。有明湊バスターミナルは23:00営業終了。運賃は全区間 大人1,900円／小児950円。2027/1/1〜 ペン鉄エリア代替輸送 増設対応。</p>
+        <p class="tt-note" id="joint-year-end-notice"><strong>1月1日〜3日の特別ダイヤ：</strong>上の「元日」「1/2・3」を選択すると停留所別の全20便を表示します。両方向20:45発・21:50着。</p>
+        <p class="tt-note" id="joint-ops-note">1日10往復（上下20便）。本部との運用協議に伴い、当面は有明湊バスが単体で運行。通常ダイヤと1月1日〜3日の特別ダイヤを上のボタンで切り替えられます。</p>
         <div class="joint-actions">
-          <button type="button" class="joint-btn" data-joint-pa="joint">有明湊担当の始発放送</button>
-          <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">⑫ ペン鉄エリア便の始発放送（音読さんMP3・有明湊バス（当面単体運用））</button>
+          <button type="button" class="joint-btn" data-joint-pa="joint">旧共同運行の始発放送（参考）</button>
+          <button type="button" class="joint-btn" data-joint-pa="joint-pentetsu">現在の始発放送（音読さん・有明湊バス単体運用）</button>
           <button type="button" class="joint-btn" data-joint-pa="joint-final">終バスの終点放送</button>
           <a class="joint-btn" href="https://orikounahito1669-maker.github.io/kyushu-norimono-lovers/bus-simulator/?v=ariake-group#ariake-joint" target="_blank" rel="noopener noreferrer">ペン鉄バス側の案内（参考） ↗</a>
         </div>
@@ -4498,7 +4501,7 @@ body {
   </section>
 
   <!-- FLEET -->
-  <section class="view" id="view-fleet">
+  <section class="view" id="view-fleet"><div class="tt-note" style="margin:12px;padding:12px;background:#fff3cf;color:#503000"><strong>代替輸送の配車再編中（架空・試算）</strong><p>在籍160台・既存75行路の台帳は保持しています。旧共同運行時の配車表は参考資料です。フォレスト号の年始特別ダイヤ20便は、片道65分・折返し10分以上で高速車4台に割当可能です。車号と両端の留置場所は要確認です。</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><caption>1/1〜3 フォレスト号・暫定行路案</caption><thead><tr><th>車両枠</th><th>発車時刻（P＝Pタウン21発、有＝有明湊発）</th><th>最終着</th></tr></thead><tbody><tr><td>高速車A</td><td>P 06:30／有 09:30／P 13:00／有 17:30／P 19:35</td><td>有 20:40</td></tr><tr><td>高速車B</td><td>有 06:30／P 09:00／有 13:30／P 17:00／有 20:00</td><td>P 21:05</td></tr><tr><td>高速車C</td><td>P 07:00／有 11:30／P 15:00／有 19:00／P 20:45</td><td>有 21:50</td></tr><tr><td>高速車D</td><td>有 07:30／P 11:00／有 15:30／P 18:30／有 20:45</td><td>P 21:50</td></tr></tbody></table></div><small>22:00入庫にはPタウン21側・有明湊側に各2台の留置と、最終着から10分以内の回送が必要。既存の他路線との重複は未確認。</small></div>
     <div class="fleet-subtabs" role="tablist" aria-label="車両メニュー切替">
       <button type="button" class="active" role="tab" aria-selected="true" data-fsub="intro">車両紹介</button>
       <button type="button" role="tab" aria-selected="false" data-fsub="roster">配置表（160台）</button>
@@ -5172,6 +5175,29 @@ body {
 <script src="./fleet-data.js?v=1"></script>
 <script>
 const JOINT = window.AriakeJointService;
+// 公開済みの特別時刻表（全20便）を有明湊バスの単体運用として掲載。
+const NY_FOREST_STARTS={out:["06:30","07:00","09:00","11:00","13:00","15:00","17:00","18:30","19:35","20:45"],in:["06:30","07:30","09:30","11:30","13:30","15:30","17:30","19:00","20:00","20:45"]};
+function japanDay(now=new Date()){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);}
+function isYearEndPreview(now=new Date()){const d=japanDay(now);return d>="2026-12-30"&&d<="2027-01-03";}
+function forestHolidayRoute(dir){
+ const offsets=dir==="out"?[0,17,31,49,58,65]:[0,7,16,34,48,65];
+ return {stops:JOINT.routes[dir].stops,trips:NY_FOREST_STARTS[dir].map((s,i,a)=>{
+ const [h,m]=s.split(":").map(Number);
+ return {times:offsets.map(x=>{const n=h*60+m+x;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}),operator:"有明湊バス（当面単体運用）",last:i===a.length-1};
+ })};
+}
+function seasonalDepartureTable(rid,dir){
+ if(rid==="joint"){const hours={};for(const t of forestHolidayRoute(dir).trips){const [h,m]=t.times[0].split(":").map(Number);(hours[h]||=[]).push(m);}return hours;}
+ const duration=ROUTES.find(x=>x.id===rid)?.time||"";
+ const p=duration.match(/(?:(\d+)時間)?(?:(\d+)分)?$/);
+ const minutes=p?Number(p[1]||0)*60+Number(p[2]||0):0;
+ if(!minutes)return {};
+ const result={};
+ for(const [h,ms] of Object.entries(BASE_TT[rid]?.[dir]?.holiday||{})){
+ const keep=ms.filter(m=>Number(h)*60+m+minutes+10<=22*60);
+ if(keep.length)result[h]=keep;
+ }return result;
+}
 const ROUTES = [
   { id: "1", badge: "1", cls: "b1", name: "湊本線", desc: "有明湊駅 〜 市役所前 〜 潮風公園 〜 旧港ターミナル", time: "約24分" },
   { id: "2", badge: "2", cls: "b2", name: "湯の峰温泉線", desc: "有明湊駅 〜 市役所前 〜 湊高校前 〜 湯の峰温泉", time: "約32分" },
@@ -5521,8 +5547,8 @@ const TERMINAL_MAP = {
 const OPEN_FROM_HOUR = 6;
 const GARAGE_HOUR = 23;
 function isClosedHours(now) {
-  const h = now.getHours();
-  return h >= GARAGE_HOUR || h < OPEN_FROM_HOUR;
+  const h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",hour:"2-digit",hourCycle:"h23"}).format(now));
+  const garage=(japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03")?22:GARAGE_HOUR;return h>=garage||h<OPEN_FROM_HOUR;
 }
 
 function updateStatusStrip() {
@@ -5530,11 +5556,12 @@ function updateStatusStrip() {
   const pill = document.getElementById("status-pill");
   const text = document.getElementById("status-text");
   if (!pill || !text) return;
+  if (japanDay(now)<"2027-01-01") {pill.textContent="開業準備中";pill.classList.remove("warn");pill.classList.add("closed");text.textContent="2027年1月1日 開業予定。表示時刻は架空ダイヤです。";return;}
   if (isClosedHours(now)) {
     pill.textContent = "営業終了";
     pill.classList.remove("warn");
     pill.classList.add("closed");
-    text.innerHTML = now.getHours() >= GARAGE_HOUR
+    text.innerHTML = (japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03") ? "特別ダイヤ期間：全車22:00入庫。営業時間外です。" : now.getHours() >= GARAGE_HOUR
       ? "本日の営業は終了しました。<strong>23:00 全車庫入庫済み</strong>。始発は6:00です。"
       : "営業時間前です。<strong>始発は6:00</strong>、前日23:00に全車庫入庫済みです。";
   } else {
@@ -5561,7 +5588,7 @@ function getNextDepartures(terminal) {
   for (const cfg of TERMINAL_MAP[terminal] || []) {
     if (cfg.route === "joint" && now.getTime() < Date.parse(JOINT.startsOn + "T00:00:00+09:00")) continue;
     const r = ROUTES.find(x => x.id === cfg.route);
-    const tbl = BASE_TT[cfg.route][cfg.dir][isHol];
+    const tbl=(japanDay(now)>="2027-01-01"&&japanDay(now)<="2027-01-03")?seasonalDepartureTable(cfg.route,cfg.dir):(BASE_TT[cfg.route]?.[cfg.dir]?.[isHol]||{});
     for (const [hStr, mins] of Object.entries(tbl)) {
       const h = Number(hStr);
       for (const m of mins) {
@@ -6032,7 +6059,7 @@ document.querySelectorAll(".pt-node, .stop-node").forEach(g => {
 
 // Timetable
 let ttDir = "out";
-let ttDay = (new Date().getDay() === 0 || new Date().getDay() === 6) ? "holiday" : "weekday";
+let ttDay=isYearEndPreview()?(japanDay()>="2027-01-02"?"newyear-other":"newyear"):((new Date().getDay()===0||new Date().getDay()===6)?"holiday":"weekday");
 
 function syncSegs() {
   document.querySelectorAll("[data-dir]").forEach(b => b.classList.toggle("active", b.dataset.dir === ttDir));
@@ -6099,17 +6126,22 @@ function renderTimetable() {
   for (const b of document.querySelectorAll("[data-dir]")) b.textContent = joint
     ? (b.dataset.dir === "out" ? "有明湊行き" : "Pタウン21行き")
     : (b.dataset.dir === "out" ? "下り" : "上り");
-  for (const b of document.querySelectorAll("[data-day]")) b.disabled = joint;
+  const seasonal=ttDay==="newyear"||ttDay==="newyear-other";
+ for(const b of document.querySelectorAll("[data-day]"))b.disabled=false;
+ const note=document.getElementById("seasonal-tt-note");note.hidden=!seasonal;
+ note.textContent=joint?"2027年1月1〜3日：特別ダイヤ。全20便は有明湊バス単体運用、22:00入庫。":"2027年1月1〜3日：特別ダイヤ試算（既存土日祝便から所要時間＋回送余裕10分で22:00入庫を目標に抽出）。個別配車・回送は確認中。";
+ for(const el of [document.getElementById("regular-timetable"),document.getElementById("joint-grid")]){el.classList.toggle("ny-red",ttDay==="newyear");el.classList.toggle("ny-green",ttDay==="newyear-other");}
+ if(seasonal){infoEl.hidden=true;document.getElementById("tt-ops-note").hidden=true;}
   if (joint) {
     const grid=document.getElementById("joint-grid");
     if (!JOINT) { document.getElementById("joint-direction").textContent="共同運行ダイヤを読み込めませんでした。再読み込みしてください。"; grid.textContent=""; return; }
-    const r=JOINT.routes[ttDir];
+    const r=seasonal?forestHolidayRoute(ttDir):JOINT.routes[ttDir];
     document.getElementById("joint-direction").textContent=r.stops[0]+" → "+r.stops.at(-1)+"（片道"+JOINT.duration+"分）";
     const col=t=>t.last?' data-final=""':'';
     grid.innerHTML='<thead><tr><th scope="col">停留所</th>'+r.trips.map(t=>'<th scope="col"'+col(t)+'>'+t.times[0]+'発'+(t.last?' 終バス':'')+'</th>').join('')+'</tr></thead><tbody><tr><th scope="row">担当会社</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.operator+'</td>').join('')+'</tr>'+r.stops.map((n,i)=>'<tr><th scope="row">'+n+'</th>'+r.trips.map(t=>'<td'+col(t)+'>'+t.times[i]+'</td>').join('')+'</tr>').join('')+'</tbody>';
     return;
   }
-  const tbl = BASE_TT[rid][ttDir][ttDay];
+  const tbl=seasonal?seasonalDepartureTable(rid,ttDir):(BASE_TT[rid]?.[ttDir]?.[ttDay]||{});
   const r = ROUTES.find(x => x.id === rid);
   const body = document.getElementById("tt-body");
   const hours = Object.keys(tbl).sort((a,b) => Number(a)-Number(b));
@@ -8261,7 +8293,7 @@ function openJointTimetable(dir="out") {
 document.getElementById("joint-open-tt").addEventListener("click",()=>openJointTimetable());
 document.querySelectorAll("[data-joint-pa]").forEach(btn=>btn.addEventListener("click",()=>{
   const key=btn.dataset.jointPa;
-  const id=ttDir==="return"?(key==="joint-pentetsu"?"joint-pentetsu-return":key==="joint"?"joint-r":key):key;
+  const id=ttDir==="in"?(key==="joint-pentetsu"?"joint-pentetsu-return":key==="joint"?"joint-r":key):key;
   const ix=PA_TRACKS.findIndex(track=>track.id===id);
   if (ix<0) return;
   stopPA(); paIndex=ix; renderPA(); switchTab("pa");
