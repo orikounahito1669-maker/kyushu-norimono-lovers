@@ -1,4 +1,4 @@
-/* フォレスト号：共同運行のシミュレーション用時刻。 */
+/* フォレスト号：有明湊バス（当面単体運用）／旧・ペン鉄バス共同便のシミュレーション用時刻。 */
 window.AriakeJointService = {
   "name": "フォレスト号",
   "duration": 65,
@@ -23,7 +23,7 @@ window.AriakeJointService = {
             "06:58",
             "07:05"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -36,7 +36,7 @@ window.AriakeJointService = {
             "07:58",
             "08:05"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -49,7 +49,7 @@ window.AriakeJointService = {
             "09:58",
             "10:05"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -62,7 +62,7 @@ window.AriakeJointService = {
             "11:58",
             "12:05"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -75,7 +75,7 @@ window.AriakeJointService = {
             "13:58",
             "14:05"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -88,7 +88,7 @@ window.AriakeJointService = {
             "15:58",
             "16:05"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -101,7 +101,7 @@ window.AriakeJointService = {
             "17:58",
             "18:05"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -114,7 +114,7 @@ window.AriakeJointService = {
             "19:58",
             "20:05"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -127,7 +127,7 @@ window.AriakeJointService = {
             "21:28",
             "21:35"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -140,7 +140,7 @@ window.AriakeJointService = {
             "22:43",
             "22:50"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": true,
           "finalAriake": true
         }
@@ -165,7 +165,7 @@ window.AriakeJointService = {
             "07:18",
             "07:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -178,7 +178,7 @@ window.AriakeJointService = {
             "08:18",
             "08:35"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -191,7 +191,7 @@ window.AriakeJointService = {
             "10:18",
             "10:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -204,7 +204,7 @@ window.AriakeJointService = {
             "12:18",
             "12:35"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -217,7 +217,7 @@ window.AriakeJointService = {
             "14:18",
             "14:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -230,7 +230,7 @@ window.AriakeJointService = {
             "16:18",
             "16:35"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -243,7 +243,7 @@ window.AriakeJointService = {
             "18:18",
             "18:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -256,7 +256,7 @@ window.AriakeJointService = {
             "20:18",
             "20:35"
           ],
-          "operator": "有明湊バス（暫定統一運行）",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -269,7 +269,7 @@ window.AriakeJointService = {
             "21:18",
             "21:35"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": false,
           "finalAriake": false
         },
@@ -282,7 +282,7 @@ window.AriakeJointService = {
             "22:33",
             "22:50"
           ],
-          "operator": "有明湊バス",
+          "operator": "有明湊バス（当面単体運用）",
           "last": true,
           "finalAriake": false
         }

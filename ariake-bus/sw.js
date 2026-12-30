@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v35";
+const CACHE_NAME = "ariake-bus-v36";
 const ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,8 @@ const ASSETS = [
   "./audio/09-island.mp3",
   "./audio/10-brt.mp3",
   "./audio/11-joint-ariake.mp3",
+  "./audio/12-joint-pentetsu-out.mp3",
+  "./audio/13-joint-final.mp3",
   "./audio/01r-liner-dep.mp3",
   "./audio/02r-liner-manner.mp3",
   "./audio/03r-liner-pay.mp3",
@@ -32,6 +34,7 @@ const ASSETS = [
   "./audio/09r-island.mp3",
   "./audio/10r-brt.mp3",
   "./audio/11r-joint-ariake.mp3",
+  "./audio/12r-joint-pentetsu-return.mp3",
   "./audio/14-kirakira-night.mp3",
   "./audio/15-toshin-loop.mp3",
   "./audio/16-asanagi.mp3",
