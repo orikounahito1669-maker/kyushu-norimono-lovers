@@ -23,7 +23,7 @@ window.AriakeJointService = {
             "06:58",
             "07:05"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -36,7 +36,7 @@ window.AriakeJointService = {
             "07:58",
             "08:05"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -62,7 +62,7 @@ window.AriakeJointService = {
             "11:58",
             "12:05"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -88,7 +88,7 @@ window.AriakeJointService = {
             "15:58",
             "16:05"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -114,7 +114,7 @@ window.AriakeJointService = {
             "19:58",
             "20:05"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -127,7 +127,7 @@ window.AriakeJointService = {
             "21:28",
             "21:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -178,7 +178,7 @@ window.AriakeJointService = {
             "08:18",
             "08:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -204,7 +204,7 @@ window.AriakeJointService = {
             "12:18",
             "12:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -230,7 +230,7 @@ window.AriakeJointService = {
             "16:18",
             "16:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
@@ -256,7 +256,7 @@ window.AriakeJointService = {
             "20:18",
             "20:35"
           ],
-          "operator": "ペン鉄バス",
+          "operator": "有明湊バス（暫定統一運行）",
           "last": false,
           "finalAriake": false
         },
