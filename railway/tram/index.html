@@ -1,0 +1,88 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>有明湊電車｜T1系統・運転試験</title>
+<style>
+:root{color-scheme:dark;--bg:#102934;--card:#1b4550;--teal:#2994a0;--white:#f7f2de;--gold:#ffce69}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.4;padding:10px;padding-bottom:env(safe-area-inset-bottom,10px)}main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 10px}.top h1{font-size:clamp(20px,4vw,29px);margin:0}.sub{font-size:12px;color:#b9d5db}.badge{background:#256e79;border-radius:8px;padding:6px;font-size:12px;white-space:nowrap}.frame{background:var(--card);border:1px solid #487580;border-radius:12px;overflow:hidden;margin:8px 0;padding:10px}.screen{padding:0;position:relative;background:#accade}.screen canvas{width:100%;display:block;height:auto;aspect-ratio:2.35;touch-action:manipulation}.screen .destination{position:absolute;left:10px;top:8px;background:#173643e8;color:var(--gold);padding:5px 10px;border-radius:7px;font-size:clamp(12px,2.3vw,17px)}.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.metrics{background:#102a32;border-radius:8px;padding:8px;min-width:0}.metrics small{font-size:11px;color:#bad6dc}.metrics strong{display:block;font-size:clamp(17px,3vw,30px);color:var(--gold);overflow-wrap:anywhere}.line{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:relative}.stop{font-size:clamp(11px,2.8vw,15px);font-weight:600;white-space:normal;border:1px solid #608087;border-radius:8px;padding:8px;text-align:center;background:#294f5c}.stop.current{border-color:var(--gold);background:#746239}.stop.next{border-color:#68d8c6;color:#aef9e7}button,select{font:inherit;font-weight:600;border:0;border-radius:9px;color:var(--white);background:#317d87;min-height:46px;cursor:pointer;padding:8px;touch-action:manipulation}button:active{transform:scale(.98);filter:brightness(1.15)}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.actions button{font-size:clamp(12px,2.9vw,16px)}.brake{background:#b24546}.door{background:#9d7437}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.readout{min-height:4.0em;font-size:14px;background:#102c38;border-radius:8px;padding:8px;margin:8px 0}.fareboard{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;align-items:center}.fareboard div{background:#192c34;color:#e9bb4e;font-family:monospace;font-weight:bold;font-size:16px;padding:6px;border-radius:5px;text-align:center}.foot{font-size:12px;color:#b9d5db;max-width:80em}.audio{font-size:13px;line-height:1.4}.controls{display:grid;grid-template-columns:1fr;gap:8px}@media(min-width:800px){.controls{grid-template-columns:1fr 1fr}}:focus-visible{outline:3px solid #ffe391;outline-offset:2px}
+</style></head><body><main>
+<div class="top"><div><h1>有明湊電車 · 運転試験</h1><div class="sub">架空の路面電車／T1系統　Safari・スマホ対応</div></div><div class="badge">ワンマン</div></div>
+<div class="frame screen"><canvas id="view" width="940" height="400" aria-label="路面電車 車外・運転席の運行シミュレーション"></canvas><div class="destination" id="dest">T1 ベイサイド中央 行</div></div>
+<div class="frame status"><div class="metrics"><small>速度</small><strong id="speed">0 km/h</strong></div><div class="metrics"><small>現在・次停留場</small><strong id="station">有明湊駅前</strong></div><div class="metrics"><small>扉・運転状態</small><strong id="doorState">閉</strong></div></div>
+<div class="frame"><div class="line" id="stops"></div><div class="readout" id="status" aria-live="polite">始発停留場。扉を開け、閉めて出発してください。</div></div>
+<div class="controls"><div class="frame"><h2 style="font-size:17px;margin:0 0 8px">運転・車両操作</h2>
+<div class="row"><select id="vehicle" aria-label="車種"><option value="retro">レトロ単車（架空）</option><option value="lrt">低床3連接LRT（架空）</option></select><button id="camera">運転席に切替</button></div>
+<div class="actions" style="margin-top:8px"><button data-k="power">力行 W</button><button data-k="coast">惰行 X</button><button data-k="brake" class="brake">ブレーキ S</button><button data-k="door" class="door">扉 D</button><button data-k="reverse">折返し R</button><button id="reset">始発に戻す</button></div>
+<p class="sub">力行：加速、惰行：ゆっくり減速、ブレーキ：停止。安全補助付きの軌道走行。停留場以外・走行中は扉操作不可。</p></div>
+<div class="frame"><h2 style="font-size:17px;margin:0 0 8px">ワンマン運賃表示器</h2><div class="fareboard" id="fareboard"></div><div class="readout" id="payment" aria-live="polite">整理券・IC・現金の乗降処理を試験できます。</div><div class="actions"><button data-k="ticket">整理券</button><button data-k="ic">ICカード</button><button data-k="cash">運賃箱</button><button id="announcement">案内放送</button></div></div></div>
+<div class="frame audio"><strong>VOICEVOX放送</strong><div class="row" style="margin:6px 0"><select id="voice" aria-label="話者"><option value="METAN">四国めたん</option><option value="ZUNDA">ずんだもん</option><option value="NO7">ナンバーセブン</option></select><button id="enableAudio">音声を有効化・試聴</button></div><div id="paStatus" aria-live="polite">音声を有効化してください。接続失敗時は字幕のみ表示します。</div></div>
+<p class="foot">全路線・車両・運賃は架空の試験仕様です。画像はシミュレーター内描画で、実際の路面電車・Roblox実機映像ではありません。通常バスの音読さんとは別系統です。音声素材：VOICEVOX（四国めたん、ずんだもん、No.7）。</p>
+</main><script src="pa_01.js"></script>
+<script src="pa_02.js"></script>
+<script src="pa_03.js"></script>
+<script src="pa_04.js"></script>
+<script src="pa_05.js"></script>
+<script src="pa_06.js"></script>
+<script src="pa_07.js"></script>
+<script src="pa_08.js"></script>
+<script src="pa_09.js"></script>
+<script src="pa_10.js"></script>
+<script src="pa_11.js"></script>
+<script>
+"use strict";
+const AUDIO = window.TRAM_AUDIO || {};
+const stops=[["有明湊駅前",0],["有明湊バスターミナル前",115],["港町商店街",245],["ベイサイド中央",400]];
+const $=id=>document.getElementById(id);const canvas=$("view"),ctx=canvas.getContext("2d");
+let s,camera="outside",soundEnabled=false,queue=[],playing=false,last=0,audio=new Audio(),lastPaint=0;
+const defaultStatus="始発停留場。扉を開け、閉めて出発してください。";
+function init(vehicle="retro"){s={vehicle,position:0,speed:0,dir:1,station:0,target:1,doors:false,served:false,ended:false,power:0,boarded:null,ticket:"",paid:0,status:defaultStatus,payment:"整理券・IC・現金の乗降処理を試験できます。",announce:null};render();}
+function show(msg){s.status=msg;render();}
+function voice(key,text){const selected=$("voice").value;const file=selected+"_"+key+".mp3";$("paStatus").textContent="VOICEVOX："+$("voice").selectedOptions[0].text+"｜"+text;
+ if(!soundEnabled)return;queue.push({file,text});runAudio();}
+async function runAudio(){if(playing)return;playing=true;while(queue.length){const e=queue.shift();try{audio.src=AUDIO[e.file]||"audio/"+e.file;await new Promise((res,rej)=>{const timeout=setTimeout(()=>{audio.pause();rej(new Error("timeout"))},30000);audio.onended=()=>{clearTimeout(timeout);res()};audio.onerror=()=>{clearTimeout(timeout);rej(new Error("missing"))};audio.play().catch(err=>{clearTimeout(timeout);rej(err)})})}catch(e){$("paStatus").textContent+="（音声を再生できません・字幕）"}}playing=false;}
+function sayDestination(){const dst=stops[s.dir===1?3:0][0];voice(s.dir===1?"TRAM_DEST_OUT":"TRAM_DEST_IN","ご乗車ありがとうございます。有明湊電車です。T1系統、"+dst+"行きです。")}
+function announceNext(i){voice("TRAM_NEXT_"+(i+1),"次は、"+stops[i][0]+"です。")}
+function fare(i){return 160+20*Math.abs(i-(s.boarded===null?0:s.boarded));}
+function command(k){
+ if(k==="door"){if(s.speed>.05||s.station===null)return show("停留場に完全停車してから扉を操作してください。");s.doors=!s.doors;s.power=0;if(s.doors){s.served=true;voice("DOOR_OPEN","扉が開きます。足元にご注意ください。");show("扉が開きました。足元にご注意ください。")}else{voice("DOOR_CLOSE","扉が閉まります。ご注意ください。");show(s.ended?"終点です。折返しできます。":"扉を閉めました。出発できます。")}return;}
+ if(k==="reverse"){if(!s.ended||s.speed>.05||s.doors||!s.served)return show("終点で停車し、乗降扱いと扉閉を完了してください。");s.dir*=-1;s.target=s.station+s.dir;s.ended=false;s.served=false;s.power=0;s.boarded=null;s.ticket="";show("折返し。始発の扉扱いをしてください。");return;}
+ if(k==="power"){if(s.doors||(s.station!==null&&!s.served)||s.ended)return show("扉扱いまたは折返しを完了してください。");if(s.station===0||s.station===3)sayDestination();voice("DEPART","発車します。ご注意ください。");s.power=1;s.announce=s.target;show("力行中。次は "+stops[s.target][0]);return;}
+ if(k==="coast"||k==="brake"){s.power=k==="brake"?-1:0;show(k==="brake"?"ブレーキを掛けました。":"惰行中。");return;}
+ if(k==="ticket"||k==="ic"||k==="cash"){if(!s.doors||s.station===null||s.speed>.05)return show("停留場で扉を開けてから乗降処理してください。");
+ if(k==="ticket"){if(s.boarded!==null)return show("すでに乗車記録があります。");s.boarded=s.station;s.ticket="整理券 "+(s.station+1);s.payment="整理券 "+(s.station+1)+" を発行しました。";}
+ else if(k==="ic"&&s.boarded===null){s.boarded=s.station;s.ticket="IC乗車";s.payment="IC乗車を記録しました。";}
+ else{if(s.boarded===null)return show("先に整理券を発行またはIC乗車してください。");s.paid=fare(s.station);s.boarded=null;s.ticket="";s.payment=(k==="ic"?"IC精算":"現金精算")+" "+s.paid+"円（訓練）";}voice(k==="cash"||s.boarded===null?"ALIGHT":"BOARD",k==="cash"||s.boarded===null?"お降りの方は、運賃表示器をご確認ください。交通系ICカードをご利用の方は、運賃箱の読み取り部にタッチしてください。":"運賃は後払いです。整理券をお取りください。交通系ICカードをご利用の方は、カードリーダーにタッチしてください。");render();}}
+function step(dt){if(s.doors||s.ended||(s.station!==null&&!s.served)){s.speed=0;s.power=0;return}const max=s.vehicle==="lrt"?11.1:10;const left=Math.abs(stops[s.target][1]-s.position);const accel=s.power===1?1.45:s.power===-1?-2.6:-.35;s.speed=Math.max(0,Math.min(max,Math.sqrt(4*left),s.speed+accel*dt));const d=s.speed*dt;
+ if(d>=left||(left<.3&&s.speed<1)){s.position=stops[s.target][1];s.speed=0;s.power=0;s.station=s.target;s.served=false;s.ended=s.station===0||s.station===3;if(!s.ended)s.target=s.station+s.dir;s.announce=null;s.status=(s.ended?"終点 ":"到着 ")+stops[s.station][0]+"。扉を扱ってください。";if(s.ended)voice("TERMINAL","終点です。お忘れ物のないよう、ご注意ください。");}
+ else if(d>0.00001){s.position+=s.dir*d;s.station=null;s.status="走行中。次は "+stops[s.target][0];if(s.announce!==null&&left<42){announceNext(s.announce);s.announce=null}}}
+function render(){if(!s)return;$("dest").textContent="T1　"+stops[s.dir===1?3:0][0]+" 行";$("speed").textContent=Math.round(s.speed*3.6)+" km/h";$("station").textContent=stops[s.station===null?s.target:s.station][0];$("doorState").textContent=s.doors?"開":s.speed>.05?"走行":"閉・停車";$("status").textContent=s.status;$("payment").textContent=s.payment+(s.ticket?"  /  "+s.ticket:"");$("vehicle").value=s.vehicle;
+ stops.forEach((_,i)=>{$("stop"+i).className="stop"+(i===s.station?" current":s.station===null&&i===s.target?" next":"")});
+ $("fareboard").innerHTML=stops.map((x,i)=>'<div>'+(i+1)+'　'+fare(i)+'円</div>').join("");}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}function text(t,x,y,size,col,align="left"){ctx.font="bold "+size+"px -apple-system,sans-serif";ctx.fillStyle=col;ctx.textAlign=align;ctx.fillText(t,x,y)}function line(x1,y1,x2,y2,color,width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function circle(x,y,r,col){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill()}
+function landscape(){const w=940,h=400;let sky=ctx.createLinearGradient(0,0,0,290);sky.addColorStop(0,"#a5cfe0");sky.addColorStop(1,"#dfeadf");rect(0,0,w,h,sky);rect(0,278,w,122,"#979b93");let off=s.position*3.9;
+ for(let i=-2;i<12;i++){const x=i*125-(off%125),b=145+(i%4+4)%4*24;rect(x,285-b,112,b,"#c9c5b5");rect(x+7,285-b+10,98,8,"#a7a899");for(let k=1;k<5;k++){rect(x+8+(k-1)*25,290-b+30,16,28,"#81979d");}rect(x+9,252,93,29,"#6b8990");}
+ rect(0,283,w,17,"#babdb7");rect(0,320,w,80,"#7d8180");line(0,338,w,338,"#d7dce0",5);line(0,378,w,378,"#d7dce0",5);
+ for(let i=-2;i<10;i++){const x=i*140-off%140;line(x,299,x,38,"#50616a",6);line(x,38,x+42,47,"#77878e",4)}
+ line(0,47,w,47,"#63737c",2);
+ stops.forEach((st,i)=>{const x=470+(st[1]-s.position)*4;if(x>-160&&x<w+160){rect(x-103,286,206,25,"#d5d4c8");rect(x-101,284,202,4,"#e9ba42");line(x-92,286,x-92,174,"#4a6971",5);line(x+92,286,x+92,174,"#4a6971",5);rect(x-108,167,216,14,"#357d87");rect(x-101,191,202,34,"#173a47");text(st[0],x,213,17,"#fff7dd","center");}})
+}
+function vehicleDraw(){const lrt=s.vehicle==="lrt",len=lrt?460:326,x=470-len/2,y=186,body=lrt?"#ecece6":"#f0e8ca",stripe=lrt?"#25a0ac":"#387553",roof=lrt?"#418995":"#375956";rect(x+5,y+106,len-10,29,"#58616a");for(let j of [.18,.82]){circle(x+len*j,y+139,19,"#38454c");circle(x+len*j,y+139,10,"#949ea5")}
+ ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(x+8,y+5);ctx.lineTo(x+len-8,y+5);ctx.lineTo(x+len,y+27);ctx.lineTo(x+len,y+119);ctx.lineTo(x,y+119);ctx.lineTo(x,y+27);ctx.closePath();ctx.fill();rect(x+7,y+1,len-14,12,roof);rect(x,y+81,len,15,stripe);rect(x+8,y+21,len-16,44,"#526d79");
+ const n=lrt?3:2,section=len/n;for(let j=0;j<n;j++){let a=x+j*section;rect(a+9,y+24,section*.27,40,"#9ebec5");rect(a+section*.63,y+24,section*.25,40,"#9ebec5");
+ const dw=section*.31,dx=a+section*.34;rect(dx,y+19,dw,91,s.doors?"#263b42":body);let shift=s.doors?dw*.37:0;rect(dx-shift,y+22,dw/2,82,body);rect(dx+dw/2+shift,y+22,dw/2,82,body);rect(dx+3-shift,y+28,dw/2-5,36,"#98b7c2");rect(dx+dw/2+3+shift,y+28,dw/2-5,36,"#98b7c2");
+ if(lrt&&j>0){rect(a-5,y+9,10,110,"#738084");for(let k=0;k<4;k++)line(a-4+k*2,y+10,a-4+k*2,y+118,"#495a60",1)}}
+ line(x+len*.48,y+3,x+len*.42,119,"#53666d",3);line(x+len*.42,119,x+len*.50,48,"#53666d",3);line(x+len*.50-20,48,x+len*.50+20,48,"#53666d",4);rect(x+8,y+100,85,15,"#f6f0d7");text("有明湊電車",x+13,y+112,12,"#2d5c60");rect(x+len-16,y+93,11,12,"#ffefb1");rect(x+4,y+93,12,12,"#ffefb1");}
+function cabDraw(){const w=940,h=400;rect(0,0,w,h,"#c2dbe3");rect(0,222,w,178,"#777e80");const cx=470, van=130;
+ line(80,400,cx,van,"#d5dbde",8);line(860,400,cx,van,"#d5dbde",8);for(let i=0;i<12;i++){let f=(i/12+((s.position*.055)%1))%1;let y=van+f*f*270;line(cx-f*330,y,cx+f*330,y,"#39474d",3)}
+ for(let side of [-1,1])for(let k=0;k<6;k++){let f=((k/6)+((s.position*.018)%1))%1;let x=cx+f*side*425,y=van+f*260;line(x,y,x,y-f*210,"#5c717b",Math.max(1,f*7));line(x,y-f*210,cx,y-f*175,"#6b7c83",1.5)}
+ rect(0,0,w,26,"#314b53");rect(0,0,37,400,"#304e56");rect(903,0,37,400,"#304e56");rect(0,315,w,85,"#27434b");rect(40,331,172,54,"#102930");text("速度 "+Math.round(s.speed*3.6)+" km/h",55,363,24,"#ffce69");rect(249,331,254,54,"#102930");text("次："+stops[s.target][0],260,361,19,"#ffce69");rect(548,329,120,56,"#3f6670");text("ワンマン",558,362,24,"#f2ead4");circle(754,350,25,"#171f23");line(754,350,771,332,"#478f96",11);text("主幹制御器",792,367,16,"#f1e4c4")}
+function draw(){if(!s)return;ctx.clearRect(0,0,940,400);if(camera==="cab")cabDraw();else{landscape();vehicleDraw()}}
+function frame(t){if(!last)last=t;let dt=Math.min(.1,(t-last)/1000);last=t;step(dt);draw();if(t-lastPaint>100){render();lastPaint=t}requestAnimationFrame(frame)}
+$("stops").innerHTML=stops.map((x,i)=>'<div class="stop" id="stop'+i+'">T0'+(i+1)+'<br>'+x[0]+"</div>").join("");
+document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("click",()=>command(el.dataset.k)));$("vehicle").addEventListener("change",()=>{let v=$("vehicle").value;if(s.speed>.05||s.doors||s.station===null){$("vehicle").value=s.vehicle;show("停留場で全扉を閉めて車種変更してください。")}else{s.vehicle=v;render();}});
+$("camera").addEventListener("click",()=>{camera=camera==="outside"?"cab":"outside";$("camera").textContent=camera==="outside"?"運転席に切替":"車外に切替";draw()});
+$("reset").addEventListener("click",()=>{if(s.speed>.05||s.doors)return show("停車・扉閉後にリセットしてください。");init(s.vehicle)});
+$("announcement").addEventListener("click",()=>s.station===0||s.station===3?sayDestination():announceNext(s.target));
+$("enableAudio").addEventListener("click",()=>{soundEnabled=true;sayDestination()});document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.repeat)return;const keys={w:"power",s:"brake",x:"coast",d:"door",r:"reverse"," ":"brake"};if(keys[e.key.toLowerCase()]){e.preventDefault();command(keys[e.key.toLowerCase()])}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&s)s.power=-1;});
+init();requestAnimationFrame(frame);
+</script><a style="display:block;width:fit-content;min-height:44px;padding:10px 16px;margin:0 auto 12px;color:#d6f5f2;font-weight:700;text-align:center" href="../">← 鉄道・路面電車の案内へ戻る</a>
+</body></html>
