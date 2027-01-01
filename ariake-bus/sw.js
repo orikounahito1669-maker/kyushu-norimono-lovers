@@ -1,4 +1,4 @@
-const CACHE_NAME = "ariake-bus-v79";
+const CACHE_NAME = "ariake-bus-v80";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const ASSETS = [
   "./joint-service.js?v=3",
   "./temporary-dispatch.js",
   "./temporary-dispatch.js?v=2",
+  "./replacement-audio.js",
+  "./replacement-audio.js?v=1",
   "./fleet-data.js",
   "./fleet-data.js?v=1",
   "./fleet-data.json",
@@ -120,6 +122,16 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  if (url.origin === location.origin && url.pathname.indexOf("/ariake-bus/audio/replacement/") !== -1) {
+    e.respondWith(
+      caches.match(e.request).then(res => res || fetch(e.request).then(r => {
+        if (r && r.ok) { const copy = r.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(() => {}); }
+        return r;
+      }))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(res => res || fetch(e.request))
   );
