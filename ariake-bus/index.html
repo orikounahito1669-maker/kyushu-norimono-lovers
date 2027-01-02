@@ -2384,6 +2384,34 @@ body {
 #real-detail-models .rd-points{margin:0;padding-left:1.15em;font-size:12px;line-height:1.75;color:#24343f}
 #real-detail-models .rd-points li{margin:0 0 2px}
 @media (max-width:480px){#real-detail-models .rd-card{padding:8px}#real-detail-models .rd-card h3{font-size:14px}}
+#fleet-numbering-rule .nr-lead{font-size:13px;line-height:1.8;margin:4px 0 10px;color:var(--text,#20303a)}
+#fleet-numbering-rule .nr-format{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+#fleet-numbering-rule .nr-seg{flex:1 1 150px;min-width:0;border:1px solid #c9d6de;border-radius:10px;padding:8px 10px;background:#f6fafc;display:flex;align-items:center;gap:10px}
+#fleet-numbering-rule .nr-ch{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:44px;padding:0 8px;border-radius:8px;background:#0B4F6C;color:#fff;font-size:24px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;flex:0 0 auto}
+#fleet-numbering-rule .nr-lab{font-size:11.5px;font-weight:700;line-height:1.45;color:#22323d;min-width:0}
+#fleet-numbering-rule .nr-ex{font-size:12.5px;line-height:1.8;margin:4px 0 10px;color:#22323d}
+#fleet-numbering-rule .nr-h{font-size:14px;margin:12px 0 6px;color:#0b4f6c}
+#fleet-numbering-rule .nr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#fleet-numbering-rule .nr-box{border:1px solid #c9d6de;border-radius:10px;padding:8px 10px;background:#fff;min-width:0}
+#fleet-numbering-rule .nr-box h4{margin:0 0 4px;font-size:12.5px;color:#0b4f6c}
+#fleet-numbering-rule .nr-box ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.9}
+#fleet-numbering-rule .nr-box b{display:inline-block;min-width:1.5em;color:#0B4F6C;font-size:14px}
+#fleet-numbering-rule .nr-rule-list{margin:0;padding-left:1.15em;font-size:12.5px;line-height:1.85;color:#22323d}
+#fleet-numbering-rule .nr-rule-list li{margin:0 0 2px}
+#fleet-numbering-rule .nr-old{margin:10px 0 2px;font-size:12px;line-height:1.8;color:#33434e;border:1px dashed #b9cbd6;border-radius:8px;padding:6px 10px;background:#fbfdfe}
+#fleet-numbering-rule .nr-old summary{cursor:pointer;font-weight:800;color:#0b4f6c}
+#fleet-numbering-rule .nr-old p{margin:6px 0 2px}
+#fleet-numbering-rule .nr-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.6;min-width:520px}
+#fleet-numbering-rule .nr-table th,#fleet-numbering-rule .nr-table td{border:1px solid #cedbe3;padding:5px 7px;text-align:left;vertical-align:top}
+#fleet-numbering-rule .nr-table thead th{background:#eaf3f8;color:#0b4f6c;font-weight:800;white-space:nowrap}
+#fleet-numbering-rule .nr-table td b{color:#0B4F6C}
+#fleet-numbering-rule .nr-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#fleet-numbering-rule .nr-note{font-size:12px;line-height:1.8;margin:8px 0 0;color:var(--muted,#5b6b76)}
+#fleet-numbering-rule .nr-reps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px;font-size:12.5px;line-height:1.65}
+#fleet-numbering-rule .nr-reps li{border:1px solid #c9d6de;border-radius:8px;padding:6px 9px;background:#f6fafc;min-width:0;word-break:break-word}
+#fleet-numbering-rule .nr-reps b{color:#0B4F6C;font-size:14px}
+@media (max-width:480px){#fleet-numbering-rule .nr-ch{font-size:20px;min-width:44px;height:40px}#fleet-numbering-rule .nr-table{font-size:11.5px}}
+
 
 </style>
 </head>
@@ -3473,7 +3501,7 @@ body {
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag event">企画</span><span>2026/12/20</span></div>
-        復刻ツートン車両「108号車」による冬の海岸ドライブ便（旧港〜湯の峰）を土日限定で増便中！
+        復刻ツートン車両「R12号車」による冬の海岸ドライブ便（旧港〜湯の峰）を土日限定で増便中！
       </div>
       <div class="news-item">
         <div class="news-meta"><span class="tag">案内</span><span>2026/12/10</span></div>
@@ -5136,10 +5164,10 @@ body {
 <h2 id="unified-title">代替輸送・統合号車／配車表</h2>
 <p>自社車はみーたんマーク、貸出車はペンギンマークのみ残し、全車有明湊バスの標準塗装。指月式表示器・音読さん放送を使用します。</p>
 <p id="unified-summary">読込中</p>
-<p class="small-note">メーカー・車格記号＋導入年末尾＋連番。自社車は2027年開業を仮の導入年（7）とし、貸出車の旧号車と区別するため連番101以降を付番。元番号は保管。貸出車の既存号車は変更しません。</p>
+<p class="small-note">局番は<strong>長崎県営バス（長崎県交通局）方式</strong>：<strong>[メーカー・車格 英字1桁][製造年（西暦下1桁）][通し番号51〜]</strong>。自社車160台は年式ごとの局番（例：E451〜E470）をそのまま使います。旧3桁社番は「旧社番」欄に保管し、貸出車の既存号車は変更しません。</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label>系統 <select id="unified-route" style="max-width:100%;width:100%"></select></label><label>ダイヤ <select id="unified-day"><option value="weekday">平日</option><option value="holiday">土日祝</option><option value="seasonal">1/1〜3特別</option></select></label></div>
 <div id="unified-ops" aria-live="polite" style="overflow-x:auto"></div>
-<details><summary>自社車160台の統合号車・所属・持ち行路</summary><label>検索 <input id="unified-search" placeholder="号車・車種・営業所"></label><div style="overflow:auto;max-height:420px"><table id="unified-own" style="width:100%;text-align:left"></table></div></details>
+<details><summary>自社車160台の局番（長崎県営バス方式）・所属・持ち行路</summary><label>検索 <input id="unified-search" placeholder="号車・車種・営業所"></label><div style="overflow:auto;max-height:420px"><table id="unified-own" style="width:100%;text-align:left"></table></div></details>
 <details><summary>貸出車の地区別配置（既存指示ベース・全車照合中）</summary><div style="overflow-x:auto"><table id="unified-loans" style="width:100%;text-align:left"></table></div><p class="small-note">用途別の台数が重複する場合は合算しません。既存番号が未確認の個々の車両は新造せず、地区プールで保留しています。</p></details>
 <p class="small-note">配車は12月31日時点の既存時刻＋所要時間＋10分の折返し／回送余裕による試算。元日は6:30前の発車候補は運行対象外（再配車・再照合の対象）です。各端点留置・回送経路は確認中。BRT、買物・病院・佐賀側の車格は小型貸出車との照合まで暫定。始発車は5:30から出庫、通常系統の始発は6時台、年始は22:00、通常23:00入庫を上限に算出。夜間急行・通勤通学運休日は用途限定のため既存条件を維持。従来の75行路表は過去資料です。</p>
 </section><section id="loan-fleet" class="panel" style="margin:12px" aria-labelledby="loan-fleet-title"><h2 id="loan-fleet-title">貸出車両・代替輸送期間</h2><p><strong>車内機器：全貸出車・全運用はSHIZUKI（指月・しづき）運賃表示器に統一。</strong> レシップはペン鉄バス再開まで運用対象外。放送は音読さんの既存音声を維持。</p><button type="button" class="joint-btn" onclick="switchTab('lcd')">しづき式運賃表示器を試す</button><p><strong>2027年1月1日より当面の間、ペン鉄バスの全車両を有明湊バスに貸出。運行会社と車体カラーを有明湊バスに統一します。</strong> 長崎・島原・諫早・大村・東長崎・佐世保を含む全地区、一般路線・コミュニティ・都市間・特急・高速・夜行・空港車両が対象です。</p><p>塗装：路線・コミュニティ車は車齢別に2色を設定。新型は有明ホワイトに潮ブルー・湊ターコイズ・桜ピンク・朝陽オレンジの縦帯、旧型は白地に太い赤の水平帯・細い平行赤帯・独自の段差モチーフ。個別車両の年式・仕様が未確認の場合は両方の見本を掲載し、塗装割当は暫定です。高速・都市間・特急・リムジン車も新旧2色。新型は白地に赤・朝陽オレンジ・青緑の細い並行曲線（ハーモニーをイメージした有明独自デザイン）、旧型は白地にワインレッドからローズへ広がる太い流線帯。空港専属車は新旧とも青・黄の「有明湊空港・エアポートバス」独自ステッカーを追加します。実在事業者の社名・ロゴは使用しません。旧車号・車種・ドア構造とペンギンマークだけを保全し、それ以外は有明湊バスのデザインに変更して、自社車（みーたんマーク）と区別します。協議終了後の返却・再配備時に旧仕様へ戻せる設定です。</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px"><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-0-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-0-0)"><rect x="38.40" y="24" width="17.68" height="68" fill="#69B5CC"/><rect x="95.60" y="24" width="7.28" height="68" fill="#58B8B0"/><rect x="152.80" y="24" width="11.18" height="68" fill="#DFA4B7"/><rect x="225.60" y="24" width="9.10" height="68" fill="#E9AE77"/><rect x="28" y="89" width="260" height="3" fill="#DDE7EA"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-0-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-0-0)"><rect x="28" y="62" width="260" height="2.5" fill="#D75B65"/><path d="M 28 65 H 108.60000000000001 V 57 H 163.2 V 65 H 288 V 80 H 132 V 75 H 85.2 V 80 H 28 Z" fill="#C13B4B"/><rect x="28" y="83" width="260" height="3" fill="#D75B65"/><rect x="28" y="89" width="260" height="3" fill="#E6E7E9"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">エアロスター MP38／旧型エアロスター／エアロスターM</h3><p>路線｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-1-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-1-0)"><rect x="38.40" y="24" width="17.68" height="68" fill="#69B5CC"/><rect x="95.60" y="24" width="7.28" height="68" fill="#58B8B0"/><rect x="152.80" y="24" width="11.18" height="68" fill="#DFA4B7"/><rect x="225.60" y="24" width="9.10" height="68" fill="#E9AE77"/><rect x="28" y="89" width="260" height="3" fill="#DDE7EA"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-1-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-1-0)"><rect x="28" y="62" width="260" height="2.5" fill="#D75B65"/><path d="M 28 65 H 108.60000000000001 V 57 H 163.2 V 65 H 288 V 80 H 132 V 75 H 85.2 V 80 H 28 Z" fill="#C13B4B"/><rect x="28" y="83" width="260" height="3" fill="#D75B65"/><rect x="28" y="89" width="260" height="3" fill="#E6E7E9"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">エルガ（大型・新型）／キュービック</h3><p>路線｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-2-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-2-0)"><rect x="38.40" y="24" width="17.68" height="68" fill="#69B5CC"/><rect x="95.60" y="24" width="7.28" height="68" fill="#58B8B0"/><rect x="152.80" y="24" width="11.18" height="68" fill="#DFA4B7"/><rect x="225.60" y="24" width="9.10" height="68" fill="#E9AE77"/><rect x="28" y="89" width="260" height="3" fill="#DDE7EA"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="28" y="24" width="260" height="68" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-2-0"><rect x="28" y="24" width="260" height="68" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-2-0)"><rect x="28" y="62" width="260" height="2.5" fill="#D75B65"/><path d="M 28 65 H 108.60000000000001 V 57 H 163.2 V 65 H 288 V 80 H 132 V 75 H 85.2 V 80 H 28 Z" fill="#C13B4B"/><rect x="28" y="83" width="260" height="3" fill="#D75B65"/><rect x="28" y="89" width="260" height="3" fill="#E6E7E9"/></g><rect x="40" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="98" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><rect x="214" y="32" width="55.5" height="20" rx="3" fill="#304B5D"/><text x="105" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="73" cy="94" r="12" fill="#223038"/><circle cx="73" cy="94" r="5" fill="#DCE4E8"/><circle cx="243" cy="94" r="12" fill="#223038"/><circle cx="243" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">ブルーリボン／96MC／スペースランナー</h3><p>路線｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="42" y="28" width="232" height="64" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-3-0"><rect x="42" y="28" width="232" height="64" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-3-0)"><rect x="51.28" y="28" width="15.78" height="64" fill="#69B5CC"/><rect x="102.32" y="28" width="6.50" height="64" fill="#58B8B0"/><rect x="153.36" y="28" width="9.98" height="64" fill="#DFA4B7"/><rect x="218.32" y="28" width="8.12" height="64" fill="#E9AE77"/><rect x="42" y="89" width="232" height="3" fill="#DDE7EA"/></g><rect x="54" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="105" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="207" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><text x="119" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="87" cy="94" r="12" fill="#223038"/><circle cx="87" cy="94" r="5" fill="#DCE4E8"/><circle cx="229" cy="94" r="12" fill="#223038"/><circle cx="229" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="42" y="28" width="232" height="64" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-3-0"><rect x="42" y="28" width="232" height="64" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-3-0)"><rect x="42" y="62" width="232" height="2.5" fill="#D75B65"/><path d="M 42 65 H 113.92 V 57 H 162.64 V 65 H 274 V 80 H 134.8 V 75 H 93.04 V 80 H 42 Z" fill="#C13B4B"/><rect x="42" y="83" width="232" height="3" fill="#D75B65"/><rect x="42" y="89" width="232" height="3" fill="#E6E7E9"/></g><rect x="54" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="105" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="156" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><rect x="207" y="36" width="48.5" height="20" rx="3" fill="#304B5D"/><text x="119" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="87" cy="94" r="12" fill="#223038"/><circle cx="87" cy="94" r="5" fill="#DCE4E8"/><circle cx="229" cy="94" r="12" fill="#223038"/><circle cx="229" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">エルガミオ／レインボー</h3><p>路線｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="61" y="35" width="198" height="57" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-4-0"><rect x="61" y="35" width="198" height="57" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-4-0)"><rect x="68.92" y="35" width="13.46" height="57" fill="#69B5CC"/><rect x="112.48" y="35" width="5.54" height="57" fill="#58B8B0"/><rect x="156.04" y="35" width="8.51" height="57" fill="#DFA4B7"/><rect x="211.48" y="35" width="6.93" height="57" fill="#E9AE77"/><rect x="61" y="89" width="198" height="3" fill="#DDE7EA"/></g><rect x="73" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="129.66666666666666" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="186.33333333333331" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><text x="138" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="106" cy="94" r="12" fill="#223038"/><circle cx="106" cy="94" r="5" fill="#DCE4E8"/><circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="61" y="35" width="198" height="57" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-4-0"><rect x="61" y="35" width="198" height="57" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-4-0)"><rect x="61" y="62" width="198" height="2.5" fill="#D75B65"/><path d="M 61 65 H 122.38 V 57 H 163.95999999999998 V 65 H 259 V 80 H 140.2 V 75 H 104.55999999999999 V 80 H 61 Z" fill="#C13B4B"/><rect x="61" y="83" width="198" height="3" fill="#D75B65"/><rect x="61" y="89" width="198" height="3" fill="#E6E7E9"/></g><rect x="73" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="129.66666666666666" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="186.33333333333331" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><text x="138" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="106" cy="94" r="12" fill="#223038"/><circle cx="106" cy="94" r="5" fill="#DCE4E8"/><circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">リエッセ（前扉・前中扉）／リエッセII</h3><p>コミュニティ｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#24566C;margin:4px 6px">新型路線車・淡色縦帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と淡色の縦帯の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="61" y="35" width="198" height="57" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-5-0"><rect x="61" y="35" width="198" height="57" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-5-0)"><rect x="68.92" y="35" width="13.46" height="57" fill="#69B5CC"/><rect x="112.48" y="35" width="5.54" height="57" fill="#58B8B0"/><rect x="156.04" y="35" width="8.51" height="57" fill="#DFA4B7"/><rect x="211.48" y="35" width="6.93" height="57" fill="#E9AE77"/><rect x="61" y="89" width="198" height="3" fill="#DDE7EA"/></g><rect x="73" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="129.66666666666666" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="186.33333333333331" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><text x="138" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="106" cy="94" r="12" fill="#223038"/><circle cx="106" cy="94" r="5" fill="#DCE4E8"/><circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤の水平帯（旧型路線車）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="61" y="35" width="198" height="57" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-5-0"><rect x="61" y="35" width="198" height="57" rx="9"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-5-0)"><rect x="61" y="62" width="198" height="2.5" fill="#D75B65"/><path d="M 61 65 H 122.38 V 57 H 163.95999999999998 V 65 H 259 V 80 H 140.2 V 75 H 104.55999999999999 V 80 H 61 Z" fill="#C13B4B"/><rect x="61" y="83" width="198" height="3" fill="#D75B65"/><rect x="61" y="89" width="198" height="3" fill="#E6E7E9"/></g><rect x="73" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="129.66666666666666" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><rect x="186.33333333333331" y="43" width="53.333333333333336" height="20" rx="3" fill="#304B5D"/><text x="138" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="106" cy="94" r="12" fill="#223038"/><circle cx="106" cy="94" r="5" fill="#DCE4E8"/><circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">ジャーニー／ローザ／ハイエース</h3><p>コミュニティ｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#23726E;margin:4px 6px">新型高速車・三色の細い並行曲線</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤・オレンジ・青緑の細い並行曲線（新型高速）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="22" y="12" width="276" height="80" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-harmony-body-6-0"><rect x="22" y="12" width="276" height="80" rx="9"/></clipPath></defs><g class="ariake-livery ariake-harmony-livery" clip-path="url(#ariake-harmony-body-6-0)"><path d="M 22 65 C 91 65, 110.32000000000001 77, 173.8 74 S 248.32 55, 298 63" fill="none" stroke="#BD3B4C" stroke-width="2.6" stroke-linecap="round"/><path d="M 22 70 C 91 70, 110.32000000000001 82, 173.8 79 S 248.32 60, 298 68" fill="none" stroke="#E6A653" stroke-width="2.5" stroke-linecap="round"/><path d="M 22 75 C 91 75, 110.32000000000001 87, 173.8 84 S 248.32 65, 298 73" fill="none" stroke="#54ACA8" stroke-width="2.5" stroke-linecap="round"/></g><rect x="34" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="83.6" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="133.2" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="182.8" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="232.4" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><text x="99" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="67" cy="94" r="12" fill="#223038"/><circle cx="67" cy="94" r="5" fill="#DCE4E8"/><circle cx="253" cy="94" r="12" fill="#223038"/><circle cx="253" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型高速車・ワインレッド流線</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地とワインレッドの流線の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="22" y="12" width="276" height="80" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-6-0"><rect x="22" y="12" width="276" height="80" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-6-0)"><defs><linearGradient id="ariake-flow-6-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EB9CAB"/><stop offset=".53" stop-color="#C94C69"/><stop offset="1" stop-color="#8A2445"/></linearGradient></defs><path d="M 22 66 C 88.24 65,121.36 89,184.84 80 S 253.84 51,298 64 L 298 79 C 253.84 68,226.24 89,187.6 93 S 91 80,22 79 Z" fill="url(#ariake-flow-6-0)"/><path d="M 22 62 C 88.24 61,121.36 85,184.84 76 S 253.84 47,298 60" fill="none" stroke="#8A2445" stroke-width="2.2"/><rect x="22" y="87" width="276" height="3" fill="#A42A49"/></g><rect x="34" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="83.6" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="133.2" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="182.8" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="232.4" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><text x="99" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="67" cy="94" r="12" fill="#223038"/><circle cx="67" cy="94" r="5" fill="#DCE4E8"/><circle cx="253" cy="94" r="12" fill="#223038"/><circle cx="253" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">エアロエース（折戸含む）／エアロバス</h3><p>高速・都市間・空港｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#23726E;margin:4px 6px">新型高速車・三色の細い並行曲線</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地と赤・オレンジ・青緑の細い並行曲線（新型高速）の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="22" y="12" width="276" height="80" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-harmony-body-7-0"><rect x="22" y="12" width="276" height="80" rx="9"/></clipPath></defs><g class="ariake-livery ariake-harmony-livery" clip-path="url(#ariake-harmony-body-7-0)"><path d="M 22 65 C 91 65, 110.32000000000001 77, 173.8 74 S 248.32 55, 298 63" fill="none" stroke="#BD3B4C" stroke-width="2.6" stroke-linecap="round"/><path d="M 22 70 C 91 70, 110.32000000000001 82, 173.8 79 S 248.32 60, 298 68" fill="none" stroke="#E6A653" stroke-width="2.5" stroke-linecap="round"/><path d="M 22 75 C 91 75, 110.32000000000001 87, 173.8 84 S 248.32 65, 298 73" fill="none" stroke="#54ACA8" stroke-width="2.5" stroke-linecap="round"/></g><rect x="34" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="83.6" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="133.2" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="182.8" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="232.4" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><text x="99" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="67" cy="94" r="12" fill="#223038"/><circle cx="67" cy="94" r="5" fill="#DCE4E8"/><circle cx="253" cy="94" r="12" fill="#223038"/><circle cx="253" cy="94" r="5" fill="#DCE4E8"/></svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型高速車・ワインレッド流線</div><svg viewBox="0 0 320 124" role="img" aria-label="有明湊バス 白地とワインレッドの流線の車体イメージ" style="width:100%;max-height:132px"><rect y="98" width="320" height="26" fill="#CBD5DC"/><rect x="22" y="12" width="276" height="80" rx="9" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-7-0"><rect x="22" y="12" width="276" height="80" rx="9"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-7-0)"><defs><linearGradient id="ariake-flow-7-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EB9CAB"/><stop offset=".53" stop-color="#C94C69"/><stop offset="1" stop-color="#8A2445"/></linearGradient></defs><path d="M 22 66 C 88.24 65,121.36 89,184.84 80 S 253.84 51,298 64 L 298 79 C 253.84 68,226.24 89,187.6 93 S 91 80,22 79 Z" fill="url(#ariake-flow-7-0)"/><path d="M 22 62 C 88.24 61,121.36 85,184.84 76 S 253.84 47,298 60" fill="none" stroke="#8A2445" stroke-width="2.2"/><rect x="22" y="87" width="276" height="3" fill="#A42A49"/></g><rect x="34" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="83.6" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="133.2" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="182.8" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><rect x="232.4" y="20" width="47.6" height="30" rx="3" fill="#304B5D"/><text x="99" y="79" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" font-size="9" font-weight="bold">有明湊バス</text><circle cx="67" cy="94" r="12" fill="#223038"/><circle cx="67" cy="94" r="5" fill="#DCE4E8"/><circle cx="253" cy="94" r="12" fill="#223038"/><circle cx="253" cy="94" r="5" fill="#DCE4E8"/></svg></div></div><h3 style="margin:6px 0">セレガ（折戸含む）／ガーラ</h3><p>高速・都市間・空港｜全車貸出・有明湊カラー</p></article><article class="fleet-card" style="padding:10px;min-width:0" id="airport-loan-livery"><div class="ariake-vehicle-age-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:5px"><div><div style="font-size:11px;font-weight:800;color:#23726E;margin:4px 6px">新型高速車・三色の細い並行曲線</div><svg viewBox="0 0 320 124" role="img" aria-label="貸出空港専属車の車体デザイン見本">
@@ -5336,7 +5364,7 @@ body {
           <circle cx="88" cy="94" r="6" fill="#DCE4E8"/>
           <circle cx="228" cy="94" r="14" fill="#223038"/>
           <circle cx="228" cy="94" r="6" fill="#DCE4E8"/>
-          <text x="146" y="78" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · 204</text>
+          <text x="146" y="78" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · E454</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="28" y="24" width="260" height="68" rx="8" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-8-0"><rect x="28" y="24" width="260" height="68" rx="8"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-8-0)"><rect x="28" y="62" width="260" height="2.5" fill="#D75B65"/><path d="M 28 65 H 108.60000000000001 V 57 H 163.2 V 65 H 288 V 80 H 132 V 75 H 85.2 V 80 H 28 Z" fill="#C13B4B"/><rect x="28" y="83" width="260" height="3" fill="#D75B65"/><rect x="28" y="89" width="260" height="3" fill="#E6E7E9"/></g>
@@ -5360,9 +5388,9 @@ body {
           <circle cx="88" cy="94" r="6" fill="#DCE4E8"/>
           <circle cx="228" cy="94" r="14" fill="#223038"/>
           <circle cx="228" cy="94" r="6" fill="#DCE4E8"/>
-          <text x="146" y="78" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · 204</text>
+          <text x="146" y="78" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · E454</text>
         </svg></div></div>
-        <h3>204号車（大型ノンステップ路線車）</h3>
+        <h3>E454号車（大型ノンステップ路線車）</h3>
         <p>湊本線（①）の主力車両。低床・中扉引戸・ICカード対応で朝夕の混雑にも対応。</p>
       </div>
 
@@ -5384,7 +5412,7 @@ body {
           <circle cx="96" cy="94" r="5.5" fill="#DCE4E8"/>
           <circle cx="222" cy="94" r="13" fill="#223038"/>
           <circle cx="222" cy="94" r="5.5" fill="#DCE4E8"/>
-          <text x="150" y="79" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · 312</text>
+          <text x="150" y="79" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · T762</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="42" y="28" width="232" height="64" rx="8" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-9-0"><rect x="42" y="28" width="232" height="64" rx="8"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-9-0)"><rect x="42" y="62" width="232" height="2.5" fill="#D75B65"/><path d="M 42 65 H 113.92 V 57 H 162.64 V 65 H 274 V 80 H 134.8 V 75 H 93.04 V 80 H 42 Z" fill="#C13B4B"/><rect x="42" y="83" width="232" height="3" fill="#D75B65"/><rect x="42" y="89" width="232" height="3" fill="#E6E7E9"/></g>
@@ -5402,9 +5430,9 @@ body {
           <circle cx="96" cy="94" r="5.5" fill="#DCE4E8"/>
           <circle cx="222" cy="94" r="13" fill="#223038"/>
           <circle cx="222" cy="94" r="5.5" fill="#DCE4E8"/>
-          <text x="150" y="79" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · 312</text>
+          <text x="150" y="79" font-size="8.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊バス · T762</text>
         </svg></div></div>
-        <h3>312号車（中型ノンステップ路線車）</h3>
+        <h3>T762号車（中型ノンステップ路線車）</h3>
         <p>湯の峰温泉線（②）の主力。市街地と温泉街の坂道を快適に結びます。</p>
       </div>
 
@@ -5425,7 +5453,7 @@ body {
           <circle cx="106" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="212" cy="94" r="12" fill="#223038"/>
           <circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="150" y="79" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · 401</text>
+          <text x="150" y="79" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · C751</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="64" y="34" width="188" height="58" rx="12" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-10-0"><rect x="64" y="34" width="188" height="58" rx="12"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-10-0)"><rect x="64" y="62" width="188" height="2.5" fill="#D75B65"/><path d="M 64 65 H 122.28 V 57 H 161.76 V 65 H 252 V 80 H 139.2 V 75 H 105.36 V 80 H 64 Z" fill="#C13B4B"/><rect x="64" y="83" width="188" height="3" fill="#D75B65"/><rect x="64" y="89" width="188" height="3" fill="#E6E7E9"/></g>
@@ -5442,9 +5470,9 @@ body {
           <circle cx="106" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="212" cy="94" r="12" fill="#223038"/>
           <circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="150" y="79" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · 401</text>
+          <text x="150" y="79" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · C751</text>
         </svg></div></div>
-        <h3>401号車（小型ノンステップ車）</h3>
+        <h3>C751号車（小型ノンステップ車）</h3>
         <p>みかん畑循環線（③）専用。狭い坂道や住宅街でも小回り抜群。</p>
       </div>
 
@@ -5465,7 +5493,7 @@ body {
           <circle cx="116" cy="94" r="4.5" fill="#DCE4E8"/>
           <circle cx="204" cy="94" r="11" fill="#223038"/>
           <circle cx="204" cy="94" r="4.5" fill="#DCE4E8"/>
-          <text x="155" y="76" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">501号車</text>
+          <text x="155" y="76" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">C551</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="78" y="38" width="166" height="54" rx="10" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-11-0"><rect x="78" y="38" width="166" height="54" rx="10"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-11-0)"><rect x="78" y="62" width="166" height="2.5" fill="#D75B65"/><path d="M 78 65 H 129.46 V 57 H 164.32000000000002 V 65 H 244 V 80 H 144.4 V 75 H 114.52000000000001 V 80 H 78 Z" fill="#C13B4B"/><rect x="78" y="83" width="166" height="3" fill="#D75B65"/><rect x="78" y="89" width="166" height="3" fill="#E6E7E9"/></g>
@@ -5482,9 +5510,9 @@ body {
           <circle cx="116" cy="94" r="4.5" fill="#DCE4E8"/>
           <circle cx="204" cy="94" r="11" fill="#223038"/>
           <circle cx="204" cy="94" r="4.5" fill="#DCE4E8"/>
-          <text x="155" y="76" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">501号車</text>
+          <text x="155" y="76" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">C551</text>
         </svg></div></div>
-        <h3>501号車（マイクロバス・支線用）</h3>
+        <h3>C551号車（マイクロバス・支線用）</h3>
         <p>山間部・港湾支線や予約制乗合便で活躍。白地に車齢別の有明オリジナル塗装（新型・淡色縦帯／旧型・赤水平帯）を採用。</p>
       </div>
 
@@ -5507,7 +5535,7 @@ body {
           <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
           <circle cx="232" cy="94" r="14" fill="#223038"/>
           <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
-          <text x="48" y="84" font-size="8.5" font-weight="900" fill="#0B4F6C" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE LINER · 801</text><g class="airport-sticker" aria-label="青と黄の有明湊空港 エアポートバス ステッカー"><rect x="100" y="56" width="124" height="12" rx="1.5" fill="#fff" stroke="#173D5B" stroke-width=".7"/><rect x="101" y="57" width="55" height="10" fill="#176AB1"/><rect x="156" y="57" width="67" height="10" fill="#FFDE56"/><text x="128.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">有明湊空港</text><text x="189.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#193D52">エアポートバス</text></g>
+          <text x="48" y="84" font-size="8.5" font-weight="900" fill="#0B4F6C" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE LINER · E351</text><g class="airport-sticker" aria-label="青と黄の有明湊空港 エアポートバス ステッカー"><rect x="100" y="56" width="124" height="12" rx="1.5" fill="#fff" stroke="#173D5B" stroke-width=".7"/><rect x="101" y="57" width="55" height="10" fill="#176AB1"/><rect x="156" y="57" width="67" height="10" fill="#FFDE56"/><text x="128.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">有明湊空港</text><text x="189.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#193D52">エアポートバス</text></g>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型高速車・ワインレッド流線</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="24" y="20" width="270" height="72" rx="10" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-12-0"><rect x="24" y="20" width="270" height="72" rx="10"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-12-0)"><defs><linearGradient id="ariake-flow-12-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EB9CAB"/><stop offset=".53" stop-color="#C94C69"/><stop offset="1" stop-color="#8A2445"/></linearGradient></defs><path d="M 24 66 C 88.8 65,121.2 89,183.29999999999998 80 S 250.79999999999998 51,294 64 L 294 79 C 250.79999999999998 68,223.8 89,186 93 S 91.5 80,24 79 Z" fill="url(#ariake-flow-12-0)"/><path d="M 24 62 C 88.8 61,121.2 85,183.29999999999998 76 S 250.79999999999998 47,294 60" fill="none" stroke="#8A2445" stroke-width="2.2"/><rect x="24" y="87" width="270" height="3" fill="#A42A49"/></g>
@@ -5526,9 +5554,9 @@ body {
           <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
           <circle cx="232" cy="94" r="14" fill="#223038"/>
           <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
-          <text x="48" y="84" font-size="8.5" font-weight="900" fill="#0B4F6C" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE LINER · 801</text><g class="airport-sticker" aria-label="青と黄の有明湊空港 エアポートバス ステッカー"><rect x="100" y="56" width="124" height="12" rx="1.5" fill="#fff" stroke="#173D5B" stroke-width=".7"/><rect x="101" y="57" width="55" height="10" fill="#176AB1"/><rect x="156" y="57" width="67" height="10" fill="#FFDE56"/><text x="128.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">有明湊空港</text><text x="189.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#193D52">エアポートバス</text></g>
+          <text x="48" y="84" font-size="8.5" font-weight="900" fill="#0B4F6C" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE LINER · E351</text><g class="airport-sticker" aria-label="青と黄の有明湊空港 エアポートバス ステッカー"><rect x="100" y="56" width="124" height="12" rx="1.5" fill="#fff" stroke="#173D5B" stroke-width=".7"/><rect x="101" y="57" width="55" height="10" fill="#176AB1"/><rect x="156" y="57" width="67" height="10" fill="#FFDE56"/><text x="128.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff">有明湊空港</text><text x="189.5" y="64.3" text-anchor="middle" font-size="7" font-weight="bold" fill="#193D52">エアポートバス</text></g>
         </svg></div></div>
-        <h3>801号車（空港直通・高速ハイデッカー）</h3>
+        <h3>E351号車（空港直通・高速ハイデッカー）</h3>
         <p>濃色窓と新型高速（ハーモニー風）の三色並行曲線／旧型高速の赤・ピンク系流線帯。両方とも青地「有明湊空港」＋黄色地「エアポートバス」の専用ステッカーを装着。自社車はみーたんマークを保持。有明湊空港まで直通運転・Wi-Fi/USB完備。<br><small>空港専属車のみのステッカーです。貸切専用塗装や空港以外の高速車には適用しません。</small></p>
       </div>
 
@@ -5548,7 +5576,7 @@ body {
           <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
           <circle cx="232" cy="94" r="14" fill="#223038"/>
           <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
-          <text x="44" y="84" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE EXPRESS · 901</text>
+          <text x="44" y="84" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE EXPRESS · A851</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型高速車・ワインレッド流線</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="24" y="20" width="270" height="72" rx="10" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-body-13-0"><rect x="24" y="20" width="270" height="72" rx="10"/></clipPath></defs><g class="ariake-livery" clip-path="url(#ariake-body-13-0)"><defs><linearGradient id="ariake-flow-13-0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EB9CAB"/><stop offset=".53" stop-color="#C94C69"/><stop offset="1" stop-color="#8A2445"/></linearGradient></defs><path d="M 24 66 C 88.8 65,121.2 89,183.29999999999998 80 S 250.79999999999998 51,294 64 L 294 79 C 250.79999999999998 68,223.8 89,186 93 S 91.5 80,24 79 Z" fill="url(#ariake-flow-13-0)"/><path d="M 24 62 C 88.8 61,121.2 85,183.29999999999998 76 S 250.79999999999998 47,294 60" fill="none" stroke="#8A2445" stroke-width="2.2"/><rect x="24" y="87" width="270" height="3" fill="#A42A49"/></g>
@@ -5564,13 +5592,83 @@ body {
           <circle cx="86" cy="94" r="6" fill="#E9B44C"/>
           <circle cx="232" cy="94" r="14" fill="#223038"/>
           <circle cx="232" cy="94" r="6" fill="#E9B44C"/>
-          <text x="44" y="84" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE EXPRESS · 901</text>
+          <text x="44" y="84" font-size="8" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">ARIAKE EXPRESS · A851</text>
         </svg></div></div>
-        <h3>901号車（高速・貸切ハイデッカー）</h3>
+        <h3>A851号車（高速・貸切ハイデッカー）</h3>
         <p>白地に車齢別の高速専用塗装（新型は三色並行曲線、旧型はワインレッド流線帯）。福岡・長崎方面の都市間高速用見本。貸切専用の塗装は下の別デザインで案内します（個別の塗装割当は未確定）。</p>
       </div>
     </div>
 
+<section class="panel" id="fleet-numbering-rule" aria-labelledby="fleet-numbering-title" style="margin-top:14px">
+  <h2 id="fleet-numbering-title">🔢 車号（局番）付番ルール <small>長崎県営バス（長崎県交通局）方式準拠・ペン鉄バス／有明湊バス共通</small></h2>
+  <p class="nr-lead">有明湊バスの車号（局番）は、<strong>長崎県営バス（長崎県交通局）と同じ付番方式</strong>に統一しています。書式は <strong>[メーカー・車格 英字1桁][年式 数字1桁][通し番号 2桁（51〜）]</strong> の4文字です（すべて架空の車両・年式設定）。</p>
+  <div class="nr-format" role="group" aria-label="局番の書式（例：E654）">
+    <div class="nr-seg"><span class="nr-ch">E</span><span class="nr-lab">1桁目：メーカー・車体サイズ（英字）</span></div>
+    <div class="nr-seg"><span class="nr-ch">6</span><span class="nr-lab">2桁目：製造年の西暦下1桁（2016年→6）</span></div>
+    <div class="nr-seg"><span class="nr-ch">54</span><span class="nr-lab">3・4桁目：同一グループ内の通し番号（51〜）</span></div>
+  </div>
+  <p class="nr-ex">例：<strong>E654</strong>＝三菱ふそう大型・2016年式・4台目 ／ <strong>S052</strong>＝いすゞ大型・2010年式・2台目 ／ <strong>A852</strong>＝日野大型・2018年式・2台目</p>
+  <h3 class="nr-h">1桁目：メーカー・車体サイズ（アルファベット）</h3>
+  <div class="nr-grid">
+    <div class="nr-box"><h4>大型</h4><ul><li><b>E</b>三菱ふそう</li><li><b>A</b>日野</li><li><b>K</b>日産ディーゼル（UD）</li><li><b>S</b>いすゞ</li></ul></div>
+    <div class="nr-box"><h4>中型</h4><ul><li><b>F</b>三菱ふそう</li><li><b>B</b>日野</li><li><b>M</b>日産ディーゼル（UD）</li><li><b>T</b>いすゞ</li></ul></div>
+    <div class="nr-box"><h4>小型</h4><ul><li><b>G</b>三菱ふそう</li><li><b>C</b>日野</li></ul></div>
+  </div>
+  <h3 class="nr-h">2〜4桁目：年式と通し番号</h3>
+  <ul class="nr-rule-list">
+    <li><strong>2桁目</strong>＝製造年の<strong>西暦下1桁</strong>（例：2024年＝<strong>4</strong>／2025年＝<strong>5</strong>／2026年＝<strong>6</strong>／2027年＝<strong>7</strong>）</li>
+    <li><strong>3・4桁目</strong>＝同じ「1桁目＋2桁目」グループ内の<strong>通し番号（51〜）</strong>。2009年（平成21年）以降の製造車がこの現行方式です</li>
+    <li>西工（西日本車体工業）架装車も<strong>シャーシメーカー</strong>で区分（日産ディーゼル＝<strong>K</strong>、日野＝<strong>A</strong>、いすゞ＝<strong>S</strong> など）。車体メーカーや仕様では区分しません</li>
+    <li>他社からの移籍車は、同じグループのラストナンバーに追番を付けます</li>
+  </ul>
+  <details class="nr-old"><summary>2008年以前の旧方式（参考）</summary>
+    <p>2009年（平成21年）より前の製造車は <strong>[製造年の平成年 下1桁][メーカー・車格 英字][通し番号]</strong> でした（通し番号は平成元年〜10年＝11〜、平成11年以降＝51〜）。例：<strong>9E20</strong>＝平成9年式・三菱大型・20台目 ／ <strong>2K52</strong>＝平成12年（2000年）式・日産ディーゼル大型（西工96MC）・2台目 ／ <strong>0C11</strong>＝平成10年（1998年）式・日野小型・1台目。</p>
+  </details>
+  <h3 class="nr-h">有明湊バスの適用：在籍160台（年式は架空の設定）</h3>
+  <div class="nr-tblwrap" role="region" aria-label="在籍160台の局番一覧" tabindex="0">
+    <table class="nr-table">
+      <thead><tr><th>車種</th><th>メーカー・車格（1桁目）</th><th>年式</th><th>局番</th><th>台数</th></tr></thead>
+      <tbody>
+        <tr><td>セレガ</td><td>日野・大型（A）</td><td>2018年</td><td><b>A851〜A860</b></td><td>10台</td></tr>
+        <tr><td>エアロエース</td><td>三菱ふそう・大型（E）</td><td>2023年</td><td><b>E351〜E370</b></td><td>20台</td></tr>
+        <tr><td>ガーラ</td><td>いすゞ・大型（S）</td><td>2018年</td><td><b>S851〜S870</b></td><td>20台</td></tr>
+        <tr><td>エアロスター</td><td>三菱ふそう・大型（E）</td><td>2024年</td><td><b>E451〜E470</b></td><td>20台</td></tr>
+        <tr><td>エアロスター</td><td>三菱ふそう・大型（E）</td><td>2025年</td><td><b>E551〜E570</b></td><td>20台</td></tr>
+        <tr><td>エルガ</td><td>いすゞ・大型（S）</td><td>2025年</td><td><b>S551〜S580</b></td><td>30台</td></tr>
+        <tr><td>エルガ</td><td>いすゞ・大型（S）</td><td>2026年</td><td><b>S651〜S670</b></td><td>20台</td></tr>
+        <tr><td>エルガミオ</td><td>いすゞ・中型（T）</td><td>2027年</td><td><b>T751〜T770</b></td><td>20台</td></tr>
+        <tr><th colspan="3">合計</th><th>160台</th><th>160台</th></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="nr-h">特別車両・ラッピング・公式区分外</h3>
+  <div class="nr-tblwrap" role="region" aria-label="特別車両などの局番一覧" tabindex="0">
+    <table class="nr-table">
+      <thead><tr><th>区分（旧表記）</th><th>局番（新表記）</th><th>メーカー・車格／年式</th><th>台数</th></tr></thead>
+      <tbody>
+        <tr><td>連節バス（旧601〜604号車）</td><td><b>E651〜E654</b></td><td>三菱ふそう・大型（E）／2026年</td><td>4台</td></tr>
+        <tr><td>特急ハイデッカー（旧951〜960号車）</td><td><b>A651〜A660</b></td><td>日野・大型（A）／2026年</td><td>10台</td></tr>
+        <tr><td>小型ノンステップ（旧401号車）</td><td><b>C751</b></td><td>日野・小型（C）／2027年</td><td>1台</td></tr>
+        <tr><td>小型ノンステップ・ポンチョ風（旧411〜418号車）</td><td><b>C651〜C658</b></td><td>日野・小型（C）／2026年</td><td>8台</td></tr>
+        <tr><td>マイクロバス・支線用（旧501号車）</td><td><b>C551</b></td><td>日野・小型（C）／2025年</td><td>1台</td></tr>
+        <tr><td>マイクロバス（旧521〜526号車）</td><td><b>G551〜G556</b></td><td>三菱ふそう・小型（G）／2025年</td><td>6台</td></tr>
+        <tr><td>観光レトロ（旧107・108号車）</td><td><b>R11・R12</b></td><td>長崎県営バスでもレトロ車は特例でR＋11からの連番</td><td>2台</td></tr>
+        <tr><td>みーたんラッピング（旧F-201〜F-212）</td><td><b>E251〜E262</b></td><td>三菱ふそう エアロスター・大型（E）／2022年</td><td>12台</td></tr>
+        <tr><td>みーたんラッピング（旧I-201〜I-212）</td><td><b>S251〜S262</b></td><td>いすゞ エルガ・大型（S）／2022年</td><td>12台</td></tr>
+        <tr><td>小型EVバス（EV-001〜EV-006）</td><td><b>EV-001〜EV-006</b>（変更なし）</td><td>長崎県営バスの公式区分にないため有明湊独自コード（局番対象外）</td><td>6台</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="nr-h">実車ディテール再現モデルの代表車号</h3>
+  <ul class="nr-reps">
+    <li>① エアロスターMP38系 ノンステップ：<b>E454</b>（三菱大型・2024年式）</li>
+    <li>② 西工96MC 一般路線：<b>2K53</b>（旧方式・日産ディーゼル大型・2000年式）</li>
+    <li>③ 西工B高 高速・急行：<b>7K51</b>（旧方式・日産ディーゼル大型・2005年式）</li>
+    <li>④ ハイデッカー高速：<b>A851</b>（日野セレガ・大型・2018年式）／ガーラは <b>S851</b>（いすゞ大型・2018年式）</li>
+    <li>⑨ のるーと：初代メルファ7＝<b>0C11</b>（旧方式・日野小型・1998年式）／コースター＝<b>NT-01</b>（トヨタは長崎県営バス公式区分外のため有明湊独自コード）</li>
+  </ul>
+  <p class="nr-note">※ <strong>バス以外の車両（タクシー・ジャンボタクシー・乗合タクシー：ハイエース／キャラバン）</strong>は長崎県営バスの公式区分（メーカー・車体サイズ）にないため、<strong>局番の対象外</strong>です。有明湊オリジナルの車両表記・架空ナンバー（例：「有明湊 500 あ ・101」）を使い、局番と混同しません。電動車（EVバス）・トヨタ車（コースター）も公式区分外として有明湊独自コードで表記します。<br>※ ペン鉄バスから貸出中の車両（例：年始貸出のハイエース6台 H851〜H856）の既存号車は変更しません。在籍台数（基本160台・みーたんデコバス24台）・第2期2月1日始発・回数券各市役所・架空電話番号・共同運営協議中・2027年4月有明湊ホールディングス・鉄道1月中開通目標・緑地事業用ナンバープレートはすべて保持しています。</p>
+</section>
 <section class="panel" id="real-detail-models" aria-labelledby="real-detail-title" style="margin-top:14px">
   <h2 id="real-detail-title">🚌 実車ディテール再現モデル <small>有明湊バス オリジナル仕様（実車写真20枚をもとに図解）</small></h2>
   <p style="font-size:13px;line-height:1.8;margin:4px 0 10px;color:var(--text,#20303a)">
@@ -5583,9 +5681,9 @@ body {
   </p>
   <div class="rd-grid">
     <article class="rd-card">
-      <h3>① エアロスター MP38系 ノンステップ <small>大型一般路線車｜有明湊バス 204号車（三菱ふそう エアロスター MP38系イメージ）</small></h3>
+      <h3>① エアロスター MP38系 ノンステップ <small>大型一般路線車｜有明湊バス E454号車（長崎県営バス方式・2024年式／三菱ふそう 大型・エアロスター MP38系イメージ）</small></h3>
       <div class="rd-views">
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 エアロスターMP38系ノンステップ 正面（有明湊バス204号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 エアロスターMP38系ノンステップ 正面（有明湊バスE454号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd1a-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B7D95"/><stop offset="1" stop-color="#17303D"/></linearGradient>
 <linearGradient id="rd1a-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E7EEF2"/></linearGradient>
@@ -5625,7 +5723,7 @@ body {
   <rect x="56" y="216" width="308" height="3" fill="#FFC965"/>
   <text x="150" y="240" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="middle" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">ノンステップバス</text>
   <!-- 車番・社名・エンブレム -->
-  <text x="70" y="212" font-size="26" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">204</text>
+  <text x="70" y="212" font-size="26" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">E454</text>
   <g aria-hidden="true"><circle cx="158" cy="204" r="8" fill="#0B4F6C"/><path d="M153.0 205.4 Q156.0 201.6 158.4 204.8 T163.0 203.6" stroke="#F7F9FB" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="161.0" cy="200.8" r="1.6" fill="#F2A33A"/></g>
   <text x="172" y="209" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス</text>
   <g transform="translate(316 190) scale(0.86)" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#2E8B57"/><path d="M6 24 Q15 4 24 22" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><text x="15" y="18" text-anchor="middle" font-size="5.6" font-weight="900" fill="#fff" font-family="'Hiragino Sans','Yu Gothic',sans-serif">標準仕様</text><text x="15" y="25" text-anchor="middle" font-size="4.8" font-weight="900" fill="#fff" font-family="'Hiragino Sans','Yu Gothic',sans-serif">ノンステップ</text></g>
@@ -5648,12 +5746,12 @@ body {
   <rect x="57" y="250" width="6" height="12" rx="2" fill="#F2A33A"/>
   <rect x="357" y="250" width="6" height="12" rx="2" fill="#F2A33A"/>
   <!-- プレート -->
-  <g transform="translate(172 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・204</text></g>
+  <g transform="translate(172 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・454</text></g>
   <!-- スカート -->
   <rect x="56" y="282" width="308" height="10" fill="#0B4F6C"/>
 </g>
 </svg><figcaption><strong>正面</strong>｜角型ヘッドライト＋フォグ、左右上部の青ベビーカー／車いすステッカー、アンバーLED行先表示、緑の標準仕様ノンステップマーク。</figcaption></figure>
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 エアロスターMP38系ノンステップ 側面（有明湊バス204号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 エアロスターMP38系ノンステップ 側面（有明湊バスE454号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd1b-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#54869D"/><stop offset="1" stop-color="#1A3442"/></linearGradient>
 <clipPath id="rd1b-clip"><rect x="24" y="42" width="612" height="164" rx="15"/></clipPath>
@@ -5685,7 +5783,7 @@ body {
   <!-- 車体表記 -->
   <g aria-hidden="true"><circle cx="392" cy="146" r="8" fill="#0B4F6C"/><path d="M387.0 147.4 Q390.0 143.6 392.4 146.8 T397.0 145.6" stroke="#F7F9FB" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="395.0" cy="142.8" r="1.6" fill="#F2A33A"/></g>
   <text x="406" y="151" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス</text>
-  <text x="132" y="150" font-size="17" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">204</text>
+  <text x="132" y="150" font-size="17" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">E454</text>
   <text x="206" y="199" font-size="10" font-weight="800" fill="#E7F1F5" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">ノンステップバス</text>
   <g transform="translate(236 128) scale(0.8)" aria-hidden="true"><rect width="24" height="24" rx="3.5" fill="#1E6FB8"/><circle cx="6.8" cy="5.2" r="2.1" fill="#fff"/><path d="M6.8 8 V15 H12.6 L15.8 20" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.6" cy="16.6" r="5" stroke="#fff" stroke-width="1.9" fill="none"/><path d="M12.6 8.4 H17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
   <g transform="translate(512 136)" aria-hidden="true"><rect width="36" height="15" rx="3" fill="#FFFFFF" stroke="#C63A2F" stroke-width="1.6"/><text x="18.0" y="11.1" text-anchor="middle" font-size="9.9" font-weight="900" fill="#C63A2F" font-family="'Hiragino Sans','Yu Gothic',sans-serif">入口</text></g>
@@ -5702,13 +5800,13 @@ body {
         <li>角型ヘッドライト＋フォグ（左右2灯ずつ）と手前のマーカーランプ</li>
         <li>行先表示の左右上部に<strong>青のベビーカー／車いすステッカー</strong>、中央に<strong>アンバーLED</strong>の行先表示</li>
         <li>「ノンステップバス」表記と<strong>緑の標準仕様ノンステップマーク</strong></li>
-        <li>ルーフ冷房装置・黒サッシの大きな側面窓（有明湊バス 204号車・架空）</li>
+        <li>ルーフ冷房装置・黒サッシの大きな側面窓（有明湊バス E454号車・架空）</li>
       </ul>
     </article>
     <article class="rd-card">
-      <h3>② 西工96MC（B型・一般路線） <small>大型一般路線車｜有明湊バス 208号車（西日本車体工業 96MC イメージ）</small></h3>
+      <h3>② 西工96MC（B型・一般路線） <small>大型一般路線車｜有明湊バス 2K53号車（長崎県営バス旧方式・2000年式／日産ディーゼル大型・西日本車体工業 96MC イメージ）</small></h3>
       <div class="rd-views">
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工96MC 一般路線 正面（有明湊バス208号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工96MC 一般路線 正面（有明湊バス2K53号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd2a-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#507F96"/><stop offset="1" stop-color="#183240"/></linearGradient>
 <linearGradient id="rd2a-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9EFF3"/></linearGradient>
@@ -5740,7 +5838,7 @@ body {
   <rect x="58" y="214" width="304" height="22" fill="#F2A33A"/>
   <rect x="58" y="214" width="304" height="3" fill="#FFC965"/>
   <g transform="translate(182 216)" aria-hidden="true"><rect width="56" height="18" rx="4" fill="#0B4F6C"/><text x="28.0" y="13.7" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">乗合</text></g>
-  <text x="72" y="210" font-size="26" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">208</text>
+  <text x="72" y="210" font-size="26" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">2K53</text>
   <g aria-hidden="true"><circle cx="154" cy="202" r="8" fill="#0B4F6C"/><path d="M149.0 203.4 Q152.0 199.6 154.4 202.8 T159.0 201.6" stroke="#F7F9FB" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="157.0" cy="198.8" r="1.6" fill="#F2A33A"/></g>
   <text x="168" y="207" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス</text>
   <!-- 中央グリル -->
@@ -5765,11 +5863,11 @@ body {
   </g>
   <rect x="59" y="246" width="6" height="14" rx="2" fill="#F2A33A"/>
   <rect x="355" y="246" width="6" height="14" rx="2" fill="#F2A33A"/>
-  <g transform="translate(172 250)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・208</text></g>
+  <g transform="translate(172 250)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・253</text></g>
   <rect x="58" y="282" width="304" height="10" fill="#0B4F6C"/>
 </g>
 </svg><figcaption><strong>正面</strong>｜上下2段の角目4灯ヘッドライト、2枚窓、アンバーLED行先表示、「乗合」表記、左右上部の青ステッカー。</figcaption></figure>
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工96MC 一般路線 後部（有明湊バス208号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工96MC 一般路線 後部（有明湊バス2K53号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd2b-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#507F96"/><stop offset="1" stop-color="#183240"/></linearGradient>
 <clipPath id="rd2b-clip"><rect x="64" y="38" width="292" height="252" rx="11"/></clipPath>
@@ -5791,7 +5889,7 @@ body {
   <!-- 社名・号車 -->
   <g aria-hidden="true"><circle cx="90" cy="161" r="7" fill="#FFFFFF"/><path d="M85.7 162.3 Q88.2 158.9 90.3 161.7 T94.3 160.7" stroke="#0B4F6C" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="92.7" cy="158.2" r="1.4" fill="#F2A33A"/></g>
   <text x="104" y="166" font-size="14" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス</text>
-  <text x="334" y="166" font-size="15" font-weight="900" fill="#FFFFFF" text-anchor="end" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">208</text>
+  <text x="334" y="166" font-size="15" font-weight="900" fill="#FFFFFF" text-anchor="end" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">2K53</text>
   <!-- 縦型テールランプ -->
   <g>
     <rect x="76" y="184" width="28" height="62" rx="4" fill="#1B242A"/>
@@ -5810,7 +5908,7 @@ body {
   <rect x="152" y="194" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="152" y="202" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="152" y="210" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="152" y="218" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="152" y="226" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="152" y="234" width="116" height="4" rx="1.5" fill="#AEBFC9"/><rect x="168" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="184" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="200" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="216" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="232" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="248" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/><rect x="264" y="194" width="2" height="44" fill="#7E919C" opacity=".7"/>
   <!-- 車いすマーク -->
   <g transform="translate(112 248) scale(0.95)" aria-hidden="true"><rect width="24" height="24" rx="3.5" fill="#1E6FB8"/><circle cx="6.8" cy="5.2" r="2.1" fill="#fff"/><path d="M6.8 8 V15 H12.6 L15.8 20" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.6" cy="16.6" r="5" stroke="#fff" stroke-width="1.9" fill="none"/><path d="M12.6 8.4 H17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
-  <g transform="translate(176 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・208</text></g>
+  <g transform="translate(176 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・253</text></g>
   <!-- バンパー -->
   <rect x="64" y="278" width="292" height="12" fill="#2E3B44"/>
   <rect x="96" y="281" width="24" height="6" rx="2" fill="#E04A3A"/>
@@ -5822,13 +5920,13 @@ body {
         <li><strong>上下2段の角目4灯</strong>ヘッドライトと中央グリル</li>
         <li>大型2枚窓と<strong>「乗合」</strong>バッジ、アンバーLEDの行先表示</li>
         <li>後部の<strong>縦型テールランプ</strong>（アンバー＋赤2段）と<strong>網目状エンジンルーバー</strong></li>
-        <li>後部窓上部のLED行先表示と斜めステップの帯（有明湊バス 208号車・架空）</li>
+        <li>後部窓上部のLED行先表示と斜めステップの帯（有明湊バス 2K53号車・架空）</li>
       </ul>
     </article>
     <article class="rd-card">
-      <h3>③ 西工B高（B型・高速／急行） <small>高速・急行用｜有明湊バス 903号車（西日本車体工業 B型ハイデッカー イメージ）</small></h3>
+      <h3>③ 西工B高（B型・高速／急行） <small>高速・急行用｜有明湊バス 7K51号車（長崎県営バス旧方式・2005年式／日産ディーゼル大型・西日本車体工業 B型ハイデッカー イメージ）</small></h3>
       <div class="rd-views">
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 西工B高 高速・急行 側面（有明湊バス903号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 西工B高 高速・急行 側面（有明湊バス7K51号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd3a-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7A91"/><stop offset="1" stop-color="#162E3B"/></linearGradient>
 <clipPath id="rd3a-clip"><rect x="22" y="34" width="616" height="172" rx="11"/></clipPath>
@@ -5869,7 +5967,7 @@ body {
   <g aria-hidden="true"><circle cx="360" cy="156" r="7" fill="#0B4F6C"/><path d="M355.7 157.3 Q358.2 153.9 360.4 156.7 T364.3 155.7" stroke="#F7F9FB" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="362.7" cy="153.2" r="1.4" fill="#F2A33A"/></g>
   <text x="372" y="160" font-size="11.5" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">ARIAKE EXPRESS</text>
   <text x="120" y="142" font-size="13.5" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス</text>
-  <text x="86" y="142" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">903</text>
+  <text x="86" y="142" font-size="15" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">7K51</text>
 </g>
 <circle cx="150" cy="204" r="34" fill="#16232B"/>
 <circle cx="540" cy="204" r="34" fill="#16232B"/>
@@ -5877,7 +5975,7 @@ body {
 <g><circle cx="540" cy="204" r="28" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="540" cy="204" r="16.2" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="540" cy="204" r="7.3" fill="#3A4A55"/><circle cx="531.6" cy="195.6" r="2.5" fill="#5C6E7A"/><circle cx="548.4" cy="195.6" r="2.5" fill="#5C6E7A"/><circle cx="531.6" cy="212.4" r="2.5" fill="#5C6E7A"/><circle cx="548.4" cy="212.4" r="2.5" fill="#5C6E7A"/></g>
 <rect x="18" y="232" width="624" height="18" rx="3" fill="#CBD5DC"/>
 </svg><figcaption><strong>側面</strong>｜大型側面窓、トップドアの前扉折戸、側面サボの「急行」表示、床下トランク、斜めカーブの帯。</figcaption></figure>
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工B高 高速・急行 後部（有明湊バス903号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 西工B高 高速・急行 後部（有明湊バス7K51号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd3b-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7A91"/><stop offset="1" stop-color="#162E3B"/></linearGradient>
 <clipPath id="rd3b-clip"><rect x="64" y="26" width="292" height="264" rx="11"/></clipPath>
@@ -5893,7 +5991,7 @@ body {
   <path d="M64 146 Q210 132 356 168 L356 186 Q210 150 64 164 Z" fill="#0B4F6C"/>
   <path d="M64 142 Q210 128 356 164" fill="none" stroke="#F2A33A" stroke-width="4"/>
   <path d="M64 168 Q210 154 356 190" fill="none" stroke="#58B8B0" stroke-width="2.2"/>
-  <text x="210" y="158" font-size="12.5" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス · 903</text>
+  <text x="210" y="158" font-size="12.5" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス · 7K51</text>
   <!-- 縦型テールランプ -->
   <g>
     <rect x="74" y="156" width="24" height="66" rx="4" fill="#1B242A"/>
@@ -5911,7 +6009,7 @@ body {
   <rect x="118" y="190" width="184" height="52" rx="5" fill="#33434D" stroke="#8FA3AE" stroke-width="2"/>
   <rect x="124" y="195.0" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="201.4" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="207.8" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="214.2" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="220.6" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="227.0" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/><rect x="124" y="233.4" width="172" height="3.6" rx="1.5" fill="#AEBFC9"/>
   <!-- プレート -->
-  <g transform="translate(172 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・903</text></g>
+  <g transform="translate(172 246)" aria-hidden="true"><rect width="76" height="30" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="26" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="10.2" text-anchor="middle" font-size="8.1" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="24.9" text-anchor="middle" font-size="13.2" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・751</text></g>
   <rect x="64" y="278" width="292" height="12" fill="#2E3B44"/>
   <rect x="92" y="280" width="26" height="6" rx="2" fill="#E04A3A"/>
   <rect x="302" y="280" width="26" height="6" rx="2" fill="#E04A3A"/>
@@ -5922,13 +6020,13 @@ body {
         <li>角目4灯＋フォグ、前扉は<strong>トップドアの折戸</strong></li>
         <li>大型側面窓と<strong>側面サボの「急行」表示</strong>、床下トランク</li>
         <li>後部の<strong>エンジンルーバー</strong>と<strong>斜めカーブの帯</strong></li>
-        <li>白地＋マリンブルー／朝陽オレンジ／湊ターコイズの有明湊オリジナル塗装（903号車・架空）</li>
+        <li>白地＋マリンブルー／朝陽オレンジ／湊ターコイズの有明湊オリジナル塗装（7K51号車・架空）</li>
       </ul>
     </article>
     <article class="rd-card">
-      <h3>④ ハイデッカー高速（セレガ／ガーラ系） <small>高速・貸切ハイデッカー｜有明湊バス 901号車（日野セレガ／いすゞガーラ系イメージ）</small></h3>
+      <h3>④ ハイデッカー高速（セレガ／ガーラ系） <small>高速・貸切ハイデッカー｜有明湊バス A851号車（2018年式・日野大型 セレガ／いすゞ大型 ガーラは S851・セレガ／ガーラ系イメージ）</small></h3>
       <div class="rd-views">
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 ハイデッカー高速 セレガ・ガーラ系 側面（有明湊バス901号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 ハイデッカー高速 セレガ・ガーラ系 側面（有明湊バスA851号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd4a-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E6C83"/><stop offset="1" stop-color="#0F232E"/></linearGradient>
 <clipPath id="rd4a-clip"><rect x="22" y="26" width="616" height="180" rx="13"/></clipPath>
@@ -5966,7 +6064,7 @@ body {
   <!-- 表記 -->
   <g aria-hidden="true"><circle cx="430" cy="148" r="7" fill="#0B4F6C"/><path d="M425.7 149.3 Q428.2 145.9 430.4 148.7 T434.3 147.7" stroke="#F7F9FB" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="432.7" cy="145.2" r="1.4" fill="#F2A33A"/></g>
   <text x="442" y="152" font-size="11.5" font-weight="900" fill="#FFFFFF" text-anchor="start" letter-spacing="1" font-family="'Hiragino Sans','Yu Gothic',sans-serif">ARIAKE EXPRESS</text>
-  <text x="300" y="122" font-size="13" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス · 901</text>
+  <text x="300" y="122" font-size="13" font-weight="900" fill="#0B4F6C" text-anchor="start" letter-spacing="0.5" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊バス · A851</text>
   <!-- ルーフマーカー -->
   <circle cx="596" cy="30" r="2.6" fill="#F2A33A"/><circle cx="612" cy="30" r="2.6" fill="#F2A33A"/>
 </g>
@@ -5976,7 +6074,7 @@ body {
 <g><circle cx="146" cy="204" r="28" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="146" cy="204" r="16.2" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="146" cy="204" r="7.3" fill="#3A4A55"/><circle cx="137.6" cy="195.6" r="2.5" fill="#5C6E7A"/><circle cx="154.4" cy="195.6" r="2.5" fill="#5C6E7A"/><circle cx="137.6" cy="212.4" r="2.5" fill="#5C6E7A"/><circle cx="154.4" cy="212.4" r="2.5" fill="#5C6E7A"/></g>
 <rect x="18" y="232" width="624" height="18" rx="3" fill="#CBD5DC"/>
 </svg><figcaption><strong>側面</strong>｜黒サッシ連続窓、フロントの黒ガーニッシュとピラー曲線、大型スイングドア、床下トランク3スパン、後部側面の大型エンジンルーバー。</figcaption></figure>
-        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 ハイデッカー高速 セレガ・ガーラ系 後部（有明湊バス901号車・有明湊オリジナルデザイン）">
+        <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-label="実車ディテール再現 ハイデッカー高速 セレガ・ガーラ系 後部（有明湊バスA851号車・有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd4b-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E6C83"/><stop offset="1" stop-color="#0F232E"/></linearGradient>
 <clipPath id="rd4b-clip"><rect x="58" y="20" width="304" height="272" rx="13"/></clipPath>
@@ -6013,7 +6111,7 @@ body {
   <rect x="118" y="184" width="208" height="58" rx="6" fill="#33434D" stroke="#8FA3AE" stroke-width="2"/>
   <rect x="124" y="188.0" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="194.6" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="201.2" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="207.8" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="214.4" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="221.0" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="227.6" width="196" height="4" rx="1.6" fill="#AEBFC9"/><rect x="124" y="234.2" width="196" height="4" rx="1.6" fill="#AEBFC9"/>
   <rect x="150" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="174" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="198" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="222" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="246" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="270" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="294" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/><rect x="318" y="188" width="2" height="50" fill="#7E919C" opacity=".55"/>
-  <g transform="translate(172 248)" aria-hidden="true"><rect width="76" height="28" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="24" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="9.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="23.2" text-anchor="middle" font-size="12.3" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・901</text></g>
+  <g transform="translate(172 248)" aria-hidden="true"><rect width="76" height="28" rx="3" fill="#1F7A4F" stroke="#FFFFFF" stroke-width="1.6"/><rect x="2" y="2" width="72" height="24" rx="2" fill="none" stroke="#BFE3CF" stroke-width="0.8"/><text x="38.0" y="9.5" text-anchor="middle" font-size="7.6" font-weight="800" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">有明湊 200</text><text x="38.0" y="23.2" text-anchor="middle" font-size="12.3" font-weight="900" fill="#FFFFFF" font-family="'Hiragino Sans','Yu Gothic',sans-serif">あ ・851</text></g>
   <rect x="58" y="280" width="304" height="12" fill="#2E3B44"/>
   <rect x="86" y="284" width="26" height="6" rx="2" fill="#E04A3A"/>
   <rect x="308" y="284" width="26" height="6" rx="2" fill="#E04A3A"/>
@@ -6024,7 +6122,7 @@ body {
         <li><strong>黒サッシの連続窓</strong>とフロントの<strong>黒ガーニッシュ＋ピラー曲線</strong></li>
         <li><strong>大型スイングドア</strong>と<strong>床下トランク3スパン</strong>（3つの扉）</li>
         <li>後部の<strong>大型エンジンルーバー</strong>と<strong>縦型スリムLEDテールランプ</strong></li>
-        <li>「ARIAKE EXPRESS」表記の有明湊オリジナル高速塗装（901号車・架空）</li>
+        <li>「ARIAKE EXPRESS」表記の有明湊オリジナル高速塗装（A851号車・架空）</li>
       </ul>
     </article>
     <article class="rd-card" style="grid-column:1/-1">
@@ -6402,7 +6500,7 @@ body {
       </ul>
     </article>
     <article class="rd-card">
-      <h3>⑨ オンデマンドバス「のるーと」 <small>トヨタ・コースター 2025年モデル系＋日野メルファ（初代メルファ7・1998年6月登場モデル）｜2027年1月11日 4エリア同時開始予定</small></h3>
+      <h3>⑨ オンデマンドバス「のるーと」 <small>トヨタ・コースター 2025年モデル系（長崎県営バス公式区分外・有明湊独自コード NT-01）＋日野メルファ（初代メルファ7・1998年6月登場モデル・旧方式局番 0C11）｜2027年1月11日 4エリア同時開始予定</small></h3>
       <div class="rd-views">
         <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 オンデマンドバス のるーと トヨタ・コースター2025年モデル系 側面（有明湊オリジナルデザイン）">
 <defs>
@@ -6436,7 +6534,7 @@ body {
 <g><circle cx="172" cy="200" r="26" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="172" cy="200" r="15.1" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="172" cy="200" r="6.8" fill="#3A4A55"/><circle cx="164.2" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="179.8" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="164.2" cy="207.8" r="2.3" fill="#5C6E7A"/><circle cx="179.8" cy="207.8" r="2.3" fill="#5C6E7A"/></g>
 <g><circle cx="540" cy="200" r="26" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="540" cy="200" r="15.1" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="540" cy="200" r="6.8" fill="#3A4A55"/><circle cx="532.2" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="547.8" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="532.2" cy="207.8" r="2.3" fill="#5C6E7A"/><circle cx="547.8" cy="207.8" r="2.3" fill="#5C6E7A"/></g>
 <rect x="26" y="230" width="608" height="16" rx="3" fill="#CBD5DC"/>
-</svg><figcaption><strong>コースター2025年モデル系 側面</strong>｜丸みある小型マイクロの造形、前扉折戸、黄色の乗降ステップ、「のるーと」ロゴ・AIオンデマンド表記。</figcaption></figure>
+</svg><figcaption><strong>コースター2025年モデル系 側面</strong>｜丸みある小型マイクロの造形、前扉折戸、黄色の乗降ステップ、「のるーと」ロゴ・AIオンデマンド表記。トヨタ車は長崎県営バスのメーカー区分にないため局番対象外（有明湊独自コード NT-01）。</figcaption></figure>
         <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-label="実車ディテール再現 オンデマンドバス のるーと 日野メルファ 初代メルファ7系 側面（有明湊オリジナルデザイン）">
 <defs>
 <linearGradient id="rd9b-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7A91"/><stop offset="1" stop-color="#162E3B"/></linearGradient>
@@ -6466,7 +6564,7 @@ body {
 <g><circle cx="168" cy="200" r="26" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="168" cy="200" r="15.1" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="168" cy="200" r="6.8" fill="#3A4A55"/><circle cx="160.2" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="175.8" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="160.2" cy="207.8" r="2.3" fill="#5C6E7A"/><circle cx="175.8" cy="207.8" r="2.3" fill="#5C6E7A"/></g>
 <g><circle cx="548" cy="200" r="26" fill="#223038" stroke="#141D23" stroke-width="3"/><circle cx="548" cy="200" r="15.1" fill="#B8C6CE" stroke="#7C8D98" stroke-width="1.5"/><circle cx="548" cy="200" r="6.8" fill="#3A4A55"/><circle cx="540.2" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="555.8" cy="192.2" r="2.3" fill="#5C6E7A"/><circle cx="540.2" cy="207.8" r="2.3" fill="#5C6E7A"/><circle cx="555.8" cy="207.8" r="2.3" fill="#5C6E7A"/></g>
 <rect x="26" y="230" width="608" height="16" rx="3" fill="#CBD5DC"/>
-</svg><figcaption><strong>初代メルファ7系 側面</strong>｜丸みのある7m級マイクロバスの造形、前扉折戸、乗降ステップ、のるーとロゴ。</figcaption></figure>
+</svg><figcaption><strong>初代メルファ7系 側面</strong>｜丸みのある7m級マイクロバスの造形、前扉折戸、乗降ステップ、のるーとロゴ。日野小型＝C・1998年（平成10年）式の旧方式局番 <strong>0C11</strong>。</figcaption></figure>
       </div>
       <ul class="rd-points">
         <li>小型マイクロの<strong>丸みある造形・前扉折戸・乗降ステップ</strong>（黄色いステップ）</li>
@@ -6563,7 +6661,7 @@ body {
         <div class="ws-item"><span class="ws-num">12</span><span class="ws-lab">エルガ</span></div>
       </div>
       <p class="wrap-sum-text">合計：<strong>全6デザイン・24台配置（エアロスター12台・エルガ12台）</strong></p>
-      <p class="wrap-note">車番は既存の社番ルール（百の位＝車種クラス：<strong>2</strong>＝大型路線）にならい、車種コード<strong>F</strong>（三菱ふそう エアロスター＝Fuso）／<strong>I</strong>（いすゞ エルガ＝Isuzu）＋<strong>2</strong>＋連番で付番しています（F-201〜F-212 ／ I-201〜I-212）。在籍160台の201〜290号車とは重複しない、ラッピング専用車番です。写真はタップすると大きく拡大できます。</p>
+      <p class="wrap-note">車番（局番）は<strong>長崎県営バス方式</strong>（[メーカー・車格][年式][通し番号51〜]）によせた、みーたんラッピング専用の局番です：エアロスター＝三菱ふそう大型 <strong>E251〜E262</strong>（2022年式・12台）／エルガ＝いすゞ大型 <strong>S251〜S262</strong>（2022年式・12台）。在籍160台の局番とは重複しません。写真はタップすると大きく拡大できます。</p>
     </div>
     <div class="wrap-grid" id="fleet-wrap-grid">
       <article class="wrap-card" data-wrap="rainbow">
@@ -6580,8 +6678,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-201</b>・<b>F-202</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-201</b>・<b>I-202</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E251</b>・<b>E252</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S251</b>・<b>S252</b></span>
           </div>
         </div>
       </article>
@@ -6600,8 +6698,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-203</b>・<b>F-204</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-203</b>・<b>I-204</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E253</b>・<b>E254</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S253</b>・<b>S254</b></span>
           </div>
         </div>
       </article>
@@ -6620,8 +6718,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-205</b>・<b>F-206</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-205</b>・<b>I-206</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E255</b>・<b>E256</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S255</b>・<b>S256</b></span>
           </div>
         </div>
       </article>
@@ -6640,8 +6738,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-207</b>・<b>F-208</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-207</b>・<b>I-208</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E257</b>・<b>E258</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S257</b>・<b>S258</b></span>
           </div>
         </div>
       </article>
@@ -6660,8 +6758,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-209</b>・<b>F-210</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-209</b>・<b>I-210</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E259</b>・<b>E260</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S259</b>・<b>S260</b></span>
           </div>
         </div>
       </article>
@@ -6680,8 +6778,8 @@ body {
             <span class="wb ws-total">計4台</span>
           </div>
           <div class="wrap-cars">
-            <span class="wrap-car aero">エアロスター（MP38系）<b>F-211</b>・<b>F-212</b></span>
-            <span class="wrap-car erga">エルガ（LV290系）<b>I-211</b>・<b>I-212</b></span>
+            <span class="wrap-car aero">エアロスター（MP38系）<b>E261</b>・<b>E262</b></span>
+            <span class="wrap-car erga">エルガ（LV290系）<b>S261</b>・<b>S262</b></span>
           </div>
         </div>
       </article>
@@ -6689,7 +6787,7 @@ body {
 
     <div class="panel" id="fleet-v19-head" style="margin-top:14px;">
       <h2>🆕 2027年1月 開業増備・特別車両 <small>既存160台はそのまま・v19増備</small></h2>
-      <p style="margin:0;font-size:13px;color:var(--muted);">既存160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）の内訳は保持したまま、v19の新6系統と増便に対応する特別車両を追加します。実在事業者の写真・ロゴは使わず、すべて有明湊バス統一カラーのオリジナルSVGデザインです（小型EVは丸目ライトを残し新標準カラー、107・108号車は復刻塗装を維持）。</p>
+      <p style="margin:0;font-size:13px;color:var(--muted);">既存160台（セレガ10・エアロエース20・ガーラ20・エアロスター40・エルガ50・エルガミオ20）の内訳は保持したまま、v19の新6系統と増便に対応する特別車両を追加します。実在事業者の写真・ロゴは使わず、すべて有明湊バス統一カラーのオリジナルSVGデザインです（小型EVは丸目ライトを残し新標準カラー、R11・R12号車は復刻塗装を維持）。</p>
     </div>
     <div class="fleet-grid" id="fleet-v19-grid">
       <div class="fleet-card v19-card">
@@ -6709,7 +6807,7 @@ body {
           <text x="200" y="41" font-size="5" fill="#FFBE3B" font-weight="700">お買い物</text>
           <circle cx="120" cy="94" r="12" fill="#223038"/><circle cx="120" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="204" cy="94" r="12" fill="#223038"/><circle cx="204" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="84" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · 521</text>
+          <text x="84" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · G551</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="84" y="34" width="154" height="60" rx="10" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-14-0"><rect x="84" y="34" width="154" height="60" rx="10"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-14-0)"><rect x="84" y="64" width="154" height="2.5" fill="#D75B65"/><path d="M 84 67 H 131.73999999999998 V 59 H 164.07999999999998 V 67 H 238 V 82 H 145.6 V 77 H 117.88 V 82 H 84 Z" fill="#C13B4B"/><rect x="84" y="85" width="154" height="3" fill="#D75B65"/><rect x="84" y="91" width="154" height="3" fill="#E6E7E9"/></g>
@@ -6726,9 +6824,9 @@ body {
           <text x="200" y="41" font-size="5" fill="#FFBE3B" font-weight="700">お買い物</text>
           <circle cx="120" cy="94" r="12" fill="#223038"/><circle cx="120" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="204" cy="94" r="12" fill="#223038"/><circle cx="204" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="84" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · 521</text>
+          <text x="84" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · G551</text>
         </svg></div></div>
-        <h3>521〜526号車（マイクロバス）</h3>
+        <h3>G551〜G556号車（マイクロバス）</h3>
         <p>ローザ／リエッセII風のマイクロバス。⑭有明お買い物バス・病院3線の狭隘ルート・コミュニティ便を担当（6台）。</p>
       </div>
 
@@ -6748,7 +6846,7 @@ body {
           <rect x="222" y="44" width="18" height="38" rx="2" fill="#527080"/>
           <circle cx="110" cy="94" r="12" fill="#223038"/><circle cx="110" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="212" cy="94" r="12" fill="#223038"/><circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="176" y="79" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · 411</text>
+          <text x="176" y="79" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · C651</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="66" y="36" width="188" height="58" rx="14" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-15-0"><rect x="66" y="36" width="188" height="58" rx="14"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-15-0)"><rect x="66" y="64" width="188" height="2.5" fill="#D75B65"/><path d="M 66 67 H 124.28 V 59 H 163.76 V 67 H 254 V 82 H 141.2 V 77 H 107.36 V 82 H 66 Z" fill="#C13B4B"/><rect x="66" y="85" width="188" height="3" fill="#D75B65"/><rect x="66" y="91" width="188" height="3" fill="#E6E7E9"/></g>
@@ -6764,9 +6862,9 @@ body {
           <rect x="222" y="44" width="18" height="38" rx="2" fill="#527080"/>
           <circle cx="110" cy="94" r="12" fill="#223038"/><circle cx="110" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="212" cy="94" r="12" fill="#223038"/><circle cx="212" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="176" y="79" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · 411</text>
+          <text x="176" y="79" font-size="7.5" font-weight="800" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke">有明湊 · C651</text>
         </svg></div></div>
-        <h3>411〜418号車（小型ノンステップ・ポンチョ風）</h3>
+        <h3>C651〜C658号車（小型ノンステップ・ポンチョ風）</h3>
         <p>干潟団地・団地コミュニティ・100円バス向けの小型低床車。中扉・車いす対応で狭隘路でも扱いやすい8台。</p>
       </div>
 
@@ -6836,7 +6934,7 @@ body {
           <circle cx="122" cy="94" r="12" fill="#223038"/><circle cx="122" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="280" cy="94" r="12" fill="#223038"/><circle cx="280" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="176" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · 601</text>
+          <text x="176" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · E651</text>
         </svg></div><div><div style="font-size:11px;font-weight:800;color:#9B3546;margin:4px 6px">旧型路線車・赤の水平帯</div><svg viewBox="0 0 320 124" aria-hidden="true">
           <rect x="0" y="98" width="320" height="26" fill="#CBD5DC"/>
           <rect x="16" y="34" width="124" height="58" rx="8" fill="#F7F9FB" stroke="#42586A" stroke-width="2.5"/><defs><clipPath id="ariake-old-body-17-0"><rect x="16" y="34" width="124" height="58" rx="8"/></clipPath></defs><g class="ariake-livery ariake-old-livery" clip-path="url(#ariake-old-body-17-0)"><rect x="16" y="62" width="124" height="2.5" fill="#D75B65"/><path d="M 16 65 H 54.440000000000005 V 57 H 80.48 V 65 H 140 V 80 H 65.60000000000001 V 75 H 43.28 V 80 H 16 Z" fill="#C13B4B"/><rect x="16" y="83" width="124" height="3" fill="#D75B65"/><rect x="16" y="89" width="124" height="3" fill="#E6E7E9"/></g>
@@ -6862,9 +6960,9 @@ body {
           <circle cx="122" cy="94" r="12" fill="#223038"/><circle cx="122" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="214" cy="94" r="12" fill="#223038"/><circle cx="214" cy="94" r="5" fill="#DCE4E8"/>
           <circle cx="280" cy="94" r="12" fill="#223038"/><circle cx="280" cy="94" r="5" fill="#DCE4E8"/>
-          <text x="176" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · 601</text>
+          <text x="176" y="28" font-size="8" font-weight="800" fill="#0B4F6C">有明湊バス · E651</text>
         </svg></div></div>
-        <h3>601〜604号車（連節バス）</h3>
+        <h3>E651〜E654号車（連節バス）</h3>
         <p>18m級の連節バス。⑤みなとBRT急行・⑯イベントダイレクトの大量輸送に対応（4台）。</p>
       </div>
 
@@ -6881,7 +6979,7 @@ body {
           <rect x="244" y="15" width="26" height="28" rx="2" fill="#9BC3D4"/>
           <circle cx="86" cy="49" r="9" fill="#223038"/><circle cx="86" cy="49" r="3.5" fill="#DCE4E8"/>
           <circle cx="232" cy="49" r="9" fill="#223038"/><circle cx="232" cy="49" r="3.5" fill="#DCE4E8"/>
-          <text x="52" y="29" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · 108</text>
+          <text x="52" y="29" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · R12</text>
 
           <rect x="40" y="66" width="240" height="38" rx="8" fill="#D9DDE0" stroke="#0B4F6C" stroke-width="2.5"/>
           <rect x="40" y="88" width="240" height="5" fill="#C84B31"/>
@@ -6893,10 +6991,10 @@ body {
           <rect x="244" y="73" width="26" height="26" rx="2" fill="#9BC3D4"/>
           <circle cx="86" cy="105" r="9" fill="#223038"/><circle cx="86" cy="105" r="3.5" fill="#DCE4E8"/>
           <circle cx="232" cy="105" r="9" fill="#223038"/><circle cx="232" cy="105" r="3.5" fill="#DCE4E8"/>
-          <text x="52" y="86" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · 107</text>
+          <text x="52" y="86" font-size="7.5" font-weight="800" fill="#0B4F6C">RETRO · R11</text>
         </svg>
-        <h3>107・108号車（観光レトロ・旧塗装リバイバル車）</h3>
-        <p>アイボリー×水色の108号車と、銀×赤青ラインの107号車。有明湊バス独自の復刻塗装で、湯の峰温泉線・観光臨時便を演出します（2台）。</p>
+        <h3>R11・R12号車（観光レトロ・旧塗装リバイバル車）</h3>
+        <p>アイボリー×水色のR12号車と、銀×赤青ラインのR11号車。有明湊バス独自の復刻塗装で、湯の峰温泉線・観光臨時便を演出します（2台）。</p>
       </div>
 
       <div class="fleet-card v19-card">
@@ -6910,7 +7008,7 @@ body {
           
           
           
-          <text x="38" y="58" font-size="7.5" font-weight="900" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" letter-spacing="1">ARIAKE EXPRESS · 951</text>
+          <text x="38" y="58" font-size="7.5" font-weight="900" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" letter-spacing="1">ARIAKE EXPRESS · A651</text>
           <rect x="232" y="11" width="54" height="9" rx="2" fill="#121A1F"/>
           <text x="237" y="18" font-size="5.5" fill="#FFBE3B" font-weight="700">特急 3列独立</text>
           <circle cx="82" cy="94" r="13" fill="#223038"/><circle cx="82" cy="94" r="5.5" fill="#E9B44C"/>
@@ -6925,13 +7023,13 @@ body {
           
           
           
-          <text x="38" y="58" font-size="7.5" font-weight="900" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" letter-spacing="1">ARIAKE EXPRESS · 951</text>
+          <text x="38" y="58" font-size="7.5" font-weight="900" fill="#183B4B" stroke="#F7F9FB" stroke-width="1.2" paint-order="stroke" letter-spacing="1">ARIAKE EXPRESS · A651</text>
           <rect x="232" y="11" width="54" height="9" rx="2" fill="#121A1F"/>
           <text x="237" y="18" font-size="5.5" fill="#FFBE3B" font-weight="700">特急 3列独立</text>
           <circle cx="82" cy="94" r="13" fill="#223038"/><circle cx="82" cy="94" r="5.5" fill="#E9B44C"/>
           <circle cx="240" cy="94" r="13" fill="#223038"/><circle cx="240" cy="94" r="5.5" fill="#E9B44C"/>
         </svg></div></div>
-        <h3>951〜960号車（特急ハイデッカー／スーパーハイデッカー増車）</h3>
+        <h3>A651〜A660号車（特急ハイデッカー／スーパーハイデッカー増車）</h3>
         <p>⑮九州各地の県外特急（ながさきオーシャン号・くまもと火の国リンク・させぼパール号・おおいた湯けむり号）向け。3列独立シート・Wi-Fi・USB電源付き（10台）。</p>
       </div>
     </div>
@@ -6975,7 +7073,7 @@ body {
           <span>23:00 全車庫入庫</span>
           <span>営業時間 6:00〜22:59</span>
         </div>
-        <p class="fleet-note">社番（号車）は3桁で、百の位が車種クラスを表します（<strong>2</strong>=大型路線／<strong>3</strong>=中型路線／<strong>8</strong>=空港リムジン／<strong>9</strong>=高速・貸切）。ペン鉄バス側の社番・配置表・行路表の様式は閲覧できる範囲では確認できなかったため、有明湊バス独自のルールで統一しています。<br>※ すべて架空の設定です。実在の事業者・路線・車両とは関係ありません。</p>
+        <p class="fleet-note">社番（局番）は<strong>長崎県営バス（長崎県交通局）方式</strong>に統一しています：<strong>[メーカー・車格 英字1桁][製造年の西暦下1桁][通し番号2桁（51〜）]</strong>（例：三菱ふそう大型・2024年式4台目＝<strong>E454</strong>）。大型＝E三菱ふそう／A日野／K日デ(UD)／Sいすゞ、中型＝F三菱／B日野／M日デ(UD)／Tいすゞ、小型＝G三菱／C日野。2008年以前の製造車は旧方式（[平成年下1桁][英字][通し番号]）で表記します。ペン鉄バスから貸出中の車両の旧号車は変更しません。くわしくは車両タブ冒頭の「車号（局番）付番ルール」を参照。<br>※ すべて架空の設定です。実在の事業者・路線・車両とは関係ありません。</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="営業所別サマリー表">
           <table class="fl-summary" id="fl-summary-table"></table>
         </div>
@@ -7032,8 +7130,8 @@ body {
 </div>
 
 <script src="./joint-service.js?v=3"></script>
-<script src="./temporary-dispatch.js?v=2"></script>
-<script src="./fleet-data.js?v=1"></script>
+<script src="./temporary-dispatch.js?v=3"></script>
+<script src="./fleet-data.js?v=2"></script>
 <script>
 const JOINT = window.AriakeJointService;
 const LOAN_FLEET_POLICY={start:"2027-01-01",end:"協議終了後",sourceCompany:"ペン鉄バス",operator:"有明湊バス",scope:"全車両",livery:{body:"#F7F9FB",local:{ageRule:"新型・旧型で区別。年式・仕様未確認車は暫定",newer:{style:"淡色縦帯",stripes:["#69B5CC","#58B8B0","#DFA4B7","#E9AE77"],window:"#263C4B"},older:{style:"太い赤水平帯・細い平行赤帯・独自の段差モチーフ",stripes:["#C13B4B","#D75B65"],window:"#263C4B"}},coach:{ageRule:"新型・旧型で区別。年式・仕様未確認車は暫定",newer:{style:"赤・オレンジ・青緑の細い並行曲線",flow:["#BD3B4C","#E6A653","#54ACA8"],window:"#263C4B"},older:{style:"ワインレッド・ローズの太い流線帯",flow:["#8A2445","#C94C69","#EB9CAB"],window:"#263C4B"}}},preserveOriginalNumbers:true,preserveDoorSpecs:true,selfMark:"みーたん",loanMark:"ペンギンのみ保持",fareDisplay:"SHIZUKI（指月）",lecip:"ペン鉄再開まで運用停止",announcement:"音読さん"};
@@ -7954,25 +8052,25 @@ document.getElementById("tt-route").addEventListener("change", renderTimetable);
 
 const ROUTE_VEH = {
  "5":"BRT行路 BR-01〜06（車号は配置表参照）",
-  "1": "204号車（大型ノンステップ）",
-  "2": "312号車（中型ノンステップ）",
-  "3": "401号車（小型ノンステップ）",
-  "4": "801号車（有明ライナー）",
-  "7": "エアロエース（801〜820号車）／ガーラ（911〜930号車）",
-  "8": "エルガミオ（301〜320号車）／エルガ（241〜290号車）",
-  "9": "エアロスター（201〜240号車）／エルガ（241〜290号車）",
-  "10": "セレガ（901〜910号車）／エアロエース（801〜820号車）／ガーラ（911〜930号車）",
-  "11": "411〜418号車（小型ノンステップ・バリアフリー低床車）／EV-001〜006号車",
-  "12": "411〜418号車（小型ノンステップ・バリアフリー低床車）",
-  "13": "301〜320号車（エルガミオ・バリアフリー低床車）／EV-001〜006号車",
-  "14": "521〜526号車（マイクロバス）／411〜418号車（小型ノンステップ・ポンチョ風）",
-  "15a": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
-  "15b": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
-  "15c": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
-  "15d": "951〜960号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
-  "16": "601〜604号車（連節バス）／201〜240号車（エアロスター）",
-  "17": "521〜526号車（マイクロバス）／411〜418号車（小型ノンステップ・ポンチョ風）",
-  "18": "521〜526号車（マイクロバス）／411〜418号車（小型ノンステップ・ポンチョ風）"
+  "1": "E454号車（大型ノンステップ）",
+  "2": "T762号車（中型ノンステップ）",
+  "3": "C751号車（小型ノンステップ）",
+  "4": "E351号車（有明ライナー）",
+  "7": "エアロエース（E351〜E370号車）／ガーラ（S851〜S870号車）",
+  "8": "エルガミオ（T751〜T770号車）／エルガ（S551〜S580・S651〜S670号車）",
+  "9": "エアロスター（E451〜E470・E551〜E570号車）／エルガ（S551〜S580・S651〜S670号車）",
+  "10": "セレガ（A851〜A860号車）／エアロエース（E351〜E370号車）／ガーラ（S851〜S870号車）",
+  "11": "C651〜C658号車（小型ノンステップ・バリアフリー低床車）／EV-001〜006号車",
+  "12": "C651〜C658号車（小型ノンステップ・バリアフリー低床車）",
+  "13": "T751〜T770号車（エルガミオ・バリアフリー低床車）／EV-001〜006号車",
+  "14": "G551〜G556号車（マイクロバス）／C651〜C658号車（小型ノンステップ・ポンチョ風）",
+  "15a": "A651〜A660号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15b": "A651〜A660号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15c": "A651〜A660号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "15d": "A651〜A660号車（特急ハイデッカー／スーパーハイデッカー・3列独立シート）",
+  "16": "E651〜E654号車（連節バス）／E451〜E470・E551〜E570号車（エアロスター）",
+  "17": "G551〜G556号車（マイクロバス）／C651〜C658号車（小型ノンステップ・ポンチョ風）",
+  "18": "G551〜G556号車（マイクロバス）／C651〜C658号車（小型ノンステップ・ポンチョ風）"
 };
 const ROUTE_KIND = { "7": "夜間急行", "8": "都心循環", "9": "通勤・通学ライナー", "10": "県外特急", "11": "病院線（バリアフリー低床）", "12": "病院線（バリアフリー低床）", "13": "病院線（バリアフリー低床）", "14": "お買い物バス", "15a": "県外特急", "15b": "県外特急", "15c": "県外特急", "15d": "県外特急", "16": "臨時・増便シャトル", "17": "お買い物バス（ゆめタウン線）", "18": "お買い物バス（イオン線）" };
 const NEW_ROUTE_INFO = {
@@ -7986,13 +8084,13 @@ const NEW_ROUTE_INFO = {
   "12": "<strong>🌸 ⑫ さくらライン（国立有明病院 線）</strong>：有明湊BT ⇄ 干潟大橋南 ⇄ 国立有明病院（約28分）／ バリアフリー低床車 ／ 6:40〜22:15発（全便23:00入庫）／ 大人260〜420円・小児半額 ／ 有明湊BTで⑥フォレスト号に乗換可",
   "13": "<strong>🌱 ⑬ わかばライナー（有明大学附属病院 線）</strong>：有明湊BT ⇄ 有明大学 ⇄ 有明大学附属病院（約22分）／ バリアフリー低床車 ／ 6:20〜22:00発（全便23:00入庫）／ 大人250〜360円・小児半額 ／ 有明湊BTで⑥フォレスト号に乗換可",
   "14": "<strong>🛒 ⑭ 有明お買い物バス</strong>：有明湊BT ⇄ イオンモール有明湊 ⇄ 有明アウトレットパーク ⇄ 港町商店街 ⇄ 干潟団地（約30分）／ マイクロバス・ポンチョ風 ／ 日中100〜150円均一 ／ 土日祝は増便（週末増便）／ 7:00〜22:00発",
-  "15a": "<strong>🚄 ⑮ ながさきオーシャン号（長崎特急）</strong>：有明湊BT ⇄ 長崎駅前（約2時間10分・大人2,400円）／ 1日5往復・6:30〜20:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
-  "15b": "<strong>🚄 ⑮ くまもと火の国リンク（熊本特急）</strong>：有明湊BT ⇄ 熊本桜町BT（約2時間20分・大人2,800円）／ 1日5往復・6:40〜20:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
-  "15c": "<strong>🚄 ⑮ させぼパール号（佐世保特急）</strong>：有明湊BT ⇄ 佐世保駅（約1時間50分・大人2,200円）／ 1日5往復・6:50〜20:15発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
-  "15d": "<strong>🚄 ⑮ おおいた湯けむり号（大分・別府特急）</strong>：有明湊BT ⇄ 大分駅 ⇄ 別府北浜（約2時間30分・大人3,200円／別府まで3,500円）／ 1日4往復・6:30〜19:30発（全便23:00入庫）／ 951〜960号車 特急ハイデッカー・3列独立シート",
+  "15a": "<strong>🚄 ⑮ ながさきオーシャン号（長崎特急）</strong>：有明湊BT ⇄ 長崎駅前（約2時間10分・大人2,400円）／ 1日5往復・6:30〜20:30発（全便23:00入庫）／ A651〜A660号車 特急ハイデッカー・3列独立シート",
+  "15b": "<strong>🚄 ⑮ くまもと火の国リンク（熊本特急）</strong>：有明湊BT ⇄ 熊本桜町BT（約2時間20分・大人2,800円）／ 1日5往復・6:40〜20:30発（全便23:00入庫）／ A651〜A660号車 特急ハイデッカー・3列独立シート",
+  "15c": "<strong>🚄 ⑮ させぼパール号（佐世保特急）</strong>：有明湊BT ⇄ 佐世保駅（約1時間50分・大人2,200円）／ 1日5往復・6:50〜20:15発（全便23:00入庫）／ A651〜A660号車 特急ハイデッカー・3列独立シート",
+  "15d": "<strong>🚄 ⑮ おおいた湯けむり号（大分・別府特急）</strong>：有明湊BT ⇄ 大分駅 ⇄ 別府北浜（約2時間30分・大人3,200円／別府まで3,500円）／ 1日4往復・6:30〜19:30発（全便23:00入庫）／ A651〜A660号車 特急ハイデッカー・3列独立シート",
   "17": "<strong>🛒 ⑰ ゆめタウン線（お買い物バス枠）</strong>：佐賀駅バスセンター ⇄ ゆめタウン佐賀（約15分・<strong>日中150円均一／小児80円</strong>・有明湊バス お買い物バス基準 日中100〜150円均一に準拠）／ 7時台〜22時台 ／ マイクロバス・ポンチョ風 ／ ※ 現在、共同運営協議中につき一旦有明湊バスで統一運行予定。共同運営締結になり次第、路線を見直す場合があります。",
   "18": "<strong>🛒 ⑱ イオン線（お買い物バス枠・ペン鉄バスエリア運用）</strong>：イオン（ペン鉄エリア）⇄ イオンモール佐賀大和 ⇄ 佐賀駅バスセンター（約45分・<strong>ペン鉄バス基準</strong>：イオン〜イオンモール佐賀大和 170円／イオンモール佐賀大和〜佐賀駅 250円／全線 360円・小児 90／130／180円）／ 6時台〜22時台 ／ マイクロバス・ポンチョ風 ／ ※ ペン鉄バスエリアを含む対象区間は、現在共同運営協議中のため、代替輸送として一旦有明湊バスが路線拡大し統一運行します。協議内容によっては、ペン鉄バスへの切り替えおよび路線の見直しも検討します。共同運営締結になり次第、路線を見直す場合があります。／ 2027/1/1〜 ペン鉄エリア代替輸送 増設対応（路線・便数・運用体制を拡充）。",
-  "16": "<strong>🎉 ⑯ イベントダイレクト（臨時・増便シャトル）</strong>：有明湊BT ⇄ 有明スタジアム ⇄ 県立有明高校前 ⇄ 有明大学（約18分・均一200円）／ 大学・高校・イベント直行 ／ 平日朝夕・土日祝イベント開催時に運行 ／ 連節バス601〜604号車（全便23:00入庫）"
+  "16": "<strong>🎉 ⑯ イベントダイレクト（臨時・増便シャトル）</strong>：有明湊BT ⇄ 有明スタジアム ⇄ 県立有明高校前 ⇄ 有明大学（約18分・均一200円）／ 大学・高校・イベント直行 ／ 平日朝夕・土日祝イベント開催時に運行 ／ 連節バスE651〜E654号車（全便23:00入庫）"
 };
 
 function renderTimetable() {
@@ -8050,7 +8148,7 @@ function renderTimetable() {
       body.querySelectorAll(".min-btn").forEach(x => x.classList.remove("active"));
       btn.classList.add("active");
       const mm = String(btn.dataset.m).padStart(2,"0");
-      const veh = btn.dataset.retro === "true" ? "312号車（中型ノンステップ）" : (ROUTE_VEH[rid] || "204号車（大型ノンステップ）");
+      const veh = btn.dataset.retro === "true" ? "T762号車（中型ノンステップ）" : (ROUTE_VEH[rid] || "E454号車（大型ノンステップ）");
       const kind = btn.dataset.exp === "true" ? "特急便" : (ROUTE_KIND[rid] || "各停");
       document.getElementById("tt-note").textContent = `${r.name} ${btn.dataset.h}:${mm}発 · ${kind} · 担当予定：${veh} · ICカード利用可`;
     });
@@ -10259,17 +10357,20 @@ renderLCD();
     });
   });
   function poolSummary(pool) {
-    const nums = pool.map(v => v.fleetNoInt).sort((a, b) => a - b);
-    if (!nums.length) return "";
+    const arr = pool.slice().sort((a, b) => a.fleetNoInt - b.fleetNoInt);
+    if (!arr.length) return "";
+    const pref = c => String(c).replace(/\d+$/, "");
+    const ser = c => parseInt(String(c).replace(/^\D+/, ""), 10);
     const parts = [];
-    let st = nums[0], prev = nums[0];
-    for (let i = 1; i <= nums.length; i++) {
-      const cur = nums[i];
-      if (i === nums.length || cur !== prev + 1) {
-        parts.push(st === prev ? String(st) : `${st}〜${prev}`);
-        st = cur;
+    let st = arr[0], prev = arr[0];
+    for (let i = 1; i <= arr.length; i++) {
+      const cur = arr[i];
+      const cont = cur && cur.fleetNoInt === prev.fleetNoInt + 1 && pref(cur.fleetNo) === pref(prev.fleetNo) && ser(cur.fleetNo) === ser(prev.fleetNo) + 1;
+      if (!cont) {
+        parts.push(st.fleetNo === prev.fleetNo ? st.fleetNo : `${st.fleetNo}〜${prev.fleetNo}`);
+        if (cur) st = cur;
       }
-      prev = cur;
+      if (cur) prev = cur;
     }
     return parts.join("・") + "号車";
   }
@@ -10315,7 +10416,7 @@ renderLCD();
     else if (v.useGroup === "予備運用枠") opText = key ? `${key}（予備運用枠・専用）` : "—";
     else opText = "—";
     const opTitles = (opsByKey[key] || []).map(o => o.id + " " + (o.alias || "") + " " + (o.routeLabel || "")).join(" ");
-    const hay = [newNoByOld[v.fleetNo], v.fleetNo, v.label, v.depot, depotShort[v.depotId], v.maker, v.model, v.modelFull, v.spec, v.categoryLabel, v.useGroup, v.use, opText, opTitles, v.notes].join(" ").toLowerCase();
+    const hay = [v.legacyNo, newNoByOld[v.fleetNo], v.fleetNo, v.label, v.depot, depotShort[v.depotId], v.maker, v.model, v.modelFull, v.spec, v.categoryLabel, v.useGroup, v.use, opText, opTitles, v.notes].join(" ").toLowerCase();
     return { v, opText, hay };
   });
   function renderRoster() {
@@ -10328,7 +10429,7 @@ renderLCD();
       const v = r.v;
       return `<div class="fl-card${v.categoryId === "highway" ? " hw" : ""}">
         <div class="fl-top">
-          <span class="fl-no">${esc(newNoByOld[v.fleetNo]||v.fleetNo)}<small>号車・旧${esc(v.fleetNo)}</small></span>
+          <span class="fl-no">${esc(v.fleetNo)}<small>号車・旧${esc(v.legacyNo || newNoByOld[v.fleetNo] || "—")}</small></span>
           <span class="fl-chip depot">${esc(depotShort[v.depotId] || v.depot)}</span>
           <span class="fl-chip">${esc(v.categoryLabel)}</span>
           <span class="fl-chip">${esc(v.useGroup)}</span>
@@ -10476,7 +10577,7 @@ document.getElementById("unified-summary").textContent="自社 "+owned+"台｜21
 sel.innerHTML=Object.entries(routes).map(([id,r])=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(id==="joint"?"6":id)+" "+escapeHtml(r.name)+'</option>').join("");
 function showOps(){const r=routes[sel.value],x=r.days[day.value];ops.innerHTML='<p><strong>'+x.n+'便・'+x.blocks.length+'台</strong>（同一車の折返し10分以上を確保した試算）</p><table style="width:100%;text-align:left"><thead><tr><th>号車</th><th>出庫</th><th>出発時刻・方向</th><th>最終到着</th><th>入庫目標</th></tr></thead><tbody>'+x.blocks.map(b=>'<tr><th>'+escapeHtml(b.vehicle)+'</th><td>'+fmt(b.dispatch)+'</td><td>'+b.trips.map(t=>fmt(t.dep)+(t.dir==="out"?" 下":" 上")).join("／")+'</td><td>'+fmt(b.trips.at(-1).arr)+'</td><td>'+fmt(b.garage)+'</td></tr>').join("")+'</tbody></table>';}
 sel.addEventListener("change",showOps);day.addEventListener("change",showOps);showOps();
-function showOwn(){const q=document.getElementById("unified-search").value.trim().toLowerCase();const rows=P.roster.filter(x=>[x.id,x.old,x.model,x.depot,x.assignment].join(" ").toLowerCase().includes(q));document.getElementById("unified-own").innerHTML='<thead><tr><th>仮新号車</th><th>元号車</th><th>車種</th><th>所属</th><th>配車枠</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.id)+'</td><td>'+escapeHtml(x.old)+'</td><td>'+escapeHtml(x.model)+'</td><td>'+escapeHtml(x.depot)+'</td><td>'+escapeHtml(routes[x.assignment]?.name||x.assignment)+'</td></tr>').join("")+'</tbody>';}
+function showOwn(){const q=document.getElementById("unified-search").value.trim().toLowerCase();const rows=P.roster.filter(x=>[x.id,x.old,x.model,x.depot,x.assignment].join(" ").toLowerCase().includes(q));document.getElementById("unified-own").innerHTML='<thead><tr><th>局番（長崎県営バス方式）</th><th>旧社番</th><th>車種</th><th>所属</th><th>配車枠</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.id)+'</td><td>'+escapeHtml(x.old)+'</td><td>'+escapeHtml(x.model)+'</td><td>'+escapeHtml(x.depot)+'</td><td>'+escapeHtml(routes[x.assignment]?.name||x.assignment)+'</td></tr>').join("")+'</tbody>';}
 document.getElementById("unified-search").addEventListener("input",showOwn);showOwn();
 document.getElementById("unified-loans").innerHTML='<thead><tr><th>地区</th><th>車種</th><th>台数等</th><th>号車</th></tr></thead><tbody>'+P.loans.map(row=>'<tr>'+row.map(c=>'<td>'+escapeHtml(c)+'</td>').join("")+'</tr>').join("")+'</tbody>';
 })();
